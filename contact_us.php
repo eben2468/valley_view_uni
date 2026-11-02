@@ -1,5 +1,6 @@
 <?php
 require_once('includes/db_connect.php');
+require_once __DIR__ . '/includes/contact_dept_icons.php';
 
 // Fetch Contact Page Data
 $hero = $pdo->query("SELECT * FROM contact_hero WHERE is_active = 1 LIMIT 1")->fetch();
@@ -254,19 +255,20 @@ include 'includes/header.php';
     .ct-dept-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
     .ct-dept-head .ct-icon { width: 42px; height: 42px; }
     .ct-dept-head .ct-icon .material-symbols-outlined { font-size: 22px; }
-    .ct-dept-name { color: #1e3a8a; font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
+    .ct-dept-name { color: #1e3a8a; font-size: 16px; font-weight: 700; line-height: 1.3; }
     .dark .ct-dept-name { color: #bfdbfe; }
-    .ct-dept-links { display: grid; gap: 6px; }
+    .ct-dept-links { display: grid; gap: 10px; }
     .ct-dept-link {
         display: inline-flex; align-items: center; gap: 8px;
-        color: #374151; font-size: 1.05rem; text-decoration: none; overflow-wrap: anywhere;
+        /* px, not rem: the theme's root font size is ~10px, which made these tiny */
+        color: #1f2937; font-size: 17px; line-height: 1.4; font-weight: 500; text-decoration: none; overflow-wrap: anywhere;
         transition: color .2s ease;
     }
-    .ct-dept-link .material-symbols-outlined { font-size: 18px; color: #f59e0b; }
+    .ct-dept-link .material-symbols-outlined { font-size: 21px; color: #f59e0b; flex: 0 0 auto; }
     .ct-dept-link:hover { color: #1e3a8a; }
     .dark .ct-dept-link { color: #d1d5db; }
     .dark .ct-dept-link:hover { color: #93c5fd; }
-    .ct-dept-note { color: #6b7280; font-size: .95rem; font-style: italic; padding-left: 26px; }
+    .ct-dept-note { color: #6b7280; font-size: 13px; font-style: italic; padding-left: 29px; }
 
     /* FAQ accordion */
     .ct-faqs { max-width: 900px; margin: 0 auto; display: grid; gap: 12px; }
@@ -596,7 +598,7 @@ include 'includes/header.php';
                 <?php foreach ($depts as $d): ?>
                 <div class="ct-card ct-dept">
                     <div class="ct-dept-head">
-                        <span class="ct-icon"><span class="material-symbols-outlined"><?php echo strip_tags($d['icon'] ?? 'school'); ?></span></span>
+                        <span class="ct-icon"><span class="material-symbols-outlined"><?php echo strip_tags(!empty($d['icon']) ? $d['icon'] : vvu_dept_icon($d['name'] ?? '')); ?></span></span>
                         <div class="ct-dept-name" role="heading" aria-level="3"><?php echo strip_tags($d['name'] ?? ''); ?></div>
                     </div>
                     <div class="ct-dept-links">

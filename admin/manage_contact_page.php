@@ -2,6 +2,7 @@
 require_once('../includes/db_connect.php');
 require_once('../includes/upload_helper.php');
 require_once __DIR__ . '/../includes/admin_auth.php';
+require_once __DIR__ . '/../includes/contact_dept_icons.php';
 
 if (!isset($_SESSION['admin_id'])) {
     header("Location: login.php");
@@ -73,10 +74,39 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt->execute([$_POST['badge_text'], $_POST['title'], $_POST['description'], $_POST['id']]);
             $success = "Department header updated successfully!";
         }
-        elseif ($action === 'update_dept') {
-            $stmt = $pdo->prepare("UPDATE contact_departments SET icon=?, name=?, phone_1=?, phone_2=?, email=?, icon_color=?, display_order=?, is_active=? WHERE id=?");
-            $stmt->execute([$_POST['icon'], $_POST['name'], $_POST['phone_1'], $_POST['phone_2'], $_POST['email'], $_POST['icon_color'], $_POST['display_order'] ?? 0, $_POST['is_active'] ?? 1, $_POST['id']]);
-            $success = "Department updated successfully!";
+        elseif ($action === 'update_dept' || $action === 'add_dept') {
+            // The icon is generated from the name (includes/contact_dept_icons.php).
+            $name = trim((string) ($_POST['name'] ?? ''));
+            if ($name === '') {
+                throw new Exception('A department needs a name.');
+            }
+            $email = trim((string) ($_POST['email'] ?? ''));
+            if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                throw new Exception('That email address is not valid.');
+            }
+            $vals = [
+                vvu_dept_icon($name), $name,
+                trim((string) ($_POST['phone_1'] ?? '')), trim((string) ($_POST['phone_2'] ?? '')), $email,
+                (int) ($_POST['display_order'] ?? 0), isset($_POST['is_active']) ? 1 : 0,
+            ];
+            if ($action === 'add_dept') {
+                if (trim((string) ($_POST['display_order'] ?? '')) === '') {
+                    // No order given: put it at the end of the list.
+                    $vals[5] = (int) $pdo->query("SELECT COALESCE(MAX(display_order), 0) + 1 FROM contact_departments")->fetchColumn();
+                }
+                $pdo->prepare("INSERT INTO contact_departments (icon, name, phone_1, phone_2, email, display_order, is_active) VALUES (?,?,?,?,?,?,?)")
+                    ->execute($vals);
+                $success = 'Department "' . $name . '" added.';
+            } else {
+                $vals[] = (int) ($_POST['id'] ?? 0);
+                $pdo->prepare("UPDATE contact_departments SET icon=?, name=?, phone_1=?, phone_2=?, email=?, display_order=?, is_active=? WHERE id=?")
+                    ->execute($vals);
+                $success = 'Department "' . $name . '" updated.';
+            }
+        }
+        elseif ($action === 'delete_dept') {
+            $pdo->prepare("DELETE FROM contact_departments WHERE id = ?")->execute([(int) ($_POST['id'] ?? 0)]);
+            $success = 'Department removed.';
         }
         
         // ========================================
@@ -436,54 +466,137 @@ include 'sidebar.php';
                 </form>
             </div>
 
+            <!-- Material Symbols, for the icon previews (the public page uses the same font) -->
+            <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
+            <style>
+                .dept-ico { width: 40px; height: 40px; border-radius: 50%; background: #1e3a8a; color: #fff;
+                            display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+                .dept-ico .material-symbols-outlined { font-size: 22px; color: #fff; }
+                .dept-row.is-hidden { opacity: .55; }
+            </style>
+
+            <!-- Add a department -->
+            <div class="dashboard-card shadow-sm p-4 bg-white rounded-3 mb-4 border-start border-success border-4">
+                <div class="inn-title mb-3">
+                    <h4 class="mb-0 text-success"><i class="fas fa-plus-circle me-1"></i> Add a Department</h4>
+                    <small class="text-muted">The icon is chosen automatically from the department name.</small>
+                </div>
+                <form method="POST">
+                    <input type="hidden" name="action" value="add_dept">
+                    <div class="row g-2 align-items-end">
+                        <div class="col-auto">
+                            <span class="dept-ico" title="Icon chosen from the name"><span class="material-symbols-outlined" data-icon-preview>contact_phone</span></span>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label small mb-1">Department name *</label>
+                            <input type="text" name="name" class="form-control form-control-sm" required data-icon-source placeholder="e.g. Library">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label small mb-1">Phone 1</label>
+                            <input type="text" name="phone_1" class="form-control form-control-sm" placeholder="0307 011 000">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label small mb-1">Phone 2</label>
+                            <input type="text" name="phone_2" class="form-control form-control-sm">
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label small mb-1">Email</label>
+                            <input type="email" name="email" class="form-control form-control-sm" placeholder="office@vvu.edu.gh">
+                        </div>
+                        <div class="col-md-1">
+                            <label class="form-label small mb-1">Order</label>
+                            <input type="number" name="display_order" class="form-control form-control-sm" placeholder="last">
+                        </div>
+                        <div class="col-auto">
+                            <input type="hidden" name="is_active" value="1">
+                            <button type="submit" class="btn btn-sm btn-success"><i class="fas fa-plus"></i> Add</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
             <div class="dashboard-card shadow-sm p-4 bg-white rounded-3">
-                <div class="inn-title mb-4 border-bottom pb-2">
-                    <h4 class="mb-0 text-primary">Manage Departments</h4>
+                <div class="inn-title mb-4 border-bottom pb-2 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <h4 class="mb-0 text-primary">Manage Departments <span class="badge bg-secondary"><?php echo count($depts); ?></span></h4>
+                    <small class="text-muted">Change a name and the icon updates with it. Untick “Show” to hide a department without deleting it.</small>
                 </div>
                 <div class="table-responsive">
                     <table class="table table-hover align-middle">
                         <thead class="table-light">
                             <tr>
-                                <th style="width: 50px;">Icon</th>
-                                <th style="width: 200px;">Department Name</th>
+                                <th style="width: 56px;">Icon</th>
+                                <th style="width: 240px;">Department Name</th>
                                 <th>Contact Info</th>
                                 <th style="width: 80px;">Order</th>
-                                <th style="width: 100px;">Action</th>
+                                <th style="width: 70px;">Show</th>
+                                <th style="width: 150px;">Action</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <?php foreach ($depts as $dept): ?>
-                            <tr>
-                                <form method="POST">
-                                    <input type="hidden" name="action" value="update_dept">
-                                    <input type="hidden" name="id" value="<?php echo $dept['id']; ?>">
-                                    <td>
-                                        <input type="text" name="icon" class="form-control form-control-sm" value="<?php echo htmlspecialchars($dept['icon']); ?>" title="Material Icon Name">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="name" class="form-control form-control-sm mb-1 fw-bold" value="<?php echo htmlspecialchars($dept['name']); ?>">
-                                        <input type="text" name="icon_color" class="form-control form-control-sm" value="<?php echo htmlspecialchars($dept['icon_color']); ?>" placeholder="Tailwind Color">
-                                    </td>
-                                    <td>
-                                        <div class="row g-1">
-                                            <div class="col-sm-6"><input type="text" name="phone_1" class="form-control form-control-sm" value="<?php echo htmlspecialchars($dept['phone_1']); ?>" placeholder="Phone 1"></div>
-                                            <div class="col-sm-6"><input type="text" name="phone_2" class="form-control form-control-sm" value="<?php echo htmlspecialchars($dept['phone_2']); ?>" placeholder="Phone 2"></div>
-                                            <div class="col-sm-12"><input type="text" name="email" class="form-control form-control-sm" value="<?php echo htmlspecialchars($dept['email']); ?>" placeholder="Email"></div>
-                                        </div>
-                                    </td>
-                                    <td>
-                                        <input type="number" name="display_order" class="form-control form-control-sm" value="<?php echo htmlspecialchars($dept['display_order']); ?>">
-                                    </td>
-                                    <td>
-                                        <button type="submit" class="btn btn-sm btn-success w-100">Save</button>
-                                    </td>
-                                </form>
+                            <?php foreach ($depts as $dept): $fid = 'dept-' . (int) $dept['id']; ?>
+                            <tr class="dept-row<?php echo (int) $dept['is_active'] ? '' : ' is-hidden'; ?>">
+                                <td>
+                                    <span class="dept-ico"><span class="material-symbols-outlined" data-icon-preview="<?php echo $fid; ?>"><?php echo htmlspecialchars(vvu_dept_icon($dept['name'])); ?></span></span>
+                                </td>
+                                <td>
+                                    <input type="text" name="name" form="<?php echo $fid; ?>" class="form-control form-control-sm fw-bold" required
+                                           data-icon-source="<?php echo $fid; ?>" value="<?php echo htmlspecialchars($dept['name']); ?>">
+                                </td>
+                                <td>
+                                    <div class="row g-1">
+                                        <div class="col-sm-6"><input type="text" name="phone_1" form="<?php echo $fid; ?>" class="form-control form-control-sm" value="<?php echo htmlspecialchars($dept['phone_1'] ?? ''); ?>" placeholder="Phone 1"></div>
+                                        <div class="col-sm-6"><input type="text" name="phone_2" form="<?php echo $fid; ?>" class="form-control form-control-sm" value="<?php echo htmlspecialchars($dept['phone_2'] ?? ''); ?>" placeholder="Phone 2"></div>
+                                        <div class="col-sm-12"><input type="email" name="email" form="<?php echo $fid; ?>" class="form-control form-control-sm" value="<?php echo htmlspecialchars($dept['email'] ?? ''); ?>" placeholder="Email"></div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <input type="number" name="display_order" form="<?php echo $fid; ?>" class="form-control form-control-sm" value="<?php echo (int) $dept['display_order']; ?>">
+                                </td>
+                                <td class="text-center">
+                                    <input type="checkbox" name="is_active" value="1" form="<?php echo $fid; ?>" class="form-check-input" <?php echo (int) $dept['is_active'] ? 'checked' : ''; ?> title="Show on the contact page">
+                                </td>
+                                <td class="text-nowrap">
+                                    <form method="POST" id="<?php echo $fid; ?>" class="d-inline">
+                                        <input type="hidden" name="action" value="update_dept">
+                                        <input type="hidden" name="id" value="<?php echo (int) $dept['id']; ?>">
+                                        <button type="submit" class="btn btn-sm btn-success">Save</button>
+                                    </form>
+                                    <form method="POST" class="d-inline" onsubmit="return confirm('Delete “<?php echo htmlspecialchars(addslashes($dept['name']), ENT_QUOTES); ?>” from the contact page?');">
+                                        <input type="hidden" name="action" value="delete_dept">
+                                        <input type="hidden" name="id" value="<?php echo (int) $dept['id']; ?>">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete"><i class="fas fa-trash"></i></button>
+                                    </form>
+                                </td>
                             </tr>
                             <?php endforeach; ?>
                         </tbody>
                     </table>
                 </div>
             </div>
+
+            <script>
+            // Live icon preview: the same rules the server applies on save.
+            (function () {
+                var rules = <?php echo json_encode(array_map(function ($r) {
+                    $p = $r[0];
+                    $flags = substr($p, strrpos($p, '/') + 1);
+                    return [substr($p, 1, strrpos($p, '/') - 1), $flags, $r[1]];
+                }, vvu_dept_icon_rules()), JSON_UNESCAPED_SLASHES); ?>;
+                var compiled = rules.map(function (r) { try { return [new RegExp(r[0], r[1]), r[2]]; } catch (e) { return null; } }).filter(Boolean);
+                function iconFor(name) {
+                    for (var i = 0; i < compiled.length; i++) { if (compiled[i][0].test(name)) { return compiled[i][1]; } }
+                    return 'contact_phone';
+                }
+                document.querySelectorAll('[data-icon-source]').forEach(function (input) {
+                    var key = input.getAttribute('data-icon-source');
+                    var target = key
+                        ? document.querySelector('[data-icon-preview="' + key + '"]')
+                        : input.closest('form').querySelector('[data-icon-preview]');
+                    if (!target) { return; }
+                    input.addEventListener('input', function () { target.textContent = iconFor(input.value); });
+                });
+            })();
+            </script>
         </div>
 
         <!-- FAQ Tab -->
@@ -676,4 +789,13 @@ include 'sidebar.php';
     }
 </style>
 
+<?php if ($_SERVER['REQUEST_METHOD'] === 'POST' && strpos((string) ($_POST['action'] ?? ''), 'dept') !== false): ?>
+<script>
+// Back on the Departments tab after adding, saving or deleting one.
+document.addEventListener('DOMContentLoaded', function () {
+    var t = document.getElementById('depts-tab');
+    if (t && window.bootstrap) { bootstrap.Tab.getOrCreateInstance(t).show(); }
+});
+</script>
+<?php endif; ?>
 <?php include 'footer.php'; ?>
