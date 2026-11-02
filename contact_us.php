@@ -248,27 +248,62 @@ include 'includes/header.php';
     /* Departments */
     .ct-depts {
         display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 16px; max-width: 1280px; margin: 0 auto;
+        gap: 14px; max-width: 1280px; margin: 0 auto;
     }
-    .ct-dept { padding: 22px; transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease; }
-    .ct-dept:hover { transform: translateY(-4px); border-color: #1e3a8a; box-shadow: 0 26px 48px -30px rgba(15, 23, 42, .55); }
-    .ct-dept-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
-    .ct-dept-head .ct-icon { width: 42px; height: 42px; }
-    .ct-dept-head .ct-icon .material-symbols-outlined { font-size: 22px; }
-    .ct-dept-name { color: #1e3a8a; font-size: 16px; font-weight: 700; line-height: 1.3; }
-    .dark .ct-dept-name { color: #bfdbfe; }
-    .ct-dept-links { display: grid; gap: 10px; }
+    .ct-dept {
+        position: relative; display: flex; flex-direction: column; overflow: hidden;
+        background: #fff; border: 1px solid #e6eaf2; border-radius: 16px;
+        box-shadow: 0 10px 28px -24px rgba(15, 23, 42, .55);
+        transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    }
+    .ct-dept:hover { transform: translateY(-4px); border-color: #c7d2e8; box-shadow: 0 22px 40px -26px rgba(23, 37, 84, .55); }
+    /* Header strip: soft blue-grey with a thin gold rule underneath */
+    .ct-dept-head {
+        position: relative; display: flex; align-items: center; gap: 12px;
+        min-height: 66px; padding: 12px 16px; background: linear-gradient(135deg, #f5f7fb 0%, #eef2f9 100%);
+    }
+    .ct-dept-head::after {
+        content: ""; position: absolute; left: 16px; right: 16px; bottom: 0; height: 2px; border-radius: 2px;
+        background: linear-gradient(90deg, #fbbf24 0%, rgba(251, 191, 36, .15) 70%, transparent 100%);
+    }
+    .ct-dept-badge {
+        display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+        width: 36px; height: 36px; border-radius: 10px; background: #1e3a8a;
+        box-shadow: 0 8px 16px -10px rgba(30, 58, 138, .9);
+        transition: background-color .3s ease, transform .3s ease;
+    }
+    .ct-dept-badge .material-symbols-outlined { font-size: 19px; color: #fff; transition: color .3s ease; }
+    .ct-dept:hover .ct-dept-badge { background: #fbbf24; transform: rotate(-6deg); }
+    .ct-dept:hover .ct-dept-badge .material-symbols-outlined { color: #172554; }
+    .ct-dept-name { color: #1e3a8a; font-size: 14px; font-weight: 600; line-height: 1.35; }
+    /* Contact rows */
+    .ct-dept-links { display: grid; gap: 2px; padding: 10px 10px 12px; }
     .ct-dept-link {
-        display: inline-flex; align-items: center; gap: 8px;
-        /* px, not rem: the theme's root font size is ~10px, which made these tiny */
-        color: #1f2937; font-size: 17px; line-height: 1.4; font-weight: 500; text-decoration: none; overflow-wrap: anywhere;
-        transition: color .2s ease;
+        display: flex; align-items: center; gap: 10px; min-width: 0;
+        padding: 6px 8px; border-radius: 10px;
+        color: #374151; font-size: 13.5px; line-height: 1.35; font-weight: 400; text-decoration: none;
+        transition: background-color .2s ease, color .2s ease;
     }
-    .ct-dept-link .material-symbols-outlined { font-size: 21px; color: #f59e0b; flex: 0 0 auto; }
-    .ct-dept-link:hover { color: #1e3a8a; }
+    .ct-dept-ico {
+        display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+        width: 26px; height: 26px; border-radius: 50%; background: rgba(251, 191, 36, .16);
+    }
+    .ct-dept-ico .material-symbols-outlined { font-size: 15px; color: #b45309; }
+    .ct-dept-val { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: inherit; }
+    .ct-dept-link:hover { background: #f5f7fb; color: #1e3a8a; }
+    .ct-dept-link:hover .ct-dept-ico { background: #1e3a8a; }
+    .ct-dept-link:hover .ct-dept-ico .material-symbols-outlined { color: #fff; }
+    .ct-dept-note {
+        display: inline-flex; align-items: center; gap: 6px; justify-self: start;
+        margin: 4px 8px 0 44px; padding: 3px 10px; border-radius: 999px;
+        background: rgba(37, 211, 102, .1); color: #15803d; font-size: 11.5px; font-weight: 600;
+    }
+    .ct-dept-note i { color: #25d366; font-size: 13px; }
+    .dark .ct-dept { background: #1f2937; border-color: #374151; }
+    .dark .ct-dept-head { background: linear-gradient(135deg, #1e293b 0%, #172033 100%); }
+    .dark .ct-dept-name { color: #bfdbfe; }
     .dark .ct-dept-link { color: #d1d5db; }
-    .dark .ct-dept-link:hover { color: #93c5fd; }
-    .ct-dept-note { color: #6b7280; font-size: 13px; font-style: italic; padding-left: 29px; }
+    .dark .ct-dept-link:hover { background: #111827; color: #93c5fd; }
 
     /* FAQ accordion */
     .ct-faqs { max-width: 900px; margin: 0 auto; display: grid; gap: 12px; }
@@ -596,24 +631,26 @@ include 'includes/header.php';
 
             <div class="ct-depts">
                 <?php foreach ($depts as $d): ?>
-                <div class="ct-card ct-dept">
+                <div class="ct-dept">
                     <div class="ct-dept-head">
-                        <span class="ct-icon"><span class="material-symbols-outlined"><?php echo strip_tags(!empty($d['icon']) ? $d['icon'] : vvu_dept_icon($d['name'] ?? '')); ?></span></span>
+                        <span class="ct-dept-badge"><span class="material-symbols-outlined"><?php echo strip_tags(!empty($d['icon']) ? $d['icon'] : vvu_dept_icon($d['name'] ?? '')); ?></span></span>
                         <div class="ct-dept-name" role="heading" aria-level="3"><?php echo strip_tags($d['name'] ?? ''); ?></div>
                     </div>
                     <div class="ct-dept-links">
                         <?php foreach (['phone_1', 'phone_2'] as $ph): if (empty($d[$ph])) continue; ?>
                         <a href="tel:<?php echo str_replace(' ', '', strip_tags($d[$ph])); ?>" class="ct-dept-link">
-                            <span class="material-symbols-outlined">call</span><?php echo strip_tags($d[$ph]); ?>
+                            <span class="ct-dept-ico"><span class="material-symbols-outlined">call</span></span>
+                            <span class="ct-dept-val"><?php echo strip_tags($d[$ph]); ?></span>
                         </a>
                         <?php endforeach; ?>
                         <?php if (!empty($d['email'])): ?>
-                        <a href="mailto:<?php echo strip_tags($d['email']); ?>" class="ct-dept-link">
-                            <span class="material-symbols-outlined">mail</span><?php echo strip_tags($d['email']); ?>
+                        <a href="mailto:<?php echo strip_tags($d['email']); ?>" class="ct-dept-link" title="<?php echo strip_tags($d['email']); ?>">
+                            <span class="ct-dept-ico"><span class="material-symbols-outlined">mail</span></span>
+                            <span class="ct-dept-val"><?php echo strip_tags($d['email']); ?></span>
                         </a>
                         <?php endif; ?>
                         <?php if (($d['name'] ?? '') == 'FASS'): ?>
-                        <span class="ct-dept-note">WhatsApp Only</span>
+                        <span class="ct-dept-note"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp only</span>
                         <?php endif; ?>
                     </div>
                 </div>
