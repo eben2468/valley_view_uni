@@ -97,7 +97,11 @@ function vvu_icons_used()
 {
     $file = vvu_icons_cache_file();
     $data = is_file($file) ? json_decode((string) @file_get_contents($file), true) : null;
-    if (is_array($data) && !empty($data['names']) && (time() - (int) ($data['built'] ?? 0)) < 1800) {
+    $namesFile = __DIR__ . '/../data/material-symbols-names.txt';
+    $fresh = is_array($data) && !empty($data['names'])
+        && (time() - (int) ($data['built'] ?? 0)) < 1800
+        && (int) ($data['built'] ?? 0) >= (int) @filemtime($namesFile);   // a newer name list rebuilds at once
+    if ($fresh) {
         return $data['names'];
     }
     $names = vvu_icons_build();
