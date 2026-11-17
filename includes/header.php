@@ -16,6 +16,19 @@ require_once __DIR__ . '/security_headers.php';
 require_once 'db_connect.php';
 require_once 'navigation_helper.php';
 require_once __DIR__ . '/image_helper.php';
+require_once __DIR__ . '/vvu_images.php';
+require_once __DIR__ . '/vvu_icons.php';
+
+/* --------------------------------------------------------------------------
+   FASTER IMAGES
+   The finished page is passed through vvu_optimize_html(): local photos are
+   swapped for resized WebP copies and everything below the first screen
+   loads lazily. See includes/vvu_images.php.
+   -------------------------------------------------------------------------- */
+if (!defined('VVU_HTML_OPTIMIZER') && empty($vvu_no_optimize)) {
+    define('VVU_HTML_OPTIMIZER', 1);
+    ob_start('vvu_optimize_html');
+}
 
 /* --------------------------------------------------------------------------
    MASTHEAD DATA
@@ -203,11 +216,13 @@ if (!function_exists('vvu_split_sections')) {
     <!-- GOOGLE FONT — Cinzel for titles, Open Sans for body -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Open+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,600;1,700&display=swap" rel="stylesheet">
     <!-- FONTAWESOME ICONS -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- MATERIAL SYMBOLS -->
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    <?php /* Only the icons the site uses (~120 KB instead of a 4 MB font) — includes/vvu_icons.php */ ?>
+    <link href="<?php echo htmlspecialchars(vvu_material_icons_href(), ENT_QUOTES); ?>" rel="stylesheet">
     <!-- TAILWIND CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- ALL CSS FILES -->
