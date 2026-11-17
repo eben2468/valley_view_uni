@@ -147,7 +147,7 @@ function ad_t($s) {
 include 'includes/header.php';
 ?>
 
-<link rel="stylesheet" href="css/vvu-modern.css?v=1.0">
+<link rel="stylesheet" href="css/vvu-modern.css?v=1.2">
 <style>
     @keyframes fadeInUp {
         from { opacity: 0; transform: translateY(20px); }
@@ -285,12 +285,8 @@ include 'includes/header.php';
     .dark .ad-notice-title { color: #f3f4f6; }
     .dark .ad-notice-text { color: #9ca3af; }
 
-    /* Why choose: compact corner cards */
-    .ad-why .vm-card--corner { padding: 26px 24px 96px; }
-    .ad-why .vm-card-title { font-size: 19px; font-weight: 600; }
-    .ad-why .vm-card-text { font-size: 15.5px; }
-    .ad-why .vm-card-corner { width: 84px; height: 84px; padding: 0 16px 16px 0; }
-    .ad-why .vm-card-corner .material-symbols-outlined { font-size: 32px; width: 32px; height: 32px; }
+    /* Why choose: shared feature cards (.vm-feat in css/vvu-modern.css) */
+    .ad-why { gap: 20px; }
 
     /* Featured programmes */
     .ad-prog {
@@ -673,11 +669,15 @@ include 'includes/header.php';
             </div>
 
             <div class="vm-grid vm-wrap ad-why">
-                <?php foreach ($why_items as $item): ?>
-                <div class="vm-card vm-card--corner">
-                    <div class="vm-card-title" role="heading" aria-level="3"><?php echo ad_t($item['item_title']); ?></div>
-                    <p class="vm-card-text"><?php echo ad_t($item['item_description']); ?></p>
-                    <span class="vm-card-corner"><span class="material-symbols-outlined"><?php echo ad_t($item['item_icon'] ?: 'star'); ?></span></span>
+                <?php foreach ($why_items as $wi => $item): $why_icon = ad_t($item['item_icon'] ?: 'star'); ?>
+                <div class="vm-feat">
+                    <span class="vm-feat-mark" aria-hidden="true"><span class="material-symbols-outlined"><?php echo $why_icon; ?></span></span>
+                    <div class="vm-feat-top">
+                        <span class="vm-feat-icon"><span class="material-symbols-outlined"><?php echo $why_icon; ?></span></span>
+                        <span class="vm-feat-num" aria-hidden="true"></span>
+                    </div>
+                    <div class="vm-feat-title" role="heading" aria-level="3"><?php echo ad_t($item['item_title']); ?></div>
+                    <p class="vm-feat-text"><?php echo ad_t($item['item_description']); ?></p>
                 </div>
                 <?php endforeach; ?>
             </div>

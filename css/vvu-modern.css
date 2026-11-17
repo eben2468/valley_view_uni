@@ -470,3 +470,100 @@ a.vm-card { text-decoration: none !important; }
 @media (max-width: 560px) {
     .vm-grid, .vm-grid--4 { grid-template-columns: 1fr; }
 }
+
+/* ---- Feature cards -------------------------------------------------------
+   Navy icon tile, index number, icon watermark, and a gold bar that grows
+   along the bottom on hover. Replaces the old navy quarter-circle "corner"
+   cards everywhere. Markup:
+
+   <div class="vm-feat">
+     <span class="vm-feat-mark" aria-hidden="true"><span class="material-symbols-outlined">icon</span></span>
+     <div class="vm-feat-top">
+       <span class="vm-feat-icon"><span class="material-symbols-outlined">icon</span></span>
+       <span class="vm-feat-num" aria-hidden="true"></span>
+     </div>
+     <div class="vm-feat-title" role="heading" aria-level="3">Title</div>
+     <p class="vm-feat-text">Text</p>
+   </div>
+
+   The number counts itself (CSS counter, reset on the cards' container).
+   .vm-feat--green is the Ecology page's variant.
+   -------------------------------------------------------------------------- */
+:has(> .vm-feat) { counter-reset: vmfeat; }
+.vm-feat {
+    counter-increment: vmfeat;
+    position: relative; overflow: hidden; display: flex; flex-direction: column;
+    padding: 24px 24px 28px; border-radius: 20px;
+    background: linear-gradient(160deg, #ffffff 0%, #ffffff 55%, #f6f8fc 100%);
+    border: 1px solid #e6eaf2;
+    box-shadow: 0 14px 34px -28px rgba(15, 23, 42, .5);
+    transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+}
+.vm-feat::after {
+    content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 56px;
+    background: linear-gradient(90deg, #fbbf24, #f59e0b);
+    border-radius: 0 3px 0 0; transition: width .45s ease;
+}
+.vm-feat:hover { transform: translateY(-6px); border-color: #c9d4ea; box-shadow: 0 26px 46px -28px rgba(23, 37, 84, .55); }
+.vm-feat:hover::after { width: 100%; }
+.vm-feat-mark {
+    position: absolute; right: -18px; bottom: -26px; pointer-events: none;
+    opacity: .055; transition: transform .5s ease, opacity .5s ease;
+}
+.vm-feat-mark .material-symbols-outlined {
+    font-size: 150px; width: 150px; height: 150px; line-height: 1; color: #1e3a8a;
+    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+}
+.vm-feat:hover .vm-feat-mark { transform: rotate(-8deg) scale(1.05); opacity: .085; }
+.vm-feat-top { position: relative; display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 18px; }
+.vm-feat-icon {
+    display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+    width: 50px; height: 50px; border-radius: 14px;
+    background: linear-gradient(135deg, #1e3a8a 0%, #172554 100%);
+    box-shadow: 0 10px 20px -12px rgba(30, 58, 138, .9);
+    transition: background .35s ease, transform .35s ease;
+}
+.vm-feat-icon .material-symbols-outlined {
+    font-size: 26px; width: 26px; height: 26px; line-height: 1; color: #fbbf24;
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; transition: color .35s ease;
+}
+.vm-feat:hover .vm-feat-icon { background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); transform: rotate(-6deg); }
+.vm-feat:hover .vm-feat-icon .material-symbols-outlined { color: #172554; }
+.vm-feat-num {
+    font-family: var(--vvu-title-font); font-size: 26px; line-height: 1; font-weight: 600;
+    color: rgba(30, 58, 138, .12); letter-spacing: .02em; transition: color .35s ease;
+}
+.vm-feat-num::before { content: counter(vmfeat, decimal-leading-zero); }
+.vm-feat:hover .vm-feat-num { color: rgba(180, 83, 9, .35); }
+.vm-feat-title { position: relative; color: #1e3a8a; font-size: 17px; font-weight: 600; line-height: 1.35; margin-bottom: 8px; }
+.vm-feat-text { position: relative; margin: 0; color: #5b6475; font-size: 14.5px; line-height: 1.65; font-weight: 400; }
+.vm-feat-text a { color: #1e3a8a; font-weight: 600; text-decoration: underline; }
+.vm-feat .vm-card-foot { position: relative; margin-top: auto; padding-top: 16px; }
+.vm-feat .vm-link { font-size: 14.5px; }
+.vm-feat.hidden { display: none !important; }
+.dark .vm-feat { background: #1f2937; border-color: #374151; }
+.dark .vm-feat-title { color: #bfdbfe; }
+.dark .vm-feat-text { color: #cbd5e1; }
+.dark .vm-feat-mark .material-symbols-outlined { color: #93c5fd; }
+
+/* Ecology: the same card in the page's greens */
+.vm-feat--green { background: linear-gradient(160deg, #ffffff 0%, #ffffff 55%, #f3faf5 100%); border-color: #e1efe5; }
+.vm-feat--green:hover { border-color: #bfe0c9; box-shadow: 0 26px 46px -28px rgba(20, 83, 45, .5); }
+.vm-feat--green::after { background: linear-gradient(90deg, #4ade80, #16a34a); }
+.vm-feat--green .vm-feat-icon { background: linear-gradient(135deg, #15803d 0%, #14532d 100%); box-shadow: 0 10px 20px -12px rgba(21, 128, 61, .9); }
+.vm-feat--green .vm-feat-icon .material-symbols-outlined { color: #bbf7d0; }
+.vm-feat--green:hover .vm-feat-icon { background: linear-gradient(135deg, #4ade80 0%, #22c55e 100%); }
+.vm-feat--green:hover .vm-feat-icon .material-symbols-outlined { color: #14532d; }
+.vm-feat--green .vm-feat-mark .material-symbols-outlined { color: #15803d; }
+.vm-feat--green .vm-feat-num { color: rgba(21, 128, 61, .14); }
+.vm-feat--green:hover .vm-feat-num { color: rgba(21, 128, 61, .4); }
+.vm-feat--green .vm-feat-title { color: #14532d; }
+.dark .vm-feat--green .vm-feat-title { color: #bbf7d0; }
+
+/* Optional checklist inside a feature card (Strategic Plan pillars) */
+.vm-feat-list { position: relative; list-style: none; margin: 14px 0 0; padding: 12px 0 0; display: grid; gap: 7px; border-top: 1px dashed #e2e8f0; }
+.vm-feat-list li { display: flex; align-items: center; gap: 8px; margin: 0; }
+.vm-feat-list .material-symbols-outlined { font-size: 17px; color: #b45309; font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; flex: 0 0 auto; }
+.vm-feat-list-text { color: #1f2937; font-size: 14px; font-weight: 600; line-height: 1.4; }
+.dark .vm-feat-list { border-top-color: #374151; }
+.dark .vm-feat-list-text { color: #e5e7eb; }

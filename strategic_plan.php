@@ -25,7 +25,7 @@ if (!function_exists('spHeading')) {
 include 'includes/header.php';
 ?>
 
-<link rel="stylesheet" href="css/vvu-modern.css?v=1.0">
+<link rel="stylesheet" href="css/vvu-modern.css?v=1.2">
 <style>
     @keyframes fadeInUp {
         from { opacity: 0; transform: translateY(20px); }
@@ -85,7 +85,7 @@ include 'includes/header.php';
        the top-left corner, all in navy (--pc). */
     .sp-pillars {
         display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 28px; max-width: 1200px; margin: 0 auto;
+        gap: 20px; max-width: 1200px; margin: 0 auto;
     }
     .sp-pillar {
         --pc: #1e3a8a; --pc-text: #1e3a8a;
@@ -267,20 +267,21 @@ include 'includes/header.php';
                  accent line round the top-left corner, all in navy. -->
             <div class="sp-pillars">
                 <?php foreach ($pillars as $pillar): ?>
-                <div class="sp-pillar">
-                    <div class="sp-pillar-body">
-                        <div class="sp-pillar-title" role="heading" aria-level="3"><?php echo htmlspecialchars(strip_tags($pillar['title'])); ?></div>
-                        <p class="sp-pillar-text"><?php echo htmlspecialchars(strip_tags($pillar['description'])); ?></p>
-                        <?php if ($pillar['feature_1'] || $pillar['feature_2']): ?>
-                        <ul class="sp-pillar-points">
-                            <?php foreach (['feature_1', 'feature_2'] as $f): if (empty($pillar[$f])) continue; ?>
-                            <li><span class="material-symbols-outlined">check_circle</span><?php echo htmlspecialchars(strip_tags($pillar[$f])); ?></li>
-                            <?php endforeach; ?>
-                        </ul>
-                        <?php endif; ?>
+                <div class="vm-feat">
+                    <span class="vm-feat-mark" aria-hidden="true"><span class="material-symbols-outlined"><?php echo strip_tags($pillar['icon']); ?></span></span>
+                    <div class="vm-feat-top">
+                        <span class="vm-feat-icon"><span class="material-symbols-outlined"><?php echo strip_tags($pillar['icon']); ?></span></span>
+                        <span class="vm-feat-num" aria-hidden="true"></span>
                     </div>
-                    <span class="sp-pillar-side" aria-hidden="true"></span>
-                    <span class="sp-pillar-badge" aria-hidden="true"><span class="material-symbols-outlined"><?php echo strip_tags($pillar['icon']); ?></span></span>
+                    <div class="vm-feat-title" role="heading" aria-level="3"><?php echo htmlspecialchars(strip_tags($pillar['title'])); ?></div>
+                    <p class="vm-feat-text"><?php echo htmlspecialchars(strip_tags($pillar['description'])); ?></p>
+                    <?php if ($pillar['feature_1'] || $pillar['feature_2']): ?>
+                    <ul class="vm-feat-list">
+                        <?php foreach (['feature_1', 'feature_2'] as $f): if (empty($pillar[$f])) continue; ?>
+                        <li><span class="material-symbols-outlined" aria-hidden="true">check_circle</span><span class="vm-feat-list-text"><?php echo htmlspecialchars(strip_tags($pillar[$f])); ?></span></li>
+                        <?php endforeach; ?>
+                    </ul>
+                    <?php endif; ?>
                 </div>
                 <?php endforeach; ?>
             </div>

@@ -99,7 +99,7 @@ $ranks = ['Professor', 'Senior Lecturer', 'Lecturer', 'Assistant Lecturer'];
     }
 </style>
 <?php vvu_dir_styles('#1e3a8a', '#172f6e'); ?>
-<link rel="stylesheet" href="css/vvu-modern.css?v=1.0">
+<link rel="stylesheet" href="css/vvu-modern.css?v=1.2">
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900 dir-scope">
     <!-- Hero Section (Directly from faqs_about_vvu.php design) -->

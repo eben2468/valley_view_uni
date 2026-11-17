@@ -30,6 +30,7 @@ if (!$cta_links) {
 include 'includes/header.php';
 ?>
 
+<link rel="stylesheet" href="css/vvu-modern.css?v=1.2">
 <style>
     @keyframes fadeInUp {
         from { opacity: 0; transform: translateY(20px); }
@@ -498,19 +499,20 @@ include 'includes/header.php';
                 'spiritual'    => 'volunteer_activism',
             ];
             ?>
-            <!-- One row of white cards with a navy quarter-circle in the bottom-right
-                 corner holding a thin line icon. -->
+            <!-- One row of the shared feature cards (.vm-feat, css/vvu-modern.css). -->
             <div class="mv-pillars">
                 <?php foreach ($pillars as $pillar):
                     $key = strtolower(trim(strip_tags($pillar['title'])));
                     $corner_icon = $pillar_icons[$key] ?? 'star';
                 ?>
-                <div class="mv-pillar">
-                    <div class="mv-pillar-title" role="heading" aria-level="3"><?php echo strip_tags($pillar['title']); ?></div>
-                    <p class="mv-pillar-text"><?php echo strip_tags($pillar['description']); ?></p>
-                    <span class="mv-pillar-corner" aria-hidden="true">
-                        <span class="material-symbols-outlined"><?php echo $corner_icon; ?></span>
-                    </span>
+                <div class="vm-feat">
+                    <span class="vm-feat-mark" aria-hidden="true"><span class="material-symbols-outlined"><?php echo $corner_icon; ?></span></span>
+                    <div class="vm-feat-top">
+                        <span class="vm-feat-icon"><span class="material-symbols-outlined"><?php echo $corner_icon; ?></span></span>
+                        <span class="vm-feat-num" aria-hidden="true"></span>
+                    </div>
+                    <div class="vm-feat-title" role="heading" aria-level="3"><?php echo strip_tags($pillar['title']); ?></div>
+                    <p class="vm-feat-text"><?php echo strip_tags($pillar['description']); ?></p>
                 </div>
                 <?php endforeach; ?>
             </div>

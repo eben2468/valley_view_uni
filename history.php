@@ -13,7 +13,7 @@ $cta = $pdo->query("SELECT * FROM history_cta WHERE is_active=1 ORDER BY id DESC
 include 'includes/header.php';
 ?>
 
-<link rel="stylesheet" href="css/vvu-modern.css?v=1.0">
+<link rel="stylesheet" href="css/vvu-modern.css?v=1.2">
 <style>
     @keyframes fadeInUp {
         from { opacity: 0; transform: translateY(20px); }

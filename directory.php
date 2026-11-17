@@ -64,7 +64,7 @@ $category_colors = [
 ];
 ?>
 
-<link rel="stylesheet" href="css/vvu-modern.css?v=1.0">
+<link rel="stylesheet" href="css/vvu-modern.css?v=1.2">
 <style>
     @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes slowZoom { 0% { transform: scale(1); } 100% { transform: scale(1.1); } }

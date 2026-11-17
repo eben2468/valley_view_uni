@@ -14,7 +14,7 @@ $faq_support = $pdo->query("SELECT * FROM faq_support WHERE is_active = 1 ORDER 
 include 'includes/header.php';
 ?>
 
-<link rel="stylesheet" href="css/vvu-modern.css?v=1.0">
+<link rel="stylesheet" href="css/vvu-modern.css?v=1.2">
 <style>
     @keyframes fadeInUp {
         from { opacity: 0; transform: translateY(20px); }
@@ -108,10 +108,14 @@ include 'includes/header.php';
             </div>
             <div class="vm-grid vm-wrap">
                 <?php foreach ($faq_trending as $trend): ?>
-                <div class="vm-card vm-card--corner">
-                    <div class="vm-card-title" role="heading" aria-level="3"><?php echo htmlspecialchars(strip_tags($trend['question'])); ?></div>
-                    <p class="vm-card-text"><?php echo htmlspecialchars(strip_tags($trend['answer'])); ?></p>
-                    <span class="vm-card-corner" aria-hidden="true"><span class="material-symbols-outlined"><?php echo strip_tags($trend['icon']); ?></span></span>
+                <div class="vm-feat">
+                    <span class="vm-feat-mark" aria-hidden="true"><span class="material-symbols-outlined"><?php echo strip_tags($trend['icon']); ?></span></span>
+                    <div class="vm-feat-top">
+                        <span class="vm-feat-icon"><span class="material-symbols-outlined"><?php echo strip_tags($trend['icon']); ?></span></span>
+                        <span class="vm-feat-num" aria-hidden="true"></span>
+                    </div>
+                    <div class="vm-feat-title" role="heading" aria-level="3"><?php echo htmlspecialchars(strip_tags($trend['question'])); ?></div>
+                    <p class="vm-feat-text"><?php echo htmlspecialchars(strip_tags($trend['answer'])); ?></p>
                 </div>
                 <?php endforeach; ?>
             </div>

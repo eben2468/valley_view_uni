@@ -14,7 +14,7 @@ $cta = $pdo->query("SELECT * FROM accreditation_cta WHERE is_active=1 ORDER BY i
 include 'includes/header.php';
 ?>
 
-<link rel="stylesheet" href="css/vvu-modern.css?v=1.0">
+<link rel="stylesheet" href="css/vvu-modern.css?v=1.2">
 <style>
     @keyframes fadeInUp {
         from { opacity: 0; transform: translateY(20px); }
@@ -103,10 +103,14 @@ include 'includes/header.php';
 
             <div class="vm-grid vm-wrap <?php echo count($cards) === 2 ? 'vm-grid--2' : (count($cards) >= 4 ? 'vm-grid--4' : ''); ?>">
                 <?php foreach ($cards as $card): ?>
-                <div class="vm-card vm-card--corner">
-                    <div class="vm-card-title" role="heading" aria-level="3"><?php echo htmlspecialchars(strip_tags($card['title'])); ?></div>
-                    <p class="vm-card-text"><?php echo $vm_rich($card['description']); ?></p>
-                    <span class="vm-card-corner" aria-hidden="true"><span class="material-symbols-outlined"><?php echo strip_tags($card['icon']); ?></span></span>
+                <div class="vm-feat">
+                    <span class="vm-feat-mark" aria-hidden="true"><span class="material-symbols-outlined"><?php echo strip_tags($card['icon']); ?></span></span>
+                    <div class="vm-feat-top">
+                        <span class="vm-feat-icon"><span class="material-symbols-outlined"><?php echo strip_tags($card['icon']); ?></span></span>
+                        <span class="vm-feat-num" aria-hidden="true"></span>
+                    </div>
+                    <div class="vm-feat-title" role="heading" aria-level="3"><?php echo htmlspecialchars(strip_tags($card['title'])); ?></div>
+                    <p class="vm-feat-text"><?php echo $vm_rich($card['description']); ?></p>
                 </div>
                 <?php endforeach; ?>
             </div>

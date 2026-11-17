@@ -13,6 +13,7 @@ $cta = $pdo->query("SELECT * FROM ecology_cta WHERE is_active=1 ORDER BY id DESC
 include 'includes/header.php';
 ?>
 
+<link rel="stylesheet" href="css/vvu-modern.css?v=1.2">
 <style>
     @keyframes fadeInUp {
         from { opacity: 0; transform: translateY(20px); }
@@ -398,12 +399,14 @@ include 'includes/header.php';
 
             <div class="eco-cards">
                 <?php foreach ($initiatives as $initiative): ?>
-                <div class="eco-card">
-                    <div class="eco-card-title" role="heading" aria-level="3"><?php echo strip_tags($initiative['title']); ?></div>
-                    <p class="eco-card-text"><?php echo nl2br(strip_tags($initiative['description'])); ?></p>
-                    <span class="eco-card-corner" aria-hidden="true">
-                        <span class="material-symbols-outlined"><?php echo strip_tags($initiative['icon'] ?? 'potted_plant'); ?></span>
-                    </span>
+                <div class="vm-feat vm-feat--green">
+                    <span class="vm-feat-mark" aria-hidden="true"><span class="material-symbols-outlined"><?php echo strip_tags($initiative['icon'] ?? 'potted_plant'); ?></span></span>
+                    <div class="vm-feat-top">
+                        <span class="vm-feat-icon"><span class="material-symbols-outlined"><?php echo strip_tags($initiative['icon'] ?? 'potted_plant'); ?></span></span>
+                        <span class="vm-feat-num" aria-hidden="true"></span>
+                    </div>
+                    <div class="vm-feat-title" role="heading" aria-level="3"><?php echo strip_tags($initiative['title']); ?></div>
+                    <p class="vm-feat-text"><?php echo nl2br(strip_tags($initiative['description'])); ?></p>
                 </div>
                 <?php endforeach; ?>
             </div>

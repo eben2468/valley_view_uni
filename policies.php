@@ -70,7 +70,7 @@ if ($q !== '') {
 include 'includes/header.php';
 ?>
 
-<link rel="stylesheet" href="css/vvu-modern.css?v=1.0">
+<link rel="stylesheet" href="css/vvu-modern.css?v=1.2">
 <style>
     @keyframes fadeInUp {
         from { opacity: 0; transform: translateY(20px); }
@@ -261,11 +261,16 @@ include 'includes/header.php';
 
             <div class="vm-grid" style="margin-top: 48px;">
                 <?php foreach ($grouped_items['quick_links'] ?? [] as $link): ?>
-                <div class="vm-card vm-card--corner<?php echo vvu_policy_hidden($link, $q) ? ' hidden' : ''; ?>"
+                <div class="vm-feat<?php echo vvu_policy_hidden($link, $q) ? ' hidden' : ''; ?>"
                      data-policy-searchable
                      data-search-text="<?php echo htmlspecialchars(vvu_policy_haystack($link)); ?>">
-                    <div class="vm-card-title" role="heading" aria-level="3"><?php echo htmlspecialchars(strip_tags($link['item_title'])); ?></div>
-                    <p class="vm-card-text"><?php echo htmlspecialchars(strip_tags($link['item_description'])); ?></p>
+                    <span class="vm-feat-mark" aria-hidden="true"><span class="material-symbols-outlined"><?php echo strip_tags($link['item_icon']); ?></span></span>
+                    <div class="vm-feat-top">
+                        <span class="vm-feat-icon"><span class="material-symbols-outlined"><?php echo strip_tags($link['item_icon']); ?></span></span>
+                        <span class="vm-feat-num" aria-hidden="true"></span>
+                    </div>
+                    <div class="vm-feat-title" role="heading" aria-level="3"><?php echo htmlspecialchars(strip_tags($link['item_title'])); ?></div>
+                    <p class="vm-feat-text"><?php echo htmlspecialchars(strip_tags($link['item_description'])); ?></p>
                     <?php if (!empty($link['item_link'])): ?>
                     <div class="vm-card-foot">
                         <a href="<?php echo strip_tags($link['item_link']); ?>" class="vm-link">
@@ -273,7 +278,6 @@ include 'includes/header.php';
                         </a>
                     </div>
                     <?php endif; ?>
-                    <span class="vm-card-corner" aria-hidden="true"><span class="material-symbols-outlined"><?php echo strip_tags($link['item_icon']); ?></span></span>
                 </div>
                 <?php endforeach; ?>
             </div>
