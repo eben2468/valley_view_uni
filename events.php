@@ -100,7 +100,7 @@ include 'includes/header.php';
 ?>
 
 <!-- Newsroom styles -->
-<link rel="stylesheet" href="css/news-editorial.css?v=3">
+<link rel="stylesheet" href="css/news-editorial.css?v=4">
 <script src="js/news-modern.js" defer></script>
 
 <main class="ed-news">
@@ -271,7 +271,7 @@ include 'includes/header.php';
 
                         <?php if (!empty($event['event_location'])): ?>
                         <div class="ed-card-where">
-                            <i class="fa fa-map-marker"></i>
+                            <span class="ed-where-lbl">Venue</span>
                             <?php echo strip_tags($event['event_location']); ?>
                         </div>
                         <?php endif; ?>

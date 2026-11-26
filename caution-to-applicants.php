@@ -265,6 +265,14 @@ include 'includes/header.php';
         color: var(--acc);
     }
     .cau-card-icon .material-symbols-outlined { font-size: 25px; }
+    /* Icon-free index: numeral (red for red flags), upright rule, label */
+    .cau-idx { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .cau-idx-num { font-family: var(--vvu-title-font); font-size: 26px; font-weight: 600; line-height: 1; color: #1e3a8a; }
+    .cau-flag .cau-idx-num { color: #b91c1c; }
+    .cau-idx-lbl { display: inline-flex; align-items: center; gap: 12px; color: #6b7280; font-size: 11.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+    .cau-idx-lbl::before { content: ""; width: 1px; height: 20px; background: #cbd2df; }
+    .dark .cau-idx-num { color: #bfdbfe; }
+    .dark .cau-flag .cau-idx-num { color: #fca5a5; }
     .cau-scope .cau-card h3 {
         margin: 0;
         font-size: clamp(18px, 1.7vw, 21px);
@@ -476,9 +484,6 @@ include 'includes/header.php';
                                 $tag   = $href ? 'a' : 'div';
                             ?>
                             <<?php echo $tag; ?> class="cau-tile"<?php echo $href ? ' href="' . htmlspecialchars($href, ENT_QUOTES) . '"' : ''; ?>>
-                                <span class="cau-tile-icon" aria-hidden="true">
-                                    <span class="material-symbols-outlined"><?php echo strip_tags($item['item_icon'] ?: 'contact_support'); ?></span>
-                                </span>
                                 <span class="cau-tile-text">
                                     <span class="cau-tile-label"><?php echo strip_tags($item['item_title']); ?></span>
                                     <span class="cau-tile-value"><?php echo $value; ?></span>
@@ -507,16 +512,7 @@ include 'includes/header.php';
                         <?php foreach ($items as $i => $item): ?>
                         <article class="cau-card <?php echo $is_flags ? 'cau-flag' : ''; ?> cau-accent"
                                  style="<?php echo $cau_accent_style($item['item_color'] ?? 'blue-600'); ?>">
-                            <?php if ($is_flags): ?>
-                                <span class="cau-flag-no">
-                                    <span class="material-symbols-outlined" aria-hidden="true">flag</span>
-                                    Red flag <?php printf('%02d', $i + 1); ?>
-                                </span>
-                            <?php elseif (!empty($item['item_icon'])): ?>
-                                <span class="cau-card-icon" aria-hidden="true">
-                                    <span class="material-symbols-outlined"><?php echo strip_tags($item['item_icon']); ?></span>
-                                </span>
-                            <?php endif; ?>
+                            <span class="cau-idx" aria-hidden="true"><span class="cau-idx-num"><?php printf("%02d", $i + 1); ?></span><span class="cau-idx-lbl"><?php echo $is_flags ? "Red flag" : ($key === "channels" ? "Channel" : "Guidance"); ?></span></span>
 
                             <h3><?php echo strip_tags($item['item_title']); ?></h3>
                             <p><?php echo strip_tags($item['item_description']); ?></p>

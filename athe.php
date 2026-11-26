@@ -461,6 +461,24 @@ foreach ([
 }
 
 .athe-flow-dot .material-symbols-outlined { font-size: 22px; }
+/* Icon-free: step numbers in the flow dots, numeral + label on cards, dashes in lists */
+.athe-flow { counter-reset: athen; }
+.athe-flow > .athe-flow-node { counter-increment: athen; }
+.athe-flow-n { font-family: var(--vvu-title-font); font-size: 16px; font-weight: 600; line-height: 1; }
+.athe-flow-n::before { content: counter(athen, decimal-leading-zero); }
+.athe-grid { counter-reset: athec; }
+.athe-grid > .athe-card, .athe-grid > .athe-prog { counter-increment: athec; }
+.athe-idx { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.athe-idx-num { font-family: var(--vvu-title-font); font-size: 26px; font-weight: 600; line-height: 1; color: #1e3a8a; transition: color .3s ease; }
+.athe-idx-num::before { content: counter(athec, decimal-leading-zero); }
+.athe-card:hover .athe-idx-num, .athe-prog:hover .athe-idx-num { color: #b45309; }
+.athe-idx-lbl { display: inline-flex; align-items: center; gap: 12px; color: #6b7280; font-size: 11.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+.athe-idx-lbl::before { content: ""; width: 1px; height: 20px; background: #cbd2df; }
+.athe-dash { flex: 0 0 12px; width: 12px; height: 2px; margin-top: .72em; background: var(--acc, #d97706); border-radius: 1px; }
+.dark .athe-idx-num { color: #bfdbfe; }
+.athe-prog-top .athe-idx-num, .athe-prog:hover .athe-prog-top .athe-idx-num { color: var(--athe-gold-lit, #fcd34d); }
+.athe-prog-top .athe-idx-lbl { color: rgba(255,255,255,.75); }
+.athe-prog-top .athe-idx-lbl::before { background: rgba(255,255,255,.35); }
 
 .athe-scope .athe-flow-label {
     display: block;
@@ -1150,9 +1168,7 @@ foreach ([
                 <ol class="athe-flow">
                     <?php foreach ($list('journey') as $step): ?>
                     <li class="athe-flow-node" style="<?php echo $accent($step['item_color']); ?>">
-                        <span class="athe-flow-dot">
-                            <span class="material-symbols-outlined" aria-hidden="true"><?php echo $e($step['item_icon'] ?: 'chevron_right'); ?></span>
-                        </span>
+                        <span class="athe-flow-dot"><span class="athe-flow-n" aria-hidden="true"></span></span>
                         <span class="athe-flow-label"><?php echo $e($step['item_title']); ?></span>
                         <?php if (!empty($step['item_subtitle'])): ?>
                         <span class="athe-flow-sub"><?php echo $e($step['item_subtitle']); ?></span>
@@ -1183,9 +1199,7 @@ foreach ([
                     <?php foreach ($list('pathways') as $prog): ?>
                     <article class="athe-prog" style="<?php echo $accent($prog['item_color']); ?>">
                         <div class="athe-prog-top">
-                            <span class="athe-card-icon">
-                                <span class="material-symbols-outlined" aria-hidden="true"><?php echo $e($prog['item_icon'] ?: 'school'); ?></span>
-                            </span>
+                            <span class="athe-idx" aria-hidden="true"><span class="athe-idx-num"></span><span class="athe-idx-lbl">Pathway</span></span>
                             <h3><?php echo $e($prog['item_title']); ?></h3>
                             <?php if (!empty($prog['item_subtitle'])): ?>
                             <span class="athe-prog-level"><?php echo $e($prog['item_subtitle']); ?></span>
@@ -1202,7 +1216,6 @@ foreach ([
                                 <?php endif; ?>
                                 <?php if (!empty($prog['item_stat_value'])): ?>
                                 <span class="athe-chip">
-                                    <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
                                     <?php echo $e($prog['item_stat_value']); ?>
                                 </span>
                                 <?php endif; ?>
@@ -1233,9 +1246,7 @@ foreach ([
                 <div class="athe-grid cols-3">
                     <?php foreach ($list('why') as $card): ?>
                     <article class="athe-card" style="<?php echo $accent($card['item_color']); ?>">
-                        <span class="athe-card-icon">
-                            <span class="material-symbols-outlined" aria-hidden="true"><?php echo $e($card['item_icon'] ?: 'check_circle'); ?></span>
-                        </span>
+                        <span class="athe-idx" aria-hidden="true"><span class="athe-idx-num"></span><span class="athe-idx-lbl">Reason</span></span>
                         <h3><?php echo $e($card['item_title']); ?></h3>
                         <p><?php echo $rich($card['item_description']); ?></p>
                     </article>
@@ -1269,7 +1280,7 @@ foreach ([
                         <ul class="athe-bullets">
                             <?php foreach ($list('eligibility') as $req): ?>
                             <li style="<?php echo $accent($req['item_color']); ?>">
-                                <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+                                <span class="athe-dash" aria-hidden="true"></span>
                                 <span>
                                     <strong><?php echo $e($req['item_title']); ?></strong>
                                     <?php if (!empty($req['item_description'])): ?>
@@ -1341,9 +1352,7 @@ foreach ([
                         <ol class="athe-flow is-stacked" style="gap:22px;">
                             <?php foreach ($list($block['key'] . '_journey') as $step): ?>
                             <li class="athe-flow-node" style="<?php echo $accent($step['item_color']); ?>padding:14px;">
-                                <span class="athe-flow-dot" style="width:38px;height:38px;margin-bottom:8px;">
-                                    <span class="material-symbols-outlined" aria-hidden="true" style="font-size:20px;"><?php echo $e($step['item_icon'] ?: 'chevron_right'); ?></span>
-                                </span>
+                                <span class="athe-flow-dot" style="width:38px;height:38px;margin-bottom:8px;"><span class="athe-flow-n" aria-hidden="true"></span></span>
                                 <span class="athe-flow-label" style="font-size:14px;"><?php echo $e($step['item_title']); ?></span>
                             </li>
                             <?php endforeach; ?>
@@ -1362,7 +1371,7 @@ foreach ([
                         <ul class="athe-bullets">
                             <?php foreach ($list($block['key'] . '_audience') as $bullet): ?>
                             <li>
-                                <span class="material-symbols-outlined" aria-hidden="true"><?php echo $e($bullet['item_icon'] ?: 'check'); ?></span>
+                                <span class="athe-dash" aria-hidden="true"></span>
                                 <span><?php echo $e($bullet['item_title']); ?></span>
                             </li>
                             <?php endforeach; ?>
@@ -1376,9 +1385,8 @@ foreach ([
                         <div class="athe-grid">
                             <?php foreach ($list($reason_key) as $card): ?>
                             <article class="athe-card" style="<?php echo $accent($card['item_color']); ?>padding:18px 20px;">
-                                <h3 style="display:flex;align-items:center;gap:10px;">
-                                    <span class="material-symbols-outlined" aria-hidden="true" style="color:var(--acc);font-size:22px;"><?php echo $e($card['item_icon'] ?: 'check_circle'); ?></span>
-                                    <?php echo $e($card['item_title']); ?>
+                                <span class="athe-idx" aria-hidden="true"><span class="athe-idx-num"></span><span class="athe-idx-lbl">Reason</span></span>
+                                <h3><?php echo $e($card['item_title']); ?>
                                 </h3>
                                 <p><?php echo $rich($card['item_description']); ?></p>
                             </article>
@@ -1403,7 +1411,7 @@ foreach ([
                     <ul class="athe-route-list">
                         <?php foreach ($list($block['key'] . '_progression') as $route): ?>
                         <li style="<?php echo $accent($route['item_color']); ?>">
-                            <span class="material-symbols-outlined" aria-hidden="true"><?php echo $e($route['item_icon'] ?: 'school'); ?></span>
+                                <span class="athe-dash" aria-hidden="true"></span>
                             <span><?php echo $e($route['item_title']); ?></span>
                         </li>
                         <?php endforeach; ?>
@@ -1476,7 +1484,6 @@ foreach ([
                     <div class="athe-chips">
                         <?php foreach ($list('why_now') as $chip): ?>
                         <span class="athe-chip" style="<?php echo $accent($chip['item_color']); ?>">
-                            <span class="material-symbols-outlined" aria-hidden="true"><?php echo $e($chip['item_icon'] ?: 'bolt'); ?></span>
                             <?php echo $e($chip['item_title']); ?>
                         </span>
                         <?php endforeach; ?>
@@ -1509,9 +1516,7 @@ foreach ([
                 <ol class="athe-flow">
                     <?php foreach ($list('progression') as $step): ?>
                     <li class="athe-flow-node" style="<?php echo $accent($step['item_color']); ?>">
-                        <span class="athe-flow-dot">
-                            <span class="material-symbols-outlined" aria-hidden="true"><?php echo $e($step['item_icon'] ?: 'chevron_right'); ?></span>
-                        </span>
+                        <span class="athe-flow-dot"><span class="athe-flow-n" aria-hidden="true"></span></span>
                         <span class="athe-flow-label"><?php echo $e($step['item_title']); ?></span>
                     </li>
                     <?php endforeach; ?>
@@ -1549,9 +1554,7 @@ foreach ([
                         <ol class="athe-flow is-stacked" style="gap:22px;">
                             <?php foreach ($list('progression_backwards') as $step): ?>
                             <li class="athe-flow-node" style="<?php echo $accent($step['item_color']); ?>padding:14px;">
-                                <span class="athe-flow-dot" style="width:38px;height:38px;margin-bottom:8px;">
-                                    <span class="material-symbols-outlined" aria-hidden="true" style="font-size:20px;"><?php echo $e($step['item_icon'] ?: 'chevron_right'); ?></span>
-                                </span>
+                                <span class="athe-flow-dot" style="width:38px;height:38px;margin-bottom:8px;"><span class="athe-flow-n" aria-hidden="true"></span></span>
                                 <span class="athe-flow-label" style="font-size:14px;"><?php echo $e($step['item_title']); ?></span>
                             </li>
                             <?php endforeach; ?>
@@ -1568,7 +1571,7 @@ foreach ([
                         <ul class="athe-bullets">
                             <?php foreach ($list('progression_help') as $bullet): ?>
                             <li>
-                                <span class="material-symbols-outlined" aria-hidden="true"><?php echo $e($bullet['item_icon'] ?: 'check'); ?></span>
+                                <span class="athe-dash" aria-hidden="true"></span>
                                 <span><?php echo $e($bullet['item_title']); ?></span>
                             </li>
                             <?php endforeach; ?>
@@ -1657,7 +1660,6 @@ foreach ([
                                 <?php if ($link !== ''): ?>
                                 <a href="<?php echo $e($href($link)); ?>" style="<?php echo $accent($tile['item_color']); ?>"
                                    <?php echo preg_match('#^https?://#i', $link) ? 'target="_blank" rel="noopener"' : ''; ?>>
-                                    <span class="material-symbols-outlined" aria-hidden="true"><?php echo $e($tile['item_icon'] ?: 'call'); ?></span>
                                     <span>
                                         <span class="athe-contact-label"><?php echo $e($tile['item_title']); ?></span>
                                         <span class="athe-contact-value"><?php echo $e($tile['item_description']); ?></span>
@@ -1665,7 +1667,6 @@ foreach ([
                                 </a>
                                 <?php else: ?>
                                 <div style="<?php echo $accent($tile['item_color']); ?>">
-                                    <span class="material-symbols-outlined" aria-hidden="true"><?php echo $e($tile['item_icon'] ?: 'call'); ?></span>
                                     <span>
                                         <span class="athe-contact-label"><?php echo $e($tile['item_title']); ?></span>
                                         <span class="athe-contact-value"><?php echo $e($tile['item_description']); ?></span>

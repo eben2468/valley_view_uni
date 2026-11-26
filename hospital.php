@@ -4,6 +4,7 @@ $activePage = "ventures";
 ?>
 
 <?php include 'includes/header.php'; ?>
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
 
 <!-- HeroSection -->
 <div class="@container mt-4">
@@ -29,28 +30,28 @@ $activePage = "ventures";
 <!-- TextGrid for Services -->
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4">
 <div class="flex flex-col flex-1 gap-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-background-dark p-4">
-<span class="material-symbols-outlined text-primary" style="font-size: 32px;">emergency</span>
+<span class="vm-idx" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Service</span></span>
 <div class="flex flex-col gap-1">
 <h3 class="text-text-primary dark:text-white text-base font-bold leading-tight">Emergency Care</h3>
 <p class="text-text-secondary dark:text-gray-400 text-sm font-normal leading-normal">24/7 critical care for urgent medical needs.</p>
 </div>
 </div>
 <div class="flex flex-col flex-1 gap-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-background-dark p-4">
-<span class="material-symbols-outlined text-primary" style="font-size: 32px;">child_friendly</span>
+<span class="vm-idx" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Service</span></span>
 <div class="flex flex-col gap-1">
 <h3 class="text-text-primary dark:text-white text-base font-bold leading-tight">Maternity Services</h3>
 <p class="text-text-secondary dark:text-gray-400 text-sm font-normal leading-normal">Comprehensive care for mothers and newborns.</p>
 </div>
 </div>
 <div class="flex flex-col flex-1 gap-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-background-dark p-4">
-<span class="material-symbols-outlined text-primary" style="font-size: 32px;">cardiology</span>
+<span class="vm-idx" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Service</span></span>
 <div class="flex flex-col gap-1">
 <h3 class="text-text-primary dark:text-white text-base font-bold leading-tight">Cardiology</h3>
 <p class="text-text-secondary dark:text-gray-400 text-sm font-normal leading-normal">Advanced heart care and treatment options.</p>
 </div>
 </div>
 <div class="flex flex-col flex-1 gap-3 rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-background-dark p-4">
-<span class="material-symbols-outlined text-primary" style="font-size: 32px;">health_and_safety</span>
+<span class="vm-idx" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Service</span></span>
 <div class="flex flex-col gap-1">
 <h3 class="text-text-primary dark:text-white text-base font-bold leading-tight">Surgical Specialties</h3>
 <p class="text-text-secondary dark:text-gray-400 text-sm font-normal leading-normal">State-of-the-art surgical procedures.</p>

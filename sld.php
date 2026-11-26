@@ -183,6 +183,7 @@ if (!$content) {
         .sld-card:hover, .sld-card:focus-within { transform: none; }
     }
 </style>
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
@@ -241,7 +242,6 @@ if (!$content) {
                             
                             <div class="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20 p-10 rounded-3xl border-l-8 border-blue-600 shadow-lg">
                                 <h3 class="text-4xl font-black text-gray-900 dark:text-white mb-6 flex items-center gap-4">
-                                    <span class="material-symbols-outlined text-5xl text-blue-600">church</span>
                                     Our Mission
                                 </h3>
                                 <p class="text-3xl text-gray-800 dark:text-gray-200 font-bold leading-relaxed">
@@ -289,14 +289,10 @@ if (!$content) {
                     [$c1, $c2] = $sld_palette[$key] ?? $sld_palette['blue'];
                 ?>
                 <!-- Service -->
-                <article class="sld-card" style="--c: <?php echo $c1; ?>; --c2: <?php echo $c2; ?>;">
-                    <div class="sld-card__icon">
-                        <span class="material-symbols-outlined" aria-hidden="true"><?php echo strip_tags($service['icon']); ?></span>
-                    </div>
-                    <h3 class="sld-card__title"><?php echo strip_tags($service['title']); ?></h3>
-                    <p class="sld-card__text">
-                        <?php echo strip_tags($service['description']); ?>
-                    </p>
+                <article class="vm-feat vm-feat--plain">
+                    <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Service</span></div>
+                    <div class="vm-feat-title" role="heading" aria-level="3"><?php echo strip_tags($service['title']); ?></div>
+                    <p class="vm-feat-text"><?php echo strip_tags($service['description']); ?></p>
                 </article>
                 <?php endforeach; ?>
             </div>
@@ -316,10 +312,8 @@ if (!$content) {
                 <!-- Dean -->
                 <div class="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20 rounded-3xl p-10 shadow-lg border-l-8 border-blue-600">
                     <div class="flex items-start gap-6">
-                        <div class="w-20 h-20 rounded-2xl bg-blue-600 flex items-center justify-center text-white shadow-lg flex-shrink-0">
-                            <span class="material-symbols-outlined text-4xl text-white">workspace_premium</span>
-                        </div>
                         <div>
+                            <span class="vm-kicker-sm">Dean</span>
                             <h3 class="text-4xl font-black text-gray-900 dark:text-white mb-2"><?php echo strip_tags($content['dean_name']); ?></h3>
                             <p class="text-3xl text-blue-700 dark:text-blue-400 font-bold mb-4"><?php echo strip_tags($content['dean_title']); ?></p>
                             <p class="text-2xl text-gray-700 dark:text-gray-300 leading-relaxed"><?php echo strip_tags($content['dean_description']); ?></p>
@@ -335,10 +329,6 @@ if (!$content) {
                     ?>
                     <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg border border-gray-100 dark:border-gray-700 <?php echo $index === count($staff_members) - 1 && count($staff_members) % 2 !== 0 ? 'md:col-span-2' : ''; ?>">
                         <div class="flex items-center gap-4 mb-4">
-                            <?php // The column is icon_color; reading $staff['color'] always
-                                  // yielded null, so every icon rendered blue regardless of
-                                  // what was set in the admin panel. ?>
-                            <span class="material-symbols-outlined text-4xl text-<?php echo strip_tags($staff['icon_color'] ?: 'blue'); ?>-600">person</span>
                             <div>
                                 <h4 class="text-3xl font-black text-gray-900 dark:text-white"><?php echo strip_tags($staff['name']); ?></h4>
                                 <p class="text-xl text-gray-600 dark:text-gray-400 font-medium"><?php echo strip_tags($staff['position']); ?></p>
@@ -363,14 +353,12 @@ if (!$content) {
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-10">
-                <?php 
-                $locations = getSLDLocations($pdo);
-                foreach ($locations as $loc): 
+                <?php
+                $locations = getSLDLocations($pdo); $sld_n = 0;
+                foreach ($locations as $loc): $sld_n++;
                 ?>
                 <div class="bg-white/10 backdrop-blur-md rounded-3xl p-6 md:p-10 border border-white/20 text-center">
-                    <div class="w-14 h-14 md:w-20 md:h-20 rounded-2xl bg-yellow-400 flex items-center justify-center mx-auto mb-4 md:mb-8">
-                        <span class="material-symbols-outlined text-3xl md:text-4xl text-blue-900"><?php echo strip_tags($loc['icon']); ?></span>
-                    </div>
+                    <span class="vm-step-num vm-step-num--light" style="display:block;margin-bottom:14px;" aria-hidden="true"><?php echo str_pad($sld_n, 2, "0", STR_PAD_LEFT); ?></span>
                     <h3 class="text-3xl md:text-4xl font-black text-white mb-2 md:mb-4"><?php echo strip_tags($loc['title']); ?></h3>
                     <p class="text-lg md:text-xl text-blue-100 leading-relaxed"><?php echo strip_tags($loc['description']); ?></p>
                 </div>

@@ -82,6 +82,7 @@ include 'includes/header.php';
         font-size: 40px;
     }
 </style>
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
@@ -128,9 +129,7 @@ include 'includes/header.php';
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 text-center">
                 <?php foreach ($grouped_items['downloadable_forms'] ?? [] as $form): ?>
                 <div class="form-card group p-10 bg-gray-50 dark:bg-gray-800 rounded-[2.5rem] border border-gray-100 dark:border-gray-700 flex flex-col items-center">
-                    <div class="icon-container bg-gradient-to-br from-<?php echo str_replace('blue-600', 'blue-600', $form['item_color']); ?> to-<?php echo str_replace('blue-600', 'blue-800', $form['item_color']); ?>">
-                        <span class="material-symbols-outlined text-white"><?php echo strip_tags($form['item_icon']); ?></span>
-                    </div>
+                    <span class="vm-idx" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Form</span></span>
                     <h3 class="text-4xl font-black text-gray-900 dark:text-white mb-6"><?php echo strip_tags($form['item_title']); ?></h3>
                     <p class="text-2xl text-gray-600 dark:text-gray-400 mb-10 flex-grow leading-relaxed font-medium">
                         <?php echo strip_tags($form['item_description']); ?>
@@ -161,9 +160,7 @@ include 'includes/header.php';
             <div class="grid grid-cols-1 md:grid-cols-2 gap-12 text-left">
                 <?php foreach ($grouped_items['guidelines'] ?? [] as $guide): ?>
                 <div class="flex gap-8 p-10 bg-white dark:bg-gray-900 rounded-[2.5rem] shadow-lg border border-gray-100 dark:border-gray-800">
-                    <div class="w-24 h-24 shrink-0 rounded-3xl bg-<?php echo strip_tags($guide['item_color'] ?? 'blue-600'); ?> flex items-center justify-center text-white shadow-lg">
-                        <span class="material-symbols-outlined text-5xl text-white"><?php echo strip_tags($guide['item_icon']); ?></span>
-                    </div>
+                    <span class="vm-idx vm-idx--row" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Guideline</span></span>
                     <div>
                         <h4 class="text-4xl font-black text-gray-900 dark:text-white mb-4"><?php echo strip_tags($guide['item_title']); ?></h4>
                         <p class="text-3xl text-gray-600 dark:text-gray-400 leading-relaxed font-medium"><?php echo strip_tags($guide['item_description']); ?></p>

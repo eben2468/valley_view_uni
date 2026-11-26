@@ -166,7 +166,10 @@ function vvu_form_target($link)
     .download-card [class*="from-"] .material-symbols-outlined {
         color: white !important;
     }
+    .df-step { flex: 0 0 auto; min-width: 40px; font-family: var(--vvu-title-font); font-size: 30px; font-weight: 600; line-height: 1.1; color: #1e3a8a; }
+    .dark .df-step { color: #bfdbfe; }
 </style>
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
@@ -205,9 +208,6 @@ function vvu_form_target($link)
             <div class="mb-20">
                 <div class="flex flex-col lg:flex-row gap-10 items-start lg:items-center justify-between">
                     <div class="flex items-center gap-8">
-                        <div class="w-28 h-28 rounded-3xl bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center text-white shadow-2xl">
-                            <span class="material-symbols-outlined text-6xl">folder_open</span>
-                        </div>
                         <div>
                             <h2 class="text-6xl md:text-7xl font-black text-gray-900 dark:text-white mb-4">Available Documents</h2>
                             <p class="text-2xl md:text-3xl text-gray-500 dark:text-gray-400 font-medium">Browse and download official university forms</p>
@@ -234,9 +234,6 @@ function vvu_form_target($link)
                 ?>
                 <div class="bg-gradient-to-br from-<?php echo $config['color']; ?>-50 to-white dark:from-<?php echo $config['color']; ?>-900/20 dark:to-gray-800 rounded-[2.5rem] p-12 md:p-16">
                     <div class="flex items-center gap-8 mb-12">
-                        <div class="w-24 h-24 rounded-2xl bg-gradient-to-br from-<?php echo $config['color']; ?>-500 to-<?php echo $config['color']; ?>-700 flex items-center justify-center text-white shadow-xl">
-                            <span class="material-symbols-outlined text-5xl"><?php echo $config['icon']; ?></span>
-                        </div>
                         <div>
                             <h3 class="text-4xl md:text-5xl font-black text-gray-900 dark:text-white"><?php echo strip_tags($s['section_title']); ?></h3>
                             <p class="text-2xl text-<?php echo $config['color']; ?>-<?php echo $config['color'] == 'yellow' ? '600' : '600'; ?> dark:text-<?php echo $config['color']; ?>-400 font-medium mt-2"><?php echo count($section_items); ?> forms available</p>
@@ -256,29 +253,18 @@ function vvu_form_target($link)
                             // The badge defaults to the file type; a link is not a PDF.
                             $badge = $item['item_subtitle'] ?: ($is_file ? 'PDF' : 'Link');
                         ?>
-                        <div class="download-card bg-white dark:bg-gray-900 p-10 rounded-[2rem] shadow-lg hover:shadow-2xl border border-<?php echo $config['color']; ?>-100 dark:border-gray-700 group">
-                            <div class="flex flex-col gap-5">
-                                <div class="flex items-center gap-5">
-                                    <div class="w-18 h-18 rounded-xl bg-gradient-to-br from-<?php echo $config['color']; ?>-500 to-<?php echo $config['color']; ?>-600 flex items-center justify-center text-white shrink-0 shadow-lg group-hover:scale-110 transition-transform" style="width: 4.5rem; height: 4.5rem;">
-                                        <span class="material-symbols-outlined text-3xl"><?php echo strip_tags($item['item_icon'] ?: 'description'); ?></span>
-                                    </div>
-                                    <span class="px-4 py-2 <?php echo $is_file ? 'bg-red-100 dark:bg-red-900/30 text-red-600 dark:text-red-400' : 'bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400'; ?> text-lg font-bold rounded-lg"><?php echo strip_tags($badge); ?></span>
-                                </div>
-                                <h4 class="text-2xl md:text-3xl font-black text-gray-900 dark:text-white group-hover:text-<?php echo $config['color']; ?>-600 transition-colors"><?php echo strip_tags($item['item_title']); ?></h4>
-                                <p class="text-xl text-gray-500 dark:text-gray-400 font-medium leading-relaxed"><?php echo strip_tags($item['item_description']); ?></p>
+                        <div class="vm-feat vm-feat--plain">
+                            <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true"><?php echo strip_tags($badge); ?></span></div>
+                            <div class="vm-feat-title" role="heading" aria-level="4"><?php echo strip_tags($item['item_title']); ?></div>
+                            <p class="vm-feat-text"><?php echo strip_tags($item['item_description']); ?></p>
+                            <div class="vm-feat-actions">
                                 <?php if ($target !== null): ?>
                                 <a href="<?php echo htmlspecialchars($target['href'], ENT_QUOTES); ?>"
                                    <?php if ($is_file): ?>download="<?php echo htmlspecialchars(vvu_form_filename($item['item_title'], $target['href']), ENT_QUOTES); ?>"<?php endif; ?>
                                    <?php if ($is_away): ?>target="_blank" rel="noopener noreferrer"<?php endif; ?>
-                                   class="inline-flex items-center justify-center gap-4 w-full px-8 py-5 bg-<?php echo $config['color']; ?>-<?php echo $config['color'] == 'yellow' ? '500' : '600'; ?> hover:bg-<?php echo $config['color']; ?>-700 text-white rounded-xl text-xl font-bold transition-all shadow-md hover:shadow-xl mt-2">
-                                    <span class="material-symbols-outlined text-2xl"><?php echo $btn_icon; ?></span>
-                                    <?php echo $btn_text; ?>
-                                </a>
+                                   class="vm-feat-action"><?php echo $is_file ? 'Download form <span aria-hidden="true">&darr;</span>' : 'Open page <span aria-hidden="true">&rarr;</span>'; ?></a>
                                 <?php else: ?>
-                                <span class="inline-flex items-center justify-center gap-4 w-full px-8 py-5 bg-gray-300 dark:bg-gray-700 text-gray-600 dark:text-gray-400 rounded-xl text-xl font-bold shadow-inner mt-2 cursor-not-allowed" title="This form has not been uploaded yet.">
-                                    <span class="material-symbols-outlined text-2xl">hourglass_empty</span>
-                                    Coming Soon
-                                </span>
+                                <span class="vm-feat-action vm-feat-action--off" title="This form has not been uploaded yet.">Coming soon</span>
                                 <?php endif; ?>
                             </div>
                         </div>
@@ -292,10 +278,10 @@ function vvu_form_target($link)
             <?php if (!empty($stats)): ?>
             <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8">
                 <?php foreach ($stats as $stat): ?>
-                <div class="bg-gradient-to-br from-blue-600 to-blue-800 p-8 rounded-[2rem] text-center text-white shadow-xl">
-                    <span class="material-symbols-outlined text-5xl mb-4"><?php echo strip_tags($stat['stat_icon']); ?></span>
-                    <p class="text-5xl font-black mb-2"><?php echo strip_tags($stat['stat_value']); ?><?php echo strip_tags($stat['stat_suffix']); ?></p>
-                    <p class="text-xl font-medium opacity-90"><?php echo strip_tags($stat['stat_label']); ?></p>
+                <div class="vm-card vm-stat-card">
+                    <div class="vm-stat-value"><?php echo strip_tags($stat['stat_value']); ?><?php echo strip_tags($stat['stat_suffix']); ?></div>
+                    <div class="vm-stat-rule" aria-hidden="true"></div>
+                    <div class="vm-stat-label"><?php echo strip_tags($stat['stat_label']); ?></div>
                 </div>
                 <?php endforeach; ?>
             </div>
@@ -319,7 +305,7 @@ function vvu_form_target($link)
                         <?php if (isset($items['help'])): ?>
                         <?php foreach ($items['help'] as $index => $item): ?>
                         <div class="flex items-start gap-8">
-                            <div class="w-16 h-16 rounded-full bg-blue-600 flex items-center justify-center text-white shrink-0 font-black text-2xl"><?php echo $index + 1; ?></div>
+                            <span class="df-step" aria-hidden="true"><?php echo str_pad($index + 1, 2, "0", STR_PAD_LEFT); ?></span>
                             <div>
                                 <h4 class="text-3xl font-black text-gray-900 dark:text-white mb-3"><?php echo strip_tags($item['item_title']); ?></h4>
                                 <p class="text-2xl text-gray-600 dark:text-gray-400 font-medium leading-relaxed"><?php echo strip_tags($item['item_description']); ?></p>
@@ -334,7 +320,6 @@ function vvu_form_target($link)
                     <img src="<?php echo strip_tags($sections['help']['section_image'] ?? 'Education-Website-and-AdminPanel/images/h-adm.jpg'); ?>" alt="Application Support" class="relative rounded-[3rem] shadow-2xl w-full h-[500px] object-cover">
                     <div class="absolute -bottom-10 -right-10 glass p-10 rounded-[2.5rem] shadow-2xl max-w-xs animate-float">
                         <div class="flex items-center gap-4 mb-4">
-                            <span class="material-symbols-outlined text-blue-600 text-4xl">support_agent</span>
                             <span class="text-2xl font-black text-gray-900 dark:text-white">Live Support</span>
                         </div>
                         <p class="text-lg font-bold text-gray-600 dark:text-gray-400">Our advisors are available 24/7 to assist you.</p>

@@ -104,6 +104,7 @@ include 'includes/header.php';
         transform: translate(-50%, -50%) scale(1);
     }
 </style>
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900 overflow-hidden">
     <!-- Hero Section -->
@@ -135,7 +136,6 @@ include 'includes/header.php';
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-20 max-w-5xl mx-auto">
                     <?php foreach ($stats as $stat): ?>
                     <div class="px-8 py-10 bg-white/5 backdrop-blur-md rounded-[2.5rem] border border-white/10 shadow-xl group hover:bg-white/10 transition-all">
-                        <span class="material-symbols-outlined text-yellow-400 text-4xl mb-3 group-hover:scale-110 transition-transform"><?php echo strip_tags($stat['stat_icon'] ?? 'star'); ?></span>
                         <p class="text-4xl font-black text-white mb-1"><?php echo strip_tags($stat['stat_value']); ?></p>
                         <p class="text-lg text-blue-200 font-bold uppercase tracking-widest"><?php echo strip_tags($stat['stat_label']); ?></p>
                     </div>
@@ -191,9 +191,7 @@ include 'includes/header.php';
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
                 <?php foreach ($grouped_items['platform_guides'] ?? [] as $doc): ?>
                 <div class="resource-card hover-lift p-10 bg-white dark:bg-gray-800 rounded-[3rem] border border-gray-100 dark:border-gray-700 flex flex-col group">
-                    <div class="w-24 h-24 rounded-3xl bg-<?php echo strip_tags($doc['item_color'] ?? 'blue-600'); ?> flex items-center justify-center text-white shadow-xl mb-10 group-hover:rotate-6 transition-transform">
-                        <span class="material-symbols-outlined text-6xl text-white"><?php echo strip_tags($doc['item_icon'] ?? 'picture_as_pdf'); ?></span>
-                    </div>
+                    <span class="vm-idx" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Document</span></span>
                     <h3 class="text-2xl md:text-3xl font-black text-gray-900 dark:text-white mb-6 leading-tight"><?php echo strip_tags($doc['item_title']); ?></h3>
                     <p class="text-lg md:text-xl text-gray-600 dark:text-gray-400 mb-10 flex-grow leading-relaxed font-medium">
                         <?php echo strip_tags($doc['item_description']); ?>
@@ -229,9 +227,7 @@ include 'includes/header.php';
             <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
                 <?php foreach ($grouped_items['email_activation'] ?? [] as $doc): ?>
                 <div class="resource-card hover-lift p-10 bg-white dark:bg-gray-800 rounded-[3rem] border border-gray-100 dark:border-gray-700 flex gap-8 items-center group">
-                    <div class="w-24 h-24 shrink-0 rounded-3xl bg-<?php echo strip_tags($doc['item_color'] ?? 'orange-600'); ?> flex items-center justify-center text-white shadow-xl group-hover:rotate-6 transition-transform">
-                        <span class="material-symbols-outlined text-6xl text-white"><?php echo strip_tags($doc['item_icon'] ?? 'mail'); ?></span>
-                    </div>
+                    <span class="vm-idx" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Guide</span></span>
                     <div class="flex-grow">
                         <h3 class="text-2xl md:text-3xl font-black text-gray-900 dark:text-white mb-4"><?php echo strip_tags($doc['item_title']); ?></h3>
                         <p class="text-lg md:text-xl text-gray-600 dark:text-gray-400 mb-6 font-medium"><?php echo strip_tags($doc['item_description']); ?></p>
@@ -274,9 +270,6 @@ include 'includes/header.php';
                         <h3 class="text-2xl font-black text-white mb-4 group-hover:text-yellow-400 transition-colors"><?php echo strip_tags($video['item_title']); ?></h3>
                         <p class="text-lg text-blue-100/70 font-medium mb-8 line-clamp-3 flex-grow"><?php echo strip_tags($video['item_description']); ?></p>
                         <div class="flex items-center gap-4 pt-6 border-t border-white/10">
-                            <div class="w-10 h-10 rounded-full overflow-hidden bg-blue-600 flex items-center justify-center shrink-0">
-                                <span class="material-symbols-outlined text-white text-xl">person</span>
-                            </div>
                             <span class="text-lg font-bold text-gray-400">VVU IT Support Team</span>
                         </div>
                     </div>

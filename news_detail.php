@@ -150,7 +150,7 @@ include 'includes/header.php';
 <!-- News Portal CSS -->
 <link rel="stylesheet" href="css/news-portal.css">
 <link rel="stylesheet" href="css/news-modern.css">
-<link rel="stylesheet" href="css/news-editorial.css?v=3">
+<link rel="stylesheet" href="css/news-editorial.css?v=4">
 <script src="js/news-modern.js" defer></script>
 
 <!-- SEO Meta Tags -->

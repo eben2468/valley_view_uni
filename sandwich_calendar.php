@@ -26,6 +26,7 @@ $cta = $adminContent->getSectionFields($page_id, 'cta');
 
 include 'includes/header.php';
 ?>
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
 
 <style>
     @keyframes fadeInUp {
@@ -115,16 +116,10 @@ include 'includes/header.php';
                     ];
                     foreach ($feature_defaults as $n => [$default_icon, $default_title]):
                     ?>
-                    <div class="calendar-card glass flex md:block items-start gap-4 p-[18px] md:p-10 rounded-2xl md:rounded-[2.5rem] shadow-xl">
-                        <div class="w-[44px] h-[44px] md:w-20 md:h-20 shrink-0 rounded-xl md:rounded-2xl bg-[#1e3a8a] flex items-center justify-center text-white md:mb-8">
-                            <span class="material-symbols-outlined text-[24px] md:text-4xl text-white"><?php echo strip_tags($features["card{$n}_icon"] ?? $default_icon); ?></span>
-                        </div>
-                        <div class="min-w-0">
-                            <h3 class="text-[18px] md:text-3xl font-black text-gray-900 dark:text-white mb-1 md:mb-4"><?php echo strip_tags($features["card{$n}_title"] ?? $default_title); ?></h3>
-                            <p class="text-[14px] md:text-xl text-gray-600 dark:text-gray-400 leading-relaxed">
-                                <?php echo strip_tags($features["card{$n}_desc"] ?? ''); ?>
-                            </p>
-                        </div>
+                    <div class="vm-feat vm-feat--plain">
+                        <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Schedule</span></div>
+                        <div class="vm-feat-title" role="heading" aria-level="3"><?php echo strip_tags($features["card{$n}_title"] ?? $default_title); ?></div>
+                        <p class="vm-feat-text"><?php echo strip_tags($features["card{$n}_desc"] ?? ''); ?></p>
                     </div>
                     <?php endforeach; ?>
                 </div>
@@ -192,14 +187,10 @@ include 'includes/header.php';
                                 $s_icon = $support["item{$i}_icon"] ?? 'school';
                                 if(empty($s_title)) continue;
                             ?>
-                            <div class="flex sm:block items-start gap-4 p-[18px] sm:p-8 bg-white dark:bg-gray-900 rounded-2xl sm:rounded-3xl shadow-sm">
-                                <div class="w-[44px] h-[44px] sm:w-16 sm:h-16 shrink-0 rounded-xl sm:rounded-2xl bg-[#1e3a8a] flex items-center justify-center sm:mb-6">
-                                    <span class="material-symbols-outlined text-white text-[24px] sm:text-3xl"><?php echo strip_tags($s_icon); ?></span>
-                                </div>
-                                <div class="min-w-0">
-                                    <h4 class="text-[18px] sm:text-xl font-black text-gray-900 dark:text-white mb-1 sm:mb-2"><?php echo strip_tags(strip_tags($s_title)); ?></h4>
-                                    <p class="text-[14px] sm:text-lg text-gray-600 dark:text-gray-400 font-medium"><?php echo strip_tags(strip_tags($s_desc)); ?></p>
-                                </div>
+                            <div class="vm-feat vm-feat--plain vm-feat--sm">
+                                <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Support</span></div>
+                                <div class="vm-feat-title" role="heading" aria-level="3"><?php echo strip_tags(strip_tags($s_title)); ?></div>
+                                <p class="vm-feat-text"><?php echo strip_tags(strip_tags($s_desc)); ?></p>
                             </div>
                             <?php endfor; ?>
                         </div>
@@ -207,9 +198,6 @@ include 'includes/header.php';
                     <div class="relative">
                         <div class="absolute -inset-4 bg-gradient-to-r from-emerald-600 to-teal-600 rounded-[4rem] blur-2xl opacity-20"></div>
                         <div class="relative glass p-12 rounded-[4rem] shadow-2xl text-center">
-                            <div class="w-32 h-32 mx-auto rounded-[2.5rem] bg-gradient-to-br from-emerald-600 to-teal-600 flex items-center justify-center text-white shadow-lg mb-10 animate-float">
-                                <span class="material-symbols-outlined text-6xl text-white">contact_support</span>
-                            </div>
                             <h3 class="text-3xl font-black text-gray-900 dark:text-white mb-6"><?php echo strip_tags($assistance['title'] ?? ''); ?></h3>
                             <p class="text-xl text-gray-600 dark:text-gray-400 font-medium mb-10">
                                 <?php echo strip_tags($assistance['description'] ?? ''); ?>

@@ -27,8 +27,10 @@ foreach ($items_raw as $i) {
     $items[$i['section_key']][] = $i;
 }
 ?>
-
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
 <style>
+    .sc-num{flex:0 0 auto;font-family:var(--vvu-title-font);font-size:34px;font-weight:600;line-height:1;color:#fcd34d}
+    .sc-dash{flex:0 0 14px;width:14px;height:2px;margin-top:.8em;background:#fcd34d;border-radius:1px}
     @keyframes fadeInUp {
         from { opacity: 0; transform: translateY(20px); }
         to { opacity: 1; transform: translateY(0); }
@@ -139,9 +141,6 @@ foreach ($items_raw as $i) {
                         <div class="absolute inset-0 bg-gradient-to-t from-purple-900/70 via-purple-900/20 to-transparent"></div>
                         <div class="absolute bottom-10 left-10 right-10">
                             <div class="flex items-center gap-6">
-                                <div class="w-24 h-24 rounded-3xl bg-yellow-400 flex items-center justify-center animate-note-float shadow-xl">
-                                    <span class="material-symbols-outlined text-5xl text-purple-900">music_note</span>
-                                </div>
                                 <div>
                                     <p class="text-4xl font-black text-white">Music Department</p>
                                     <p class="text-2xl text-white/90">Valley View University</p>
@@ -152,10 +151,7 @@ foreach ($items_raw as $i) {
 
                     <!-- Right Column - About Content -->
                     <div class="p-14 bg-gradient-to-br from-purple-50 to-white dark:from-gray-900 dark:to-gray-800 rounded-[3rem] flex flex-col justify-center">
-                        <div class="flex items-center gap-8 mb-12">
-                            <div class="w-28 h-28 rounded-3xl bg-purple-600 flex items-center justify-center shadow-lg">
-                                <span class="material-symbols-outlined text-6xl text-white">piano</span>
-                            </div>
+                        <div class="mb-10">
                             <div>
                                 <h2 class="text-5xl sm:text-6xl font-black text-gray-900 dark:text-white"><?php echo strip_tags($sections['about']['section_title']); ?></h2>
                             </div>
@@ -195,12 +191,10 @@ foreach ($items_raw as $i) {
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
                     <?php if (isset($items['benefits'])): ?>
                     <?php foreach ($items['benefits'] as $item): ?>
-                    <div class="benefit-card bg-white dark:bg-gray-900 rounded-[3rem] p-14 shadow-xl border border-gray-100 dark:border-gray-800">
-                        <div class="w-24 h-24 rounded-3xl bg-<?php echo !empty($item['item_color']) ? $item['item_color'] : 'blue-600'; ?> flex items-center justify-center mb-10 shadow-lg">
-                            <span class="material-symbols-outlined text-5xl text-white"><?php echo strip_tags($item['item_icon']); ?></span>
-                        </div>
-                        <h3 class="text-4xl font-black text-gray-900 dark:text-white mb-6"><?php echo strip_tags($item['item_title']); ?></h3>
-                        <p class="text-2xl sm:text-3xl text-gray-600 dark:text-gray-400 leading-relaxed"><?php echo strip_tags($item['item_description']); ?></p>
+                    <div class="vm-feat vm-feat--plain">
+                        <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Benefit</span></div>
+                        <div class="vm-feat-title" role="heading" aria-level="3"><?php echo strip_tags($item['item_title']); ?></div>
+                        <p class="vm-feat-text"><?php echo strip_tags($item['item_description']); ?></p>
                     </div>
                     <?php endforeach; ?>
                     <?php endif; ?>
@@ -225,14 +219,12 @@ foreach ($items_raw as $i) {
 
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
                     <?php if (isset($items['programs'])): ?>
-                    <?php foreach ($items['programs'] as $item): 
+                    <?php $sc_n = 0; foreach ($items["programs"] as $item): $sc_n++;
                         $extra = json_decode($item['extra_data'], true);
                     ?>
                     <div class="program-card bg-white/10 backdrop-blur-md rounded-[3rem] p-14 border border-white/10">
                         <div class="flex items-center gap-6 mb-12">
-                            <div class="w-28 h-28 rounded-3xl bg-<?php echo $item['item_color'] == 'yellow-400' ? 'yellow-400' : 'green-500'; ?> flex items-center justify-center">
-                                <span class="material-symbols-outlined text-6xl <?php echo $item['item_color'] == 'yellow-400' ? 'text-purple-900' : 'text-white'; ?>"><?php echo strip_tags($item['item_icon']); ?></span>
-                            </div>
+                            <span class="sc-num" aria-hidden="true"><?php echo str_pad($sc_n, 2, "0", STR_PAD_LEFT); ?></span>
                             <div>
                                 <h3 class="text-4xl sm:text-5xl font-black text-white"><?php echo strip_tags($item['item_title']); ?></h3>
                                 <p class="text-2xl text-purple-200 mt-2"><?php echo strip_tags($item['item_subtitle']); ?></p>
@@ -255,7 +247,7 @@ foreach ($items_raw as $i) {
                                 <ul class="space-y-4 text-2xl">
                                     <?php foreach ($extra['mature_candidates'] as $req): ?>
                                     <li class="flex items-start gap-4">
-                                        <span class="material-symbols-outlined <?php echo $item['item_color'] == 'yellow-400' ? 'text-yellow-400' : 'text-green-400'; ?> text-3xl mt-1">check_circle</span>
+                                        <span class="sc-dash" aria-hidden="true"></span>
                                         <span class="<?php echo $item['item_color'] == 'yellow-400' ? 'text-yellow-200' : 'text-green-200'; ?>"><?php echo strip_tags($req); ?></span>
                                     </li>
                                     <?php endforeach; ?>
@@ -265,8 +257,7 @@ foreach ($items_raw as $i) {
                         </div>
 
                         <a href="<?php echo strip_tags($item['item_link'] ?: 'apply.php'); ?>" class="inline-flex items-center gap-4 px-12 py-6 bg-<?php echo $item['item_color'] == 'yellow-400' ? 'yellow-400' : 'green-500'; ?> <?php echo $item['item_color'] == 'yellow-400' ? 'text-purple-900' : 'text-white'; ?> text-2xl font-bold rounded-2xl hover:opacity-90 transition-all shadow-lg">
-                            <span class="material-symbols-outlined text-3xl">arrow_forward</span>
-                            Apply for <?php echo explode(' ', $item['item_title'])[mt_rand(0,1)] == 'Diploma' ? 'Diploma' : 'B.Ed'; ?>
+                            Apply for <?php echo stripos($item["item_title"], "Diploma") !== false ? "Diploma" : "B.Ed"; ?> <span aria-hidden="true">&rarr;</span>
                         </a>
                     </div>
                     <?php endforeach; ?>
@@ -291,12 +282,10 @@ foreach ($items_raw as $i) {
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
                     <?php if (isset($items['careers'])): ?>
                     <?php foreach ($items['careers'] as $item): ?>
-                    <div class="p-12 bg-gradient-to-br from-<?php echo str_replace('-600', '', $item['item_color']); ?>-50 to-<?php echo str_replace('-600', '', $item['item_color']); ?>-100 dark:from-<?php echo str_replace('-600', '', $item['item_color']); ?>-900/20 dark:to-<?php echo str_replace('-600', '', $item['item_color']); ?>-800/20 rounded-[3rem] text-center hover:shadow-xl transition-all group">
-                        <div class="w-24 h-24 rounded-3xl bg-<?php echo !empty($item['item_color']) ? $item['item_color'] : 'blue-600'; ?> flex items-center justify-center mx-auto mb-10 group-hover:scale-110 transition-transform shadow-lg">
-                            <span class="material-symbols-outlined text-5xl text-white"><?php echo strip_tags($item['item_icon']); ?></span>
-                        </div>
-                        <h4 class="text-3xl font-black text-gray-900 dark:text-white mb-4"><?php echo strip_tags($item['item_title']); ?></h4>
-                        <p class="text-2xl text-gray-600 dark:text-gray-400"><?php echo strip_tags($item['item_description']); ?></p>
+                    <div class="vm-feat vm-feat--plain">
+                        <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Career</span></div>
+                        <div class="vm-feat-title" role="heading" aria-level="3"><?php echo strip_tags($item['item_title']); ?></div>
+                        <p class="vm-feat-text"><?php echo strip_tags($item['item_description']); ?></p>
                     </div>
                     <?php endforeach; ?>
                     <?php endif; ?>
@@ -320,14 +309,10 @@ foreach ($items_raw as $i) {
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
                     <?php if (isset($items['vvu_features'])): ?>
                     <?php foreach ($items['vvu_features'] as $item): ?>
-                    <div class="flex items-start gap-8 p-10 bg-white dark:bg-gray-900 rounded-[2.5rem] shadow-lg hover:shadow-xl transition-all">
-                        <div class="w-20 h-20 rounded-2xl bg-<?php echo !empty($item['item_color']) ? $item['item_color'] : 'blue-600'; ?> flex items-center justify-center flex-shrink-0 shadow-lg">
-                            <span class="material-symbols-outlined text-4xl text-white"><?php echo strip_tags($item['item_icon']); ?></span>
-                        </div>
-                        <div>
-                            <h4 class="text-3xl font-bold text-gray-900 dark:text-white mb-3"><?php echo strip_tags($item['item_title']); ?></h4>
-                            <p class="text-2xl text-gray-600 dark:text-gray-400"><?php echo strip_tags($item['item_description']); ?></p>
-                        </div>
+                    <div class="vm-feat vm-feat--plain">
+                        <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Why VVU</span></div>
+                        <div class="vm-feat-title" role="heading" aria-level="3"><?php echo strip_tags($item['item_title']); ?></div>
+                        <p class="vm-feat-text"><?php echo strip_tags($item['item_description']); ?></p>
                     </div>
                     <?php endforeach; ?>
                     <?php endif; ?>

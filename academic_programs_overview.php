@@ -2,6 +2,7 @@
 $page_title = "Academic Programs Overview - Valley View University";
 $active_page = "academics";
 include 'includes/header.php';
+echo '<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">';
 require_once('includes/db_connect.php');
 
 // Fetch Page Content from new centralized table
@@ -367,150 +368,6 @@ foreach ($db_categories as $cat) {
     /* ========================================
        PROGRAM CARDS (PREMIUM REDESIGN)
        ======================================== */
-    .program-card {
-        background: #ffffff;
-        border-radius: 2rem;
-        overflow: hidden;
-        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-        border: 1px solid rgba(0, 0, 0, 0.05);
-        box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.05);
-        position: relative;
-        z-index: 1;
-    }
-    .dark .program-card {
-        background: #1e293b;
-        border-color: rgba(255, 255, 255, 0.05);
-        box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.3);
-    }
-    .program-card::after {
-        content: '';
-        position: absolute;
-        top: 0;
-        right: 0;
-        width: 150px;
-        height: 150px;
-        background: linear-gradient(135deg, var(--cat-color-1), var(--cat-color-2));
-        opacity: 0.03;
-        border-radius: 0 0 0 100%;
-        z-index: -1;
-        transition: all 0.5s ease;
-    }
-    .program-card:hover {
-        transform: translateY(-15px);
-        box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.12);
-        border-color: var(--cat-color-1);
-    }
-    .program-card:hover::after {
-        width: 100%;
-        height: 100%;
-        border-radius: 0;
-        opacity: 0.05;
-    }
-    
-    .program-card-header {
-        position: relative;
-        padding-bottom: 0;
-    }
-
-    .program-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        padding: 0.6rem 1.75rem;
-        border-radius: 1.25rem;
-        font-size: 1.1rem;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        background: linear-gradient(135deg, var(--cat-color-1), var(--cat-color-2));
-        color: #fff;
-        margin-bottom: 2rem;
-    }
-    
-    .program-title {
-        font-size: 2.2rem;
-        font-weight: 900;
-        color: #0f172a;
-        line-height: 1.2;
-        margin-bottom: 1.5rem;
-        transition: color 0.3s ease;
-        letter-spacing: -0.02em;
-    }
-    .dark .program-title {
-        color: #f1f5f9;
-    }
-    
-    .program-desc {
-        font-size: 1.4rem;
-        color: #64748b;
-        line-height: 1.6;
-        font-weight: 500;
-        margin-bottom: 2rem;
-    }
-    .dark .program-desc {
-        color: #94a3b8;
-    }
-
-    .program-meta {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 1rem;
-        margin-bottom: 2rem;
-        padding-top: 1.5rem;
-        border-top: 1px solid rgba(0, 0, 0, 0.05);
-    }
-    .dark .program-meta {
-        border-top-color: rgba(255, 255, 255, 0.05);
-    }
-
-    .meta-item {
-        display: flex;
-        align-items: center;
-        gap: 0.6rem;
-        font-size: 1.25rem;
-        font-weight: 700;
-        color: #475569;
-    }
-    .dark .meta-item {
-        color: #cbd5e1;
-    }
-    .meta-item i {
-        font-size: 1.6rem;
-        color: var(--cat-color-1);
-    }
-    
-    .btn-view {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 1rem;
-        width: 100%;
-        padding: 1.5rem;
-        background: #f1f5f9;
-        color: #0f172a;
-        font-weight: 800;
-        font-size: 1.25rem;
-        border-radius: 1.5rem;
-        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        text-decoration: none;
-        border: 1px solid transparent;
-    }
-    .dark .btn-view {
-        background: #334155;
-        color: #f8fafc;
-    }
-    .program-card:hover .btn-view {
-        background: linear-gradient(135deg, var(--cat-color-1), var(--cat-color-2));
-        color: #fff;
-        transform: scale(1.02);
-        box-shadow: 0 15px 30px -10px var(--cat-color-1);
-    }
-    .btn-view span {
-        transition: transform 0.4s ease;
-    }
-    .btn-view:hover span {
-        transform: translateX(5px);
-    }
     
     /* ========================================
        SECTION HEADERS
@@ -780,41 +637,20 @@ foreach ($db_categories as $cat) {
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                             <?php foreach ($dept_data['programs'] as $program): ?>
-                            <div class="program-card flex flex-col h-full"
+                            <div class="program-card vm-prog flex flex-col h-full"
                                  data-title="<?php echo strtolower(strip_tags($program['title'])); ?>"
                                  data-category="<?php echo strip_tags($program['category_name']); ?>"
                                  style="--cat-color-1: <?php echo $program['color_1']; ?>; --cat-color-2: <?php echo $program['color_2']; ?>;">
-                                <div class="p-8 flex-grow">
-                                    <div class="program-card-header">
-                                        <span class="program-badge">
-                                            <span class="material-symbols-outlined" style="font-size: 1rem;">school</span>
-                                            <?php echo strip_tags($program['department_name'] ?: $program['category_name']); ?>
-                                        </span>
-                                    </div>
-                                    <h3 class="program-title"><?php echo strip_tags($program['title']); ?></h3>
-                                    <p class="program-desc line-clamp-3"><?php echo strip_tags($program['description']); ?></p>
-
-                                    <div class="program-meta">
-                                        <div class="meta-item">
-                                            <i class="material-symbols-outlined">schedule</i>
-                                            <?php echo strip_tags($program['duration']); ?>
-                                        </div>
-                                        <div class="meta-item">
-                                            <i class="material-symbols-outlined">layers</i>
-                                            <?php echo strip_tags($program['level']); ?>
-                                        </div>
-                                        <div class="meta-item">
-                                            <i class="material-symbols-outlined">location_on</i>
-                                            <?php echo strip_tags(explode(',', $program['campus'])[0]); ?>
-                                        </div>
-                                    </div>
+                                <div class="pc-body">
+                                    <div class="pc-top" aria-hidden="true"><span class="pc-num"></span><span class="pc-tag"><?php echo strip_tags($program["level"] ?: "Programme"); ?></span></div>
+                                    <div class="pc-title" role="heading" aria-level="3"><?php echo strip_tags($program['title']); ?></div>
+                                    <p class="pc-desc line-clamp-3"><?php echo strip_tags($program['description']); ?></p>
+                                    <dl class="pc-meta">
+                                        <div><dt>Duration</dt><dd><?php echo strip_tags($program['duration']); ?></dd></div>
+                                        <div><dt>Campus</dt><dd><?php echo strip_tags(explode(',', $program['campus'])[0]); ?></dd></div>
+                                    </dl>
                                 </div>
-                                <div class="p-8 pt-0">
-                                    <a href="course_details.php?id=<?php echo $program['id']; ?>" class="btn-view">
-                                        Explore Program
-                                        <span class="material-symbols-outlined">arrow_forward</span>
-                                    </a>
-                                </div>
+                                <a href="course_details.php?id=<?php echo $program['id']; ?>" class="pc-link">Explore program <span aria-hidden="true">&rarr;</span></a>
                             </div>
                             <?php endforeach; ?>
                         </div>

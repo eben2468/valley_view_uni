@@ -167,6 +167,7 @@ include 'includes/header.php';
         border-color: #002147;
     }
 </style>
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
@@ -221,7 +222,6 @@ include 'includes/header.php';
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-8 mt-10 sm:mt-20 max-w-5xl mx-auto">
                     <?php foreach ($stats as $stat): ?>
                     <div class="px-3 py-4 sm:px-8 sm:py-10 bg-white/5 backdrop-blur-md rounded-2xl sm:rounded-[2.5rem] border border-white/10 shadow-xl group hover:bg-white/10 transition-all">
-                        <span class="material-symbols-outlined text-yellow-400 text-2xl sm:text-4xl mb-1 sm:mb-3 group-hover:scale-110 transition-transform"><?php echo strip_tags($stat['stat_icon'] ?? 'star'); ?></span>
                         <p class="text-xl sm:text-3xl font-black text-white mb-0.5 sm:mb-1 break-words"><?php echo strip_tags($stat['stat_value']); ?></p>
                         <p class="text-xs sm:text-lg text-blue-200 font-bold uppercase tracking-wider sm:tracking-widest"><?php echo strip_tags($stat['stat_label']); ?></p>
                     </div>
@@ -254,9 +254,7 @@ include 'includes/header.php';
             <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-8 md:gap-10">
                 <?php foreach ($items['services'] as $item): $color = isims_color($item); ?>
                 <div class="isims-card group p-6 sm:p-10 bg-gray-50 dark:bg-gray-800 rounded-3xl sm:rounded-[2.5rem] border border-gray-100 dark:border-gray-700 flex flex-col items-center text-center">
-                    <div class="icon-container bg-<?php echo $color; ?>">
-                        <span class="material-symbols-outlined"><?php echo strip_tags($item['item_icon'] ?: 'apps'); ?></span>
-                    </div>
+                    <span class="vm-idx" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Service</span></span>
                     <h3 class="text-2xl sm:text-3xl font-black text-gray-900 dark:text-white mb-3 sm:mb-5"><?php echo strip_tags($item['item_title']); ?></h3>
                     <p class="text-xl text-gray-600 dark:text-gray-400 leading-relaxed font-medium"><?php echo strip_tags($item['item_description']); ?></p>
                 </div>
@@ -279,12 +277,7 @@ include 'includes/header.php';
                 <div class="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-<?php echo min(5, count($items['login'])); ?> gap-10">
                     <?php foreach ($items['login'] as $i => $item): $color = isims_color($item); $link = isims_link($item['item_link']); ?>
                     <div class="text-center group">
-                        <div class="relative w-28 h-28 rounded-3xl bg-<?php echo $color; ?> flex items-center justify-center mx-auto mb-8 group-hover:scale-110 transition-transform shadow-xl ring-8 ring-gray-50 dark:ring-gray-950">
-                            <span class="material-symbols-outlined text-5xl text-white"><?php echo strip_tags($item['item_icon'] ?: 'check'); ?></span>
-                            <span class="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-gray-900 dark:bg-white text-white dark:text-gray-900 text-lg font-black flex items-center justify-center shadow-lg">
-                                <?php echo strip_tags($item['item_stat_value'] !== '' ? $item['item_stat_value'] : ($i + 1)); ?>
-                            </span>
-                        </div>
+                        <span class="vm-step-num" style="display:block;margin:0 auto 18px;font-size:40px;" aria-hidden="true"><?php echo strip_tags($item['item_stat_value'] !== '' ? $item['item_stat_value'] : ($i + 1)); ?></span>
                         <h3 class="text-2xl font-black text-gray-900 dark:text-white mb-4"><?php echo strip_tags($item['item_title']); ?></h3>
                         <p class="text-xl text-gray-600 dark:text-gray-400 leading-relaxed font-medium"><?php echo strip_tags($item['item_description']); ?></p>
                         <?php if ($link !== ''): ?>
@@ -339,9 +332,6 @@ include 'includes/header.php';
                 <aside class="<?php echo !empty($items['registration']) ? 'lg:col-span-5' : 'lg:col-span-12'; ?>">
                     <div class="lg:sticky lg:top-32 p-8 md:p-10 bg-gradient-to-br from-blue-900 to-blue-700 rounded-[2.5rem] shadow-2xl text-white">
                         <div class="flex items-center gap-4 mb-4">
-                            <div class="w-16 h-16 shrink-0 rounded-2xl bg-white/15 flex items-center justify-center">
-                                <span class="material-symbols-outlined text-4xl text-white">block</span>
-                            </div>
                             <h3 class="text-3xl font-black"><?php echo strip_tags(isims_section($sections, 'blocked', 'section_title', 'Why Is A Course Blocked?')); ?></h3>
                         </div>
                         <p class="text-xl text-blue-100 font-medium leading-relaxed mb-8"><?php echo strip_tags(isims_section($sections, 'blocked', 'section_description')); ?></p>
@@ -349,9 +339,7 @@ include 'includes/header.php';
                         <div class="space-y-5">
                             <?php foreach ($items['blocked'] as $item): $color = isims_color($item); ?>
                             <div class="flex gap-5 p-6 bg-white/10 backdrop-blur-md rounded-2xl border border-white/15">
-                                <div class="w-14 h-14 shrink-0 rounded-xl bg-<?php echo $color; ?> flex items-center justify-center shadow-lg">
-                                    <span class="material-symbols-outlined text-3xl text-white"><?php echo strip_tags($item['item_icon'] ?: 'info'); ?></span>
-                                </div>
+                                <span class="vm-idx vm-idx--row vm-idx--light" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Step</span></span>
                                 <div>
                                     <h4 class="text-2xl font-black text-white mb-1"><?php echo strip_tags($item['item_title']); ?></h4>
                                     <p class="text-lg text-blue-100 leading-relaxed"><?php echo strip_tags($item['item_description']); ?></p>
@@ -391,7 +379,6 @@ include 'includes/header.php';
                 ?>
                 <div class="bg-white dark:bg-gray-900 rounded-[2.5rem] shadow-xl border border-gray-100 dark:border-gray-800 overflow-hidden flex flex-col">
                     <div class="relative p-10 bg-<?php echo $color; ?> text-white overflow-hidden">
-                        <span class="material-symbols-outlined absolute -right-6 -bottom-10 text-[12rem] text-white/10 select-none" aria-hidden="true"><?php echo $head_icon; ?></span>
                         <p class="relative text-lg font-black uppercase tracking-widest text-white/80 mb-2"><?php echo strip_tags(isims_section($sections, $key, 'section_subtitle')); ?></p>
                         <h3 class="relative text-4xl font-black mb-4"><?php echo strip_tags(isims_section($sections, $key, 'section_title', ucfirst($key))); ?></h3>
                         <p class="relative text-xl text-white/90 font-medium leading-relaxed"><?php echo strip_tags(isims_section($sections, $key, 'section_description')); ?></p>
@@ -399,9 +386,7 @@ include 'includes/header.php';
                     <ol class="p-8 md:p-10 space-y-6 flex-grow">
                         <?php foreach ($items[$key] as $i => $item): $c = isims_color($item, $color); ?>
                         <li class="flex gap-5 items-start">
-                            <div class="w-14 h-14 shrink-0 rounded-2xl bg-<?php echo $c; ?> flex items-center justify-center shadow-md">
-                                <span class="material-symbols-outlined text-3xl text-white"><?php echo strip_tags($item['item_icon'] ?: 'check'); ?></span>
-                            </div>
+                            <span class="vm-idx vm-idx--row" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Rule</span></span>
                             <div>
                                 <h4 class="text-2xl font-black text-gray-900 dark:text-white mb-1">
                                     <span class="text-<?php echo $c; ?> mr-1"><?php echo strip_tags($item['item_stat_value'] !== '' ? $item['item_stat_value'] : ($i + 1)); ?>.</span>
@@ -431,13 +416,7 @@ include 'includes/header.php';
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
                 <?php foreach ($items['troubleshoot'] as $i => $item): ?>
                 <div class="relative p-8 md:p-10 bg-white/5 backdrop-blur-md rounded-[2rem] border border-white/10 hover:bg-white/10 transition-all overflow-hidden">
-                    <span class="absolute right-6 top-2 text-8xl font-black text-white/5 select-none" aria-hidden="true">
-                        <?php echo strip_tags($item['item_stat_value'] !== '' ? $item['item_stat_value'] : ($i + 1)); ?>
-                    </span>
-                    <div class="w-16 h-16 rounded-2xl bg-<?php echo isims_color($item); ?> flex items-center justify-center mb-6 shadow-lg">
-                        <span class="material-symbols-outlined text-4xl text-white"><?php echo strip_tags($item['item_icon'] ?: 'check'); ?></span>
-                    </div>
-                    <p class="text-base font-black uppercase tracking-widest text-yellow-400 mb-2">Step <?php echo strip_tags($item['item_stat_value'] !== '' ? $item['item_stat_value'] : ($i + 1)); ?></p>
+                    <span class="vm-idx vm-idx--light" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Step</span></span>
                     <h3 class="text-2xl md:text-3xl font-black text-white mb-3"><?php echo strip_tags($item['item_title']); ?></h3>
                     <p class="text-xl text-gray-300 leading-relaxed font-medium"><?php echo strip_tags($item['item_description']); ?></p>
                 </div>
@@ -468,7 +447,6 @@ include 'includes/header.php';
                 <article class="isims-card flex flex-col sm:flex-row bg-gray-50 dark:bg-gray-800 rounded-[2.5rem] border border-gray-100 dark:border-gray-700 shadow-lg overflow-hidden">
                     <!-- Stylised document cover -->
                     <div class="doc-cover relative sm:w-56 shrink-0 bg-<?php echo $color; ?> flex flex-col items-center justify-center gap-4 p-10 text-white">
-                        <span class="material-symbols-outlined text-7xl text-white"><?php echo strip_tags($item['item_icon'] ?: 'description'); ?></span>
                         <span class="px-4 py-1 rounded-full bg-white/20 text-sm font-black uppercase tracking-widest">PDF</span>
                     </div>
                     <div class="flex flex-col flex-grow p-8 md:p-10">
@@ -516,8 +494,7 @@ include 'includes/header.php';
             <!-- Embedded reader (desktop only — mobile browsers do not render PDFs inline) -->
             <div id="guide-preview" class="max-lg:hidden max-w-7xl mx-auto mt-16 isims-anchor">
                 <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
-                    <h3 class="text-3xl font-black text-gray-900 dark:text-white flex items-center gap-3">
-                        <span class="material-symbols-outlined text-4xl text-blue-600">chrome_reader_mode</span>
+                    <h3 class="text-3xl font-black text-gray-900 dark:text-white">
                         Read Online
                     </h3>
                     <div class="flex flex-wrap gap-3" role="tablist" aria-label="Choose a guide to preview">
@@ -550,9 +527,7 @@ include 'includes/header.php';
             <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-7xl mx-auto">
                 <?php foreach ($items['notes'] as $item): ?>
                 <div class="flex gap-8 p-10 bg-white dark:bg-gray-900 rounded-[2.5rem] shadow-lg border border-gray-100 dark:border-gray-800">
-                    <div class="w-20 h-20 shrink-0 rounded-3xl bg-<?php echo isims_color($item); ?> flex items-center justify-center shadow-lg">
-                        <span class="material-symbols-outlined text-4xl text-white"><?php echo strip_tags($item['item_icon'] ?: 'info'); ?></span>
-                    </div>
+                    <span class="vm-idx vm-idx--row" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Tip</span></span>
                     <div>
                         <h3 class="text-3xl font-black text-gray-900 dark:text-white mb-3"><?php echo strip_tags($item['item_title']); ?></h3>
                         <p class="text-xl text-gray-600 dark:text-gray-400 leading-relaxed font-medium"><?php echo strip_tags($item['item_description']); ?></p>
@@ -601,9 +576,7 @@ include 'includes/header.php';
                     <?php foreach ($items['support'] as $item): $link = isims_link($item['item_link']); $external = preg_match('#^https?://#i', $link); ?>
                     <div class="flex flex-col p-10 bg-white/10 backdrop-blur-md rounded-[2.5rem] border border-white/20">
                         <div class="flex items-center gap-5 mb-6">
-                            <div class="w-16 h-16 shrink-0 rounded-2xl bg-<?php echo isims_color($item); ?> flex items-center justify-center shadow-lg">
-                                <span class="material-symbols-outlined text-4xl text-white"><?php echo strip_tags($item['item_icon'] ?: 'help'); ?></span>
-                            </div>
+                            <span class="vm-idx vm-idx--row" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Note</span></span>
                             <div>
                                 <?php if (!empty($item['item_subtitle'])): ?>
                                 <p class="text-base font-black uppercase tracking-widest text-blue-200"><?php echo strip_tags($item['item_subtitle']); ?></p>

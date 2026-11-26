@@ -3,7 +3,8 @@ $pageTitle = "Faculty of Science - Valley View University";
 $activePage = "academics";
 ?>
 
-<?php include 'includes/header.php'; ?>
+<?php include "includes/header.php"; ?>
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
 
 <style>
     @keyframes fadeInUp {
@@ -136,23 +137,19 @@ $activePage = "academics";
             <div class="max-w-7xl mx-auto">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
                     <!-- Mission -->
-                    <div class="glass p-16 rounded-[4rem] shadow-2xl border border-gray-100 dark:border-gray-800 card-hover">
-                        <div class="w-24 h-24 rounded-3xl bg-blue-600 flex items-center justify-center text-white shadow-lg mb-10">
-                            <span class="material-symbols-outlined text-5xl">target</span>
-                        </div>
-                        <h3 class="text-5xl font-black text-gray-900 dark:text-white mb-8">Our Mission</h3>
-                        <p class="text-3xl text-gray-600 dark:text-gray-400 font-medium leading-relaxed">
+                    <div class="vm-feat vm-feat--plain">
+                        <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Mission</span></div>
+                        <div class="vm-feat-title" role="heading" aria-level="3">Our Mission</div>
+                        <p class="vm-feat-text">
                             To serve as an international center of excellence in the provision of high-quality holistic education, and professional training in computing sciences; as well as serve as a leading center for cutting-edge advanced research and development.
                         </p>
                     </div>
                     
                     <!-- Vision -->
-                    <div class="glass p-16 rounded-[4rem] shadow-2xl border border-gray-100 dark:border-gray-800 card-hover">
-                        <div class="w-24 h-24 rounded-3xl bg-yellow-500 flex items-center justify-center text-white shadow-lg mb-10">
-                            <span class="material-symbols-outlined text-5xl">visibility</span>
-                        </div>
-                        <h3 class="text-5xl font-black text-gray-900 dark:text-white mb-8">Our Vision</h3>
-                        <p class="text-3xl text-gray-600 dark:text-gray-400 font-medium leading-relaxed">
+                    <div class="vm-feat vm-feat--plain">
+                        <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Vision</span></div>
+                        <div class="vm-feat-title" role="heading" aria-level="3">Our Vision</div>
+                        <p class="vm-feat-text">
                             To be the most preferred center of excellence in research in Applied Sciences producing precocious graduates who are critical thinkers and creative with high ethical and professional standards of service to God and humanity.
                         </p>
                     </div>
@@ -176,56 +173,46 @@ $activePage = "academics";
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
                     <!-- Computer Science -->
-                    <div class="group p-12 bg-gray-50 dark:bg-gray-800 rounded-[3rem] hover:bg-blue-600 transition-all duration-500 hover:-translate-y-4 shadow-sm hover:shadow-2xl">
-                        <div class="w-24 h-24 rounded-3xl bg-blue-600 group-hover:bg-white flex items-center justify-center mb-10 transition-colors shadow-lg">
-                            <span class="material-symbols-outlined text-5xl text-white group-hover:text-blue-600">computer</span>
-                        </div>
-                        <h4 class="text-5xl font-black text-gray-900 dark:text-white group-hover:text-white mb-6 transition-colors">Computer Science</h4>
-                        <p class="text-2xl text-gray-600 dark:text-gray-400 group-hover:text-blue-50 font-medium transition-colors leading-relaxed">
+                    <div class="vm-feat vm-feat--plain">
+                        <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Department</span></div>
+                        <div class="vm-feat-title" role="heading" aria-level="3">Computer Science</div>
+                        <p class="vm-feat-text">
                             Leading the way in software engineering, artificial intelligence, and advanced computing research.
                         </p>
                     </div>
 
                     <!-- Information Technology -->
-                    <div class="group p-12 bg-gray-50 dark:bg-gray-800 rounded-[3rem] hover:bg-blue-600 transition-all duration-500 hover:-translate-y-4 shadow-sm hover:shadow-2xl">
-                        <div class="w-24 h-24 rounded-3xl bg-blue-600 group-hover:bg-white flex items-center justify-center mb-10 transition-colors shadow-lg">
-                            <span class="material-symbols-outlined text-5xl text-white group-hover:text-blue-600">lan</span>
-                        </div>
-                        <h4 class="text-5xl font-black text-gray-900 dark:text-white group-hover:text-white mb-6 transition-colors">Information Technology</h4>
-                        <p class="text-2xl text-gray-600 dark:text-gray-400 group-hover:text-blue-50 font-medium transition-colors leading-relaxed">
+                    <div class="vm-feat vm-feat--plain">
+                        <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Department</span></div>
+                        <div class="vm-feat-title" role="heading" aria-level="3">Information Technology</div>
+                        <p class="vm-feat-text">
                             Empowering students with practical skills in network administration, cybersecurity, and digital systems.
                         </p>
                     </div>
 
                     <!-- Mathematical Science -->
-                    <div class="group p-12 bg-gray-50 dark:bg-gray-800 rounded-[3rem] hover:bg-blue-600 transition-all duration-500 hover:-translate-y-4 shadow-sm hover:shadow-2xl">
-                        <div class="w-24 h-24 rounded-3xl bg-blue-600 group-hover:bg-white flex items-center justify-center mb-10 transition-colors shadow-lg">
-                            <span class="material-symbols-outlined text-5xl text-white group-hover:text-blue-600">functions</span>
-                        </div>
-                        <h4 class="text-5xl font-black text-gray-900 dark:text-white group-hover:text-white mb-6 transition-colors">Mathematical Science</h4>
-                        <p class="text-2xl text-gray-600 dark:text-gray-400 group-hover:text-blue-50 font-medium transition-colors leading-relaxed">
+                    <div class="vm-feat vm-feat--plain">
+                        <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Department</span></div>
+                        <div class="vm-feat-title" role="heading" aria-level="3">Mathematical Science</div>
+                        <p class="vm-feat-text">
                             Fostering analytical thinking and problem-solving through mathematics, statistics, and economics.
                         </p>
                     </div>
 
                     <!-- Biomedical Equipment and Technology -->
-                    <div class="group p-12 bg-gray-50 dark:bg-gray-800 rounded-[3rem] hover:bg-blue-600 transition-all duration-500 hover:-translate-y-4 shadow-sm hover:shadow-2xl">
-                        <div class="w-24 h-24 rounded-3xl bg-blue-600 group-hover:bg-white flex items-center justify-center mb-10 transition-colors shadow-lg">
-                            <span class="material-symbols-outlined text-5xl text-white group-hover:text-blue-600">medical_services</span>
-                        </div>
-                        <h4 class="text-5xl font-black text-gray-900 dark:text-white group-hover:text-white mb-6 transition-colors">Biomedical Tech</h4>
-                        <p class="text-2xl text-gray-600 dark:text-gray-400 group-hover:text-blue-50 font-medium transition-colors leading-relaxed">
+                    <div class="vm-feat vm-feat--plain">
+                        <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Department</span></div>
+                        <div class="vm-feat-title" role="heading" aria-level="3">Biomedical Tech</div>
+                        <p class="vm-feat-text">
                             Bridging the gap between engineering and medicine through advanced healthcare technology.
                         </p>
                     </div>
 
                     <!-- Nursing and Midwifery -->
-                    <div class="group p-12 bg-gray-50 dark:bg-gray-800 rounded-[3rem] hover:bg-blue-600 transition-all duration-500 hover:-translate-y-4 shadow-sm hover:shadow-2xl md:col-span-2">
-                        <div class="w-24 h-24 rounded-3xl bg-blue-600 group-hover:bg-white flex items-center justify-center mb-10 transition-colors shadow-lg">
-                            <span class="material-symbols-outlined text-5xl text-white group-hover:text-blue-600">health_and_safety</span>
-                        </div>
-                        <h4 class="text-5xl font-black text-gray-900 dark:text-white group-hover:text-white mb-6 transition-colors">Nursing and Midwifery</h4>
-                        <p class="text-2xl text-gray-600 dark:text-gray-400 group-hover:text-blue-50 font-medium transition-colors leading-relaxed">
+                    <div class="vm-feat vm-feat--plain md:col-span-2">
+                        <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Department</span></div>
+                        <div class="vm-feat-title" role="heading" aria-level="3">Nursing and Midwifery</div>
+                        <p class="vm-feat-text">
                             Training compassionate, clinically excellent nurses and midwives through accredited programmes recognised by the Nurses and Midwifery Council, Ghana.
                         </p>
                     </div>
@@ -249,92 +236,41 @@ $activePage = "academics";
 
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
                     <!-- Graduate Programs -->
-                    <div class="glass p-12 rounded-[4rem] shadow-xl border-t-[12px] border-blue-600">
-                        <h3 class="text-4xl font-black text-gray-900 dark:text-white mb-10 flex items-center gap-4">
-                            <span class="material-symbols-outlined text-blue-600 text-5xl">workspace_premium</span>
-                            Graduate
-                        </h3>
-                        <ul class="space-y-6">
-                            <li class="flex items-start gap-4">
-                                <span class="material-symbols-outlined text-blue-600 mt-1">check_circle</span>
-                                <span class="text-2xl font-bold text-gray-700 dark:text-gray-300">PhD Computer Science</span>
-                            </li>
-                            <li class="flex items-start gap-4">
-                                <span class="material-symbols-outlined text-blue-600 mt-1">check_circle</span>
-                                <span class="text-2xl font-bold text-gray-700 dark:text-gray-300">MPhil Computer Science</span>
-                            </li>
-                            <li class="flex items-start gap-4">
-                                <span class="material-symbols-outlined text-blue-600 mt-1">check_circle</span>
-                                <span class="text-2xl font-bold text-gray-700 dark:text-gray-300">MSc Computer Science</span>
-                            </li>
+                    <div class="vm-feat vm-feat--plain">
+                        <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Programmes</span></div>
+                        <div class="vm-feat-title" role="heading" aria-level="3">Graduate</div>
+                        <ul class="vm-feat-list">
+                            <li><span class="vm-feat-list-text">PhD Computer Science</span></li>
+                            <li><span class="vm-feat-list-text">MPhil Computer Science</span></li>
+                            <li><span class="vm-feat-list-text">MSc Computer Science</span></li>
                         </ul>
                     </div>
 
                     <!-- Undergraduate Programs -->
-                    <div class="glass p-12 rounded-[4rem] shadow-xl border-t-[12px] border-yellow-500">
-                        <h3 class="text-4xl font-black text-gray-900 dark:text-white mb-10 flex items-center gap-4">
-                            <span class="material-symbols-outlined text-yellow-500 text-5xl">school</span>
-                            Undergraduate
-                        </h3>
-                        <ul class="space-y-6">
-                            <li class="flex items-start gap-4">
-                                <span class="material-symbols-outlined text-yellow-500 mt-1">check_circle</span>
-                                <span class="text-2xl font-bold text-gray-700 dark:text-gray-300">BSc Computer Science</span>
-                            </li>
-                            <li class="flex items-start gap-4">
-                                <span class="material-symbols-outlined text-yellow-500 mt-1">check_circle</span>
-                                <span class="text-2xl font-bold text-gray-700 dark:text-gray-300">BSc Information Technology</span>
-                            </li>
-                            <li class="flex items-start gap-4">
-                                <span class="material-symbols-outlined text-yellow-500 mt-1">check_circle</span>
-                                <span class="text-2xl font-bold text-gray-700 dark:text-gray-300">BSc Mathematics with Statistics</span>
-                            </li>
-                            <li class="flex items-start gap-4">
-                                <span class="material-symbols-outlined text-yellow-500 mt-1">check_circle</span>
-                                <span class="text-2xl font-bold text-gray-700 dark:text-gray-300">BSc Mathematics with Economics</span>
-                            </li>
-                            <li class="flex items-start gap-4">
-                                <span class="material-symbols-outlined text-yellow-500 mt-1">check_circle</span>
-                                <span class="text-2xl font-bold text-gray-700 dark:text-gray-300">BSc Business Information Systems</span>
-                            </li>
-                            <li class="flex items-start gap-4">
-                                <span class="material-symbols-outlined text-yellow-500 mt-1">check_circle</span>
-                                <span class="text-2xl font-bold text-gray-700 dark:text-gray-300">BSc Bio-Medical Equipment Tech</span>
-                            </li>
-                            <li class="flex items-start gap-4">
-                                <span class="material-symbols-outlined text-yellow-500 mt-1">check_circle</span>
-                                <span class="text-2xl font-bold text-gray-700 dark:text-gray-300">B.Sc General Nursing</span>
-                            </li>
-                            <li class="flex items-start gap-4">
-                                <span class="material-symbols-outlined text-yellow-500 mt-1">check_circle</span>
-                                <span class="text-2xl font-bold text-gray-700 dark:text-gray-300">BSc Mental Health Nursing</span>
-                            </li>
-                            <li class="flex items-start gap-4">
-                                <span class="material-symbols-outlined text-yellow-500 mt-1">check_circle</span>
-                                <span class="text-2xl font-bold text-gray-700 dark:text-gray-300">BSc Midwifery</span>
-                            </li>
+                    <div class="vm-feat vm-feat--plain">
+                        <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Programmes</span></div>
+                        <div class="vm-feat-title" role="heading" aria-level="3">Undergraduate</div>
+                        <ul class="vm-feat-list">
+                            <li><span class="vm-feat-list-text">BSc Computer Science</span></li>
+                            <li><span class="vm-feat-list-text">BSc Information Technology</span></li>
+                            <li><span class="vm-feat-list-text">BSc Mathematics with Statistics</span></li>
+                            <li><span class="vm-feat-list-text">BSc Mathematics with Economics</span></li>
+                            <li><span class="vm-feat-list-text">BSc Business Information Systems</span></li>
+                            <li><span class="vm-feat-list-text">BSc Bio-Medical Equipment Tech</span></li>
+                            <li><span class="vm-feat-list-text">B.Sc General Nursing</span></li>
+                            <li><span class="vm-feat-list-text">BSc Mental Health Nursing</span></li>
+                            <li><span class="vm-feat-list-text">BSc Midwifery</span></li>
                         </ul>
                     </div>
 
                     <!-- Diploma Programs -->
-                    <div class="glass p-12 rounded-[4rem] shadow-xl border-t-[12px] border-purple-600">
-                        <h3 class="text-4xl font-black text-gray-900 dark:text-white mb-10 flex items-center gap-4">
-                            <span class="material-symbols-outlined text-purple-600 text-5xl">description</span>
-                            Diploma
-                        </h3>
-                        <ul class="space-y-6">
-                            <li class="flex items-start gap-4">
-                                <span class="material-symbols-outlined text-purple-600 mt-1">check_circle</span>
-                                <span class="text-2xl font-bold text-gray-700 dark:text-gray-300">Diploma in Biomedical Equipment Tech</span>
-                            </li>
-                            <li class="flex items-start gap-4">
-                                <span class="material-symbols-outlined text-purple-600 mt-1">check_circle</span>
-                                <span class="text-2xl font-bold text-gray-700 dark:text-gray-300">Diploma in Information Technology</span>
-                            </li>
-                            <li class="flex items-start gap-4">
-                                <span class="material-symbols-outlined text-purple-600 mt-1">check_circle</span>
-                                <span class="text-2xl font-bold text-gray-700 dark:text-gray-300">Diploma in Computer Science</span>
-                            </li>
+                    <div class="vm-feat vm-feat--plain">
+                        <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Programmes</span></div>
+                        <div class="vm-feat-title" role="heading" aria-level="3">Diploma</div>
+                        <ul class="vm-feat-list">
+                            <li><span class="vm-feat-list-text">Diploma in Biomedical Equipment Tech</span></li>
+                            <li><span class="vm-feat-list-text">Diploma in Information Technology</span></li>
+                            <li><span class="vm-feat-list-text">Diploma in Computer Science</span></li>
                         </ul>
                     </div>
                 </div>
@@ -356,32 +292,26 @@ $activePage = "academics";
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
-                    <div class="text-center p-12">
-                        <div class="w-32 h-32 rounded-full bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center mx-auto mb-10 animate-float">
-                            <span class="material-symbols-outlined text-6xl text-blue-600">biotech</span>
-                        </div>
-                        <h4 class="text-4xl font-black text-gray-900 dark:text-white mb-6">Cutting-edge Research</h4>
-                        <p class="text-2xl text-gray-600 dark:text-gray-400 font-medium leading-relaxed">
+                    <div class="vm-feat vm-feat--plain">
+                        <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Reason</span></div>
+                        <div class="vm-feat-title" role="heading" aria-level="3">Cutting-edge Research</div>
+                        <p class="vm-feat-text">
                             Engage in advanced research projects in emerging fields of science and technology.
                         </p>
                     </div>
 
-                    <div class="text-center p-12">
-                        <div class="w-32 h-32 rounded-full bg-yellow-100 dark:bg-yellow-900/30 flex items-center justify-center mx-auto mb-10 animate-float" style="animation-delay: 0.5s;">
-                            <span class="material-symbols-outlined text-6xl text-yellow-600">psychology</span>
-                        </div>
-                        <h4 class="text-4xl font-black text-gray-900 dark:text-white mb-6">Holistic Education</h4>
-                        <p class="text-2xl text-gray-600 dark:text-gray-400 font-medium leading-relaxed">
+                    <div class="vm-feat vm-feat--plain">
+                        <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Reason</span></div>
+                        <div class="vm-feat-title" role="heading" aria-level="3">Holistic Education</div>
+                        <p class="vm-feat-text">
                             Develop critical thinking and creative skills through our comprehensive curriculum.
                         </p>
                     </div>
 
-                    <div class="text-center p-12">
-                        <div class="w-32 h-32 rounded-full bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center mx-auto mb-10 animate-float" style="animation-delay: 1s;">
-                            <span class="material-symbols-outlined text-6xl text-purple-600">church</span>
-                        </div>
-                        <h4 class="text-4xl font-black text-gray-900 dark:text-white mb-6">Faith Integration</h4>
-                        <p class="text-2xl text-gray-600 dark:text-gray-400 font-medium leading-relaxed">
+                    <div class="vm-feat vm-feat--plain">
+                        <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Reason</span></div>
+                        <div class="vm-feat-title" role="heading" aria-level="3">Faith Integration</div>
+                        <p class="vm-feat-text">
                             Integrate faith and learning to exert a positive moral and professional influence.
                         </p>
                     </div>

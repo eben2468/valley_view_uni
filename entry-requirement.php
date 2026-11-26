@@ -370,6 +370,14 @@ include 'includes/header.php';
         .er-scope *, .er-scope *::before { transition: none !important; animation: none !important; }
         .er-card:hover, .er-res-card:hover { transform: none; }
     }
+    /* Icon-free index: numeral, upright rule, label; dashes for requirements */
+    .er-idx { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .er-idx-num { font-family: var(--vvu-title-font); font-size: 26px; font-weight: 600; line-height: 1; color: #1e3a8a; transition: color .3s ease; }
+    .er-card:hover .er-idx-num, .er-res-card:hover .er-idx-num { color: #b45309; }
+    .er-idx-lbl { display: inline-flex; align-items: center; gap: 12px; color: #6b7280; font-size: 11.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+    .er-idx-lbl::before { content: ""; width: 1px; height: 20px; background: #cbd2df; }
+    .er-dash { flex: 0 0 12px; width: 12px; height: 2px; margin-top: .75em; background: #d97706; border-radius: 1px; }
+    .dark .er-idx-num { color: #bfdbfe; }
 </style>
 
 <main class="flex-grow bg-[#f8fafc] dark:bg-gray-950">
@@ -512,9 +520,6 @@ include 'includes/header.php';
                      style="<?php echo $er_accent_style($er_section_accent($sec_key)); ?>"
                      aria-labelledby="heading-<?php echo urlencode($sec_key); ?>">
                 <header class="er-section-head">
-                    <span class="er-section-icon" aria-hidden="true">
-                        <span class="material-symbols-outlined"><?php echo $er_section_icon($sec_key); ?></span>
-                    </span>
                     <div class="er-section-headings">
                         <span class="er-kicker">
                             <?php printf('%02d', $index + 1); ?> · <?php echo strip_tags($section['section_title']); ?>
@@ -533,12 +538,7 @@ include 'includes/header.php';
                     <?php foreach ($items_map[$sec_key] ?? [] as $i => $item): ?>
                     <?php $parts = $er_split_item($item); ?>
                     <article class="er-card er-accent" style="<?php echo $er_accent_style($item['item_color'] ?? 'blue-600'); ?>">
-                        <div class="er-card-top">
-                            <span class="er-card-icon" aria-hidden="true">
-                                <span class="material-symbols-outlined"><?php echo strip_tags($item['item_icon'] ?: $er_section_icon($sec_key)); ?></span>
-                            </span>
-                            <span class="er-card-index" aria-hidden="true"><?php printf('%02d', $i + 1); ?></span>
-                        </div>
+                        <span class="er-idx" aria-hidden="true"><span class="er-idx-num"><?php printf("%02d", $i + 1); ?></span><span class="er-idx-lbl">Pathway</span></span>
 
                         <h4><?php echo strip_tags($item['item_title']); ?></h4>
 
@@ -550,7 +550,7 @@ include 'includes/header.php';
                         <ul class="er-reqs">
                             <?php foreach ($parts['reqs'] as $req): ?>
                             <li>
-                                <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+                                <span class="er-dash" aria-hidden="true"></span>
                                 <span><?php echo $req; ?></span>
                             </li>
                             <?php endforeach; ?>
@@ -596,7 +596,7 @@ include 'includes/header.php';
             </div>
 
             <div class="er-grid">
-                <?php foreach ($items_map['resources'] as $item): ?>
+                <?php $er_r = 0; foreach ($items_map["resources"] as $item): $er_r++; ?>
                 <?php
                     $res_link = trim(strip_tags((string)($item['item_link'] ?? ''))) ?: '#';
                     $is_download = (bool)preg_match('/\.(pdf|docx?|xlsx?|zip)$/i', $res_link);
@@ -607,9 +607,7 @@ include 'includes/header.php';
                    style="<?php echo $er_accent_style($item['item_color'] ?? 'blue-600'); ?>"
                    href="<?php echo htmlspecialchars($res_href, ENT_QUOTES); ?>"
                    <?php echo $is_download ? 'target="_blank" rel="noopener"' : ''; ?>>
-                    <span class="er-res-icon" aria-hidden="true">
-                        <span class="material-symbols-outlined"><?php echo strip_tags($item['item_icon'] ?: 'description'); ?></span>
-                    </span>
+                    <span class="er-idx" aria-hidden="true"><span class="er-idx-num"><?php printf("%02d", $er_r); ?></span><span class="er-idx-lbl"><?php echo $is_download ? "Download" : "Guide"; ?></span></span>
                     <h4><?php echo strip_tags($item['item_title']); ?></h4>
                     <p><?php echo strip_tags($item['item_description']); ?></p>
                     <span class="er-card-foot">

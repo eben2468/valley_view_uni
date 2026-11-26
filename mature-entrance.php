@@ -453,6 +453,17 @@ foreach ($items_raw as $i) {
         .mte-scope * { transition: none !important; animation: none !important; }
         .mte-card:hover, a.mte-contact-tile:hover { transform: none; }
     }
+    /* Icon-free index: numeral, upright rule, label */
+    .mte-grid { counter-reset: mten; }
+    .mte-grid > .mte-card { counter-increment: mten; }
+    .mte-idx { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .mte-idx-num { font-family: var(--vvu-title-font); font-size: 26px; font-weight: 600; line-height: 1; color: #1e3a8a; transition: color .3s ease; }
+    .mte-idx-num::before { content: counter(mten, decimal-leading-zero); }
+    .mte-card:hover .mte-idx-num { color: #b45309; }
+    .mte-idx-lbl { display: inline-flex; align-items: center; gap: 12px; color: #6b7280; font-size: 11.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+    .mte-idx-lbl::before { content: ""; width: 1px; height: 20px; background: #cbd2df; }
+    .mte-dash { flex: 0 0 12px; width: 12px; height: 2px; margin-top: .7em; background: #d97706; border-radius: 1px; }
+    .dark .mte-idx-num { color: #bfdbfe; }
 </style>
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
@@ -607,21 +618,18 @@ foreach ($items_raw as $i) {
 
             <div class="mte-facts mte-accent">
                 <div class="mte-fact">
-                    <span class="mte-fact-icon" aria-hidden="true"><span class="material-symbols-outlined">calendar_month</span></span>
                     <span>
                         <span class="mte-fact-label">Minimum age</span>
                         <span class="mte-fact-value">25 years and above</span>
                     </span>
                 </div>
                 <div class="mte-fact">
-                    <span class="mte-fact-icon" aria-hidden="true"><span class="material-symbols-outlined">task_alt</span></span>
                     <span>
                         <span class="mte-fact-label">Entry route</span>
                         <span class="mte-fact-value">No WASSCE required</span>
                     </span>
                 </div>
                 <div class="mte-fact">
-                    <span class="mte-fact-icon" aria-hidden="true"><span class="material-symbols-outlined">event_repeat</span></span>
                     <span>
                         <span class="mte-fact-label">Intakes</span>
                         <span class="mte-fact-value">Several sessions a year</span>
@@ -651,11 +659,7 @@ foreach ($items_raw as $i) {
             <div class="mte-grid mte-cols-<?php echo max(1, min(count($items['why_choose']), 4)); ?>">
                 <?php foreach ($items['why_choose'] as $item): ?>
                 <article class="mte-card mte-accent" style="<?php echo $mte_accent_style($item['item_color']); ?>">
-                    <?php if (!empty($item['item_icon'])): ?>
-                    <span class="mte-card-icon" aria-hidden="true">
-                        <span class="material-symbols-outlined"><?php echo strip_tags($item['item_icon']); ?></span>
-                    </span>
-                    <?php endif; ?>
+                    <span class="mte-idx" aria-hidden="true"><span class="mte-idx-num"></span><span class="mte-idx-lbl">Reason</span></span>
                     <h3><?php echo strip_tags($item['item_title']); ?></h3>
                     <p><?php echo strip_tags($item['item_description']); ?></p>
                 </article>
@@ -701,11 +705,7 @@ foreach ($items_raw as $i) {
                 <?php $cat = trim(strip_tags((string)$item['item_subtitle'])); ?>
                 <article class="mte-card mte-accent" style="<?php echo $mte_accent_style($item['item_color']); ?>"
                          data-category="<?php echo htmlspecialchars($cat, ENT_QUOTES); ?>">
-                    <?php if (!empty($item['item_icon'])): ?>
-                    <span class="mte-card-icon" aria-hidden="true">
-                        <span class="material-symbols-outlined"><?php echo strip_tags($item['item_icon']); ?></span>
-                    </span>
-                    <?php endif; ?>
+                    <span class="mte-idx" aria-hidden="true"><span class="mte-idx-num"></span><span class="mte-idx-lbl">Programme</span></span>
                     <h3><?php echo strip_tags($item['item_title']); ?></h3>
                     <p><?php echo strip_tags($item['item_description']); ?></p>
                     <?php if ($cat !== ''): ?>
@@ -724,9 +724,6 @@ foreach ($items_raw as $i) {
     <section id="sessions" class="mte-band mte-band-alt">
         <div class="mte-shell">
             <div class="mte-callout">
-                <span class="mte-callout-icon" aria-hidden="true">
-                    <span class="material-symbols-outlined">event_repeat</span>
-                </span>
                 <div class="mte-callout-body">
                     <h2><?php echo strip_tags($sections['sessions']['section_title']); ?></h2>
                     <?php $sess_blurb = $mte_blurb($sections['sessions']); ?>
@@ -746,11 +743,7 @@ foreach ($items_raw as $i) {
             <div class="mte-grid mte-cols-<?php echo max(1, min(count($items['sessions']), 3)); ?>" style="margin-top: 22px;">
                 <?php foreach ($items['sessions'] as $item): ?>
                 <article class="mte-card mte-accent" style="<?php echo $mte_accent_style($item['item_color']); ?>">
-                    <?php if (!empty($item['item_icon'])): ?>
-                    <span class="mte-card-icon" aria-hidden="true">
-                        <span class="material-symbols-outlined"><?php echo strip_tags($item['item_icon']); ?></span>
-                    </span>
-                    <?php endif; ?>
+                    <span class="mte-idx" aria-hidden="true"><span class="mte-idx-num"></span><span class="mte-idx-lbl">Session</span></span>
                     <h3><?php echo strip_tags($item['item_title']); ?></h3>
                     <p><?php echo strip_tags($item['item_description']); ?></p>
                 </article>
@@ -833,7 +826,7 @@ foreach ($items_raw as $i) {
                     <ul class="mte-aside-list">
                         <?php foreach ($items['form_locations'] as $item): ?>
                         <li>
-                            <span class="material-symbols-outlined" aria-hidden="true"><?php echo strip_tags($item['item_icon'] ?: 'place'); ?></span>
+                            <span class="mte-dash" aria-hidden="true"></span>
                             <span><?php echo strip_tags($item['item_title']); ?></span>
                         </li>
                         <?php endforeach; ?>
@@ -874,9 +867,6 @@ foreach ($items_raw as $i) {
                 ?>
                 <<?php echo $tag; ?> class="mte-contact-tile mte-accent" style="<?php echo $mte_accent_style($item['item_color']); ?>"
                    <?php echo $href ? 'href="' . htmlspecialchars($href, ENT_QUOTES) . '"' : ''; ?>>
-                    <span class="mte-fact-icon" aria-hidden="true">
-                        <span class="material-symbols-outlined"><?php echo strip_tags($item['item_icon'] ?: 'call'); ?></span>
-                    </span>
                     <span>
                         <span class="mte-fact-label"><?php echo strip_tags($item['item_title']); ?></span>
                         <span class="mte-fact-value"><?php echo $value; ?></span>
@@ -888,7 +878,6 @@ foreach ($items_raw as $i) {
 
             <div class="mte-address mte-accent">
                 <div class="mte-address-text">
-                    <span class="mte-fact-icon" aria-hidden="true"><span class="material-symbols-outlined">location_on</span></span>
                     <span>
                         <span class="mte-fact-label">Campus address</span>
                         <span class="mte-fact-value" style="font-weight: 600; line-height: 1.6;">

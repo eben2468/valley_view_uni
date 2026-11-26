@@ -13,7 +13,7 @@ $cta = $pdo->query("SELECT * FROM history_cta WHERE is_active=1 ORDER BY id DESC
 include 'includes/header.php';
 ?>
 
-<link rel="stylesheet" href="css/vvu-modern.css?v=1.2">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
 <style>
     @keyframes fadeInUp {
         from { opacity: 0; transform: translateY(20px); }
@@ -171,10 +171,10 @@ include 'includes/header.php';
                     ['title' => $community['feature_3_title'] ?? 'Chartered', 'label' => $community['feature_3_label'] ?? 'Excellence', 'icon' => 'workspace_premium'],
                 ];
                 foreach ($community_features as $feat): ?>
-                <div class="vm-card" style="align-items: center; text-align: center;">
-                    <span class="vm-icon" style="margin-bottom: 16px;"><span class="material-symbols-outlined"><?php echo $feat['icon']; ?></span></span>
-                    <div class="vm-card-title vm-card-title--plain" role="heading" aria-level="3" style="font-size: 26px; margin-bottom: 4px;"><?php echo htmlspecialchars(strip_tags($feat['title'])); ?></div>
-                    <span class="vm-card-label" style="margin: 0;"><?php echo htmlspecialchars(strip_tags($feat['label'])); ?></span>
+                <div class="vm-card vm-stat-card">
+                    <div class="vm-stat-value" role="heading" aria-level="3"><?php echo htmlspecialchars(strip_tags($feat['title'])); ?></div>
+                    <div class="vm-stat-rule" aria-hidden="true"></div>
+                    <div class="vm-stat-label"><?php echo htmlspecialchars(strip_tags($feat['label'])); ?></div>
                 </div>
                 <?php endforeach; ?>
             </div>

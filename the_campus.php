@@ -42,7 +42,7 @@ try {
 include 'includes/header.php';
 ?>
 
-<link rel="stylesheet" href="css/vvu-modern.css?v=1.2">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
 <style>
     @keyframes fadeInUp {
         from { opacity: 0; transform: translateY(20px); }
@@ -384,11 +384,10 @@ include 'includes/header.php';
                 $features = $items_map['features'] ?? [];
                 foreach ($features as $feature):
                 ?>
-                <div class="vm-feat">
-                    <span class="vm-feat-mark" aria-hidden="true"><span class="material-symbols-outlined"><?php echo strip_tags($feature['item_icon'] ?? 'school'); ?></span></span>
+                <div class="vm-feat vm-feat--plain">
                     <div class="vm-feat-top">
-                        <span class="vm-feat-icon"><span class="material-symbols-outlined"><?php echo strip_tags($feature['item_icon'] ?? 'school'); ?></span></span>
                         <span class="vm-feat-num" aria-hidden="true"></span>
+                        <span class="vm-feat-tag" aria-hidden="true">Campus Life</span>
                     </div>
                     <div class="vm-feat-title" role="heading" aria-level="3"><?php echo strip_tags($feature['item_title']); ?></div>
                     <p class="vm-feat-text"><?php echo nl2br(strip_tags($feature['item_description'])); ?></p>

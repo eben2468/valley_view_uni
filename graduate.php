@@ -12,6 +12,7 @@ $items = []; foreach ($all_items as $i) $items[$i['section_key']][] = $i;
 $stats = $pdo->query("SELECT * FROM graduate_page_stats ORDER BY display_order")->fetchAll(PDO::FETCH_ASSOC);
 // Fetch graduate programs from academic_programs
 $programs = $pdo->query("SELECT ap.* FROM academic_programs ap JOIN program_categories pc ON ap.category_id = pc.id WHERE pc.name = 'School of Graduate Studies' AND ap.is_active = 1 ORDER BY ap.title")->fetchAll(PDO::FETCH_ASSOC);
+echo '<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">';
 $colors = ['from-blue-600 to-blue-800','from-purple-600 to-purple-800','from-emerald-600 to-emerald-800','from-amber-600 to-amber-800','from-rose-600 to-rose-800','from-cyan-600 to-cyan-800','from-indigo-600 to-indigo-800','from-teal-600 to-teal-800','from-fuchsia-600 to-fuchsia-800','from-orange-600 to-orange-800','from-sky-600 to-sky-800','from-violet-600 to-violet-800'];
 ?>
 
@@ -112,12 +113,10 @@ $colors = ['from-blue-600 to-blue-800','from-purple-600 to-purple-800','from-eme
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 max-w-[90rem] mx-auto">
                 <?php foreach ($items['why_choose'] as $item): ?>
-                <div class="benefit-card group p-10 bg-white dark:bg-gray-800 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-700">
-                    <div class="w-20 h-20 rounded-2xl bg-<?php echo strip_tags($item['item_color']); ?>-600 flex items-center justify-center text-white shadow-lg mb-8 group-hover:scale-110 transition-transform">
-                        <span class="material-symbols-outlined text-4xl text-white"><?php echo strip_tags($item['item_icon']); ?></span>
-                    </div>
-                    <h4 class="text-3xl font-bold text-gray-900 dark:text-white mb-4"><?php echo strip_tags($item['item_title']); ?></h4>
-                    <p class="text-xl md:text-2xl text-gray-600 dark:text-gray-400"><?php echo strip_tags($item['item_description']); ?></p>
+                <div class="vm-feat vm-feat--plain">
+                    <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Benefit</span></div>
+                    <div class="vm-feat-title" role="heading" aria-level="3"><?php echo strip_tags($item['item_title']); ?></div>
+                    <p class="vm-feat-text"><?php echo strip_tags($item['item_description']); ?></p>
                 </div>
                 <?php endforeach; ?>
             </div>
@@ -133,27 +132,20 @@ $colors = ['from-blue-600 to-blue-800','from-purple-600 to-purple-800','from-eme
                 <div class="h-2 w-40 bg-blue-600 mx-auto rounded-full mb-8"></div>
                 <p class="text-2xl md:text-[1.75rem] lg:text-3xl text-gray-600 dark:text-gray-400 font-medium leading-relaxed"><?php echo strip_tags($content['programs_subtitle']??''); ?></p>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 max-w-[90rem] mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mx-auto" style="max-width: 1240px;">
                 <?php foreach ($programs as $idx => $prog): $grad = $colors[$idx % count($colors)]; ?>
-                <div class="program-card-hover rounded-3xl overflow-hidden shadow-lg border border-gray-100 dark:border-gray-700 bg-white dark:bg-gray-800 flex flex-col">
-                    <div class="h-3 bg-gradient-to-r <?php echo $grad; ?>"></div>
-                    <div class="p-8 flex-grow flex flex-col">
-                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r <?php echo $grad; ?> text-white text-sm font-bold mb-6 self-start">
-                            <span class="material-symbols-outlined" style="font-size:1rem;">school</span>
-                            <?php echo strip_tags($prog['level']??'Postgraduate'); ?>
-                        </div>
-                        <h3 class="text-2xl font-black text-gray-900 dark:text-white mb-4 leading-tight"><?php echo strip_tags($prog['title']); ?></h3>
-                        <p class="text-lg text-gray-600 dark:text-gray-400 mb-6 flex-grow line-clamp-3"><?php echo strip_tags($prog['description']??''); ?></p>
-                        <div class="flex flex-wrap gap-3 mb-6 pt-4 border-t border-gray-100 dark:border-gray-700">
-                            <div class="flex items-center gap-2 text-sm font-bold text-gray-500 dark:text-gray-400">
-                                <span class="material-symbols-outlined text-lg text-blue-600">schedule</span>
-                                <?php echo strip_tags($prog['duration']??''); ?>
-                            </div>
-                        </div>
-                        <a href="course_details.php?id=<?php echo $prog['id']; ?>" class="w-full py-4 text-center font-bold text-lg rounded-2xl bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-white hover:bg-gradient-to-r hover:<?php echo $grad; ?> hover:text-white transition-all flex items-center justify-center gap-2">
-                            Explore Program <span class="material-symbols-outlined">arrow_forward</span>
-                        </a>
+                <div class="vm-prog">
+                    <div class="pc-body">
+                        <div class="pc-top" aria-hidden="true"><span class="pc-num"></span><span class="pc-tag"><?php echo strip_tags($prog['level'] ?: 'Postgraduate'); ?></span></div>
+                        <div class="pc-title" role="heading" aria-level="3"><?php echo strip_tags($prog['title']); ?></div>
+                        <p class="pc-desc line-clamp-3"><?php echo strip_tags($prog['description'] ?? ''); ?></p>
+                        <?php if (!empty($prog['duration'])): ?>
+                        <dl class="pc-meta">
+                            <div><dt>Duration</dt><dd><?php echo strip_tags($prog['duration']); ?></dd></div>
+                        </dl>
+                        <?php endif; ?>
                     </div>
+                    <a href="course_details.php?id=<?php echo $prog['id']; ?>" class="pc-link">Explore program <span aria-hidden="true">&rarr;</span></a>
                 </div>
                 <?php endforeach; ?>
             </div>
@@ -171,13 +163,10 @@ $colors = ['from-blue-600 to-blue-800','from-purple-600 to-purple-800','from-eme
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-6xl mx-auto">
                 <?php $admit_colors = ['blue','purple','emerald','amber']; foreach ($items['admission'] as $idx => $item): $c = $admit_colors[$idx % 4]; ?>
-                <div class="group relative overflow-hidden rounded-3xl shadow-xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 p-10 benefit-card">
-                    <div class="absolute top-0 right-0 w-32 h-32 bg-<?php echo $c; ?>-500/5 rounded-full -mr-10 -mt-10"></div>
-                    <div class="w-20 h-20 rounded-2xl bg-<?php echo $c; ?>-600 flex items-center justify-center text-white shadow-lg mb-8 group-hover:scale-110 transition-transform">
-                        <span class="material-symbols-outlined text-4xl text-white"><?php echo strip_tags($item['item_icon']); ?></span>
-                    </div>
-                    <h4 class="text-3xl font-bold text-gray-900 dark:text-white mb-4"><?php echo strip_tags($item['item_title']); ?></h4>
-                    <p class="text-xl md:text-2xl text-gray-600 dark:text-gray-400 leading-relaxed"><?php echo strip_tags($item['item_description']); ?></p>
+                <div class="vm-feat vm-feat--plain">
+                    <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Requirement</span></div>
+                    <div class="vm-feat-title" role="heading" aria-level="3"><?php echo strip_tags($item['item_title']); ?></div>
+                    <p class="vm-feat-text"><?php echo strip_tags($item['item_description']); ?></p>
                 </div>
                 <?php endforeach; ?>
             </div>
@@ -196,12 +185,10 @@ $colors = ['from-blue-600 to-blue-800','from-purple-600 to-purple-800','from-eme
             </div>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-7xl mx-auto">
                 <?php foreach ($items['research'] as $item): ?>
-                <div class="benefit-card group p-10 bg-white dark:bg-gray-800 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-700">
-                    <div class="w-20 h-20 rounded-2xl bg-<?php echo strip_tags($item['item_color']); ?>-600 flex items-center justify-center text-white shadow-lg mb-8 group-hover:scale-110 transition-transform">
-                        <span class="material-symbols-outlined text-4xl text-white"><?php echo strip_tags($item['item_icon']); ?></span>
-                    </div>
-                    <h4 class="text-3xl font-bold text-gray-900 dark:text-white mb-4"><?php echo strip_tags($item['item_title']); ?></h4>
-                    <p class="text-xl md:text-2xl text-gray-600 dark:text-gray-400"><?php echo strip_tags($item['item_description']); ?></p>
+                <div class="vm-feat vm-feat--plain">
+                    <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Research Area</span></div>
+                    <div class="vm-feat-title" role="heading" aria-level="3"><?php echo strip_tags($item['item_title']); ?></div>
+                    <p class="vm-feat-text"><?php echo strip_tags($item['item_description']); ?></p>
                 </div>
                 <?php endforeach; ?>
             </div>
@@ -271,36 +258,24 @@ $colors = ['from-blue-600 to-blue-800','from-purple-600 to-purple-800','from-eme
     <!-- Contact Section -->
     <section class="py-24 bg-gray-50 dark:bg-gray-800/50">
         <div class="container mx-auto px-4">
-            <div class="max-w-7xl mx-auto text-center">
+            <div class="mx-auto text-center" style="max-width: 1240px;">
                 <h2 class="text-6xl font-black text-gray-900 dark:text-white mb-16"><?php echo strip_tags($content['contact_heading']??'Graduate School Office'); ?></h2>
-                <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
-                    <div class="p-10 glass rounded-[3rem] shadow-xl flex flex-col items-center">
-                        <div class="w-20 h-20 grad-gradient rounded-3xl flex items-center justify-center text-white mb-6 shadow-lg">
-                            <span class="material-symbols-outlined text-4xl text-white">location_on</span>
-                        </div>
-                        <h4 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Location</h4>
-                        <p class="text-xl text-gray-600 dark:text-gray-400 leading-relaxed"><?php echo nl2br(strip_tags($content['contact_location']??'')); ?></p>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <div class="vm-info">
+                        <span class="vm-info-label">Location</span>
+                        <p class="vm-info-value"><?php echo nl2br(strip_tags($content['contact_location']??'')); ?></p>
                     </div>
-                    <div class="p-10 glass rounded-[3rem] shadow-xl flex flex-col items-center">
-                        <div class="w-20 h-20 grad-gradient rounded-3xl flex items-center justify-center text-white mb-6 shadow-lg">
-                            <span class="material-symbols-outlined text-4xl text-white">call</span>
-                        </div>
-                        <h4 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Phone</h4>
-                        <p class="text-xl text-gray-600 dark:text-gray-400"><?php echo strip_tags($content['contact_phone']??''); ?></p>
+                    <div class="vm-info">
+                        <span class="vm-info-label">Phone</span>
+                        <p class="vm-info-value"><?php echo strip_tags($content['contact_phone']??''); ?></p>
                     </div>
-                    <div class="p-10 glass rounded-[3rem] shadow-xl flex flex-col items-center">
-                        <div class="w-20 h-20 grad-gradient rounded-3xl flex items-center justify-center text-white mb-6 shadow-lg">
-                            <span class="material-symbols-outlined text-4xl text-white">mail</span>
-                        </div>
-                        <h4 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Email</h4>
-                        <p class="text-xl text-gray-600 dark:text-gray-400"><?php echo strip_tags($content['contact_email']??''); ?></p>
+                    <div class="vm-info">
+                        <span class="vm-info-label">Email</span>
+                        <p class="vm-info-value"><?php echo strip_tags($content['contact_email']??''); ?></p>
                     </div>
-                    <div class="p-10 glass rounded-[3rem] shadow-xl flex flex-col items-center">
-                        <div class="w-20 h-20 grad-gradient rounded-3xl flex items-center justify-center text-white mb-6 shadow-lg">
-                            <span class="material-symbols-outlined text-4xl text-white">schedule</span>
-                        </div>
-                        <h4 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Office Hours</h4>
-                        <p class="text-xl text-gray-600 dark:text-gray-400"><?php echo strip_tags($content['contact_hours']??''); ?></p>
+                    <div class="vm-info">
+                        <span class="vm-info-label">Office Hours</span>
+                        <p class="vm-info-value"><?php echo strip_tags($content['contact_hours']??''); ?></p>
                     </div>
                 </div>
             </div>

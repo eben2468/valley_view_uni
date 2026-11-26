@@ -217,6 +217,18 @@ foreach ($items_raw as $i) {
         border-color: color-mix(in srgb, var(--acc) 35%, transparent);
         box-shadow: var(--wcv-shadow-lg);
     }
+    /* Icon-free index: numeral, upright rule, label (cards); numeral (rows) */
+    .wcv-grid, .wcv-rows, .wcv-feature-list { counter-reset: wcvn; }
+    .wcv-card, .wcv-row, .wcv-feature-item { counter-increment: wcvn; }
+    .wcv-idx { display: inline-flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .wcv-idx-num, .wcv-row-num { font-family: var(--vvu-title-font); font-weight: 600; line-height: 1; color: #1e3a8a; transition: color .3s ease; }
+    .wcv-idx-num { font-size: 26px; }
+    .wcv-idx-num::before, .wcv-row-num::before { content: counter(wcvn, decimal-leading-zero); }
+    .wcv-card:hover .wcv-idx-num, .wcv-row:hover .wcv-row-num { color: #b45309; }
+    .wcv-idx-lbl { display: inline-flex; align-items: center; gap: 12px; color: #6b7280; font-size: 11.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+    .wcv-idx-lbl::before { content: ""; width: 1px; height: 20px; background: #cbd2df; }
+    .wcv-row-num { flex: 0 0 auto; min-width: 34px; font-size: 22px; padding-top: 2px; }
+    .dark .wcv-idx-num, .dark .wcv-row-num { color: #bfdbfe; }
     .wcv-card-icon {
         display: grid; place-items: center;
         width: 46px; height: 46px; border-radius: 14px; margin-bottom: 20px;
@@ -429,11 +441,7 @@ foreach ($items_raw as $i) {
             <div class="wcv-grid wcv-cols-<?php echo max(1, min(count($items['mission']), 3)); ?>">
                 <?php foreach ($items['mission'] as $item): ?>
                 <article class="wcv-card wcv-accent" style="<?php echo $wcv_accent_style($item['item_color']); ?>">
-                    <?php if (!empty($item['item_icon'])): ?>
-                    <span class="wcv-card-icon" aria-hidden="true">
-                        <span class="material-symbols-outlined"><?php echo strip_tags($item['item_icon']); ?></span>
-                    </span>
-                    <?php endif; ?>
+                    <span class="wcv-idx" aria-hidden="true"><span class="wcv-idx-num"></span><span class="wcv-idx-lbl">Reason</span></span>
                     <h3><?php echo strip_tags($item['item_title']); ?></h3>
                     <p><?php echo strip_tags($item['item_description']); ?></p>
                 </article>
@@ -464,11 +472,7 @@ foreach ($items_raw as $i) {
             <div class="wcv-grid wcv-cols-3">
                 <?php foreach ($items['achievements'] as $item): ?>
                 <article class="wcv-card wcv-accent" style="<?php echo $wcv_accent_style($item['item_color']); ?>">
-                    <?php if (!empty($item['item_icon'])): ?>
-                    <span class="wcv-card-icon" aria-hidden="true">
-                        <span class="material-symbols-outlined"><?php echo strip_tags($item['item_icon']); ?></span>
-                    </span>
-                    <?php endif; ?>
+                    <span class="wcv-idx" aria-hidden="true"><span class="wcv-idx-num"></span><span class="wcv-idx-lbl">Achievement</span></span>
                     <h3><?php echo strip_tags($item['item_title']); ?></h3>
                     <p><?php echo strip_tags($item['item_description']); ?></p>
                 </article>
@@ -503,9 +507,7 @@ foreach ($items_raw as $i) {
                     <div class="wcv-feature-list">
                         <?php foreach ($items['eco_friendly'] as $item): ?>
                         <div class="wcv-feature-item">
-                            <span class="wcv-row-icon" aria-hidden="true">
-                                <span class="material-symbols-outlined"><?php echo strip_tags($item['item_icon'] ?: 'eco'); ?></span>
-                            </span>
+                            <span class="wcv-row-num" aria-hidden="true"></span>
                             <div>
                                 <h4><?php echo strip_tags($item['item_title']); ?></h4>
                                 <?php if (!empty($item['item_description'])): ?>
@@ -549,11 +551,7 @@ foreach ($items_raw as $i) {
             <div class="wcv-grid wcv-cols-<?php echo max(1, min(count($items['facilities']), 4)); ?>">
                 <?php foreach ($items['facilities'] as $item): ?>
                 <article class="wcv-card wcv-accent" style="<?php echo $wcv_accent_style($item['item_color']); ?>">
-                    <?php if (!empty($item['item_icon'])): ?>
-                    <span class="wcv-card-icon" aria-hidden="true">
-                        <span class="material-symbols-outlined"><?php echo strip_tags($item['item_icon']); ?></span>
-                    </span>
-                    <?php endif; ?>
+                    <span class="wcv-idx" aria-hidden="true"><span class="wcv-idx-num"></span><span class="wcv-idx-lbl">Facility</span></span>
                     <h3><?php echo strip_tags($item['item_title']); ?></h3>
                     <p><?php echo strip_tags($item['item_description']); ?></p>
                 </article>
@@ -599,9 +597,7 @@ foreach ($items_raw as $i) {
                     <div class="wcv-rows">
                         <?php foreach ($items['student_life'] as $item): ?>
                         <div class="wcv-row wcv-accent" style="<?php echo $wcv_accent_style($item['item_color']); ?>">
-                            <span class="wcv-row-icon" aria-hidden="true">
-                                <span class="material-symbols-outlined"><?php echo strip_tags($item['item_icon'] ?: 'check'); ?></span>
-                            </span>
+                            <span class="wcv-row-num" aria-hidden="true"></span>
                             <div>
                                 <h4><?php echo strip_tags($item['item_title']); ?></h4>
                                 <?php if (!empty($item['item_description'])): ?>

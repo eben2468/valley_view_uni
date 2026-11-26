@@ -11,7 +11,7 @@ $actions = $pdo->query("SELECT * FROM core_values_actions WHERE is_active=1 ORDE
 include 'includes/header.php';
 ?>
 
-<link rel="stylesheet" href="css/vvu-modern.css?v=1.2">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
 <style>
     @keyframes fadeInUp {
         from { opacity: 0; transform: translateY(20px); }
@@ -380,11 +380,10 @@ include 'includes/header.php';
 
             <div class="cv-cards">
                 <?php foreach ($actions as $action): ?>
-                <div class="vm-feat">
-                    <span class="vm-feat-mark" aria-hidden="true"><span class="material-symbols-outlined"><?php echo strip_tags($action['icon'] ?? 'school'); ?></span></span>
+                <div class="vm-feat vm-feat--plain">
                     <div class="vm-feat-top">
-                        <span class="vm-feat-icon"><span class="material-symbols-outlined"><?php echo strip_tags($action['icon'] ?? 'school'); ?></span></span>
                         <span class="vm-feat-num" aria-hidden="true"></span>
+                        <span class="vm-feat-tag" aria-hidden="true">In Practice</span>
                     </div>
                     <div class="vm-feat-title" role="heading" aria-level="3"><?php echo strip_tags($action['title']); ?></div>
                     <p class="vm-feat-text"><?php echo strip_tags($action['description']); ?></p>

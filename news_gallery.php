@@ -143,7 +143,6 @@ include 'includes/header.php';
                              alt="Partnership News" class="w-full h-full object-cover">
                         <div class="news-overlay">
                             <div class="flex items-center gap-2 mb-3">
-                                <span class="material-symbols-outlined text-yellow-400 text-2xl text-white">calendar_month</span>
                                 <span class="text-yellow-400 font-bold text-lg">May 27, 2024</span>
                             </div>
                             <h3 class="text-2xl font-black text-white mb-2">VVU Partners with Georgia State University</h3>
@@ -159,7 +158,6 @@ include 'includes/header.php';
                              alt="IRB Inauguration" class="w-full h-full object-cover">
                         <div class="news-overlay">
                             <div class="flex items-center gap-2 mb-3">
-                                <span class="material-symbols-outlined text-yellow-400 text-2xl text-white">calendar_month</span>
                                 <span class="text-yellow-400 font-bold text-lg">May 27, 2024</span>
                             </div>
                             <h3 class="text-2xl font-black text-white mb-2">VVU Inaugurates Institutional Review Board</h3>
@@ -175,7 +173,6 @@ include 'includes/header.php';
                              alt="Technology News" class="w-full h-full object-cover">
                         <div class="news-overlay">
                             <div class="flex items-center gap-2 mb-3">
-                                <span class="material-symbols-outlined text-yellow-400 text-2xl text-white">calendar_month</span>
                                 <span class="text-yellow-400 font-bold text-lg">May 14, 2024</span>
                             </div>
                             <h3 class="text-2xl font-black text-white mb-2">TME Education's Cutting-Edge Technology</h3>
@@ -191,7 +188,6 @@ include 'includes/header.php';
                              alt="Music Program" class="w-full h-full object-cover">
                         <div class="news-overlay">
                             <div class="flex items-center gap-2 mb-3">
-                                <span class="material-symbols-outlined text-yellow-400 text-2xl text-white">calendar_month</span>
                                 <span class="text-yellow-400 font-bold text-lg">November 15, 2023</span>
                             </div>
                             <h3 class="text-2xl font-black text-white mb-2">VVU Collaborates With Ghana Armed Forces</h3>
@@ -207,7 +203,6 @@ include 'includes/header.php';
                              alt="Presidential Honor" class="w-full h-full object-cover">
                         <div class="news-overlay">
                             <div class="flex items-center gap-2 mb-3">
-                                <span class="material-symbols-outlined text-yellow-400 text-2xl text-white">calendar_month</span>
                                 <span class="text-yellow-400 font-bold text-lg">July 16, 2023</span>
                             </div>
                             <h3 class="text-2xl font-black text-white mb-2">President Akufo-Addo Honored at VVU</h3>
@@ -223,7 +218,6 @@ include 'includes/header.php';
                              alt="Book Visit" class="w-full h-full object-cover">
                         <div class="news-overlay">
                             <div class="flex items-center gap-2 mb-3">
-                                <span class="material-symbols-outlined text-yellow-400 text-2xl text-white">calendar_month</span>
                                 <span class="text-yellow-400 font-bold text-lg">June 09, 2023</span>
                             </div>
                             <h3 class="text-2xl font-black text-white mb-2">Dr. and Mrs. Adu-Febiri Book Visits VVU</h3>
@@ -239,7 +233,6 @@ include 'includes/header.php';
                              alt="Aquaculture Partnership" class="w-full h-full object-cover">
                         <div class="news-overlay">
                             <div class="flex items-center gap-2 mb-3">
-                                <span class="material-symbols-outlined text-yellow-400 text-2xl text-white">calendar_month</span>
                                 <span class="text-yellow-400 font-bold text-lg">June 07, 2023</span>
                             </div>
                             <h3 class="text-2xl font-black text-white mb-2">VVU Promotes Aquaculture in Ghana</h3>
@@ -255,7 +248,6 @@ include 'includes/header.php';
                              alt="Farewell" class="w-full h-full object-cover">
                         <div class="news-overlay">
                             <div class="flex items-center gap-2 mb-3">
-                                <span class="material-symbols-outlined text-yellow-400 text-2xl text-white">calendar_month</span>
                                 <span class="text-yellow-400 font-bold text-lg">June 02, 2023</span>
                             </div>
                             <h3 class="text-2xl font-black text-white mb-2">Elder Pablo Rivas Bids Farewell to VVU</h3>
@@ -271,7 +263,6 @@ include 'includes/header.php';
                              alt="Staff Orientation" class="w-full h-full object-cover">
                         <div class="news-overlay">
                             <div class="flex items-center gap-2 mb-3">
-                                <span class="material-symbols-outlined text-yellow-400 text-2xl text-white">calendar_month</span>
                                 <span class="text-yellow-400 font-bold text-lg">May 26, 2023</span>
                             </div>
                             <h3 class="text-2xl font-black text-white mb-2">2-Day Orientation for Staff</h3>
@@ -287,7 +278,6 @@ include 'includes/header.php';
                              alt="Garden Harvest" class="w-full h-full object-cover">
                         <div class="news-overlay">
                             <div class="flex items-center gap-2 mb-3">
-                                <span class="material-symbols-outlined text-yellow-400 text-2xl text-white">calendar_month</span>
                                 <span class="text-yellow-400 font-bold text-lg">May 26, 2023</span>
                             </div>
                             <h3 class="text-2xl font-black text-white mb-2">Garden of Renown Makes First Harvest</h3>
@@ -303,7 +293,6 @@ include 'includes/header.php';
                              alt="MOU Signing" class="w-full h-full object-cover">
                         <div class="news-overlay">
                             <div class="flex items-center gap-2 mb-3">
-                                <span class="material-symbols-outlined text-yellow-400 text-2xl text-white">calendar_month</span>
                                 <span class="text-yellow-400 font-bold text-lg">May 17, 2023</span>
                             </div>
                             <h3 class="text-2xl font-black text-white mb-2">VVU Signs MOU with CSIR</h3>
@@ -319,7 +308,6 @@ include 'includes/header.php';
                              alt="Staff Orientation" class="w-full h-full object-cover">
                         <div class="news-overlay">
                             <div class="flex items-center gap-2 mb-3">
-                                <span class="material-symbols-outlined text-yellow-400 text-2xl text-white">calendar_month</span>
                                 <span class="text-yellow-400 font-bold text-lg">May 05, 2023</span>
                             </div>
                             <h3 class="text-2xl font-black text-white mb-2">3-Day Staff Orientation Program</h3>
@@ -335,7 +323,6 @@ include 'includes/header.php';
                              alt="Faith Journey" class="w-full h-full object-cover">
                         <div class="news-overlay">
                             <div class="flex items-center gap-2 mb-3">
-                                <span class="material-symbols-outlined text-yellow-400 text-2xl text-white">calendar_month</span>
                                 <span class="text-yellow-400 font-bold text-lg">May 04, 2023</span>
                             </div>
                             <h3 class="text-2xl font-black text-white mb-2">University Moved-In By Faith</h3>
@@ -351,7 +338,6 @@ include 'includes/header.php';
                              alt="Career Summit" class="w-full h-full object-cover">
                         <div class="news-overlay">
                             <div class="flex items-center gap-2 mb-3">
-                                <span class="material-symbols-outlined text-yellow-400 text-2xl text-white">calendar_month</span>
                                 <span class="text-yellow-400 font-bold text-lg">April 28, 2023</span>
                             </div>
                             <h3 class="text-2xl font-black text-white mb-2">Career & Capacity Development Summit</h3>
@@ -367,7 +353,6 @@ include 'includes/header.php';
                              alt="Jubilee House Visit" class="w-full h-full object-cover">
                         <div class="news-overlay">
                             <div class="flex items-center gap-2 mb-3">
-                                <span class="material-symbols-outlined text-yellow-400 text-2xl text-white">calendar_month</span>
                                 <span class="text-yellow-400 font-bold text-lg">April 07, 2023</span>
                             </div>
                             <h3 class="text-2xl font-black text-white mb-2">VVU Officers Visit Jubilee House</h3>
@@ -383,7 +368,6 @@ include 'includes/header.php';
                              alt="Quiz Competition" class="w-full h-full object-cover">
                         <div class="news-overlay">
                             <div class="flex items-center gap-2 mb-3">
-                                <span class="material-symbols-outlined text-yellow-400 text-2xl text-white">calendar_month</span>
                                 <span class="text-yellow-400 font-bold text-lg">April 10, 2022</span>
                             </div>
                             <h3 class="text-2xl font-black text-white mb-2">VVU Wins Africa Smart-B Quiz</h3>
@@ -416,34 +400,26 @@ include 'includes/header.php';
 
             <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
                 <div class="text-center">
-                    <div class="w-24 h-24 rounded-3xl bg-yellow-400 flex items-center justify-center mx-auto mb-6 shadow-2xl">
-                        <span class="material-symbols-outlined text-5xl text-blue-900">newspaper</span>
-                    </div>
                     <div class="text-6xl font-black text-yellow-400 mb-2">500+</div>
+                    <div style="width:28px;height:1px;background:rgba(252,211,77,.6);margin:14px auto 12px;" aria-hidden="true"></div>
                     <div class="text-blue-100 uppercase tracking-widest text-xl font-black">News Stories</div>
                 </div>
 
                 <div class="text-center">
-                    <div class="w-24 h-24 rounded-3xl bg-yellow-400 flex items-center justify-center mx-auto mb-6 shadow-2xl">
-                        <span class="material-symbols-outlined text-5xl text-blue-900">handshake</span>
-                    </div>
                     <div class="text-6xl font-black text-yellow-400 mb-2">50+</div>
+                    <div style="width:28px;height:1px;background:rgba(252,211,77,.6);margin:14px auto 12px;" aria-hidden="true"></div>
                     <div class="text-blue-100 uppercase tracking-widest text-xl font-black">Partnerships</div>
                 </div>
 
                 <div class="text-center">
-                    <div class="w-24 h-24 rounded-3xl bg-yellow-400 flex items-center justify-center mx-auto mb-6 shadow-2xl">
-                        <span class="material-symbols-outlined text-5xl text-blue-900">emoji_events</span>
-                    </div>
                     <div class="text-6xl font-black text-yellow-400 mb-2">100+</div>
+                    <div style="width:28px;height:1px;background:rgba(252,211,77,.6);margin:14px auto 12px;" aria-hidden="true"></div>
                     <div class="text-blue-100 uppercase tracking-widest text-xl font-black">Achievements</div>
                 </div>
 
                 <div class="text-center">
-                    <div class="w-24 h-24 rounded-3xl bg-yellow-400 flex items-center justify-center mx-auto mb-6 shadow-2xl">
-                        <span class="material-symbols-outlined text-5xl text-blue-900">groups</span>
-                    </div>
                     <div class="text-6xl font-black text-yellow-400 mb-2">Global</div>
+                    <div style="width:28px;height:1px;background:rgba(252,211,77,.6);margin:14px auto 12px;" aria-hidden="true"></div>
                     <div class="text-blue-100 uppercase tracking-widest text-xl font-black">Impact</div>
                 </div>
             </div>

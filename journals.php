@@ -23,6 +23,7 @@ $download = $adminContent->getSectionFields($page_id, 'download');
 
 include 'includes/header.php';
 ?>
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
 
 <style>
     @keyframes fadeInUp {
@@ -58,6 +59,16 @@ include 'includes/header.php';
         border: 1px solid rgba(255, 255, 255, 0.1);
     }
     
+    /* Featured journal, set like a printed cover (no icons) */
+    .jr-cover { background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); }
+    .jr-cover-head { position: relative; padding: 34px 32px 30px; background: #172554; border-bottom: 3px solid #f59e0b; }
+    .jr-cover-kicker { display: block; margin-bottom: 14px; color: #fcd34d; font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+    .jr-cover-title { font-family: var(--vvu-title-font); color: #fff; font-size: 24px; font-weight: 600; line-height: 1.3; }
+    .jr-cover-vol { margin: 10px 0 0; color: #bfdbfe; font-size: 14px; }
+    .jr-cover-meta { margin: 0; padding: 20px 32px 24px; display: grid; gap: 10px; }
+    .jr-cover-meta > div { display: flex; align-items: baseline; gap: 14px; }
+    .jr-cover-meta dt { flex: 0 0 82px; color: #b45309; font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+    .jr-cover-meta dd { margin: 0; color: #1f2937; font-size: 14.5px; }
     .journal-card { transition: all 0.4s ease; }
     .journal-card:hover { 
         transform: translateY(-10px) scale(1.02);
@@ -125,14 +136,10 @@ include 'includes/header.php';
                     ];
                     foreach ($feature_defaults as $n => [$default_icon, $default_title]):
                     ?>
-                    <div class="feature-card flex md:block items-start gap-4 text-left md:text-center p-[18px] md:p-6 lg:p-7 bg-white dark:bg-gray-800 rounded-2xl md:rounded-3xl border border-gray-200 dark:border-gray-700 shadow-sm">
-                        <div class="w-[44px] h-[44px] md:w-20 md:h-20 shrink-0 md:mx-auto rounded-xl md:rounded-2xl bg-[#1e3a8a] flex items-center justify-center text-white md:mb-6">
-                            <span class="material-symbols-outlined text-[24px] md:text-4xl text-white"><?php echo strip_tags($features["card{$n}_icon"] ?? $default_icon); ?></span>
-                        </div>
-                        <div class="min-w-0">
-                            <h3 class="text-[18px] md:text-2xl font-black text-gray-900 dark:text-white mb-1 md:mb-3 break-words"><?php echo strip_tags($features["card{$n}_title"] ?? $default_title); ?></h3>
-                            <p class="text-[14px] md:text-lg text-gray-600 dark:text-gray-400 leading-relaxed"><?php echo strip_tags($features["card{$n}_desc"] ?? ''); ?></p>
-                        </div>
+                    <div class="vm-feat vm-feat--plain">
+                        <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Standard</span></div>
+                        <div class="vm-feat-title" role="heading" aria-level="3"><?php echo strip_tags($features["card{$n}_title"] ?? $default_title); ?></div>
+                        <p class="vm-feat-text"><?php echo strip_tags($features["card{$n}_desc"] ?? ''); ?></p>
                     </div>
                     <?php endforeach; ?>
                 </div>
@@ -151,25 +158,21 @@ include 'includes/header.php';
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
                     <!-- Journal Preview -->
                     <div class="journal-card relative">
-                        <div class="relative bg-white rounded-3xl shadow-2xl overflow-hidden animate-pulse-glow">
-                            <div class="bg-gradient-to-br from-blue-600 to-purple-700 p-10 text-center">
-                                <span class="material-symbols-outlined text-white mb-6" style="font-size: 6rem;">menu_book</span>
-                                <h3 class="text-3xl font-black text-white mb-2"><?php echo strip_tags($download['journal_title'] ?? 'Journal of Multidisciplinary Studies'); ?></h3>
-                                <p class="text-xl text-blue-200 font-bold"><?php echo strip_tags($download['volume_info'] ?? ''); ?></p>
+                        <div class="jr-cover">
+                            <div class="jr-cover-head">
+                                <span class="jr-cover-kicker">VVU Journal</span>
+                                <div class="jr-cover-title" role="heading" aria-level="3"><?php echo strip_tags($download['journal_title'] ?? 'Journal of Multidisciplinary Studies'); ?></div>
+                                <?php if (!empty($download['volume_info'])): ?>
+                                <p class="jr-cover-vol"><?php echo strip_tags($download['volume_info']); ?></p>
+                                <?php endif; ?>
                             </div>
-                            <div class="p-8 bg-white">
-                                <div class="flex items-center gap-4 mb-6">
-                                    <span class="px-4 py-2 bg-green-100 text-green-700 rounded-full text-lg font-bold">PDF Format</span>
-                                    <span class="px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-lg font-bold">Free Download</span>
-                                </div>
-                                <div class="flex items-center gap-3 text-gray-600">
-                                    <span class="material-symbols-outlined text-2xl">calendar_month</span>
-                                    <span class="text-lg font-medium">Published: <?php echo strip_tags($download['publish_year'] ?? ''); ?></span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="absolute -top-6 -right-6 w-20 h-20 bg-yellow-400 rounded-2xl flex items-center justify-center shadow-lg animate-float">
-                            <span class="material-symbols-outlined text-blue-900 text-4xl">star</span>
+                            <dl class="jr-cover-meta">
+                                <div><dt>Format</dt><dd>PDF</dd></div>
+                                <div><dt>Access</dt><dd>Free download</dd></div>
+                                <?php if (!empty($download['publish_year'])): ?>
+                                <div><dt>Published</dt><dd><?php echo strip_tags($download['publish_year']); ?></dd></div>
+                                <?php endif; ?>
+                            </dl>
                         </div>
                     </div>
 

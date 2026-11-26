@@ -186,7 +186,7 @@ include 'includes/header.php';
                             <div class="news-card-overlay"></div>
                             <?php if ($notice['is_featured']): ?>
                             <span class="featured-badge" style="background: #e74c3c;">
-                                <i class="fa fa-bolt"></i> Important
+                                Important
                             </span>
                             <?php endif; ?>
                         </div>
@@ -195,11 +195,9 @@ include 'includes/header.php';
                             <p class="news-card-excerpt"><?php echo vvu_excerpt($notice['excerpt'], '', 165); ?></p>
                             <div class="news-card-meta">
                                 <span class="news-card-date">
-                                    <i class="fa fa-calendar-o"></i>
                                     <?php echo formatNoticeDate($notice['publish_date']); ?>
                                 </span>
-                                <span class="news-card-author">
-                                    <i class="fa fa-user-circle"></i>
+                                <span class="news-card-author"><span aria-hidden="true">&middot;</span>
                                     <?php echo strip_tags($notice['author']); ?>
                                 </span>
                             </div>

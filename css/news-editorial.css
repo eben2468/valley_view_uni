@@ -1797,3 +1797,6 @@
     .ed-news .ed-card.is-wide .ed-card-title { font-size: 17px; }
     .ed-news .ed-featured-media { min-height: 220px; }
 }
+
+/* Icon-free location line: a small spaced label instead of a map pin */
+.ed-where-lbl { margin-right: 8px; color: #b45309; font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }

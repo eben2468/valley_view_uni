@@ -4,6 +4,7 @@ $activePage = "ventures";
 ?>
 
 <?php include 'includes/header.php'; ?>
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
 
 <main class="flex-grow">
 <!-- HeroSection -->
@@ -63,33 +64,23 @@ $activePage = "ventures";
 </div>
 <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 text-center">
 <div class="flex flex-col items-center gap-3">
-<div class="flex items-center justify-center size-16 bg-primary/10 dark:bg-secondary/10 rounded-full text-secondary dark:text-secondary">
-<span class="material-symbols-outlined text-3xl">wifi</span>
-</div>
+<span class="vm-idx" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Amenity</span></span>
 <p class="font-bold">High-Speed Wi-Fi</p>
 </div>
 <div class="flex flex-col items-center gap-3">
-<div class="flex items-center justify-center size-16 bg-primary/10 dark:bg-secondary/10 rounded-full text-secondary dark:text-secondary">
-<span class="material-symbols-outlined text-3xl">local_parking</span>
-</div>
+<span class="vm-idx" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Amenity</span></span>
 <p class="font-bold">Free Parking</p>
 </div>
 <div class="flex flex-col items-center gap-3">
-<div class="flex items-center justify-center size-16 bg-primary/10 dark:bg-secondary/10 rounded-full text-secondary dark:text-secondary">
-<span class="material-symbols-outlined text-3xl">security</span>
-</div>
+<span class="vm-idx" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Amenity</span></span>
 <p class="font-bold">24/7 Security</p>
 </div>
 <div class="flex flex-col items-center gap-3">
-<div class="flex items-center justify-center size-16 bg-primary/10 dark:bg-secondary/10 rounded-full text-secondary dark:text-secondary">
-<span class="material-symbols-outlined text-3xl">restaurant</span>
-</div>
+<span class="vm-idx" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Amenity</span></span>
 <p class="font-bold">On-site Restaurant</p>
 </div>
 <div class="flex flex-col items-center gap-3">
-<div class="flex items-center justify-center size-16 bg-primary/10 dark:bg-secondary/10 rounded-full text-secondary dark:text-secondary">
-<span class="material-symbols-outlined text-3xl">meeting_room</span>
-</div>
+<span class="vm-idx" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Amenity</span></span>
 <p class="font-bold">Conference Rooms</p>
 </div>
 </div>

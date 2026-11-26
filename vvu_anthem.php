@@ -14,7 +14,7 @@ $cta = $pdo->query("SELECT * FROM anthem_cta WHERE is_active=1 ORDER BY id DESC 
 include 'includes/header.php';
 ?>
 
-<link rel="stylesheet" href="css/vvu-modern.css?v=1.2">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
 <style>
     @keyframes fadeInUp {
         from { opacity: 0; transform: translateY(20px); }
@@ -418,20 +418,18 @@ include 'includes/header.php';
             </div>
 
             <div class="an-cards">
-                <div class="vm-feat">
-                    <span class="vm-feat-mark" aria-hidden="true"><span class="material-symbols-outlined">history_edu</span></span>
+                <div class="vm-feat vm-feat--plain">
                     <div class="vm-feat-top">
-                        <span class="vm-feat-icon"><span class="material-symbols-outlined">history_edu</span></span>
                         <span class="vm-feat-num" aria-hidden="true"></span>
+                        <span class="vm-feat-tag" aria-hidden="true">The Anthem</span>
                     </div>
                     <div class="vm-feat-title" role="heading" aria-level="3"><?php echo strip_tags($about['history_title'] ?? 'History of the Anthem'); ?></div>
                     <p class="vm-feat-text"><?php echo nl2br(strip_tags($about['history_content'] ?? "The Valley View University anthem was composed by Pastor Emmanuel O. Abbey in September 2011. This inspiring piece encapsulates the university's enduring values of excellence, integrity, and service.")); ?></p>
                 </div>
-                <div class="vm-feat">
-                    <span class="vm-feat-mark" aria-hidden="true"><span class="material-symbols-outlined">person</span></span>
+                <div class="vm-feat vm-feat--plain">
                     <div class="vm-feat-top">
-                        <span class="vm-feat-icon"><span class="material-symbols-outlined">person</span></span>
                         <span class="vm-feat-num" aria-hidden="true"></span>
+                        <span class="vm-feat-tag" aria-hidden="true">The Composer</span>
                     </div>
                     <div class="vm-feat-title" role="heading" aria-level="3"><?php echo strip_tags($about['composer_title'] ?? 'About the Composer'); ?></div>
                     <p class="vm-feat-text"><?php echo nl2br(strip_tags($about['composer_content'] ?? "Pastor Emmanuel O. Abbey crafted this anthem with deep reverence for the university's mission and vision. The anthem has become a cherished symbol of VVU's identity.")); ?></p>

@@ -77,6 +77,7 @@ $hero_image = $page_data['hero_image'] ?? 'images/new_to_vvu_hero_bg.png';
         /* color: white !important; */
     }
 </style>
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
@@ -129,9 +130,7 @@ $hero_image = $page_data['hero_image'] ?? 'images/new_to_vvu_hero_bg.png';
                         <?php foreach ($section_items as $item): ?>
                         <div class="info-card relative group">
                             <div class="relative h-full glass p-10 rounded-3xl shadow-xl border-t-8 border-<?php echo str_replace('bg-', '', $item['item_color'] ?: 'blue-600'); ?> flex flex-col bg-gradient-to-br from-<?php echo str_replace('-600', '', $item['item_color'] ?: 'blue'); ?>-50 to-white dark:from-<?php echo str_replace('-600', '', $item['item_color'] ?: 'blue'); ?>-900/20 dark:to-gray-900">
-                                <div class="w-24 h-24 rounded-3xl bg-<?php echo $item['item_color'] ?: 'blue-600'; ?> flex items-center justify-center text-white shadow-lg mb-8 group-hover:scale-110 transition-transform">
-                                    <span class="material-symbols-outlined text-5xl text-white"><?php echo strip_tags($item['item_icon'] ?: 'verified'); ?></span>
-                                </div>
+                                <span class="vm-idx" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Highlight</span></span>
                                 <h3 class="text-4xl font-black text-gray-900 dark:text-white mb-6"><?php echo strip_tags($item['item_title']); ?></h3>
                                 <div class="text-2xl text-gray-700 dark:text-gray-300 mb-8 flex-grow leading-relaxed">
                                     <?php echo $item['item_description']; ?>
@@ -178,9 +177,7 @@ $hero_image = $page_data['hero_image'] ?? 'images/new_to_vvu_hero_bg.png';
                             <div class="space-y-8">
                                 <?php foreach ($section_items as $item): ?>
                                 <div class="flex gap-6">
-                                    <div class="w-14 h-14 rounded-xl bg-<?php echo $item['item_color'] ?: 'blue-600'; ?> flex items-center justify-center text-white shadow-lg shrink-0">
-                                        <span class="material-symbols-outlined text-2xl text-white"><?php echo strip_tags($item['item_icon'] ?: 'verified'); ?></span>
-                                    </div>
+                                    <span class="vm-idx vm-idx--row" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Step</span></span>
                                     <div>
                                         <h4 class="text-3xl font-bold text-gray-900 dark:text-white mb-2"><?php echo strip_tags($item['item_title']); ?></h4>
                                         <div class="text-2xl text-gray-600 dark:text-gray-400"><?php echo $item['item_description']; ?></div>
@@ -210,9 +207,7 @@ $hero_image = $page_data['hero_image'] ?? 'images/new_to_vvu_hero_bg.png';
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
                         <?php foreach ($section_items as $item): ?>
                         <a href="<?php echo strip_tags($item['item_link'] ?: '#'); ?>" class="group p-10 bg-gray-50 dark:bg-gray-800 rounded-3xl shadow-sm hover:shadow-2xl transition-all duration-500 text-center border border-gray-100 dark:border-gray-700 hover:-translate-y-2">
-                            <div class="w-20 h-20 mx-auto rounded-2xl bg-<?php echo $item['item_color'] ?: 'blue-600'; ?> flex items-center justify-center mb-6 group-hover:scale-110 transition-transform shadow-lg">
-                                <span class="material-symbols-outlined text-4xl text-white"><?php echo strip_tags($item['item_icon'] ?: 'info'); ?></span>
-                            </div>
+                            <span class="vm-idx" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Resource</span></span>
                             <h5 class="text-3xl font-black text-gray-900 dark:text-white"><?php echo strip_tags($item['item_title']); ?></h5>
                             <p class="mt-4 text-xl text-gray-500 dark:text-gray-400 font-medium"><?php echo strip_tags($item['item_subtitle'] ?: 'Access resource'); ?></p>
                         </a>

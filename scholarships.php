@@ -36,8 +36,10 @@ try {
 $page_title = ($page_data['page_title'] ?? 'Scholarships & Financial Aid') . " - Valley View University";
 $active_page = "admissions";
 
-include 'includes/header.php';
+include "includes/header.php";
 ?>
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
+<style>.sc-num{flex:0 0 auto;min-width:34px;padding-top:2px;font-family:var(--vvu-title-font);font-size:22px;font-weight:600;line-height:1;color:#fcd34d}</style>
 
 <style>
     @keyframes fadeInUp {
@@ -149,14 +151,10 @@ include 'includes/header.php';
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mb-24 animate-fadeInUp">
                         <?php if (isset($items_map['categories'])): ?>
                             <?php foreach ($items_map['categories'] as $item): ?>
-                            <div class="scholarship-card glass p-10 rounded-[3rem] shadow-xl border-t-[12px] border-<?php echo $item['item_color'] ?? 'blue-600'; ?>">
-                                <div class="w-16 h-16 rounded-2xl bg-<?php echo explode('-', $item['item_color'])[0]; ?>-600 flex items-center justify-center text-white shadow-lg mb-8">
-                                    <span class="material-symbols-outlined text-3xl text-white"><?php echo strip_tags($item['item_icon'] ?? 'workspace_premium'); ?></span>
-                                </div>
-                                <h3 class="text-3xl font-black text-gray-900 dark:text-white mb-6"><?php echo strip_tags($item['item_title']); ?></h3>
-                                <p class="text-2xl text-gray-600 dark:text-gray-400 font-medium leading-relaxed">
-                                    <?php echo strip_tags($item['item_description']); ?>
-                                </p>
+                            <div class="vm-feat vm-feat--plain">
+                                <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Scholarship</span></div>
+                                <div class="vm-feat-title" role="heading" aria-level="3"><?php echo strip_tags($item['item_title']); ?></div>
+                                <p class="vm-feat-text"><?php echo strip_tags($item['item_description']); ?></p>
                             </div>
                             <?php endforeach; ?>
                         <?php endif; ?>
@@ -170,10 +168,10 @@ include 'includes/header.php';
                         <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
                             <?php if (isset($items_map['process'])): ?>
                                 <?php foreach ($items_map['process'] as $item): ?>
-                                <div class="glass p-12 rounded-[3rem] relative overflow-hidden group">
-                                    <div class="step-number"><?php echo strip_tags($item['item_stat_value']); ?></div>
-                                    <h4 class="text-2xl font-black text-gray-900 dark:text-white mb-6"><?php echo strip_tags($item['item_title']); ?></h4>
-                                    <p class="text-2xl text-gray-600 dark:text-gray-400 font-medium leading-relaxed font-bold"><?php echo strip_tags($item['item_description']); ?></p>
+                                <div class="vm-feat vm-feat--plain">
+                                    <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Step</span></div>
+                                    <div class="vm-feat-title" role="heading" aria-level="3"><?php echo strip_tags($item['item_title']); ?></div>
+                                    <p class="vm-feat-text"><?php echo strip_tags($item['item_description']); ?></p>
                                 </div>
                                 <?php endforeach; ?>
                             <?php endif; ?>
@@ -201,11 +199,9 @@ include 'includes/header.php';
                         <div class="h-2 w-28 bg-yellow-400 rounded-full mb-10"></div>
 
                         <ul class="space-y-8">
-                            <?php foreach ($items_map['success'] as $item): ?>
+                            <?php $sc_n = 0; foreach ($items_map["success"] as $item): $sc_n++; ?>
                             <li class="flex items-start gap-5">
-                                <div class="w-14 h-14 shrink-0 rounded-2xl bg-yellow-400 flex items-center justify-center shadow-lg">
-                                    <span class="material-symbols-outlined text-3xl text-blue-900"><?php echo strip_tags($item['item_icon'] ?: 'check_circle'); ?></span>
-                                </div>
+                                <span class="sc-num" aria-hidden="true"><?php echo str_pad($sc_n, 2, "0", STR_PAD_LEFT); ?></span>
                                 <div>
                                     <h4 class="text-2xl font-black text-white mb-1 leading-tight"><?php echo strip_tags($item['item_title']); ?></h4>
                                     <p class="text-xl text-blue-100 leading-relaxed"><?php echo strip_tags($item['item_description']); ?></p>
@@ -264,20 +260,17 @@ include 'includes/header.php';
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                     <?php foreach ($items_map['resources'] as $item): ?>
                     <?php if ($item['item_link']): ?>
-                        <a href="<?php echo strip_tags($item['item_link']); ?>" class="glass p-10 rounded-[3rem] hover:bg-blue-600 group transition-all duration-500 shadow-xl">
-                            <div class="w-16 h-16 rounded-2xl bg-blue-600 group-hover:bg-white flex items-center justify-center mb-8 transition-colors">
-                                <span class="material-symbols-outlined text-3xl text-white group-hover:text-blue-600"><?php echo strip_tags($item['item_icon'] ?? 'description'); ?></span>
-                            </div>
-                            <h4 class="text-2xl font-black text-gray-900 dark:text-white group-hover:text-white mb-4"><?php echo strip_tags($item['item_title']); ?></h4>
-                            <p class="text-2xl text-gray-600 dark:text-gray-400 group-hover:text-blue-50 font-medium"><?php echo strip_tags($item['item_description']); ?></p>
+                        <a href="<?php echo strip_tags($item['item_link']); ?>" class="vm-feat vm-feat--plain">
+                            <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Resource</span></div>
+                            <div class="vm-feat-title" role="heading" aria-level="3"><?php echo strip_tags($item['item_title']); ?></div>
+                            <p class="vm-feat-text"><?php echo strip_tags($item['item_description']); ?></p>
+                            <span class="vm-feat-more">Open <span aria-hidden="true">&rarr;</span></span>
                         </a>
                     <?php else: ?>
-                        <div class="glass p-10 rounded-[3rem] shadow-xl border-l-[12px] border-yellow-500">
-                            <div class="w-16 h-16 rounded-2xl bg-yellow-500 flex items-center justify-center mb-8">
-                                <span class="material-symbols-outlined text-3xl text-white"><?php echo strip_tags($item['item_icon'] ?? 'contact_support'); ?></span>
-                            </div>
-                            <h4 class="text-2xl font-black text-gray-900 dark:text-white mb-4"><?php echo strip_tags($item['item_title']); ?></h4>
-                            <p class="text-2xl text-gray-600 dark:text-gray-400 font-medium mb-6 font-bold"><?php echo nl2br(strip_tags($item['item_description'])); ?></p>
+                        <div class="vm-feat vm-feat--plain">
+                            <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Contact</span></div>
+                            <div class="vm-feat-title" role="heading" aria-level="3"><?php echo strip_tags($item['item_title']); ?></div>
+                            <p class="vm-feat-text"><?php echo nl2br(strip_tags($item['item_description'])); ?></p>
                         </div>
                     <?php endif; ?>
                     <?php endforeach; ?>

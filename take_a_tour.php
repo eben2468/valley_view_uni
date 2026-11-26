@@ -92,6 +92,7 @@ $hero_image = $page_data['hero_image'] ?? 'images/new_to_vvu_hero_bg.png';
         object-fit: cover;
     }
 </style>
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
@@ -153,9 +154,7 @@ $hero_image = $page_data['hero_image'] ?? 'images/new_to_vvu_hero_bg.png';
                         <div class="space-y-12">
                             <?php foreach ($section_items as $item): ?>
                             <div class="flex gap-10 p-12 glass rounded-[3rem] border-l-[12px] border-<?php echo str_replace('-600', '', $item['item_color'] ?: 'blue'); ?>-600 shadow-2xl">
-                                <div class="w-16 h-16 rounded-2xl bg-<?php echo $item['item_color'] ?: 'blue-600'; ?> flex items-center justify-center shadow-lg mb-6 group-hover:scale-110 transition-transform">
-                                    <span class="material-symbols-outlined text-3xl text-white"><?php echo strip_tags($item['item_icon'] ?: 'location_on'); ?></span>
-                                </div>
+                                <span class="vm-idx vm-idx--row" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Stop</span></span>
                                 <div>
                                     <h4 class="text-5xl font-black text-gray-900 dark:text-white mb-6"><?php echo strip_tags($item['item_title']); ?></h4>
                                     <div class="text-4xl text-gray-600 dark:text-gray-400 font-medium leading-relaxed">
@@ -187,9 +186,6 @@ $hero_image = $page_data['hero_image'] ?? 'images/new_to_vvu_hero_bg.png';
                         <div class="tour-card group bg-white dark:bg-gray-900 rounded-[2.5rem] overflow-hidden shadow-lg border border-gray-100 dark:border-gray-800">
                             <div class="h-72 overflow-hidden relative">
                                 <img src="<?php echo strip_tags($item['item_image'] ?: 'images/excellence.png'); ?>" alt="<?php echo strip_tags($item['item_title']); ?>" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-                                <div class="absolute top-6 right-6 w-16 h-16 rounded-2xl bg-<?php echo $item['item_color'] ?: 'blue-600'; ?> flex items-center justify-center shadow-lg">
-                                    <span class="material-symbols-outlined text-3xl text-white"><?php echo strip_tags($item['item_icon'] ?: 'account_balance'); ?></span>
-                                </div>
                             </div>
                             <div class="p-10">
                                 <h4 class="text-3xl font-black text-gray-900 dark:text-white mb-4"><?php echo strip_tags($item['item_title']); ?></h4>

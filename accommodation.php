@@ -854,6 +854,15 @@ $related = array_values(array_filter($related, fn($r) => is_file(__DIR__ . '/' .
             transition-duration: .01ms !important;
         }
     }
+    /* Icon-free numbering for essentials and amenities */
+    .acc-essentials, .acc-amenities { counter-reset: accn; }
+    .acc-card, .acc-amenity { counter-increment: accn; }
+    .acc-num { display: block; margin-bottom: 14px; font-family: var(--vvu-title-font); font-size: 26px; font-weight: 600; line-height: 1; color: #1e3a8a; transition: color .3s ease; }
+    .acc-num::before { content: counter(accn, decimal-leading-zero); }
+    .acc-offcampus { grid-template-columns: 1fr !important; border-left: 3px solid #f59e0b; }
+    .acc-num--row { flex: 0 0 auto; min-width: 36px; margin: 0; font-size: 24px; padding-top: 2px; }
+    .acc-card:hover .acc-num, .acc-amenity:hover .acc-num { color: #b45309; }
+    .dark .acc-num { color: #bfdbfe; }
 </style>
 
 <main class="acc">
@@ -891,7 +900,6 @@ $related = array_values(array_filter($related, fn($r) => is_file(__DIR__ . '/' .
             <div class="acc-stats__grid">
                 <?php foreach ($stats as $s): ?>
                     <div class="acc-stat">
-                        <span class="material-symbols-outlined"><?php echo htmlspecialchars($s['icon']); ?></span>
                         <b><?php echo htmlspecialchars((string) $s['value']); ?></b>
                         <span class="lbl"><?php echo htmlspecialchars($s['label']); ?></span>
                     </div>
@@ -970,7 +978,6 @@ $related = array_values(array_filter($related, fn($r) => is_file(__DIR__ . '/' .
                                              loading="lazy" decoding="async">
                                     <?php endif; ?>
                                     <span class="acc-tag">
-                                        <span class="material-symbols-outlined"><?php echo htmlspecialchars(strip_tags($hall['icon'])); ?></span>
                                         <?php echo htmlspecialchars($group['label'] === "Men's Halls" ? "Men's Residence" : "Women's Residence"); ?>
                                     </span>
                                 </div>
@@ -980,7 +987,6 @@ $related = array_values(array_filter($related, fn($r) => is_file(__DIR__ . '/' .
                                         <p><?php echo htmlspecialchars(strip_tags($hall['description'])); ?></p>
                                     <?php endif; ?>
                                     <div class="acc-hall__foot">
-                                        <span class="material-symbols-outlined">location_on</span>
                                         Main Campus, Oyibi
                                     </div>
                                 </div>
@@ -1009,9 +1015,7 @@ $related = array_values(array_filter($related, fn($r) => is_file(__DIR__ . '/' .
                 <div class="acc-essentials">
                     <?php foreach ($essentials as $item): ?>
                         <div class="acc-card">
-                            <div class="acc-card__icon">
-                                <span class="material-symbols-outlined"><?php echo htmlspecialchars($item['icon']); ?></span>
-                            </div>
+                            <span class="acc-num" aria-hidden="true"></span>
                             <small><?php echo htmlspecialchars($item['eyebrow']); ?></small>
                             <h3><?php echo htmlspecialchars($item['title']); ?></h3>
                             <p><?php echo nl2br(htmlspecialchars(strip_tags($item['text']))); ?></p>
@@ -1039,9 +1043,7 @@ $related = array_values(array_filter($related, fn($r) => is_file(__DIR__ . '/' .
                 <div class="acc-amenities">
                     <?php foreach ($features as $feature): ?>
                         <div class="acc-amenity">
-                            <div class="acc-amenity__icon">
-                                <span class="material-symbols-outlined"><?php echo htmlspecialchars(strip_tags($feature['icon'])); ?></span>
-                            </div>
+                            <span class="acc-num acc-num--row" aria-hidden="true"></span>
                             <div>
                                 <h3><?php echo htmlspecialchars(strip_tags($feature['title'])); ?></h3>
                                 <?php if (!empty($feature['description'])): ?>
@@ -1060,9 +1062,6 @@ $related = array_values(array_filter($related, fn($r) => is_file(__DIR__ . '/' .
         <section class="acc-section">
             <div class="acc-shell">
                 <div class="acc-offcampus">
-                    <div class="acc-offcampus__icon">
-                        <span class="material-symbols-outlined">holiday_village</span>
-                    </div>
                     <div>
                         <h3><?php echo htmlspecialchars(strip_tags($content['off_campus_heading'])); ?></h3>
                         <p><?php echo nl2br(htmlspecialchars(strip_tags($content['off_campus_text']))); ?></p>
@@ -1086,7 +1085,6 @@ $related = array_values(array_filter($related, fn($r) => is_file(__DIR__ . '/' .
                 <div class="acc-related">
                     <?php foreach ($related as $r): ?>
                         <a href="<?php echo htmlspecialchars($r['href']); ?>">
-                            <span class="material-symbols-outlined"><?php echo htmlspecialchars($r['icon']); ?></span>
                             <strong><?php echo htmlspecialchars($r['title']); ?>
                                 <span class="material-symbols-outlined">arrow_forward</span></strong>
                             <span class="txt"><?php echo htmlspecialchars($r['text']); ?></span>

@@ -70,7 +70,7 @@ if ($q !== '') {
 include 'includes/header.php';
 ?>
 
-<link rel="stylesheet" href="css/vvu-modern.css?v=1.2">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
 <style>
     @keyframes fadeInUp {
         from { opacity: 0; transform: translateY(20px); }
@@ -192,19 +192,19 @@ include 'includes/header.php';
 
             <div class="vm-grid">
                 <?php foreach ($grouped_items['framework'] ?? [] as $category): ?>
-                <div class="vm-card<?php echo vvu_policy_hidden($category, $q) ? ' hidden' : ''; ?>"
+                <div class="vm-feat vm-feat--plain<?php echo vvu_policy_hidden($category, $q) ? ' hidden' : ''; ?>"
                      data-policy-searchable
                      data-search-text="<?php echo htmlspecialchars(vvu_policy_haystack($category)); ?>">
-                    <span class="vm-icon" style="margin-bottom: 18px;"><span class="material-symbols-outlined"><?php echo strip_tags($category['item_icon']); ?></span></span>
-                    <div class="vm-card-title" role="heading" aria-level="3"><?php echo htmlspecialchars(strip_tags($category['item_title'])); ?></div>
-                    <p class="vm-card-text"><?php echo htmlspecialchars(strip_tags($category['item_description'])); ?></p>
+                    <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Policy Area</span></div>
+                    <div class="vm-feat-title" role="heading" aria-level="3"><?php echo htmlspecialchars(strip_tags($category['item_title'])); ?></div>
+                    <p class="vm-feat-text"><?php echo htmlspecialchars(strip_tags($category['item_description'])); ?></p>
                     <?php if (!empty($category['documents'])): ?>
                     <div class="vm-docs">
                         <?php foreach ($category['documents'] as $doc): ?>
                         <a href="<?php echo strip_tags($doc['url']); ?>" download class="vm-doc">
-                            <span class="material-symbols-outlined"><?php echo strip_tags($doc['icon'] ?? 'picture_as_pdf'); ?></span>
+                            <span class="vm-dash" aria-hidden="true"></span>
                             <span><?php echo htmlspecialchars(strip_tags($doc['title'])); ?></span>
-                            <span class="material-symbols-outlined vm-doc-go" aria-hidden="true">download</span>
+                            <span class="vm-doc-go" aria-hidden="true">&darr;</span>
                         </a>
                         <?php endforeach; ?>
                     </div>
@@ -261,13 +261,12 @@ include 'includes/header.php';
 
             <div class="vm-grid" style="margin-top: 48px;">
                 <?php foreach ($grouped_items['quick_links'] ?? [] as $link): ?>
-                <div class="vm-feat<?php echo vvu_policy_hidden($link, $q) ? ' hidden' : ''; ?>"
+                <div class="vm-feat vm-feat--plain<?php echo vvu_policy_hidden($link, $q) ? ' hidden' : ''; ?>"
                      data-policy-searchable
                      data-search-text="<?php echo htmlspecialchars(vvu_policy_haystack($link)); ?>">
-                    <span class="vm-feat-mark" aria-hidden="true"><span class="material-symbols-outlined"><?php echo strip_tags($link['item_icon']); ?></span></span>
                     <div class="vm-feat-top">
-                        <span class="vm-feat-icon"><span class="material-symbols-outlined"><?php echo strip_tags($link['item_icon']); ?></span></span>
                         <span class="vm-feat-num" aria-hidden="true"></span>
+                        <span class="vm-feat-tag" aria-hidden="true">Policy</span>
                     </div>
                     <div class="vm-feat-title" role="heading" aria-level="3"><?php echo htmlspecialchars(strip_tags($link['item_title'])); ?></div>
                     <p class="vm-feat-text"><?php echo htmlspecialchars(strip_tags($link['item_description'])); ?></p>

@@ -39,6 +39,7 @@ if (!$content) $content = ['hero_badge'=>'VVU Ventures','hero_title'=>'VVU Groce
     .grocery-gradient { background: linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%); }
     .grocery-gradient-warm { background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #fcd34d 100%); }
 </style>
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero -->
@@ -88,9 +89,7 @@ if (!$content) $content = ['hero_badge'=>'VVU Ventures','hero_title'=>'VVU Groce
                 <?php foreach ($items['why_shop'] as $ws): ?>
                 <div class="category-card relative group">
                     <div class="relative h-full glass p-10 rounded-3xl shadow-xl border-t-8 border-<?php echo strip_tags($ws['item_color']); ?> flex flex-col items-center text-center">
-                        <div class="w-28 h-28 rounded-3xl grocery-gradient flex items-center justify-center text-white shadow-lg mb-8 group-hover:scale-110 transition-transform">
-                            <span class="material-symbols-outlined text-6xl text-white"><?php echo strip_tags($ws['item_icon']); ?></span>
-                        </div>
+                        <span class="vm-idx" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Service</span></span>
                         <h3 class="text-4xl font-black text-gray-900 dark:text-white mb-4"><?php echo strip_tags($ws['item_title']); ?></h3>
                         <p class="text-2xl text-gray-600 dark:text-gray-400 leading-relaxed mb-6"><?php echo strip_tags($ws['item_description']); ?></p>
                         <?php if (!empty($ws['item_stat_value'])): ?>
@@ -121,9 +120,6 @@ if (!$content) $content = ['hero_badge'=>'VVU Ventures','hero_title'=>'VVU Groce
                     <img src="<?php echo strip_tags($cat['item_image']); ?>" alt="<?php echo strip_tags($cat['item_title']); ?>" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
                     <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
                     <div class="absolute bottom-0 left-0 right-0 p-8">
-                        <div class="w-16 h-16 rounded-2xl grocery-gradient flex items-center justify-center text-white shadow-lg mb-4">
-                            <span class="material-symbols-outlined text-3xl text-white"><?php echo strip_tags($cat['item_icon']); ?></span>
-                        </div>
                         <h3 class="text-3xl font-black text-white mb-2"><?php echo strip_tags($cat['item_title']); ?></h3>
                         <p class="text-xl text-white/80"><?php echo strip_tags($cat['item_subtitle']); ?></p>
                     </div>
@@ -136,9 +132,7 @@ if (!$content) $content = ['hero_badge'=>'VVU Ventures','hero_title'=>'VVU Groce
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 max-w-[90rem] mx-auto mt-12">
                 <?php foreach ($items['additional_categories'] as $ac): ?>
                 <div class="group p-10 bg-gray-50 dark:bg-gray-800 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-700 hover:-translate-y-2">
-                    <div class="w-20 h-20 rounded-2xl grocery-gradient flex items-center justify-center text-white shadow-lg mb-8 group-hover:scale-110 transition-transform">
-                        <span class="material-symbols-outlined text-4xl text-white"><?php echo strip_tags($ac['item_icon']); ?></span>
-                    </div>
+                    <span class="vm-idx" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Reason</span></span>
                     <h4 class="text-3xl font-bold text-gray-900 dark:text-white mb-4"><?php echo strip_tags($ac['item_title']); ?></h4>
                     <p class="text-xl md:text-2xl text-gray-600 dark:text-gray-400"><?php echo strip_tags($ac['item_description']); ?></p>
                 </div>
@@ -158,7 +152,6 @@ if (!$content) $content = ['hero_badge'=>'VVU Ventures','hero_title'=>'VVU Groce
                     <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-10">
                         <div class="text-center lg:text-left">
                             <div class="inline-flex items-center gap-3 px-6 py-3 mb-6 rounded-full bg-white/20 backdrop-blur-md">
-                                <span class="material-symbols-outlined text-3xl text-white">eco</span>
                                 <span class="text-xl font-bold text-white uppercase tracking-wider">Fresh & Natural</span>
                             </div>
                             <h2 class="text-5xl sm:text-6xl md:text-7xl font-black text-white mb-6 leading-tight">Fresh Daily!</h2>
@@ -167,7 +160,7 @@ if (!$content) $content = ['hero_badge'=>'VVU Ventures','hero_title'=>'VVU Groce
                         <div class="shrink-0">
                             <div class="w-40 h-40 md:w-52 md:h-52 rounded-full bg-white flex items-center justify-center shadow-2xl">
                                 <div class="text-center">
-                                    <span class="material-symbols-outlined text-6xl md:text-7xl text-emerald-600">nutrition</span>
+                                    <span class="block text-emerald-700" style="font-family:var(--vvu-title-font);font-size:30px;font-weight:600;line-height:1;">Daily</span>
                                     <span class="block text-xl font-bold text-gray-700 uppercase tracking-wider mt-2">Farm Fresh</span>
                                 </div>
                             </div>
@@ -197,9 +190,7 @@ if (!$content) $content = ['hero_badge'=>'VVU Ventures','hero_title'=>'VVU Groce
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-10">
                         <?php foreach ($items['mission'] as $mi): ?>
                         <div class="flex gap-8 items-start">
-                            <div class="w-20 h-20 shrink-0 rounded-2xl grocery-gradient flex items-center justify-center text-white shadow-lg">
-                                <span class="material-symbols-outlined text-4xl text-white"><?php echo strip_tags($mi['item_icon']); ?></span>
-                            </div>
+                            <span class="vm-idx vm-idx--row" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Item</span></span>
                             <div>
                                 <h4 class="text-3xl font-bold text-gray-900 dark:text-white mb-3"><?php echo strip_tags($mi['item_title']); ?></h4>
                                 <p class="text-xl md:text-2xl text-gray-600 dark:text-gray-400"><?php echo strip_tags($mi['item_description']); ?></p>
@@ -244,17 +235,14 @@ if (!$content) $content = ['hero_badge'=>'VVU Ventures','hero_title'=>'VVU Groce
                 <h2 class="text-6xl font-black text-gray-900 dark:text-white mb-16">Visit Our Store</h2>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
                     <div class="p-12 glass rounded-[3rem] shadow-xl flex flex-col items-center">
-                        <div class="w-24 h-24 grocery-gradient rounded-3xl flex items-center justify-center text-white mb-8 shadow-lg"><span class="material-symbols-outlined text-5xl text-white">location_on</span></div>
                         <h4 class="text-3xl font-bold text-gray-900 dark:text-white mb-6">Location</h4>
                         <p class="text-2xl text-gray-600 dark:text-gray-400 leading-relaxed"><?php echo nl2br(strip_tags($content['contact_location'])); ?></p>
                     </div>
                     <div class="p-12 glass rounded-[3rem] shadow-xl flex flex-col items-center">
-                        <div class="w-24 h-24 grocery-gradient rounded-3xl flex items-center justify-center text-white mb-8 shadow-lg"><span class="material-symbols-outlined text-5xl text-white">schedule</span></div>
                         <h4 class="text-3xl font-bold text-gray-900 dark:text-white mb-6">Store Hours</h4>
                         <p class="text-xl text-gray-600 dark:text-gray-400"><?php echo nl2br(strip_tags($content['contact_hours'])); ?></p>
                     </div>
                     <div class="p-12 glass rounded-[3rem] shadow-xl flex flex-col items-center">
-                        <div class="w-24 h-24 grocery-gradient rounded-3xl flex items-center justify-center text-white mb-8 shadow-lg"><span class="material-symbols-outlined text-5xl text-white">call</span></div>
                         <h4 class="text-3xl font-bold text-gray-900 dark:text-white mb-6">Contact</h4>
                         <p class="text-2xl text-gray-600 dark:text-gray-400"><?php echo strip_tags($content['contact_phone']); ?></p>
                     </div>

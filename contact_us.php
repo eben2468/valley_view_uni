@@ -257,50 +257,44 @@ include 'includes/header.php';
         transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
     }
     .ct-dept:hover { transform: translateY(-4px); border-color: #c7d2e8; box-shadow: 0 22px 40px -26px rgba(23, 37, 84, .55); }
-    /* Header strip: soft blue-grey with a thin gold rule underneath */
-    .ct-dept-head {
-        position: relative; display: flex; align-items: center; gap: 12px;
-        min-height: 66px; padding: 12px 16px; background: linear-gradient(135deg, #f5f7fb 0%, #eef2f9 100%);
+    /* Head: a small numeral and "Office" label (no icons), then the name;
+       a hairline separates it from the contact rows */
+    .ct-depts { counter-reset: ctdept; }
+    .ct-dept { counter-increment: ctdept; }
+    .ct-dept-head { padding: 18px 18px 14px; border-bottom: 1px solid #eef1f6; }
+    .ct-dept-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .ct-dept-num { font-family: var(--vvu-title-font); font-size: 20px; font-weight: 600; line-height: 1; color: #1e3a8a; transition: color .3s ease; }
+    .ct-dept-num::before { content: counter(ctdept, decimal-leading-zero); }
+    .ct-dept:hover .ct-dept-num { color: #b45309; }
+    .ct-dept-tag {
+        display: inline-flex; align-items: center; gap: 10px;
+        color: #6b7280; font-size: 10.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
     }
-    .ct-dept-head::after {
-        content: ""; position: absolute; left: 16px; right: 16px; bottom: 0; height: 2px; border-radius: 2px;
-        background: linear-gradient(90deg, #fbbf24 0%, rgba(251, 191, 36, .15) 70%, transparent 100%);
-    }
-    .ct-dept-badge {
-        display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
-        width: 36px; height: 36px; border-radius: 10px; background: #1e3a8a;
-        box-shadow: 0 8px 16px -10px rgba(30, 58, 138, .9);
-        transition: background-color .3s ease, transform .3s ease;
-    }
-    .ct-dept-badge .material-symbols-outlined { font-size: 19px; color: #fff; transition: color .3s ease; }
-    .ct-dept:hover .ct-dept-badge { background: #fbbf24; transform: rotate(-6deg); }
-    .ct-dept:hover .ct-dept-badge .material-symbols-outlined { color: #172554; }
-    .ct-dept-name { color: #1e3a8a; font-size: 14px; font-weight: 600; line-height: 1.35; }
-    /* Contact rows */
-    .ct-dept-links { display: grid; gap: 2px; padding: 10px 10px 12px; }
+    .ct-dept-tag::before { content: ""; width: 1px; height: 16px; background: #cbd2df; }
+    .ct-dept-name { color: #1e3a8a; font-size: 14.5px; font-weight: 600; line-height: 1.35; }
+    /* Contact rows: a small spaced label column instead of icons */
+    .ct-dept-links { display: grid; gap: 2px; padding: 10px 10px 14px; }
     .ct-dept-link {
-        display: flex; align-items: center; gap: 10px; min-width: 0;
-        padding: 6px 8px; border-radius: 10px;
+        display: flex; align-items: baseline; gap: 10px; min-width: 0;
+        padding: 6px 8px; border-radius: 8px;
         color: #374151; font-size: 13.5px; line-height: 1.35; font-weight: 400; text-decoration: none;
         transition: background-color .2s ease, color .2s ease;
     }
     .ct-dept-ico {
-        display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
-        width: 26px; height: 26px; border-radius: 50%; background: rgba(251, 191, 36, .16);
+        flex: 0 0 40px; color: #b45309; font-size: 10.5px; font-weight: 600;
+        letter-spacing: .14em; text-transform: uppercase;
     }
-    .ct-dept-ico .material-symbols-outlined { font-size: 15px; color: #b45309; }
     .ct-dept-val { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: inherit; }
     .ct-dept-link:hover { background: #f5f7fb; color: #1e3a8a; }
-    .ct-dept-link:hover .ct-dept-ico { background: #1e3a8a; }
-    .ct-dept-link:hover .ct-dept-ico .material-symbols-outlined { color: #fff; }
     .ct-dept-note {
         display: inline-flex; align-items: center; gap: 6px; justify-self: start;
-        margin: 4px 8px 0 44px; padding: 3px 10px; border-radius: 999px;
+        margin: 4px 8px 0 58px; padding: 3px 10px; border-radius: 999px;
         background: rgba(37, 211, 102, .1); color: #15803d; font-size: 11.5px; font-weight: 600;
     }
     .ct-dept-note i { color: #25d366; font-size: 13px; }
     .dark .ct-dept { background: #1f2937; border-color: #374151; }
-    .dark .ct-dept-head { background: linear-gradient(135deg, #1e293b 0%, #172033 100%); }
+    .dark .ct-dept-head { border-bottom-color: #374151; }
+    .dark .ct-dept-num { color: #bfdbfe; }
     .dark .ct-dept-name { color: #bfdbfe; }
     .dark .ct-dept-link { color: #d1d5db; }
     .dark .ct-dept-link:hover { background: #111827; color: #93c5fd; }
@@ -633,19 +627,19 @@ include 'includes/header.php';
                 <?php foreach ($depts as $d): ?>
                 <div class="ct-dept">
                     <div class="ct-dept-head">
-                        <span class="ct-dept-badge"><span class="material-symbols-outlined"><?php echo strip_tags(!empty($d['icon']) ? $d['icon'] : vvu_dept_icon($d['name'] ?? '')); ?></span></span>
+                        <div class="ct-dept-top" aria-hidden="true"><span class="ct-dept-num"></span><span class="ct-dept-tag">Office</span></div>
                         <div class="ct-dept-name" role="heading" aria-level="3"><?php echo strip_tags($d['name'] ?? ''); ?></div>
                     </div>
                     <div class="ct-dept-links">
                         <?php foreach (['phone_1', 'phone_2'] as $ph): if (empty($d[$ph])) continue; ?>
                         <a href="tel:<?php echo str_replace(' ', '', strip_tags($d[$ph])); ?>" class="ct-dept-link">
-                            <span class="ct-dept-ico"><span class="material-symbols-outlined">call</span></span>
+                            <span class="ct-dept-ico">Tel</span>
                             <span class="ct-dept-val"><?php echo strip_tags($d[$ph]); ?></span>
                         </a>
                         <?php endforeach; ?>
                         <?php if (!empty($d['email'])): ?>
                         <a href="mailto:<?php echo strip_tags($d['email']); ?>" class="ct-dept-link" title="<?php echo strip_tags($d['email']); ?>">
-                            <span class="ct-dept-ico"><span class="material-symbols-outlined">mail</span></span>
+                            <span class="ct-dept-ico">Email</span>
                             <span class="ct-dept-val"><?php echo strip_tags($d['email']); ?></span>
                         </a>
                         <?php endif; ?>

@@ -38,6 +38,7 @@ if (!$content) $content = ['hero_badge'=>'Campus Essential Services','hero_title
     .service-card:hover { transform: translateY(-10px); }
     .post-gradient { background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 50%, #60a5fa 100%); }
 </style>
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero -->
@@ -109,16 +110,10 @@ if (!$content) $content = ['hero_badge'=>'Campus Essential Services','hero_title
                     $color = $service['item_color'] ?: ($service_colors[$i % count($service_colors)]);
                     $i++;
                 ?>
-                <div class="service-card group">
-                    <div class="h-full glass p-10 rounded-3xl shadow-xl border-l-8 border-<?php echo $color; ?>-500 flex flex-col">
-                        <div class="flex items-center gap-6 mb-6">
-                            <div class="w-20 h-20 rounded-2xl post-gradient flex items-center justify-center text-white shadow-lg group-hover:scale-110 transition-transform">
-                                <span class="material-symbols-outlined text-4xl text-white"><?php echo strip_tags($service['item_icon']); ?></span>
-                            </div>
-                            <h3 class="text-3xl font-black text-gray-900 dark:text-white"><?php echo strip_tags($service['item_title']); ?></h3>
-                        </div>
-                        <p class="text-xl md:text-2xl text-gray-600 dark:text-gray-400 leading-relaxed flex-grow"><?php echo strip_tags($service['item_description']); ?></p>
-                    </div>
+                <div class="vm-feat vm-feat--plain">
+                    <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Service</span></div>
+                    <div class="vm-feat-title" role="heading" aria-level="3"><?php echo strip_tags($service['item_title']); ?></div>
+                    <p class="vm-feat-text"><?php echo strip_tags($service['item_description']); ?></p>
                 </div>
                 <?php endforeach; ?>
             </div>
@@ -181,36 +176,24 @@ if (!$content) $content = ['hero_badge'=>'Campus Essential Services','hero_title
     <!-- Contact -->
     <section class="py-24 bg-gray-50 dark:bg-gray-800/50">
         <div class="container mx-auto px-4">
-            <div class="max-w-7xl mx-auto text-center">
+            <div class="mx-auto text-center" style="max-width: 1240px;">
                 <h2 class="text-6xl font-black text-gray-900 dark:text-white mb-16">Contact & Hours</h2>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
-                    <div class="p-5 md:p-10 glass rounded-3xl md:rounded-[3rem] shadow-xl flex flex-row md:flex-col items-center gap-4 md:gap-0 text-left md:text-center">
-                        <div class="w-16 h-16 md:w-20 md:h-20 shrink-0 post-gradient rounded-2xl md:rounded-3xl flex items-center justify-center text-white md:mb-6 shadow-lg"><span class="material-symbols-outlined text-4xl md:text-5xl text-white">location_on</span></div>
-                        <div class="min-w-0">
-                            <h4 class="text-2xl font-bold text-gray-900 dark:text-white mb-1 md:mb-4">Location</h4>
-                            <p class="text-lg break-words text-gray-600 dark:text-gray-400 leading-relaxed"><?php echo nl2br(strip_tags($content['contact_location'])); ?></p>
-                        </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="vm-info">
+                        <span class="vm-info-label">Location</span>
+                        <p class="vm-info-value"><?php echo nl2br(strip_tags($content['contact_location'])); ?></p>
                     </div>
-                    <div class="p-5 md:p-10 glass rounded-3xl md:rounded-[3rem] shadow-xl flex flex-row md:flex-col items-center gap-4 md:gap-0 text-left md:text-center">
-                        <div class="w-16 h-16 md:w-20 md:h-20 shrink-0 post-gradient rounded-2xl md:rounded-3xl flex items-center justify-center text-white md:mb-6 shadow-lg"><span class="material-symbols-outlined text-4xl md:text-5xl text-white">call</span></div>
-                        <div class="min-w-0">
-                            <h4 class="text-2xl font-bold text-gray-900 dark:text-white mb-1 md:mb-4">Phone</h4>
-                            <p class="text-lg break-words text-gray-600 dark:text-gray-400"><?php echo strip_tags($content['contact_phone']); ?></p>
-                        </div>
+                    <div class="vm-info">
+                        <span class="vm-info-label">Phone</span>
+                        <p class="vm-info-value"><?php echo strip_tags($content['contact_phone']); ?></p>
                     </div>
-                    <div class="p-5 md:p-10 glass rounded-3xl md:rounded-[3rem] shadow-xl flex flex-row md:flex-col items-center gap-4 md:gap-0 text-left md:text-center">
-                        <div class="w-16 h-16 md:w-20 md:h-20 shrink-0 post-gradient rounded-2xl md:rounded-3xl flex items-center justify-center text-white md:mb-6 shadow-lg"><span class="material-symbols-outlined text-4xl md:text-5xl text-white">mail</span></div>
-                        <div class="min-w-0">
-                            <h4 class="text-2xl font-bold text-gray-900 dark:text-white mb-1 md:mb-4">Email</h4>
-                            <p class="text-lg break-words text-gray-600 dark:text-gray-400"><?php echo strip_tags($content['contact_email']); ?></p>
-                        </div>
+                    <div class="vm-info">
+                        <span class="vm-info-label">Email</span>
+                        <p class="vm-info-value"><?php echo strip_tags($content['contact_email']); ?></p>
                     </div>
-                    <div class="p-5 md:p-10 glass rounded-3xl md:rounded-[3rem] shadow-xl flex flex-row md:flex-col items-center gap-4 md:gap-0 text-left md:text-center">
-                        <div class="w-16 h-16 md:w-20 md:h-20 shrink-0 post-gradient rounded-2xl md:rounded-3xl flex items-center justify-center text-white md:mb-6 shadow-lg"><span class="material-symbols-outlined text-4xl md:text-5xl text-white">schedule</span></div>
-                        <div class="min-w-0">
-                            <h4 class="text-2xl font-bold text-gray-900 dark:text-white mb-1 md:mb-4">Hours</h4>
-                            <p class="text-lg break-words text-gray-600 dark:text-gray-400"><?php echo nl2br(strip_tags(str_replace(', ', "\n", $content['contact_hours']))); ?></p>
-                        </div>
+                    <div class="vm-info">
+                        <span class="vm-info-label">Hours</span>
+                        <p class="vm-info-value"><?php echo nl2br(strip_tags(str_replace(', ', "\n", $content['contact_hours']))); ?></p>
                     </div>
                 </div>
             </div>

@@ -218,6 +218,18 @@ include 'includes/header.php';
         font-size: 12px; font-weight: 800; letter-spacing: .1em;
     }
     .pal-filetype .material-symbols-outlined { font-size: 20px; }
+    /* Icon-free index: numeral, upright rule, small label */
+    .pal-grid { counter-reset: palcard; }
+    .pal-card { counter-increment: palcard; }
+    .pal-filetype { gap: 12px; padding: 0; background: none; }
+    .pal-num { font-family: var(--vvu-title-font); font-size: 26px; font-weight: 600; line-height: 1; color: #1e3a8a; letter-spacing: 0; }
+    .pal-num::before { content: counter(palcard, decimal-leading-zero); }
+    .pal-card:hover .pal-num { color: #b45309; }
+    .pal-ft { display: inline-flex; align-items: center; gap: 12px; color: #6b7280; font-size: 11.5px; font-weight: 600; letter-spacing: .16em; }
+    .pal-ft::before { content: ""; width: 1px; height: 20px; background: #cbd2df; }
+    .dark .pal-num { color: #bfdbfe; }
+    .pal-step { flex: 0 0 auto; min-width: 36px; font-family: var(--vvu-title-font); font-size: 28px; font-weight: 600; line-height: 1.1; color: #1e3a8a; }
+    .dark .pal-step { color: #bfdbfe; }
     .pal-tag {
         padding: 6px 12px; border-radius: 999px;
         background: color-mix(in srgb, var(--pal-brand) 10%, transparent);
@@ -395,10 +407,7 @@ include 'includes/header.php';
                         ?>
                         <article class="pal-card">
                             <div class="pal-card-top">
-                                <span class="pal-filetype">
-                                    <span class="material-symbols-outlined" aria-hidden="true">picture_as_pdf</span>
-                                    PDF
-                                </span>
+                                <span class="pal-filetype"><span class="pal-num" aria-hidden="true"></span><span class="pal-ft">PDF</span></span>
                                 <?php if ($tag !== ''): ?>
                                 <span class="pal-tag"><?php echo $tag; ?></span>
                                 <?php endif; ?>
@@ -430,7 +439,6 @@ include 'includes/header.php';
                             </div>
                             <?php else: ?>
                             <p class="pal-pending">
-                                <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
                                 Not yet available
                             </p>
                             <?php endif; ?>
@@ -452,9 +460,7 @@ include 'includes/header.php';
                                 <?php if (isset($items_map['guidance'])): ?>
                                     <?php foreach ($items_map['guidance'] as $item): ?>
                                     <div class="flex gap-6 animate-fadeInUp">
-                                        <div class="w-12 h-12 rounded-xl bg-blue-600 flex items-center justify-center text-white font-black shrink-0 shadow-lg">
-                                            <?php echo strip_tags($item['item_stat_value'] ?? '!'); ?>
-                                        </div>
+                                        <span class="pal-step" aria-hidden="true"><?php echo strip_tags($item['item_stat_value'] ?? '!'); ?></span>
                                         <div>
                                             <h4 class="text-2xl font-black text-gray-900 dark:text-white mb-2"><?php echo strip_tags($item['item_title']); ?></h4>
                                             <p class="text-lg text-gray-600 dark:text-gray-400 font-medium"><?php echo strip_tags($item['item_description']); ?></p>

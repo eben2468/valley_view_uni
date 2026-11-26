@@ -14,7 +14,7 @@ $faq_support = $pdo->query("SELECT * FROM faq_support WHERE is_active = 1 ORDER 
 include 'includes/header.php';
 ?>
 
-<link rel="stylesheet" href="css/vvu-modern.css?v=1.2">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
 <style>
     @keyframes fadeInUp {
         from { opacity: 0; transform: translateY(20px); }
@@ -108,11 +108,10 @@ include 'includes/header.php';
             </div>
             <div class="vm-grid vm-wrap">
                 <?php foreach ($faq_trending as $trend): ?>
-                <div class="vm-feat">
-                    <span class="vm-feat-mark" aria-hidden="true"><span class="material-symbols-outlined"><?php echo strip_tags($trend['icon']); ?></span></span>
+                <div class="vm-feat vm-feat--plain">
                     <div class="vm-feat-top">
-                        <span class="vm-feat-icon"><span class="material-symbols-outlined"><?php echo strip_tags($trend['icon']); ?></span></span>
                         <span class="vm-feat-num" aria-hidden="true"></span>
+                        <span class="vm-feat-tag" aria-hidden="true">Question</span>
                     </div>
                     <div class="vm-feat-title" role="heading" aria-level="3"><?php echo htmlspecialchars(strip_tags($trend['question'])); ?></div>
                     <p class="vm-feat-text"><?php echo htmlspecialchars(strip_tags($trend['answer'])); ?></p>
@@ -187,7 +186,7 @@ include 'includes/header.php';
                     $file_info = str_replace('ÔÇó', '•', strip_tags((string) $doc['file_info']));
                 ?>
                 <a href="<?php echo strip_tags($doc['file_url']); ?>" class="vm-card">
-                    <span class="vm-icon" style="margin-bottom: 18px;"><span class="material-symbols-outlined"><?php echo strip_tags($doc['icon']); ?></span></span>
+                    <span class="vm-idx" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Document</span></span>
                     <div class="vm-card-title vm-card-title--plain" role="heading" aria-level="3" style="margin-bottom: 4px;"><?php echo htmlspecialchars(strip_tags($doc['title'])); ?></div>
                     <?php if (trim($file_info) !== ''): ?>
                     <p class="vm-card-text" style="font-size: 14.5px;"><?php echo htmlspecialchars($file_info); ?></p>
@@ -215,7 +214,7 @@ include 'includes/header.php';
             <div class="vm-grid vm-wrap fq-support" style="margin-top: 32px;">
                 <?php foreach ($faq_support as $sup): ?>
                 <div class="vm-card vm-card--glass">
-                    <span class="vm-icon" style="margin-bottom: 12px;"><span class="material-symbols-outlined"><?php echo strip_tags($sup['icon']); ?></span></span>
+                    <span class="vm-idx" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Support</span></span>
                     <div class="vm-card-title vm-card-title--plain" role="heading" aria-level="3"><?php echo htmlspecialchars(strip_tags($sup['title'])); ?></div>
                     <p class="vm-card-text"><?php echo htmlspecialchars(strip_tags($sup['description'])); ?></p>
                     <div class="vm-card-foot">

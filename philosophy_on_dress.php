@@ -111,6 +111,7 @@ $discouraged = parseLineItems($content['discouraged_items'] ?? '');
         color: white !important;
     }
 </style>
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
@@ -152,9 +153,6 @@ $discouraged = parseLineItems($content['discouraged_items'] ?? '');
                     </div>
                     <div class="absolute -bottom-12 -right-6 lg:-right-12 glass p-12 rounded-[2.5rem] shadow-2xl animate-float" style="min-width: 380px;">
                         <div class="flex items-center gap-8">
-                            <div class="w-24 h-24 rounded-2xl bg-gradient-to-br from-purple-600 to-blue-600 flex items-center justify-center text-white shadow-lg">
-                                <span class="material-symbols-outlined text-5xl">checkroom</span>
-                            </div>
                             <div>
                                 <p class="text-4xl md:text-5xl font-black text-gray-900 dark:text-white">Value-Based</p>
                                 <p class="text-2xl md:text-3xl text-gray-600 dark:text-gray-400 font-medium">Dress Standards</p>
@@ -219,14 +217,10 @@ $discouraged = parseLineItems($content['discouraged_items'] ?? '');
                 $principles = getPhilosophyPrinciples($pdo);
                 foreach ($principles as $principle): 
                 ?>
-                <div class="principle-card glass p-10 rounded-[2.5rem] border-t-8 border-<?php echo $principle['border_color']; ?>">
-                    <div class="w-24 h-24 rounded-3xl bg-gradient-to-br from-<?php echo str_replace('-600', '-500', $principle['border_color']); ?> to-<?php echo $principle['border_color']; ?> flex items-center justify-center text-white shadow-xl mb-8">
-                        <span class="material-symbols-outlined text-5xl"><?php echo strip_tags($principle['icon']); ?></span>
-                    </div>
-                    <h3 class="text-4xl font-black text-gray-900 dark:text-white mb-6"><?php echo strip_tags($principle['title']); ?></h3>
-                    <p class="text-2xl text-gray-600 dark:text-gray-400 font-medium leading-relaxed">
-                        <?php echo strip_tags($principle['description']); ?>
-                    </p>
+                <div class="vm-feat vm-feat--plain">
+                    <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Principle</span></div>
+                    <div class="vm-feat-title" role="heading" aria-level="3"><?php echo strip_tags($principle['title']); ?></div>
+                    <p class="vm-feat-text"><?php echo strip_tags($principle['description']); ?></p>
                 </div>
                 <?php endforeach; ?>
             </div>
@@ -249,9 +243,7 @@ $discouraged = parseLineItems($content['discouraged_items'] ?? '');
 
                     <div class="space-y-8">
                         <div class="flex items-start gap-6">
-                            <div class="w-14 h-14 rounded-2xl bg-blue-600 flex items-center justify-center text-white shrink-0 shadow-lg">
-                                <span class="material-symbols-outlined text-2xl">church</span>
-                            </div>
+                            <span class="vm-step-num" aria-hidden="true">01</span>
                             <div>
                                 <h4 class="text-3xl font-black text-gray-900 dark:text-white mb-3"><?php echo strip_tags($content['adventist_values_title']); ?></h4>
                                 <p class="text-2xl text-gray-600 dark:text-gray-400 font-medium leading-relaxed">
@@ -261,9 +253,7 @@ $discouraged = parseLineItems($content['discouraged_items'] ?? '');
                         </div>
 
                         <div class="flex items-start gap-6">
-                            <div class="w-14 h-14 rounded-2xl bg-purple-600 flex items-center justify-center text-white shrink-0 shadow-lg">
-                                <span class="material-symbols-outlined text-2xl">diversity_3</span>
-                            </div>
+                            <span class="vm-step-num" aria-hidden="true">02</span>
                             <div>
                                 <h4 class="text-3xl font-black text-gray-900 dark:text-white mb-3"><?php echo strip_tags($content['universal_respect_title']); ?></h4>
                                 <p class="text-2xl text-gray-600 dark:text-gray-400 font-medium leading-relaxed">
@@ -273,9 +263,7 @@ $discouraged = parseLineItems($content['discouraged_items'] ?? '');
                         </div>
 
                         <div class="flex items-start gap-6">
-                            <div class="w-14 h-14 rounded-2xl bg-green-600 flex items-center justify-center text-white shrink-0 shadow-lg">
-                                <span class="material-symbols-outlined text-2xl">psychology</span>
-                            </div>
+                            <span class="vm-step-num" aria-hidden="true">03</span>
                             <div>
                                 <h4 class="text-3xl font-black text-gray-900 dark:text-white mb-3"><?php echo strip_tags($content['total_person_title']); ?></h4>
                                 <p class="text-2xl text-gray-600 dark:text-gray-400 font-medium leading-relaxed">
@@ -290,14 +278,10 @@ $discouraged = parseLineItems($content['discouraged_items'] ?? '');
                 <div class="relative animate-fadeInUp" style="animation-delay: 0.2s;">
                     <div class="absolute -inset-4 bg-gradient-to-r from-purple-600 to-blue-600 rounded-[3rem] blur-xl opacity-20"></div>
                     <div class="relative bg-gradient-to-br from-purple-600 to-blue-700 p-12 md:p-16 rounded-[3rem] text-white shadow-2xl">
-                        <span class="material-symbols-outlined text-8xl text-white/30 mb-8 block">format_quote</span>
                         <blockquote class="text-3xl md:text-4xl font-bold leading-relaxed mb-10 italic">
                             "<?php echo strip_tags($content['quote_text']); ?>"
                         </blockquote>
                         <div class="flex items-center gap-4">
-                            <div class="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center">
-                                <span class="material-symbols-outlined text-3xl">school</span>
-                            </div>
                             <div>
                                 <p class="text-4xl font-black" style="color: #ffd500ff;"><?php echo strip_tags($content['quote_author']); ?></p>
                                 <p class="text-2xl text-white/80"><?php echo strip_tags($content['quote_author_title']); ?></p>
@@ -327,10 +311,8 @@ $discouraged = parseLineItems($content['discouraged_items'] ?? '');
             <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
                 <!-- Encouraged -->
                 <div class="bg-white dark:bg-gray-800 p-12 rounded-[2.5rem] shadow-xl border-l-8 border-green-500">
-                    <div class="flex items-center gap-6 mb-10">
-                        <div class="w-20 h-20 rounded-3xl bg-green-500 flex items-center justify-center text-white shadow-lg">
-                            <span class="material-symbols-outlined text-5xl">thumb_up</span>
-                        </div>
+                    <div class="mb-10">
+                        <span class="vm-kicker-sm">Guideline</span>
                         <h3 class="text-4xl font-black text-gray-900 dark:text-white">Encouraged</h3>
                     </div>
                     <ul class="space-y-6">
@@ -339,7 +321,7 @@ $discouraged = parseLineItems($content['discouraged_items'] ?? '');
                         foreach ($encouraged as $item): 
                         ?>
                         <li class="flex items-start gap-5">
-                            <span class="material-symbols-outlined text-green-500 text-3xl shrink-0 mt-1">check_circle</span>
+                            <span class="vm-dash vm-dash--green" aria-hidden="true"></span>
                             <span class="text-2xl text-gray-600 dark:text-gray-400 font-medium"><?php echo strip_tags($item); ?></span>
                         </li>
                         <?php endforeach; ?>
@@ -348,10 +330,8 @@ $discouraged = parseLineItems($content['discouraged_items'] ?? '');
 
                 <!-- Discouraged -->
                 <div class="bg-white dark:bg-gray-800 p-12 rounded-[2.5rem] shadow-xl border-l-8 border-red-500">
-                    <div class="flex items-center gap-6 mb-10">
-                        <div class="w-20 h-20 rounded-3xl bg-red-500 flex items-center justify-center text-white shadow-lg">
-                            <span class="material-symbols-outlined text-5xl">block</span>
-                        </div>
+                    <div class="mb-10">
+                        <span class="vm-kicker-sm">Guideline</span>
                         <h3 class="text-4xl font-black text-gray-900 dark:text-white">Discouraged</h3>
                     </div>
                     <ul class="space-y-6">
@@ -360,7 +340,7 @@ $discouraged = parseLineItems($content['discouraged_items'] ?? '');
                         foreach ($discouraged as $item): 
                         ?>
                         <li class="flex items-start gap-5">
-                            <span class="material-symbols-outlined text-red-500 text-3xl shrink-0 mt-1">cancel</span>
+                            <span class="vm-dash vm-dash--red" aria-hidden="true"></span>
                             <span class="text-2xl text-gray-600 dark:text-gray-400 font-medium"><?php echo strip_tags($item); ?></span>
                         </li>
                         <?php endforeach; ?>
@@ -387,14 +367,10 @@ $discouraged = parseLineItems($content['discouraged_items'] ?? '');
                 $benefits = getPhilosophyBenefits($pdo);
                 foreach ($benefits as $benefit): 
                 ?>
-                <div class="text-center p-10">
-                    <div class="w-28 h-28 rounded-full bg-gradient-to-br from-<?php echo strip_tags($benefit['gradient_start']); ?> to-<?php echo strip_tags($benefit['gradient_end']); ?> flex items-center justify-center text-white mx-auto mb-8 shadow-2xl">
-                        <span class="material-symbols-outlined text-6xl"><?php echo strip_tags($benefit['icon']); ?></span>
-                    </div>
-                    <h4 class="text-3xl font-black text-gray-900 dark:text-white mb-4"><?php echo strip_tags($benefit['title']); ?></h4>
-                    <p class="text-xl text-gray-600 dark:text-gray-400 font-medium leading-relaxed">
-                        <?php echo strip_tags($benefit['description']); ?>
-                    </p>
+                <div class="vm-feat vm-feat--plain">
+                    <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Benefit</span></div>
+                    <div class="vm-feat-title" role="heading" aria-level="3"><?php echo strip_tags($benefit['title']); ?></div>
+                    <p class="vm-feat-text"><?php echo strip_tags($benefit['description']); ?></p>
                 </div>
                 <?php endforeach; ?>
             </div>

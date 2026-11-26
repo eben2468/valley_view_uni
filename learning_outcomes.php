@@ -50,6 +50,7 @@ try {
 
 include 'includes/header.php';
 ?>
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
 
 <style>
     @keyframes fadeInUp {
@@ -188,14 +189,13 @@ include 'includes/header.php';
                 foreach ($pillars as $pillar): 
                     $border_color = $pillar['item_color'] ?? 'blue-600';
                 ?>
-                <div class="outcome-card glass rounded-3xl shadow-xl p-6 md:p-10">
-                    <div class="flex items-center gap-4 mb-3 md:mb-5">
-                        <div class="number-badge"><?php echo $count; ?></div>
-                        <h3 class="text-2xl md:text-4xl font-black text-gray-900 dark:text-white leading-tight"><?php echo strip_tags($pillar['item_title']); ?></h3>
+                <div class="vm-feat vm-feat--plain">
+                    <div class="vm-feat-top">
+                        <span class="vm-feat-num" aria-hidden="true"></span>
+                        <span class="vm-feat-tag" aria-hidden="true">Outcome</span>
                     </div>
-                    <p class="text-lg md:text-2xl text-gray-600 dark:text-gray-400 font-medium leading-relaxed">
-                        <?php echo strip_tags($pillar['item_description']); ?>
-                    </p>
+                    <div class="vm-feat-title" role="heading" aria-level="3"><?php echo strip_tags($pillar['item_title']); ?></div>
+                    <p class="vm-feat-text"><?php echo strip_tags($pillar['item_description']); ?></p>
                 </div>
                 <?php 
                 $count++;
@@ -227,21 +227,17 @@ include 'includes/header.php';
                         $points = $extra['points'] ?? [];
                     }
                 ?>
-                <div class="pillar-card bg-gradient-to-br from-<?php echo str_replace('-600', '-50', $color); ?> to-<?php echo str_replace('-600', '-100', $color); ?> dark:from-<?php echo str_replace('-600', '-900/30', $color); ?> dark:to-<?php echo str_replace('-600', '-800/30', $color); ?> p-10 rounded-3xl shadow-lg">
-                    <div class="w-20 h-20 rounded-2xl bg-<?php echo strip_tags($color); ?> flex items-center justify-center shadow-lg mb-8">
-                        <span class="material-symbols-outlined text-white text-4xl"><?php echo strip_tags($method['item_icon'] ?? 'school'); ?></span>
+                <div class="vm-feat vm-feat--plain">
+                    <div class="vm-feat-top">
+                        <span class="vm-feat-num" aria-hidden="true"></span>
+                        <span class="vm-feat-tag" aria-hidden="true">Approach</span>
                     </div>
-                    <h3 class="text-3xl md:text-4xl font-black text-gray-900 dark:text-white mb-6"><?php echo strip_tags($method['item_title']); ?></h3>
-                    <p class="text-xl text-gray-700 dark:text-gray-300 font-medium leading-relaxed mb-6">
-                        <?php echo nl2br(strip_tags($method['item_description'])); ?>
-                    </p>
+                    <div class="vm-feat-title" role="heading" aria-level="3"><?php echo strip_tags($method['item_title']); ?></div>
+                    <p class="vm-feat-text"><?php echo nl2br(strip_tags($method['item_description'])); ?></p>
                     <?php if (!empty($points)): ?>
-                    <ul class="space-y-4">
+                    <ul class="vm-feat-list">
                         <?php foreach ($points as $point): ?>
-                        <li class="flex items-center gap-4 text-xl text-gray-600 dark:text-gray-400">
-                            <span class="material-symbols-outlined text-<?php echo strip_tags($color); ?> text-2xl">check_circle</span>
-                            <span class="font-semibold"><?php echo strip_tags($point); ?></span>
-                        </li>
+                        <li><span class="vm-feat-list-text"><?php echo strip_tags($point); ?></span></li>
                         <?php endforeach; ?>
                     </ul>
                     <?php endif; ?>

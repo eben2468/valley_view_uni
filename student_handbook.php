@@ -27,6 +27,7 @@ $cta = $adminContent->getSectionFields($page_id, 'cta');
 
 include 'includes/header.php';
 ?>
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
 
 <style>
     @keyframes fadeInUp {
@@ -128,16 +129,10 @@ include 'includes/header.php';
                     ];
                     foreach ($feature_defaults as $n => [$default_icon, $default_title]):
                     ?>
-                    <div class="handbook-card glass flex md:block items-start gap-4 p-[18px] md:p-10 rounded-2xl md:rounded-[2.5rem] shadow-xl">
-                        <div class="w-[44px] h-[44px] md:w-20 md:h-20 shrink-0 rounded-xl md:rounded-2xl bg-[#1e3a8a] flex items-center justify-center text-white md:mb-8">
-                            <span class="material-symbols-outlined text-[24px] md:text-4xl text-white"><?php echo strip_tags($features["card{$n}_icon"] ?? $default_icon); ?></span>
-                        </div>
-                        <div class="min-w-0">
-                            <h3 class="text-[18px] md:text-3xl font-black text-gray-900 dark:text-white mb-1 md:mb-4"><?php echo strip_tags($features["card{$n}_title"] ?? $default_title); ?></h3>
-                            <p class="text-[14px] md:text-xl text-gray-600 dark:text-gray-400 leading-relaxed">
-                                <?php echo strip_tags($features["card{$n}_desc"] ?? ''); ?>
-                            </p>
-                        </div>
+                    <div class="vm-feat vm-feat--plain">
+                        <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Covers</span></div>
+                        <div class="vm-feat-title" role="heading" aria-level="3"><?php echo strip_tags($features["card{$n}_title"] ?? $default_title); ?></div>
+                        <p class="vm-feat-text"><?php echo strip_tags($features["card{$n}_desc"] ?? ''); ?></p>
                     </div>
                     <?php endforeach; ?>
                 </div>
@@ -172,7 +167,6 @@ include 'includes/header.php';
                                     Download PDF
                                 </a>
                                 <div class="flex items-center gap-4 px-8 py-6 bg-blue-600 text-white rounded-2xl shadow-md">
-                                    <span class="material-symbols-outlined text-white text-3xl">info</span>
                                     <div>
                                         <p class="text-sm font-bold text-blue-100 uppercase tracking-widest">File Size</p>
                                         <p class="text-xl font-black text-white"><?php echo strip_tags($download['file_size'] ?? ''); ?></p>
@@ -205,29 +199,20 @@ include 'includes/header.php';
                         </p>
                         <div class="space-y-6">
                             <div class="flex items-center gap-4">
-                                <div class="w-12 h-12 rounded-xl bg-blue-600 flex items-center justify-center shadow-md">
-                                    <span class="material-symbols-outlined text-white text-2xl">location_on</span>
-                                </div>
+                                <span class="vm-info-label" style="margin:0;flex:0 0 72px;">Address</span>
                                 <span class="text-xl text-gray-700 dark:text-gray-300 font-bold"><?php echo strip_tags($assistance['address'] ?? ''); ?></span>
                             </div>
                             <div class="flex items-center gap-4">
-                                <div class="w-12 h-12 rounded-xl bg-blue-600 flex items-center justify-center shadow-md">
-                                    <span class="material-symbols-outlined text-white text-2xl">call</span>
-                                </div>
+                                <span class="vm-info-label" style="margin:0;flex:0 0 72px;">Phone</span>
                                 <span class="text-xl text-blue-600 dark:text-blue-400 font-black"><?php echo strip_tags($assistance['phone'] ?? ''); ?></span>
                             </div>
                             <div class="flex items-center gap-4">
-                                <div class="w-12 h-12 rounded-xl bg-blue-600 flex items-center justify-center shadow-md">
-                                    <span class="material-symbols-outlined text-white text-2xl">mail</span>
-                                </div>
+                                <span class="vm-info-label" style="margin:0;flex:0 0 72px;">Email</span>
                                 <span class="text-xl text-gray-700 dark:text-gray-300 font-bold"><?php echo strip_tags($assistance['email'] ?? ''); ?></span>
                             </div>
                         </div>
                     </div>
                     <div class="glass p-12 rounded-[3rem] shadow-xl text-center">
-                        <div class="w-32 h-32 mx-auto rounded-3xl bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center text-white shadow-lg mb-10 animate-float">
-                            <span class="material-symbols-outlined text-6xl text-white">help</span>
-                        </div>
                         <h3 class="text-3xl font-black text-gray-900 dark:text-white mb-6"><?php echo strip_tags($faq['title'] ?? 'Frequently Asked Questions'); ?></h3>
                         <p class="text-xl text-gray-600 dark:text-gray-400 font-medium mb-10">
                             <?php echo strip_tags($faq['description'] ?? ''); ?>

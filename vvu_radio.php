@@ -166,6 +166,7 @@ $hero_cta_2_link = $hero_link($content['hero_cta_2_link'], '#schedule');
         .animate-slow-zoom, .animate-fadeInUp { animation: none; }
     }
 </style>
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
 
 <main class="vvr flex-grow bg-white dark:bg-gray-900">
     <!-- ================================================================
@@ -376,14 +377,10 @@ $hero_cta_2_link = $hero_link($content['hero_cta_2_link'], '#schedule');
                     <?php elseif ($station_banner): ?>
                         <div class="vvr-show__banner">
                             <img src="<?php echo vvu_e($station_banner); ?>" alt="" loading="lazy">
-                            <span class="vvr-show__badge vvr-cat-<?php echo vvu_e($category); ?>">
-                                <span class="material-symbols-outlined"><?php echo vvu_e($prog['icon'] ?: 'radio'); ?></span>
-                            </span>
                         </div>
                     <?php else: ?>
                         <div class="vvr-show__logo">
                             <span class="vvr-show__fallback bg-<?php echo vvu_e($prog['icon_bg_color'] ?: 'purple-600'); ?>">
-                                <span class="material-symbols-outlined"><?php echo vvu_e($prog['icon'] ?: 'radio'); ?></span>
                                 <span class="text-xs font-black uppercase tracking-widest opacity-90">97.7 MHz</span>
                             </span>
                         </div>
@@ -556,11 +553,9 @@ $hero_cta_2_link = $hero_link($content['hero_cta_2_link'], '#schedule');
                     <p class="vvr-sub mb-8"><?php echo vvu_e($content['about_text']); ?></p>
 
                     <ul class="grid sm:grid-cols-2 gap-4">
-                        <?php foreach ($features as $feat): ?>
+                        <?php $vvr_n = 0; foreach ($features as $feat): $vvr_n++; ?>
                         <li class="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-700">
-                            <span class="w-12 h-12 flex-none rounded-xl bg-<?php echo vvu_e($feat['color_class']); ?>-100 dark:bg-<?php echo vvu_e($feat['color_class']); ?>-900/40 flex items-center justify-center">
-                                <span class="material-symbols-outlined text-2xl text-<?php echo vvu_e($feat['color_class']); ?>-600"><?php echo vvu_e($feat['icon']); ?></span>
-                            </span>
+                            <span class="vm-step-num" style="font-size:22px;min-width:30px;" aria-hidden="true"><?php echo str_pad($vvr_n, 2, "0", STR_PAD_LEFT); ?></span>
                             <span class="font-bold text-gray-800 dark:text-gray-200"><?php echo vvu_e($feat['title']); ?></span>
                         </li>
                         <?php endforeach; ?>
@@ -621,17 +616,11 @@ $hero_cta_2_link = $hero_link($content['hero_cta_2_link'], '#schedule');
         <div class="container mx-auto px-4">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <div class="vvr-card p-8 text-center">
-                    <span class="w-14 h-14 mx-auto mb-5 rounded-2xl bg-purple-100 dark:bg-purple-900/40 flex items-center justify-center">
-                        <span class="material-symbols-outlined text-3xl text-purple-600">location_on</span>
-                    </span>
                     <h3 class="text-xl font-extrabold text-gray-900 dark:text-white mb-2">Studio Location</h3>
                     <p class="text-gray-600 dark:text-gray-400"><?php echo vvu_e($content['location_text']); ?></p>
                 </div>
 
                 <div class="vvr-card p-8 text-center">
-                    <span class="w-14 h-14 mx-auto mb-5 rounded-2xl bg-pink-100 dark:bg-pink-900/40 flex items-center justify-center">
-                        <span class="material-symbols-outlined text-3xl text-pink-600">phone_in_talk</span>
-                    </span>
                     <h3 class="text-xl font-extrabold text-gray-900 dark:text-white mb-2">On Air &amp; In Touch</h3>
                     <p class="text-gray-600 dark:text-gray-400">
                         <a class="hover:text-purple-600" href="tel:<?php echo vvu_e(str_replace(' ', '', $content['cta_phone'])); ?>"><?php echo vvu_e($content['cta_phone']); ?></a><br>
@@ -640,9 +629,6 @@ $hero_cta_2_link = $hero_link($content['hero_cta_2_link'], '#schedule');
                 </div>
 
                 <div class="vvr-card p-8 text-center">
-                    <span class="w-14 h-14 mx-auto mb-5 rounded-2xl bg-orange-100 dark:bg-orange-900/40 flex items-center justify-center">
-                        <span class="material-symbols-outlined text-3xl text-orange-600">share</span>
-                    </span>
                     <h3 class="text-xl font-extrabold text-gray-900 dark:text-white mb-2">Follow the Station</h3>
                     <div class="flex justify-center gap-5 mt-4 text-2xl text-gray-500 dark:text-gray-400">
                         <?php

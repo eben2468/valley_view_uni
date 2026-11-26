@@ -3,6 +3,7 @@ $page_title = "Valley View University - Basic Schools";
 $active_page = "ventures";
 include 'includes/header.php';
 ?>
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
 
 <main>
 <!-- HeroSection -->
@@ -73,30 +74,22 @@ include 'includes/header.php';
 </div>
 <div class="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
 <div class="flex flex-col items-center gap-4 text-center">
-<div class="flex h-14 w-14 items-center justify-center rounded-xl bg-accent/20 text-accent">
-<span class="material-symbols-outlined text-3xl">domain</span>
-</div>
+<span class="vm-idx" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Highlight</span></span>
 <h3 class="text-lg font-bold">Modern Facilities</h3>
 <p class="text-sm text-gray-600 dark:text-gray-400">State-of-the-art classrooms, labs, and libraries to support an engaging learning experience.</p>
 </div>
 <div class="flex flex-col items-center gap-4 text-center">
-<div class="flex h-14 w-14 items-center justify-center rounded-xl bg-accent/20 text-accent">
-<span class="material-symbols-outlined text-3xl">groups</span>
-</div>
+<span class="vm-idx" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Highlight</span></span>
 <h3 class="text-lg font-bold">Experienced Faculty</h3>
 <p class="text-sm text-gray-600 dark:text-gray-400">Dedicated and passionate educators committed to student success and mentorship.</p>
 </div>
 <div class="flex flex-col items-center gap-4 text-center">
-<div class="flex h-14 w-14 items-center justify-center rounded-xl bg-accent/20 text-accent">
-<span class="material-symbols-outlined text-3xl">church</span>
-</div>
+<span class="vm-idx" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Highlight</span></span>
 <h3 class="text-lg font-bold">Christian Values</h3>
 <p class="text-sm text-gray-600 dark:text-gray-400">An education rooted in faith, fostering integrity, compassion, and service.</p>
 </div>
 <div class="flex flex-col items-center gap-4 text-center">
-<div class="flex h-14 w-14 items-center justify-center rounded-xl bg-accent/20 text-accent">
-<span class="material-symbols-outlined text-3xl">sports_basketball</span>
-</div>
+<span class="vm-idx" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Highlight</span></span>
 <h3 class="text-lg font-bold">Extracurriculars</h3>
 <p class="text-sm text-gray-600 dark:text-gray-400">A wide range of clubs, sports, and arts programs for holistic development.</p>
 </div>

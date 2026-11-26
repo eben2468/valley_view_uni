@@ -127,6 +127,7 @@ include 'includes/header.php';
         font-size: 40px;
     }
 </style>
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
@@ -174,9 +175,7 @@ include 'includes/header.php';
                     $color = strip_tags($item['item_color'] ?: 'blue-600');
                 ?>
                 <div class="ischool-card group p-10 bg-gray-50 dark:bg-gray-800 rounded-[2.5rem] border border-gray-100 dark:border-gray-700 flex flex-col items-center text-center">
-                    <div class="icon-container bg-<?php echo $color; ?>">
-                        <span class="material-symbols-outlined"><?php echo strip_tags($item['item_icon'] ?: 'school'); ?></span>
-                    </div>
+                    <span class="vm-idx" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Portal</span></span>
                     <h3 class="text-5xl font-black text-gray-900 dark:text-white mb-6"><?php echo strip_tags($item['item_title']); ?></h3>
                     <p class="text-3xl text-gray-600 dark:text-gray-400 mb-10 flex-grow leading-relaxed font-medium">
                         <?php echo strip_tags($item['item_description']); ?>
@@ -198,9 +197,6 @@ include 'includes/header.php';
             <div class="mt-16 max-w-6xl mx-auto">
                 <a href="<?php echo htmlspecialchars($banner_link); ?>" target="_blank" rel="noopener"
                    class="group flex flex-col md:flex-row items-center gap-10 p-10 md:p-14 rounded-[2.5rem] bg-gradient-to-br from-emerald-600 to-emerald-800 shadow-2xl transition-all hover:shadow-emerald-900/40 hover:-translate-y-1">
-                    <div class="flex-shrink-0 w-28 h-28 rounded-[2rem] bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center">
-                        <span class="material-symbols-outlined text-white" style="font-size: 4rem;"><?php echo strip_tags($portal_banner['item_icon'] ?: 'verified'); ?></span>
-                    </div>
                     <div class="flex-grow text-center md:text-left">
                         <?php if (!empty($portal_banner['item_subtitle'])): ?>
                         <span class="inline-block px-5 py-2 mb-4 rounded-full bg-white/20 text-white text-lg font-black uppercase tracking-widest"><?php echo strip_tags($portal_banner['item_subtitle']); ?></span>
@@ -235,9 +231,7 @@ include 'includes/header.php';
             <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
                 <?php foreach ($items['features'] as $item): ?>
                 <div class="flex gap-8 p-10 bg-white dark:bg-gray-900 rounded-[2.5rem] shadow-lg border border-gray-100 dark:border-gray-800">
-                    <div class="w-24 h-24 shrink-0 rounded-3xl bg-<?php echo strip_tags($item['item_color'] ?: 'blue-600'); ?> flex items-center justify-center text-white shadow-lg">
-                        <span class="material-symbols-outlined text-5xl text-white"><?php echo strip_tags($item['item_icon'] ?: 'check_circle'); ?></span>
-                    </div>
+                    <span class="vm-idx vm-idx--row" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Step</span></span>
                     <div>
                         <h4 class="text-4xl font-black text-gray-900 dark:text-white mb-4"><?php echo strip_tags($item['item_title']); ?></h4>
                         <p class="text-3xl text-gray-600 dark:text-gray-400 leading-relaxed font-medium"><?php echo strip_tags($item['item_description']); ?></p>

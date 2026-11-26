@@ -26,9 +26,15 @@ $items = [];
 foreach ($items_raw as $i) {
     $items[$i['section_key']][] = $i;
 }
-?>
 
+// Full fee schedule for the current academic year (tables, accounts, policy).
+// When it is present it replaces the older generic Payment Methods and
+// Financial Policies blocks, which did not match the official schedule.
+$fees = is_file(__DIR__ . '/includes/fees_2026_27.php') ? include __DIR__ . '/includes/fees_2026_27.php' : null;
+?>
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
 <style>
+    .sc-num{flex:0 0 auto;min-width:34px;padding-top:4px;font-family:var(--vvu-title-font);font-size:22px;font-weight:600;line-height:1;color:#fcd34d}
     @keyframes fadeInUp {
         from { opacity: 0; transform: translateY(30px); }
         to { opacity: 1; transform: translateY(0); }
@@ -106,6 +112,8 @@ foreach ($items_raw as $i) {
         </div>
     </section>
 
+    <?php include __DIR__ . '/includes/fees_schedule_section.php'; ?>
+
     <!-- Tuition & Fees Section -->
     <?php if (isset($sections['tuition_fees'])): ?>
     <section class="py-24 bg-white dark:bg-gray-900">
@@ -128,30 +136,21 @@ foreach ($items_raw as $i) {
                 </div>
 
                 <!-- Fee Schedules Grid -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-16 mb-40">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-16 <?php echo empty($fees) ? "mb-40" : ""; ?>">
                     <?php if (isset($items['tuition_fees'])): ?>
                     <?php foreach ($items['tuition_fees'] as $item): ?>
-                    <div class="fee-card glass p-16 rounded-[4rem] shadow-xl border-t-[16px] border-<?php echo !empty($item['item_color']) ? $item['item_color'] : 'blue-600'; ?> flex flex-col justify-between">
-                        <div>
-                            <div class="w-24 h-24 rounded-3xl bg-<?php echo !empty($item['item_color']) ? $item['item_color'] : 'blue-600'; ?> flex items-center justify-center text-white shadow-lg mb-10">
-                                <span class="material-symbols-outlined text-5xl text-white"><?php echo strip_tags($item['item_icon']); ?></span>
-                            </div>
-                            <h3 class="text-4xl font-black text-gray-900 dark:text-white mb-6"><?php echo strip_tags($item['item_title']); ?></h3>
-                            <p class="text-2xl text-gray-600 dark:text-gray-400 font-medium leading-relaxed mb-10">
-                                <?php echo strip_tags($item['item_description']); ?>
-                            </p>
-                        </div>
-                        <a href="<?php echo strip_tags($item['item_link']); ?>" download class="download-btn inline-flex items-center justify-center gap-4 px-12 py-6 bg-<?php echo !empty($item['item_color']) ? $item['item_color'] : 'blue-600'; ?> <?php echo strpos($item['item_color'], 'yellow') !== false ? 'text-blue-900' : 'text-white'; ?> text-2xl font-black rounded-3xl hover:opacity-90 transition-all">
-                            <span class="material-symbols-outlined text-4xl <?php echo strpos($item['item_color'], 'yellow') !== false ? 'text-blue-900' : 'text-white'; ?>">download</span>
-                            Download PDF
-                        </a>
+                    <div class="vm-feat vm-feat--plain">
+                        <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Fee Schedule</span></div>
+                        <div class="vm-feat-title" role="heading" aria-level="3"><?php echo strip_tags($item['item_title']); ?></div>
+                        <p class="vm-feat-text"><?php echo strip_tags($item['item_description']); ?></p>
+                        <div class="vm-feat-actions"><a href="<?php echo strip_tags($item['item_link']); ?>" download class="vm-feat-action">Download PDF <span aria-hidden="true">&darr;</span></a></div>
                     </div>
                     <?php endforeach; ?>
                     <?php endif; ?>
                 </div>
 
                 <!-- Payment Methods -->
-                <?php if (isset($sections['payment_methods'])): ?>
+                <?php if (empty($fees) && isset($sections["payment_methods"])): ?>
                 <div class="mb-40">
                     <div class="text-center mb-24">
                         <h2 class="text-6xl md:text-7xl font-black text-gray-900 dark:text-white mb-8"><?php echo $sections['payment_methods']['section_title']; ?></h2>
@@ -160,12 +159,10 @@ foreach ($items_raw as $i) {
                     <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
                         <?php if (isset($items['payment_methods'])): ?>
                         <?php foreach ($items['payment_methods'] as $item): ?>
-                        <div class="glass p-12 rounded-[3rem] border-l-[16px] border-blue-600 shadow-xl">
-                            <div class="w-20 h-20 rounded-2xl bg-blue-600 flex items-center justify-center text-white mb-8">
-                                <span class="material-symbols-outlined text-4xl text-white"><?php echo strip_tags($item['item_icon']); ?></span>
-                            </div>
-                            <h4 class="text-3xl font-black text-gray-900 dark:text-white mb-6"><?php echo strip_tags($item['item_title']); ?></h4>
-                            <p class="text-xl text-gray-600 dark:text-gray-400 font-medium leading-relaxed"><?php echo strip_tags($item['item_description']); ?></p>
+                        <div class="vm-feat vm-feat--plain">
+                            <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Payment</span></div>
+                            <div class="vm-feat-title" role="heading" aria-level="3"><?php echo strip_tags($item['item_title']); ?></div>
+                            <p class="vm-feat-text"><?php echo strip_tags($item['item_description']); ?></p>
                         </div>
                         <?php endforeach; ?>
                         <?php endif; ?>
@@ -174,18 +171,16 @@ foreach ($items_raw as $i) {
                 <?php endif; ?>
 
                 <!-- Financial Policies -->
-                <?php if (isset($sections['financial_policies'])): ?>
+                <?php if (empty($fees) && isset($sections["financial_policies"])): ?>
                 <div class="bg-blue-900 rounded-[4rem] p-20 text-white shadow-2xl relative overflow-hidden mb-40">
                     <div class="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full -mr-48 -mt-48"></div>
                     <div class="relative z-10">
                         <h2 class="text-6xl font-black mb-12"><?php echo strip_tags($sections['financial_policies']['section_title']); ?></h2>
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
                             <?php if (isset($items['financial_policies'])): ?>
-                            <?php foreach ($items['financial_policies'] as $item): ?>
+                            <?php $sc_n = 0; foreach ($items["financial_policies"] as $item): $sc_n++; ?>
                             <div class="flex items-start gap-8">
-                                <div class="w-20 h-20 rounded-2xl bg-white/10 flex items-center justify-center shrink-0">
-                                    <span class="material-symbols-outlined text-4xl text-white"><?php echo strip_tags($item['item_icon']); ?></span>
-                                </div>
+                                <span class="sc-num" aria-hidden="true"><?php echo str_pad($sc_n, 2, "0", STR_PAD_LEFT); ?></span>
                                 <div>
                                     <h4 class="text-3xl font-bold mb-4"><?php echo strip_tags($item['item_title']); ?></h4>
                                     <p class="text-xl text-blue-100"><?php echo strip_tags($item['item_description']); ?></p>
@@ -216,10 +211,9 @@ foreach ($items_raw as $i) {
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
                     <?php if (isset($items['support_info'])): ?>
                     <?php foreach ($items['support_info'] as $item): ?>
-                    <div class="glass p-12 rounded-[3rem] card-hover bg-blue-600/10">
-                        <span class="material-symbols-outlined text-6xl text-white mb-8"><?php echo strip_tags($item['item_icon']); ?></span>
-                        <h4 class="text-3xl font-black mb-4 text-gray-900 dark:text-white"><?php echo strip_tags($item['item_title']); ?></h4>
-                        <p class="text-2xl font-bold text-blue-600 dark:text-blue-400"><?php echo strip_tags($item['item_description']); ?></p>
+                    <div class="vm-info">
+                        <span class="vm-info-label"><?php echo strip_tags($item['item_title']); ?></span>
+                        <p class="vm-info-value"><?php echo strip_tags($item['item_description']); ?></p>
                     </div>
                     <?php endforeach; ?>
                     <?php endif; ?>

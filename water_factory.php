@@ -40,6 +40,7 @@ if (!$content) {
     .product-card:hover { transform: translateY(-10px); }
     .water-gradient { background: linear-gradient(135deg, #0077b6 0%, #00b4d8 50%, #90e0ef 100%); }
 </style>
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero -->
@@ -96,9 +97,7 @@ if (!$content) {
                 <?php foreach ($items['products'] as $prod): ?>
                 <div class="product-card relative group">
                     <div class="relative h-full glass p-10 rounded-3xl shadow-xl border-t-8 border-<?php echo strip_tags($prod['item_color']); ?> flex flex-col items-center text-center">
-                        <div class="w-28 h-28 rounded-3xl water-gradient flex items-center justify-center text-white shadow-lg mb-8 group-hover:scale-110 transition-transform">
-                            <span class="material-symbols-outlined text-6xl text-white"><?php echo strip_tags($prod['item_icon']); ?></span>
-                        </div>
+                        <span class="vm-idx" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Product</span></span>
                         <h3 class="text-4xl font-black text-gray-900 dark:text-white mb-4"><?php echo strip_tags($prod['item_title']); ?></h3>
                         <p class="text-2xl text-gray-600 dark:text-gray-400 leading-relaxed mb-6"><?php echo strip_tags($prod['item_description']); ?></p>
                         <?php if (!empty($prod['item_stat_value'])): ?>
@@ -126,10 +125,7 @@ if (!$content) {
             <div class="grid grid-cols-1 md:grid-cols-4 gap-10 max-w-[90rem] mx-auto">
                 <?php foreach ($items['process'] as $step): ?>
                 <div class="relative flex flex-col items-center text-center group">
-                    <div class="w-24 h-24 rounded-3xl water-gradient flex items-center justify-center text-white shadow-xl mb-8 group-hover:scale-110 transition-transform">
-                        <span class="material-symbols-outlined text-5xl text-white"><?php echo strip_tags($step['item_icon']); ?></span>
-                    </div>
-                    <span class="text-6xl font-black text-cyan-600 mb-4"><?php echo strip_tags($step['item_stat_value']); ?></span>
+                    <span class="vm-idx" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Step</span></span>
                     <h3 class="text-3xl font-bold text-gray-900 dark:text-white mb-4"><?php echo strip_tags($step['item_title']); ?></h3>
                     <p class="text-[1.35rem] text-gray-600 dark:text-gray-400 leading-relaxed"><?php echo strip_tags($step['item_description']); ?></p>
                 </div>
@@ -157,9 +153,7 @@ if (!$content) {
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-10">
                         <?php foreach ($items['quality'] as $q): ?>
                         <div class="flex gap-8 items-start">
-                            <div class="w-20 h-20 shrink-0 rounded-2xl water-gradient flex items-center justify-center text-white shadow-lg">
-                                <span class="material-symbols-outlined text-4xl text-white"><?php echo strip_tags($q['item_icon']); ?></span>
-                            </div>
+                            <span class="vm-idx vm-idx--row" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Quality</span></span>
                             <div>
                                 <h4 class="text-3xl font-bold text-gray-900 dark:text-white mb-3"><?php echo strip_tags($q['item_title']); ?></h4>
                                 <p class="text-xl md:text-2xl text-gray-600 dark:text-gray-400"><?php echo strip_tags($q['item_description']); ?></p>
@@ -185,9 +179,7 @@ if (!$content) {
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 max-w-[90rem] mx-auto">
                 <?php foreach ($items['why_choose'] as $wc): ?>
                 <div class="group p-10 bg-gray-50 dark:bg-gray-800 rounded-3xl shadow-sm hover:shadow-xl transition-all duration-300 border border-gray-100 dark:border-gray-700 hover:-translate-y-2">
-                    <div class="w-20 h-20 rounded-2xl water-gradient flex items-center justify-center text-white shadow-lg mb-8 group-hover:scale-110 transition-transform">
-                        <span class="material-symbols-outlined text-4xl text-white"><?php echo strip_tags($wc['item_icon']); ?></span>
-                    </div>
+                    <span class="vm-idx" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Reason</span></span>
                     <h4 class="text-3xl font-bold text-gray-900 dark:text-white mb-4"><?php echo strip_tags($wc['item_title']); ?></h4>
                     <p class="text-xl md:text-2xl text-gray-600 dark:text-gray-400"><?php echo strip_tags($wc['item_description']); ?></p>
                 </div>
@@ -235,17 +227,14 @@ if (!$content) {
                 <h2 class="text-6xl font-black text-gray-900 dark:text-white mb-16">Get In Touch</h2>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
                     <div class="p-12 glass rounded-[3rem] shadow-xl flex flex-col items-center">
-                        <div class="w-24 h-24 water-gradient rounded-3xl flex items-center justify-center text-white mb-8 shadow-lg"><span class="material-symbols-outlined text-5xl text-white">location_on</span></div>
                         <h4 class="text-3xl font-bold text-gray-900 dark:text-white mb-6">Location</h4>
                         <p class="text-2xl text-gray-600 dark:text-gray-400 leading-relaxed"><?php echo nl2br(strip_tags($content['contact_location'])); ?></p>
                     </div>
                     <div class="p-12 glass rounded-[3rem] shadow-xl flex flex-col items-center">
-                        <div class="w-24 h-24 water-gradient rounded-3xl flex items-center justify-center text-white mb-8 shadow-lg"><span class="material-symbols-outlined text-5xl text-white">call</span></div>
                         <h4 class="text-3xl font-bold text-gray-900 dark:text-white mb-6">Phone</h4>
                         <p class="text-2xl text-gray-600 dark:text-gray-400"><?php echo strip_tags($content['contact_phone']); ?></p>
                     </div>
                     <div class="p-12 glass rounded-[3rem] shadow-xl flex flex-col items-center">
-                        <div class="w-24 h-24 water-gradient rounded-3xl flex items-center justify-center text-white mb-8 shadow-lg"><span class="material-symbols-outlined text-5xl text-white">mail</span></div>
                         <h4 class="text-3xl font-bold text-gray-900 dark:text-white mb-6">Address</h4>
                         <p class="text-2xl text-gray-600 dark:text-gray-400"><?php echo nl2br(strip_tags($content['contact_address'])); ?></p>
                     </div>

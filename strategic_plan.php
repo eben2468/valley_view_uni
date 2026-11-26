@@ -25,7 +25,7 @@ if (!function_exists('spHeading')) {
 include 'includes/header.php';
 ?>
 
-<link rel="stylesheet" href="css/vvu-modern.css?v=1.2">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
 <style>
     @keyframes fadeInUp {
         from { opacity: 0; transform: translateY(20px); }
@@ -267,18 +267,17 @@ include 'includes/header.php';
                  accent line round the top-left corner, all in navy. -->
             <div class="sp-pillars">
                 <?php foreach ($pillars as $pillar): ?>
-                <div class="vm-feat">
-                    <span class="vm-feat-mark" aria-hidden="true"><span class="material-symbols-outlined"><?php echo strip_tags($pillar['icon']); ?></span></span>
+                <div class="vm-feat vm-feat--plain">
                     <div class="vm-feat-top">
-                        <span class="vm-feat-icon"><span class="material-symbols-outlined"><?php echo strip_tags($pillar['icon']); ?></span></span>
                         <span class="vm-feat-num" aria-hidden="true"></span>
+                        <span class="vm-feat-tag" aria-hidden="true">Strategic Pillar</span>
                     </div>
                     <div class="vm-feat-title" role="heading" aria-level="3"><?php echo htmlspecialchars(strip_tags($pillar['title'])); ?></div>
                     <p class="vm-feat-text"><?php echo htmlspecialchars(strip_tags($pillar['description'])); ?></p>
                     <?php if ($pillar['feature_1'] || $pillar['feature_2']): ?>
                     <ul class="vm-feat-list">
                         <?php foreach (['feature_1', 'feature_2'] as $f): if (empty($pillar[$f])) continue; ?>
-                        <li><span class="material-symbols-outlined" aria-hidden="true">check_circle</span><span class="vm-feat-list-text"><?php echo htmlspecialchars(strip_tags($pillar[$f])); ?></span></li>
+                        <li><span class="vm-feat-list-text"><?php echo htmlspecialchars(strip_tags($pillar[$f])); ?></span></li>
                         <?php endforeach; ?>
                     </ul>
                     <?php endif; ?>

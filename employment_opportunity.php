@@ -77,6 +77,7 @@ include 'includes/header.php';
         font-size: 32px;
     }
 </style>
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
@@ -154,9 +155,6 @@ include 'includes/header.php';
                 ?>
                 <section>
                     <div class="flex items-center gap-6 mb-10">
-                        <div class="icon-container">
-                            <span class="material-symbols-outlined">star</span>
-                        </div>
                         <h2 class="text-5xl font-black text-gray-900 dark:text-white"><?php echo strip_tags($featured_section['section_title']); ?></h2>
                     </div>
 
@@ -195,9 +193,6 @@ include 'includes/header.php';
                 ?>
                 <section>
                     <div class="flex items-center gap-6 mb-10">
-                        <div class="icon-container bg-gradient-to-br from-gray-600 to-gray-800">
-                            <span class="material-symbols-outlined">work</span>
-                        </div>
                         <h2 class="text-5xl font-black text-gray-900 dark:text-white"><?php echo strip_tags($all_section['section_title']); ?> (<?php echo count($grouped_items['all_openings'] ?? []); ?>)</h2>
                     </div>
 
@@ -252,15 +247,12 @@ include 'includes/header.php';
                 ?>
                 <div class="bg-white dark:bg-gray-800 p-10 rounded-[2.5rem] border border-gray-100 dark:border-gray-700 shadow-xl">
                     <div class="flex items-center gap-4 mb-8">
-                        <div class="w-16 h-16 rounded-2xl bg-yellow-400 flex items-center justify-center text-blue-900 shadow-lg">
-                            <span class="material-symbols-outlined text-3xl text-white">favorite</span>
-                        </div>
                         <h3 class="text-3xl font-black text-gray-900 dark:text-white"><?php echo strip_tags($why_section['section_title']); ?></h3>
                     </div>
                     <ul class="space-y-6">
                         <?php foreach ($grouped_items['why_join'] ?? [] as $reason): ?>
                         <li class="flex items-start gap-4">
-                            <span class="material-symbols-outlined text-<?php echo strip_tags($reason['item_color'] ?? 'blue-600'); ?> text-3xl mt-1"><?php echo strip_tags($reason['item_icon'] ?? 'check_circle'); ?></span>
+                            <span class="vm-dash" aria-hidden="true"></span>
                             <p class="text-2xl text-gray-600 dark:text-gray-400 font-medium"><?php echo strip_tags($reason['item_description']); ?></p>
                         </li>
                         <?php endforeach; ?>

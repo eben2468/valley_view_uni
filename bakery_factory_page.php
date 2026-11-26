@@ -62,6 +62,7 @@ if (!$content) {
         transform: translateY(-10px);
     }
 </style>
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
@@ -101,9 +102,7 @@ if (!$content) {
                 <?php foreach ($items['specialty_breads'] as $bread): ?>
                 <div class="product-card relative group">
                     <div class="relative h-full glass p-10 rounded-3xl shadow-xl border-t-8 border-<?php echo strip_tags($bread['item_color']); ?> flex flex-col">
-                        <div class="w-24 h-24 rounded-3xl bg-<?php echo strip_tags($bread['item_color']); ?> flex items-center justify-center text-white shadow-lg mb-8 group-hover:scale-110 transition-transform">
-                            <span class="material-symbols-outlined text-5xl text-white"><?php echo strip_tags($bread['item_icon']); ?></span>
-                        </div>
+                        <span class="vm-idx" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Product</span></span>
                         <h3 class="text-5xl font-black text-gray-900 dark:text-white mb-6"><?php echo strip_tags($bread['item_title']); ?></h3>
                         <p class="text-2xl text-gray-600 dark:text-gray-400 leading-relaxed mb-8 flex-grow"><?php echo strip_tags($bread['item_description']); ?></p>
                     </div>
@@ -135,9 +134,7 @@ if (!$content) {
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-10">
                         <?php foreach ($items['quality_features'] as $feat): ?>
                         <div class="flex gap-8 items-start">
-                            <div class="w-20 h-20 shrink-0 rounded-2xl bg-<?php echo strip_tags($feat['item_color']); ?> flex items-center justify-center text-white shadow-lg">
-                                <span class="material-symbols-outlined text-4xl text-white"><?php echo strip_tags($feat['item_icon']); ?></span>
-                            </div>
+                            <span class="vm-idx vm-idx--row" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Feature</span></span>
                             <div>
                                 <h4 class="text-3xl font-bold text-gray-900 dark:text-white mb-3"><?php echo strip_tags($feat['item_title']); ?></h4>
                                 <p class="text-2xl text-gray-600 dark:text-gray-400"><?php echo strip_tags($feat['item_description']); ?></p>
@@ -162,11 +159,9 @@ if (!$content) {
                         <p class="text-3xl text-gray-600 dark:text-gray-400 leading-relaxed mb-12 font-medium"><?php echo strip_tags($content['cta_subtitle']); ?></p>
                         <div class="flex flex-wrap gap-8">
                             <div class="flex items-center gap-4 px-8 py-4 bg-amber-600/10 rounded-full border border-amber-600/20">
-                                <span class="material-symbols-outlined text-amber-600 text-3xl">local_shipping</span>
                                 <span class="text-2xl font-bold text-amber-700 dark:text-amber-400">Delivery Fleet</span>
                             </div>
                             <div class="flex items-center gap-4 px-8 py-4 bg-amber-600/10 rounded-full border border-amber-600/20">
-                                <span class="material-symbols-outlined text-amber-600 text-3xl">location_on</span>
                                 <span class="text-2xl font-bold text-amber-700 dark:text-amber-400">Ashaiman Depot</span>
                             </div>
                         </div>
@@ -224,7 +219,6 @@ if (!$content) {
             </div>
             <div class="max-w-5xl mx-auto">
                 <div class="glass p-12 md:p-16 rounded-[3rem] shadow-2xl relative">
-                    <span class="material-symbols-outlined text-8xl text-amber-600/20 absolute top-10 left-10">format_quote</span>
                     <div class="relative z-10">
                         <p class="text-3xl md:text-4xl text-gray-700 dark:text-gray-300 italic leading-relaxed mb-10"><?php echo strip_tags($test['item_description']); ?></p>
                         <div class="flex items-center gap-6">
@@ -248,16 +242,10 @@ if (!$content) {
                 <h2 class="text-6xl font-black text-gray-900 dark:text-white mb-16">Visit or Contact Us</h2>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
                     <div class="p-12 glass rounded-[3rem] shadow-xl flex flex-col items-center">
-                        <div class="w-24 h-24 bg-amber-600 rounded-3xl flex items-center justify-center text-white mb-8 shadow-lg">
-                            <span class="material-symbols-outlined text-5xl text-white">location_on</span>
-                        </div>
                         <h4 class="text-3xl font-bold text-gray-900 dark:text-white mb-6">Location</h4>
                         <p class="text-2xl text-gray-600 dark:text-gray-400 leading-relaxed"><?php echo strip_tags($content['contact_location']); ?></p>
                     </div>
                     <div class="p-12 glass rounded-[3rem] shadow-xl flex flex-col items-center">
-                        <div class="w-24 h-24 bg-amber-600 rounded-3xl flex items-center justify-center text-white mb-8 shadow-lg">
-                            <span class="material-symbols-outlined text-5xl text-white">call</span>
-                        </div>
                         <h4 class="text-3xl font-bold text-gray-900 dark:text-white mb-6">Phone & WhatsApp</h4>
                         <p class="text-2xl text-gray-600 dark:text-gray-400"><?php echo strip_tags($content['contact_phone']); ?></p>
                         <?php if (!empty($content['contact_whatsapp'])): ?>
@@ -265,9 +253,6 @@ if (!$content) {
                         <?php endif; ?>
                     </div>
                     <div class="p-12 glass rounded-[3rem] shadow-xl flex flex-col items-center">
-                        <div class="w-24 h-24 bg-amber-600 rounded-3xl flex items-center justify-center text-white mb-8 shadow-lg">
-                            <span class="material-symbols-outlined text-5xl text-white">mail</span>
-                        </div>
                         <h4 class="text-3xl font-bold text-gray-900 dark:text-white mb-6">Mailing Address</h4>
                         <p class="text-2xl text-gray-600 dark:text-gray-400"><?php echo strip_tags($content['contact_address']); ?></p>
                     </div>

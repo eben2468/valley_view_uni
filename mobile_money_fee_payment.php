@@ -72,6 +72,7 @@ include 'includes/header.php';
         letter-spacing: -0.05em;
     }
 </style>
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
@@ -141,9 +142,7 @@ include 'includes/header.php';
                 <?php foreach ($grouped_items['ussd_options'] ?? [] as $item): ?>
                 <div class="glass-card p-12 rounded-[3.5rem] border-t-8 border-<?php echo strip_tags($item['item_color']); ?> group hover:shadow-2xl transition-all duration-500 flex flex-col">
                     <div class="flex items-center justify-between mb-12">
-                        <div class="w-24 h-24 rounded-[2rem] bg-<?php echo strip_tags($item['item_color']); ?> flex items-center justify-center text-white shadow-xl group-hover:rotate-12 transition-transform">
-                            <span class="material-symbols-outlined text-5xl text-white"><?php echo strip_tags($item['item_icon']); ?></span>
-                        </div>
+                        <span class="vm-idx" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">USSD Option</span></span>
                         <div class="text-right">
                             <p class="text-gray-500 dark:text-gray-400 font-bold uppercase tracking-widest text-base mb-2"><?php echo strip_tags($item['item_subtitle']); ?></p>
                             <span class="text-5xl font-black text-<?php echo str_replace('blue-600', 'blue-600', str_replace('yellow-400', 'yellow-600', $item['item_color'])); ?> ussd-badge"><?php echo strip_tags($item['item_stat_value']); ?></span>
@@ -181,9 +180,6 @@ include 'includes/header.php';
         ?>
         <div class="p-16 bg-blue-50/50 dark:bg-blue-900/10 rounded-[4rem] border border-blue-100 dark:border-blue-800/30">
             <div class="flex items-center gap-8 mb-16">
-                <div class="w-24 h-24 rounded-[2rem] bg-blue-600 flex items-center justify-center text-white shadow-xl animate-float">
-                    <span class="material-symbols-outlined text-5xl text-white">info</span>
-                </div>
                 <div>
                     <h3 class="text-5xl font-black text-gray-900 dark:text-white"><?php echo strip_tags($notes_section['section_title']); ?></h3>
                     <p class="text-2xl text-blue-600 dark:text-blue-400 font-bold"><?php echo strip_tags($notes_section['section_subtitle']); ?></p>
@@ -193,7 +189,7 @@ include 'includes/header.php';
             <div class="grid grid-cols-1 md:grid-cols-2 gap-10 mb-12">
                 <?php foreach ($grouped_items['important_notes'] ?? [] as $note): ?>
                 <div class="flex items-start gap-6 p-10 bg-white dark:bg-gray-900 rounded-[2.5rem] shadow-sm border border-gray-100 dark:border-gray-800">
-                    <span class="material-symbols-outlined text-blue-600 text-5xl mt-1"><?php echo strip_tags($note['item_icon'] ?? 'check_circle'); ?></span>
+                    <span class="vm-dash" aria-hidden="true"></span>
                     <p class="text-2xl text-gray-700 dark:text-gray-300 font-medium leading-relaxed"><?php echo strip_tags($note['item_description']); ?></p>
                 </div>
                 <?php endforeach; ?>
@@ -225,9 +221,7 @@ include 'includes/header.php';
         <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
             <?php foreach ($grouped_items['why_used'] ?? [] as $reason): ?>
             <div class="p-12 bg-white dark:bg-gray-900 rounded-[3rem] shadow-xl border border-gray-100 dark:border-gray-800 text-center group hover:-translate-y-4 transition-all duration-500">
-                <div class="w-24 h-24 rounded-[2rem] bg-<?php echo strip_tags($reason['item_color'] ?? 'blue-600'); ?> flex items-center justify-center text-white mx-auto mb-10 shadow-2xl group-hover:scale-110 transition-transform">
-                    <span class="material-symbols-outlined text-5xl text-white"><?php echo strip_tags($reason['item_icon'] ?? 'bolt'); ?></span>
-                </div>
+                <span class="vm-idx" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Reason</span></span>
                 <h4 class="text-4xl font-black text-gray-900 dark:text-white mb-6"><?php echo strip_tags($reason['item_title']); ?></h4>
                 <p class="text-2xl text-gray-600 dark:text-gray-400 leading-relaxed font-medium"><?php echo strip_tags($reason['item_description']); ?></p>
             </div>
@@ -246,18 +240,12 @@ include 'includes/header.php';
             </p>
             <div class="flex flex-col lg:flex-row gap-10 justify-center items-stretch">
                 <div class="flex items-center gap-8 bg-white/10 backdrop-blur-xl p-10 rounded-[2.5rem] border border-white/20 hover:bg-white/20 transition-all flex-1 max-w-2xl">
-                    <div class="w-20 h-20 rounded-3xl bg-yellow-400 flex items-center justify-center text-blue-900 shadow-2xl">
-                        <span class="material-symbols-outlined text-4xl">call</span>
-                    </div>
                     <div class="text-left">
                         <p class="text-blue-200 text-xl font-bold uppercase tracking-widest mb-2">Call Support</p>
                         <p class="text-white text-4xl font-black tracking-tight">+233 30 701 1832</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-8 bg-white/10 backdrop-blur-xl p-10 rounded-[2.5rem] border border-white/20 hover:bg-white/20 transition-all flex-1 max-w-2xl">
-                    <div class="w-20 h-20 rounded-3xl bg-blue-500 flex items-center justify-center text-white shadow-xl">
-                        <span class="material-symbols-outlined text-4xl text-white">mail</span>
-                    </div>
                     <div class="text-left">
                         <p class="text-blue-200 text-xl font-bold uppercase tracking-widest mb-2">Email Us</p>
                         <p class="text-white text-4xl font-black tracking-tight"><?php echo strip_tags($hero['cta_button_text'] ?? 'finance@vvu.edu.gh'); ?></p>

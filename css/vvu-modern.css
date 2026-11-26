@@ -567,3 +567,186 @@ a.vm-card { text-decoration: none !important; }
 .vm-feat-list-text { color: #1f2937; font-size: 14px; font-weight: 600; line-height: 1.4; }
 .dark .vm-feat-list { border-top-color: #374151; }
 .dark .vm-feat-list-text { color: #e5e7eb; }
+
+/* ---- Feature card without icons (.vm-feat--plain) ------------------------
+   The index number leads instead, set like a printed page: a solid navy
+   numeral, a short upright rule, then a small spaced label (.vm-feat-tag).
+   Flat white card; the number turns amber on hover. Used by FAQs → Trending. */
+.vm-feat--plain { padding: 26px 26px 30px; background: #ffffff; }
+.vm-feat--plain .vm-feat-top { align-items: center; justify-content: flex-start; gap: 12px; margin-bottom: 18px; }
+.vm-feat--plain .vm-feat-num { font-size: 30px; font-weight: 600; letter-spacing: 0; color: #1e3a8a; transition: color .3s ease; }
+.vm-feat--plain:hover .vm-feat-num { color: #b45309; }
+.vm-feat--plain .vm-feat-tag {
+    display: inline-flex; align-items: center; gap: 12px;
+    color: #6b7280; font-size: 11.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+}
+.vm-feat--plain .vm-feat-tag::before { content: ""; width: 1px; height: 20px; background: #cbd2df; }
+.vm-feat--plain .vm-feat-title { font-size: 17.5px; margin-bottom: 10px; }
+.dark .vm-feat--plain { background: #1f2937; }
+.dark .vm-feat--plain .vm-feat-num { color: #bfdbfe; }
+.dark .vm-feat--plain .vm-feat-tag { color: #9ca3af; }
+.dark .vm-feat--plain .vm-feat-tag::before { background: #4b5563; }
+
+/* Plain card in the Ecology greens */
+.vm-feat--plain.vm-feat--green { background: #ffffff; }
+.vm-feat--plain.vm-feat--green .vm-feat-num { color: #15803d; }
+.vm-feat--plain.vm-feat--green:hover .vm-feat-num { color: #b45309; }
+.vm-feat--plain.vm-feat--green .vm-feat-tag::before { background: #c6dfcd; }
+.dark .vm-feat--plain.vm-feat--green { background: #1f2937; }
+.dark .vm-feat--plain.vm-feat--green .vm-feat-num { color: #86efac; }
+
+/* Checklist without icons: a short amber dash leads each line */
+.vm-feat-list li { position: relative; }
+.vm-feat-list li:not(:has(.material-symbols-outlined))::before {
+    content: ""; flex: 0 0 auto; width: 12px; height: 2px; background: #d97706; border-radius: 1px;
+}
+
+/* History timeline + Global Community cards, set like the plain feature card */
+.vm-tl-card .vm-tl-year {
+    display: inline-flex; align-items: center; gap: 12px; margin-bottom: 12px;
+    font-family: var(--vvu-title-font); font-size: 24px; font-weight: 600; line-height: 1; color: #1e3a8a;
+    background: none; padding: 0; border-radius: 0; letter-spacing: 0;
+    transition: color .3s ease;
+}
+.vm-tl-card .vm-tl-year::after {
+    content: "Milestone"; font-family: var(--vvu-body-font);
+    padding-left: 12px; border-left: 1px solid #cbd2df;
+    color: #6b7280; font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+}
+.vm-tl-card:hover .vm-tl-year { color: #b45309; }
+.vm-stat-card { align-items: center; text-align: center; background: #ffffff; }
+.vm-stat-card .vm-stat-value { font-family: var(--vvu-title-font); color: #1e3a8a; font-size: 30px; font-weight: 600; line-height: 1.1; transition: color .3s ease; }
+.vm-stat-card:hover .vm-stat-value { color: #b45309; }
+.vm-stat-card .vm-stat-rule { width: 28px; height: 1px; background: #cbd2df; margin: 14px auto 12px; }
+.vm-stat-card .vm-stat-label { color: #6b7280; font-size: 11.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+.dark .vm-tl-card .vm-tl-year, .dark .vm-stat-card .vm-stat-value { color: #bfdbfe; }
+.dark .vm-stat-card { background: #1f2937; }
+.vm-tl-card .vm-card-title { font-size: 17.5px; font-weight: 600; margin-bottom: 10px; padding-bottom: 0; }
+.vm-tl-card .vm-card-title::after { display: none; }
+.vm-tl-card .vm-card-text { font-size: 14.5px; line-height: 1.65; color: #5b6475; }
+
+/* ---- Programme listing card (.vm-prog) ---------------------------------
+   Used by Academic Programs and the Graduate School. */
+:has(> .vm-prog) { counter-reset: pcard; }
+.vm-prog {
+    counter-increment: pcard; position: relative; overflow: hidden;
+    background: #ffffff; border: 1px solid #e6eaf2; border-radius: 16px;
+    box-shadow: 0 12px 30px -26px rgba(15, 23, 42, .55);
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+.vm-prog::after {
+    content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 48px;
+    background: #f59e0b; border-radius: 0 3px 0 0; transition: width .4s ease;
+}
+.vm-prog:hover { transform: translateY(-5px); border-color: #c9d4ea; box-shadow: 0 24px 44px -28px rgba(23, 37, 84, .55); }
+.vm-prog:hover::after { width: 100%; }
+.pc-body { flex: 1 1 auto; padding: 22px 22px 6px; }
+.pc-top { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; min-width: 0; }
+.pc-num { font-family: var(--vvu-title-font); font-size: 22px; font-weight: 600; line-height: 1; color: #1e3a8a; transition: color .3s ease; flex: 0 0 auto; }
+.pc-num::before { content: counter(pcard, decimal-leading-zero); }
+.vm-prog:hover .pc-num { color: #b45309; }
+.pc-tag {
+    display: inline-flex; align-items: center; gap: 10px; min-width: 0;
+    color: #6b7280; font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.pc-tag::before { content: ""; flex: 0 0 1px; width: 1px; height: 16px; background: #cbd2df; }
+.pc-title { color: #1e3a8a; font-size: 16.5px; font-weight: 600; line-height: 1.35; margin-bottom: 8px; }
+.pc-desc { color: #5b6475; font-size: 14px; line-height: 1.6; margin: 0 0 16px; }
+.pc-meta { margin: 0; padding: 12px 0 0; border-top: 1px solid #eef1f6; display: grid; gap: 6px; }
+.pc-meta > div { display: flex; align-items: baseline; gap: 10px; }
+.pc-meta dt { flex: 0 0 64px; color: #b45309; font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.pc-meta dd { margin: 0; color: #374151; font-size: 13.5px; }
+.pc-link {
+    display: inline-flex; align-items: center; gap: 6px; margin: 12px 22px 22px;
+    color: #1e3a8a; font-size: 14px; font-weight: 600; text-decoration: none;
+}
+.pc-link span { transition: transform .3s ease; }
+.pc-link:hover { color: #b45309; }
+.vm-prog:hover .pc-link span { transform: translateX(4px); }
+.dark .vm-prog { background: #1f2937; border-color: #374151; }
+.dark .pc-num, .dark .pc-title, .dark .pc-link { color: #bfdbfe; }
+.dark .pc-desc, .dark .pc-meta dd { color: #cbd5e1; }
+.dark .pc-meta { border-top-color: #374151; }
+.vm-prog { display: flex; flex-direction: column; }
+
+/* ---- Small contact/info card (.vm-info): spaced label, then the value ---- */
+.vm-info {
+    position: relative; overflow: hidden; padding: 22px 22px 24px; text-align: left;
+    background: #ffffff; border: 1px solid #e6eaf2; border-radius: 16px;
+    box-shadow: 0 12px 30px -26px rgba(15, 23, 42, .55);
+    transition: transform .3s ease, border-color .3s ease;
+}
+.vm-info::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 40px; background: #f59e0b; transition: width .4s ease; }
+.vm-info:hover { transform: translateY(-4px); border-color: #c9d4ea; }
+.vm-info:hover::after { width: 100%; }
+.vm-info-label { display: block; margin-bottom: 10px; color: #b45309; font-size: 10.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+.vm-info-value { margin: 0; color: #1e3a8a; font-size: 15px; font-weight: 600; line-height: 1.5; word-break: break-word; }
+.vm-info-value a { color: inherit; text-decoration: none; }
+.vm-info-value a:hover { color: #b45309; }
+.dark .vm-info { background: #1f2937; border-color: #374151; }
+.dark .vm-info-value { color: #bfdbfe; }
+@media (max-width: 640px) {
+    .vm-stat-card { padding: 16px 8px; }
+    .vm-stat-card .vm-stat-value { font-size: 20px; }
+    .vm-stat-card .vm-stat-label { font-size: 9.5px; letter-spacing: .1em; }
+    .vm-stat-card .vm-stat-rule { margin: 8px auto; }
+}
+/* Smaller plain card (2 x 2 support grids) */
+.vm-feat--sm { padding: 20px 20px 24px; border-radius: 16px; }
+.vm-feat--sm .vm-feat-top { margin-bottom: 12px; }
+.vm-feat--sm .vm-feat-num { font-size: 22px; }
+.vm-feat--sm .vm-feat-title { font-size: 16px; margin-bottom: 6px; }
+.vm-feat--sm .vm-feat-text { font-size: 14px; }
+.vm-info-value { overflow-wrap: anywhere; word-break: normal; }
+/* Linked plain card: whole card is the link, with a small "Open →" line */
+a.vm-feat { text-decoration: none !important; color: inherit; }
+.vm-feat-more { position: relative; display: inline-flex; gap: 6px; margin-top: auto; padding-top: 14px; color: #1e3a8a; font-size: 14px; font-weight: 600; }
+.vm-feat-more span { transition: transform .3s ease; }
+a.vm-feat:hover .vm-feat-more { color: #b45309; }
+a.vm-feat:hover .vm-feat-more span { transform: translateX(4px); }
+.vm-feat-actions { position: relative; display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: auto; padding-top: 16px; border-top: 1px solid #eef1f6; }
+.vm-feat-action { display: inline-flex; gap: 6px; color: #1e3a8a; font-size: 14px; font-weight: 600; text-decoration: none !important; }
+.vm-feat-action:hover { color: #b45309; }
+.vm-feat--plain .vm-feat-text + .vm-feat-actions { margin-top: 16px; }
+.dark .vm-feat-actions { border-top-color: #374151; }
+.dark .vm-feat-action, .dark .vm-feat-more { color: #93c5fd; }
+.vm-feat-action--off { color: #9ca3af; cursor: not-allowed; }
+.vm-feat-action--off:hover { color: #9ca3af; }
+
+/* Icon-free helpers for row lists: a numeral in place of an icon tile, and a
+   short dash in place of tick/cross icons (green = do, red = don't). */
+.vm-step-num { flex: 0 0 auto; min-width: 38px; font-family: var(--vvu-title-font); font-size: 28px; font-weight: 600; line-height: 1.1; color: #1e3a8a; }
+.vm-step-num--light { color: #fcd34d; }
+.vm-dash { flex: 0 0 14px; width: 14px; height: 2px; margin-top: .8em; background: #d97706; border-radius: 1px; }
+.vm-dash--green { background: #16a34a; }
+.vm-dash--red { background: #dc2626; }
+.vm-dash--light { background: #fcd34d; }
+.vm-kicker-sm { display: block; margin-bottom: 8px; color: #6b7280; font-size: 11.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+.dark .vm-step-num { color: #bfdbfe; }
+
+/* Drop-in index for existing cards: numeral + upright rule + label. It counts
+   itself within the nearest grid/list, so it can replace an icon tile in any
+   card loop without changing the card's own markup. */
+.grid:has(.vm-idx), .space-y-8:has(.vm-idx), .space-y-6:has(.vm-idx) { counter-reset: vmidx; }
+.vm-idx { counter-increment: vmidx; display: inline-flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.vm-idx-num { font-family: var(--vvu-title-font); font-size: 26px; font-weight: 600; line-height: 1; color: #1e3a8a; transition: color .3s ease; }
+.vm-idx-num::before { content: counter(vmidx, decimal-leading-zero); }
+.vm-idx-lbl { display: inline-flex; align-items: center; gap: 12px; color: #6b7280; font-size: 11.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+.vm-idx-lbl::before { content: ""; width: 1px; height: 20px; background: #cbd2df; }
+*:hover > .vm-idx .vm-idx-num { color: #b45309; }
+.vm-idx--row { flex: 0 0 auto; margin: 0; align-self: flex-start; }
+.vm-idx--row .vm-idx-lbl { display: none; }
+.vm-idx--light .vm-idx-num { color: #fcd34d; }
+.vm-idx--light .vm-idx-lbl { color: rgba(255,255,255,.75); }
+.vm-idx--light .vm-idx-lbl::before { background: rgba(255,255,255,.35); }
+.dark .vm-idx-num { color: #bfdbfe; }
+.items-center > .vm-dash { margin-top: 0; }
+.vm-doc .vm-dash { margin-top: 0; }
+.vm-doc:hover .vm-dash { background: #fbbf24; }
+.vm-doc-go { font-size: 16px !important; font-weight: 600; }
+.vm-feat .vm-docs { position: relative; margin-top: 18px; }
+.vm-grid:has(.vm-idx) { counter-reset: vmidx; }
+.vm-card--glass .vm-idx-num { color: #fcd34d; }
+.vm-card--glass .vm-idx-lbl { color: rgba(255,255,255,.75); }
+.vm-card--glass .vm-idx-lbl::before { background: rgba(255,255,255,.35); }

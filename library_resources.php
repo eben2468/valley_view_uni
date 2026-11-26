@@ -28,6 +28,7 @@ $is_admin = isset($_SESSION['admin_id']);
 
 include 'includes/header.php';
 ?>
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
 
 <style>
     @keyframes fadeInUp {
@@ -370,6 +371,12 @@ include 'includes/header.php';
         transform: translateY(-4px);
         box-shadow: 0 15px 40px rgba(0,0,0,0.15);
     }
+    /* Plan blocks: wide icon-free cards (vm-feat--plain) */
+    .lib-plan { margin-bottom: 20px; padding: 30px 32px 34px; }
+    .lib-plan .vm-feat-title { font-size: 20px; margin-bottom: 12px; }
+    .automation-list li { padding: 14px 20px 14px 46px; font-size: 15px; line-height: 1.65; }
+    .automation-list li::before { content: ""; font-family: inherit; left: 20px; top: 25px; width: 14px; height: 2px; background: #d97706; border-radius: 1px; }
+    .automation-list li:hover { border-color: #f59e0b40; }
 </style>
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
@@ -528,36 +535,24 @@ include 'includes/header.php';
                     
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
                         <!-- Branch 1 -->
-                        <div class="branch-card">
-                            <h4>
-                                <span class="branch-icon bg-blue-100 dark:bg-blue-900/40 text-blue-600">
-                                    <span class="material-symbols-outlined">auto_stories</span>
-                                </span>
-                                <?php echo strip_tags($branchLibraries['branch_1_name'] ?? ''); ?>
-                            </h4>
-                            <p><?php echo strip_tags($branchLibraries['branch_1_desc'] ?? ''); ?></p>
+                        <div class="vm-feat vm-feat--plain">
+                            <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Branch</span></div>
+                            <div class="vm-feat-title" role="heading" aria-level="3"><?php echo strip_tags($branchLibraries['branch_1_name'] ?? ''); ?></div>
+                            <p class="vm-feat-text"><?php echo strip_tags($branchLibraries['branch_1_desc'] ?? ''); ?></p>
                         </div>
 
                         <!-- Branch 2 -->
-                        <div class="branch-card">
-                            <h4>
-                                <span class="branch-icon bg-green-100 dark:bg-green-900/40 text-green-600">
-                                    <span class="material-symbols-outlined">apartment</span>
-                                </span>
-                                <?php echo strip_tags($branchLibraries['branch_2_name'] ?? ''); ?>
-                            </h4>
-                            <p><?php echo strip_tags($branchLibraries['branch_2_desc'] ?? ''); ?></p>
+                        <div class="vm-feat vm-feat--plain">
+                            <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Branch</span></div>
+                            <div class="vm-feat-title" role="heading" aria-level="3"><?php echo strip_tags($branchLibraries['branch_2_name'] ?? ''); ?></div>
+                            <p class="vm-feat-text"><?php echo strip_tags($branchLibraries['branch_2_desc'] ?? ''); ?></p>
                         </div>
 
                         <!-- Branch 3 -->
-                        <div class="branch-card">
-                            <h4>
-                                <span class="branch-icon bg-purple-100 dark:bg-purple-900/40 text-purple-600">
-                                    <span class="material-symbols-outlined">school</span>
-                                </span>
-                                <?php echo strip_tags($branchLibraries['branch_3_name'] ?? ''); ?>
-                            </h4>
-                            <p><?php echo strip_tags($branchLibraries['branch_3_desc'] ?? ''); ?></p>
+                        <div class="vm-feat vm-feat--plain">
+                            <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Branch</span></div>
+                            <div class="vm-feat-title" role="heading" aria-level="3"><?php echo strip_tags($branchLibraries['branch_3_name'] ?? ''); ?></div>
+                            <p class="vm-feat-text"><?php echo strip_tags($branchLibraries['branch_3_desc'] ?? ''); ?></p>
                         </div>
                     </div>
                 </div>
@@ -581,30 +576,22 @@ include 'includes/header.php';
                 </div>
 
                 <!-- New Building Plans -->
-                <div class="plan-block">
-                    <div class="flex items-start gap-5 mb-5">
-                        <div class="w-16 h-16 rounded-xl bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center flex-shrink-0">
-                            <span class="material-symbols-outlined text-blue-600 text-4xl">construction</span>
-                        </div>
-                        <h3 class="text-4xl font-black text-gray-900 dark:text-white pt-2"><?php echo strip_tags($libraryPlans['new_building_title'] ?? 'New Library Building'); ?></h3>
-                    </div>
-                    <div class="about-text ml-0 md:ml-[68px]">
+                <div class="vm-feat vm-feat--plain lib-plan">
+                    <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Plan</span></div>
+                    <div class="vm-feat-title" role="heading" aria-level="3"><?php echo strip_tags($libraryPlans['new_building_title'] ?? 'New Library Building'); ?></div>
+                    <div class="about-text">
                         <?php echo $libraryPlans['new_building_plans'] ?? ''; ?>
                     </div>
                 </div>
 
                 <!-- Automation/Digitization -->
-                <div class="plan-block">
-                    <div class="flex items-start gap-5 mb-5">
-                        <div class="w-16 h-16 rounded-xl bg-purple-100 dark:bg-purple-900/40 flex items-center justify-center flex-shrink-0">
-                            <span class="material-symbols-outlined text-purple-600 text-4xl">smart_toy</span>
-                        </div>
-                        <h3 class="text-4xl font-black text-gray-900 dark:text-white pt-2"><?php echo strip_tags($libraryPlans['automation_title'] ?? 'Automation & Digitization'); ?></h3>
-                    </div>
-                    <div class="about-text ml-0 md:ml-[68px] mb-4">
+                <div class="vm-feat vm-feat--plain lib-plan">
+                    <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Plan</span></div>
+                    <div class="vm-feat-title" role="heading" aria-level="3"><?php echo strip_tags($libraryPlans['automation_title'] ?? 'Automation & Digitization'); ?></div>
+                    <div class="about-text mb-4">
                         <?php echo $libraryPlans['automation_intro'] ?? ''; ?>
                     </div>
-                    <ul class="automation-list ml-0 md:ml-[68px]">
+                    <ul class="automation-list">
                         <li><?php echo strip_tags($libraryPlans['automation_point_1'] ?? ''); ?></li>
                         <li><?php echo strip_tags($libraryPlans['automation_point_2'] ?? ''); ?></li>
                         <li><?php echo strip_tags($libraryPlans['automation_point_3'] ?? ''); ?></li>
@@ -612,47 +599,34 @@ include 'includes/header.php';
                 </div>
 
                 <!-- Library Operations -->
-                <div class="plan-block">
-                    <div class="flex items-start gap-5 mb-5">
-                        <div class="w-16 h-16 rounded-xl bg-teal-100 dark:bg-teal-900/40 flex items-center justify-center flex-shrink-0">
-                            <span class="material-symbols-outlined text-teal-600 text-4xl">settings</span>
-                        </div>
-                        <h3 class="text-4xl font-black text-gray-900 dark:text-white pt-2"><?php echo strip_tags($libraryPlans['operations_title'] ?? 'Library Operations'); ?></h3>
-                    </div>
-                    <div class="about-text ml-0 md:ml-[68px]">
+                <div class="vm-feat vm-feat--plain lib-plan">
+                    <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Plan</span></div>
+                    <div class="vm-feat-title" role="heading" aria-level="3"><?php echo strip_tags($libraryPlans['operations_title'] ?? 'Library Operations'); ?></div>
+                    <div class="about-text">
                         <?php echo $libraryPlans['library_operations'] ?? ''; ?>
                     </div>
                 </div>
 
                 <!-- Technology Plan -->
-                <div class="plan-block">
-                    <div class="flex items-start gap-5 mb-5">
-                        <div class="w-16 h-16 rounded-xl bg-amber-100 dark:bg-amber-900/40 flex items-center justify-center flex-shrink-0">
-                            <span class="material-symbols-outlined text-amber-600 text-4xl">memory</span>
-                        </div>
-                        <h3 class="text-4xl font-black text-gray-900 dark:text-white pt-2"><?php echo strip_tags($libraryPlans['technology_title'] ?? 'Technology Plan'); ?></h3>
-                    </div>
-                    <div class="about-text ml-0 md:ml-[68px]">
+                <div class="vm-feat vm-feat--plain lib-plan">
+                    <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Plan</span></div>
+                    <div class="vm-feat-title" role="heading" aria-level="3"><?php echo strip_tags($libraryPlans['technology_title'] ?? 'Technology Plan'); ?></div>
+                    <div class="about-text">
                         <?php echo $libraryPlans['technology_plan'] ?? ''; ?>
                     </div>
                 </div>
 
                 <!-- Funding Plans -->
-                <div class="plan-block">
-                    <div class="flex items-start gap-5 mb-5">
-                        <div class="w-16 h-16 rounded-xl bg-green-100 dark:bg-green-900/40 flex items-center justify-center flex-shrink-0">
-                            <span class="material-symbols-outlined text-green-600 text-4xl">payments</span>
-                        </div>
-                        <h3 class="text-4xl font-black text-gray-900 dark:text-white pt-2"><?php echo strip_tags($libraryPlans['funding_title'] ?? 'Funding & Infrastructure'); ?></h3>
-                    </div>
-                    <div class="about-text ml-0 md:ml-[68px]">
+                <div class="vm-feat vm-feat--plain lib-plan">
+                    <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Plan</span></div>
+                    <div class="vm-feat-title" role="heading" aria-level="3"><?php echo strip_tags($libraryPlans['funding_title'] ?? 'Funding & Infrastructure'); ?></div>
+                    <div class="about-text">
                         <?php echo $libraryPlans['funding_plans'] ?? ''; ?>
                     </div>
                 </div>
 
                 <!-- Closing Statement -->
                 <div class="closing-statement mt-12 animate-fadeInUp">
-                    <span class="material-symbols-outlined text-amber-500 text-5xl mb-4 animate-float" style="display:block;">church</span>
                     <h3><?php echo strip_tags($libraryPlans['closing_statement'] ?? ''); ?></h3>
                 </div>
             </div>
@@ -664,17 +638,20 @@ include 'includes/header.php';
         <div class="container">
             <div class="max-w-7xl mx-auto">
                 <div class="grid grid-cols-3 gap-3 sm:gap-6 lg:gap-8 px-4">
-                    <div class="stat-card text-center px-2 py-4 sm:p-8 lg:p-10 bg-gray-50 dark:bg-gray-800 rounded-2xl sm:rounded-3xl shadow-xl">
-                        <div class="text-[26px] sm:text-6xl lg:text-7xl xl:text-8xl font-black text-[#1e3a8a] dark:text-blue-300 mb-1 sm:mb-4"><?php echo strip_tags($statsSection['stat1_val'] ?? ''); ?></div>
-                        <div class="text-[11px] leading-tight sm:text-xl lg:text-2xl text-gray-700 dark:text-gray-300 font-bold uppercase tracking-wide"><?php echo strip_tags($statsSection['stat1_label'] ?? ''); ?></div>
+                    <div class="vm-card vm-stat-card">
+                        <div class="vm-stat-value"><?php echo strip_tags($statsSection['stat1_val'] ?? ''); ?></div>
+                        <div class="vm-stat-rule" aria-hidden="true"></div>
+                        <div class="vm-stat-label"><?php echo strip_tags($statsSection['stat1_label'] ?? ''); ?></div>
                     </div>
-                    <div class="stat-card text-center px-2 py-4 sm:p-8 lg:p-10 bg-gray-50 dark:bg-gray-800 rounded-2xl sm:rounded-3xl shadow-xl">
-                        <div class="text-[26px] sm:text-6xl lg:text-7xl xl:text-8xl font-black text-[#1e3a8a] dark:text-blue-300 mb-1 sm:mb-4"><?php echo strip_tags($statsSection['stat2_val'] ?? ''); ?></div>
-                        <div class="text-[11px] leading-tight sm:text-xl lg:text-2xl text-gray-700 dark:text-gray-300 font-bold uppercase tracking-wide"><?php echo strip_tags($statsSection['stat2_label'] ?? ''); ?></div>
+                    <div class="vm-card vm-stat-card">
+                        <div class="vm-stat-value"><?php echo strip_tags($statsSection['stat2_val'] ?? ''); ?></div>
+                        <div class="vm-stat-rule" aria-hidden="true"></div>
+                        <div class="vm-stat-label"><?php echo strip_tags($statsSection['stat2_label'] ?? ''); ?></div>
                     </div>
-                    <div class="stat-card text-center px-2 py-4 sm:p-8 lg:p-10 bg-gray-50 dark:bg-gray-800 rounded-2xl sm:rounded-3xl shadow-xl">
-                        <div class="text-[26px] sm:text-6xl lg:text-7xl xl:text-8xl font-black text-[#1e3a8a] dark:text-blue-300 mb-1 sm:mb-4"><?php echo strip_tags($statsSection['stat3_val'] ?? ''); ?></div>
-                        <div class="text-[11px] leading-tight sm:text-xl lg:text-2xl text-gray-700 dark:text-gray-300 font-bold uppercase tracking-wide"><?php echo strip_tags($statsSection['stat3_label'] ?? ''); ?></div>
+                    <div class="vm-card vm-stat-card">
+                        <div class="vm-stat-value"><?php echo strip_tags($statsSection['stat3_val'] ?? ''); ?></div>
+                        <div class="vm-stat-rule" aria-hidden="true"></div>
+                        <div class="vm-stat-label"><?php echo strip_tags($statsSection['stat3_label'] ?? ''); ?></div>
                     </div>
                 </div>
             </div>

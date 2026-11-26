@@ -128,7 +128,9 @@ if (!$content) {
     .dark .meal-plan-card:hover {
         background: #1f2937;
     }
+    .fs-time { position: relative; margin: 0 0 8px; font-family: var(--vvu-title-font); font-size: 20px; font-weight: 600; color: #b45309; }
 </style>
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
 
 <main class="bg-white dark:bg-gray-950 overflow-hidden">
     <!-- Hero Section -->
@@ -183,18 +185,14 @@ if (!$content) {
                     
                     <div class="space-y-8">
                         <div class="flex gap-6">
-                            <div class="w-16 h-16 shrink-0 rounded-2xl bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 dark:text-blue-400">
-                                <span class="material-symbols-outlined text-3xl">eco</span>
-                            </div>
+                            <span class="vm-step-num" aria-hidden="true">01</span>
                             <div>
                                 <h4 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Wholesome Nutrition</h4>
                                 <p class="text-2xl text-gray-500 dark:text-gray-400">Carefully curated menus designed by nutritionists to ensure a balanced diet.</p>
                             </div>
                         </div>
                         <div class="flex gap-6">
-                            <div class="w-16 h-16 shrink-0 rounded-2xl bg-green-50 dark:bg-green-900/30 flex items-center justify-center text-green-600 dark:text-green-400">
-                                <span class="material-symbols-outlined text-3xl">restaurant</span>
-                            </div>
+                            <span class="vm-step-num" aria-hidden="true">02</span>
                             <div>
                                 <h4 class="text-3xl font-bold text-gray-900 dark:text-white mb-2">Vegetarian Excellence</h4>
                                 <p class="text-2xl text-gray-500 dark:text-gray-400">All entrees served are strictly vegetarian, promoting a lifestyle of health and compassion.</p>
@@ -217,33 +215,27 @@ if (!$content) {
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-10">
                 <!-- Breakfast -->
-                <div class="schedule-card glass-card p-6 md:p-12 rounded-[2.5rem] text-center">
-                    <div class="w-14 h-14 md:w-24 md:h-24 mx-auto rounded-2xl md:rounded-3xl bg-orange-100 dark:bg-orange-900/30 flex items-center justify-center text-orange-600 mb-4 md:mb-8">
-                        <span class="material-symbols-outlined text-3xl md:text-5xl">light_mode</span>
-                    </div>
-                    <h3 class="text-2xl md:text-3xl font-black text-gray-900 dark:text-white mb-1 md:mb-4">Breakfast</h3>
-                    <p class="text-3xl md:text-4xl font-black text-blue-900 dark:text-blue-400 mb-2 md:mb-6"><?php echo strip_tags($content['breakfast_time']); ?></p>
-                    <p class="text-lg md:text-xl text-gray-500 dark:text-gray-400"><?php echo strip_tags($content['breakfast_desc']); ?></p>
+                <div class="vm-feat vm-feat--plain">
+                    <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Meal</span></div>
+                    <div class="vm-feat-title" role="heading" aria-level="3">Breakfast</div>
+                    <p class="fs-time"><?php echo strip_tags($content['breakfast_time']); ?></p>
+                    <p class="vm-feat-text"><?php echo strip_tags($content['breakfast_desc']); ?></p>
                 </div>
 
                 <!-- Lunch -->
-                <div class="schedule-card glass-card p-6 md:p-12 rounded-[2.5rem] text-center border-2 border-blue-600/20">
-                    <div class="w-14 h-14 md:w-24 md:h-24 mx-auto rounded-2xl md:rounded-3xl bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-blue-600 mb-4 md:mb-8">
-                        <span class="material-symbols-outlined text-3xl md:text-5xl">wb_sunny</span>
-                    </div>
-                    <h3 class="text-2xl md:text-3xl font-black text-gray-900 dark:text-white mb-1 md:mb-4">Lunch</h3>
-                    <p class="text-3xl md:text-4xl font-black text-blue-900 dark:text-blue-400 mb-2 md:mb-6"><?php echo strip_tags($content['lunch_time']); ?></p>
-                    <p class="text-lg md:text-xl text-gray-500 dark:text-gray-400"><?php echo strip_tags($content['lunch_desc']); ?></p>
+                <div class="vm-feat vm-feat--plain">
+                    <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Meal</span></div>
+                    <div class="vm-feat-title" role="heading" aria-level="3">Lunch</div>
+                    <p class="fs-time"><?php echo strip_tags($content['lunch_time']); ?></p>
+                    <p class="vm-feat-text"><?php echo strip_tags($content['lunch_desc']); ?></p>
                 </div>
 
                 <!-- Dinner -->
-                <div class="schedule-card glass-card p-6 md:p-12 rounded-[2.5rem] text-center">
-                    <div class="w-14 h-14 md:w-24 md:h-24 mx-auto rounded-2xl md:rounded-3xl bg-indigo-100 dark:bg-indigo-900/30 flex items-center justify-center text-indigo-600 mb-4 md:mb-8">
-                        <span class="material-symbols-outlined text-3xl md:text-5xl">dark_mode</span>
-                    </div>
-                    <h3 class="text-2xl md:text-3xl font-black text-gray-900 dark:text-white mb-1 md:mb-4">Dinner</h3>
-                    <p class="text-3xl md:text-4xl font-black text-blue-900 dark:text-blue-400 mb-2 md:mb-6"><?php echo strip_tags($content['dinner_time']); ?></p>
-                    <p class="text-lg md:text-xl text-gray-500 dark:text-gray-400"><?php echo strip_tags($content['dinner_desc']); ?></p>
+                <div class="vm-feat vm-feat--plain">
+                    <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Meal</span></div>
+                    <div class="vm-feat-title" role="heading" aria-level="3">Dinner</div>
+                    <p class="fs-time"><?php echo strip_tags($content['dinner_time']); ?></p>
+                    <p class="vm-feat-text"><?php echo strip_tags($content['dinner_desc']); ?></p>
                 </div>
             </div>
         </div>
@@ -293,12 +285,10 @@ if (!$content) {
                 $features = getFoodServicesFeatures($pdo);
                 foreach ($features as $feature): 
                 ?>
-                <div class="p-10 rounded-[2.5rem] bg-gray-50 dark:bg-gray-900 border border-gray-100 dark:border-gray-800 hover:border-green-500/30 transition-all group">
-                    <div class="w-20 h-20 rounded-2xl bg-white dark:bg-gray-800 shadow-lg flex items-center justify-center text-green-500 mb-8 group-hover:scale-110 transition-transform">
-                        <span class="material-symbols-outlined text-4xl"><?php echo strip_tags($feature['icon']); ?></span>
-                    </div>
-                    <h4 class="text-2xl font-bold text-gray-900 dark:text-white mb-4"><?php echo strip_tags($feature['title']); ?></h4>
-                    <p class="text-xl md:text-2xl text-gray-500 dark:text-gray-400"><?php echo strip_tags($feature['description']); ?></p>
+                <div class="vm-feat vm-feat--plain">
+                    <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Feature</span></div>
+                    <div class="vm-feat-title" role="heading" aria-level="3"><?php echo strip_tags($feature['title']); ?></div>
+                    <p class="vm-feat-text"><?php echo strip_tags($feature['description']); ?></p>
                 </div>
                 <?php endforeach; ?>
             </div>

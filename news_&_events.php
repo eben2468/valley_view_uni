@@ -134,7 +134,7 @@ include 'includes/header.php';
 ?>
 
 <!-- Newsroom styles -->
-<link rel="stylesheet" href="css/news-editorial.css?v=3">
+<link rel="stylesheet" href="css/news-editorial.css?v=4">
 <script src="js/news-modern.js" defer></script>
 
 <!-- Main Content -->
@@ -171,7 +171,7 @@ include 'includes/header.php';
                    aria-label="<?php echo htmlspecialchars($featured_article['title'], ENT_QUOTES); ?>">
                     <img src="<?php echo strip_tags(getArticleImage($featured_article['featured_image'], $featured_article['category'])); ?>"
                          alt="<?php echo htmlspecialchars($featured_article['title'], ENT_QUOTES); ?>">
-                    <span class="ed-flag"><i class="fa fa-star"></i> Featured</span>
+                    <span class="ed-flag">Featured</span>
                 </a>
                 <div class="ed-featured-body">
                     <div class="ed-kicker">
@@ -306,7 +306,7 @@ include 'includes/header.php';
                             <span class="d"><?php echo date('j', strtotime($tile_date)); ?></span>
                         </span>
                         <?php elseif ($article['is_featured']): ?>
-                        <span class="ed-flag"><i class="fa fa-star"></i> Featured</span>
+                        <span class="ed-flag">Featured</span>
                         <?php endif; ?>
                         <span class="ed-card-chip"><?php echo strip_tags($category_labels[$article['category']] ?? $article['category']); ?></span>
                     </a>
@@ -325,7 +325,7 @@ include 'includes/header.php';
 
                         <?php if ($is_event && !empty($article['event_location'])): ?>
                         <div class="ed-card-where">
-                            <i class="fa fa-map-marker"></i>
+                            <span class="ed-where-lbl">Venue</span>
                             <?php echo strip_tags($article['event_location']); ?>
                             <?php if (!empty($article['event_time'])): ?>
                             <span class="sep">&middot;</span> <?php echo date('g:i A', strtotime($article['event_time'])); ?>

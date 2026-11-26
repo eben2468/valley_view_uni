@@ -119,6 +119,7 @@ include 'includes/header.php';
         font-size: 40px;
     }
 </style>
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
@@ -163,7 +164,6 @@ include 'includes/header.php';
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mt-20 max-w-5xl mx-auto">
                     <?php foreach ($stats as $stat): ?>
                     <div class="px-8 py-10 bg-white/5 backdrop-blur-md rounded-[2.5rem] border border-white/10 shadow-xl group hover:bg-white/10 transition-all">
-                        <span class="material-symbols-outlined text-yellow-400 text-4xl mb-3 group-hover:scale-110 transition-transform"><?php echo strip_tags($stat['stat_icon'] ?? 'star'); ?></span>
                         <p class="text-3xl font-black text-white mb-1 break-words"><?php echo strip_tags($stat['stat_value']); ?></p>
                         <p class="text-lg text-blue-200 font-bold uppercase tracking-widest"><?php echo strip_tags($stat['stat_label']); ?></p>
                     </div>
@@ -188,9 +188,7 @@ include 'includes/header.php';
                 <?php foreach ($items['access'] as $item): ?>
                 <?php $link = se_link($item['item_link']); ?>
                 <div class="mail-card group p-10 bg-gray-50 dark:bg-gray-800 rounded-[2.5rem] border border-gray-100 dark:border-gray-700 flex flex-col items-center text-center">
-                    <div class="icon-container bg-<?php echo strip_tags($item['item_color'] ?: 'blue-600'); ?>">
-                        <span class="material-symbols-outlined"><?php echo strip_tags($item['item_icon'] ?: 'mail'); ?></span>
-                    </div>
+                    <span class="vm-idx" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Service</span></span>
                     <h3 class="text-4xl font-black text-gray-900 dark:text-white mb-6"><?php echo strip_tags($item['item_title']); ?></h3>
                     <p class="text-2xl text-gray-600 dark:text-gray-400 mb-10 flex-grow leading-relaxed font-medium">
                         <?php echo strip_tags($item['item_description']); ?>
@@ -247,9 +245,7 @@ include 'includes/header.php';
                 <?php foreach ($items['guides'] as $item): ?>
                 <?php $link = se_link($item['item_link']); ?>
                 <div class="flex flex-col gap-6 p-10 bg-gray-50 dark:bg-gray-800 rounded-[2.5rem] shadow-lg border border-gray-100 dark:border-gray-700">
-                    <div class="w-24 h-24 shrink-0 rounded-3xl bg-<?php echo strip_tags($item['item_color'] ?: 'blue-600'); ?> flex items-center justify-center text-white shadow-lg">
-                        <span class="material-symbols-outlined text-5xl text-white"><?php echo strip_tags($item['item_icon'] ?: 'description'); ?></span>
-                    </div>
+                    <span class="vm-idx" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Guide</span></span>
                     <div class="flex-grow">
                         <h4 class="text-3xl font-black text-gray-900 dark:text-white mb-4"><?php echo strip_tags($item['item_title']); ?></h4>
                         <p class="text-2xl text-gray-600 dark:text-gray-400 leading-relaxed font-medium"><?php echo strip_tags($item['item_description']); ?></p>
@@ -281,9 +277,7 @@ include 'includes/header.php';
                 <?php foreach ($items['usage'] as $item): ?>
                 <?php $link = se_link($item['item_link']); ?>
                 <div class="flex gap-8 p-10 bg-white dark:bg-gray-900 rounded-[2.5rem] shadow-lg border border-gray-100 dark:border-gray-800">
-                    <div class="w-24 h-24 shrink-0 rounded-3xl bg-<?php echo strip_tags($item['item_color'] ?: 'blue-600'); ?> flex items-center justify-center text-white shadow-lg">
-                        <span class="material-symbols-outlined text-5xl text-white"><?php echo strip_tags($item['item_icon'] ?: 'check_circle'); ?></span>
-                    </div>
+                    <span class="vm-idx vm-idx--row" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Step</span></span>
                     <div>
                         <h4 class="text-3xl font-black text-gray-900 dark:text-white mb-4"><?php echo strip_tags($item['item_title']); ?></h4>
                         <p class="text-2xl text-gray-600 dark:text-gray-400 leading-relaxed font-medium"><?php echo strip_tags($item['item_description']); ?></p>

@@ -11,7 +11,7 @@
 if (!defined('VVU_GALLERY_STYLES')) {
     define('VVU_GALLERY_STYLES', 1);
 ?>
-<link rel="stylesheet" href="css/vvu-modern.css?v=1.2">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
 <style>
     @keyframes fadeInUp {
         from { opacity: 0; transform: translateY(20px); }

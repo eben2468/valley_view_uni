@@ -83,7 +83,9 @@ $content += [
     .work-card:hover {
         transform: translateY(-10px);
     }
+    .ws-step { display: block; } @media (min-width: 768px) { .ws-step { font-size: 40px; margin-bottom: 16px; } }
 </style>
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
@@ -167,16 +169,10 @@ $content += [
                 foreach ($benefits as $benefit):
                 ?>
                 <!-- Benefit: icon and title share a row, description below -->
-                <div class="work-card group p-6 md:p-10 bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 shadow-sm hover:shadow-xl hover:border-blue-900/30">
-                    <div class="flex items-center gap-4 md:gap-5 mb-3 md:mb-6">
-                        <div class="w-12 h-12 md:w-16 md:h-16 shrink-0 rounded-xl md:rounded-2xl bg-blue-900 flex items-center justify-center text-white">
-                            <span class="material-symbols-outlined text-2xl md:text-4xl text-white"><?php echo strip_tags($benefit['icon']); ?></span>
-                        </div>
-                        <h3 class="text-2xl md:text-4xl font-black text-gray-900 dark:text-white leading-tight"><?php echo strip_tags($benefit['title']); ?></h3>
-                    </div>
-                    <p class="text-lg md:text-2xl text-gray-600 dark:text-gray-300 leading-relaxed">
-                        <?php echo strip_tags($benefit['description']); ?>
-                    </p>
+                <div class="vm-feat vm-feat--plain">
+                    <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true">Benefit</span></div>
+                    <div class="vm-feat-title" role="heading" aria-level="3"><?php echo strip_tags($benefit['title']); ?></div>
+                    <p class="vm-feat-text"><?php echo strip_tags($benefit['description']); ?></p>
                 </div>
                 <?php endforeach; ?>
             </div>
@@ -195,10 +191,8 @@ $content += [
             <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-6xl mx-auto">
                 <!-- Campus Industries -->
                 <div class="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20 rounded-3xl p-12 shadow-xl">
-                    <div class="flex items-center gap-6 mb-8">
-                        <div class="w-20 h-20 rounded-2xl bg-blue-600 flex items-center justify-center text-white shadow-lg">
-                            <span class="material-symbols-outlined text-4xl text-white">factory</span>
-                        </div>
+                    <div class="mb-8">
+                        <span class="vm-kicker-sm">Opportunities</span>
                         <h3 class="text-5xl font-black text-gray-900 dark:text-white">Campus Industries</h3>
                     </div>
                     <ul class="space-y-6">
@@ -207,7 +201,7 @@ $content += [
                         foreach ($industries as $opp): 
                         ?>
                         <li class="flex items-start gap-4">
-                            <span class="material-symbols-outlined text-blue-600 dark:text-blue-400 text-4xl mt-1">check_circle</span>
+                            <span class="vm-dash" aria-hidden="true"></span>
                             <span class="text-3xl text-gray-800 dark:text-gray-200 font-medium"><?php echo strip_tags($opp['opportunity_name']); ?></span>
                         </li>
                         <?php endforeach; ?>
@@ -216,10 +210,8 @@ $content += [
 
                 <!-- Academic & Administrative -->
                 <div class="bg-gradient-to-br from-green-50 to-green-100 dark:from-green-900/20 dark:to-green-800/20 rounded-3xl p-12 shadow-xl">
-                    <div class="flex items-center gap-6 mb-8">
-                        <div class="w-20 h-20 rounded-2xl bg-green-600 flex items-center justify-center text-white shadow-lg">
-                            <span class="material-symbols-outlined text-4xl text-white">apartment</span>
-                        </div>
+                    <div class="mb-8">
+                        <span class="vm-kicker-sm">Opportunities</span>
                         <h3 class="text-5xl font-black text-gray-900 dark:text-white">Academic & Admin</h3>
                     </div>
                     <ul class="space-y-6">
@@ -228,7 +220,7 @@ $content += [
                         foreach ($academic as $opp): 
                         ?>
                         <li class="flex items-start gap-4">
-                            <span class="material-symbols-outlined text-green-600 dark:text-green-400 text-4xl mt-1">check_circle</span>
+                            <span class="vm-dash vm-dash--green" aria-hidden="true"></span>
                             <span class="text-3xl text-gray-800 dark:text-gray-200 font-medium"><?php echo strip_tags($opp['opportunity_name']); ?></span>
                         </li>
                         <?php endforeach; ?>
@@ -252,9 +244,6 @@ $content += [
 
                 <div class="bg-white/10 backdrop-blur-md rounded-3xl p-12 border border-white/20">
                     <div class="flex items-start gap-8">
-                        <div class="w-24 h-24 rounded-2xl bg-yellow-400 flex items-center justify-center flex-shrink-0">
-                            <span class="material-symbols-outlined text-5xl text-blue-900">info</span>
-                        </div>
                         <div>
                             <h3 class="text-4xl font-black text-white mb-6">Spouse Employment Policy</h3>
                             <p class="text-2xl text-blue-100 leading-relaxed font-medium mb-6">
@@ -277,7 +266,7 @@ $content += [
                                 <ul class="space-y-4">
                                     <?php foreach ($info_items as $item): ?>
                                         <li class="flex items-start gap-4">
-                                            <span class="material-symbols-outlined text-yellow-400 text-3xl mt-1">check_circle</span>
+                                            <span class="vm-dash vm-dash--light" aria-hidden="true"></span>
                                             <span class="text-2xl text-blue-100 font-medium leading-relaxed"><?php echo strip_tags($item); ?></span>
                                         </li>
                                     <?php endforeach; ?>
@@ -309,9 +298,7 @@ $content += [
                 foreach ($steps as $step):
                 ?>
                 <div class="relative flex md:block items-start gap-4 text-left md:text-center group">
-                    <div class="w-14 h-14 md:w-28 md:h-28 shrink-0 rounded-2xl md:rounded-3xl bg-<?php echo $step['color'] ?? 'blue'; ?>-600 flex items-center justify-center text-white text-2xl md:text-5xl font-black md:mx-auto md:mb-8 group-hover:scale-110 transition-transform shadow-xl">
-                        <?php echo $step['step_number']; ?>
-                    </div>
+                    <span class="vm-step-num ws-step" aria-hidden="true"><?php echo str_pad((string) $step["step_number"], 2, "0", STR_PAD_LEFT); ?></span>
                     <div class="min-w-0">
                         <h4 class="text-2xl md:text-3xl font-black text-gray-900 dark:text-white mb-1 md:mb-4"><?php echo strip_tags($step['title']); ?></h4>
                         <p class="text-lg md:text-xl text-gray-600 dark:text-gray-400 leading-relaxed font-medium"><?php echo strip_tags($step['description']); ?></p>
