@@ -187,97 +187,92 @@ foreach ($db_categories as $cat) {
     }
     
     /* ========================================
-       CATEGORY CARDS
+       CATEGORY CARDS (simple: name + big count)
        ======================================== */
+    .cat-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+    }
     .category-card {
-        position: relative;
-        border-radius: 1.5rem;
-        padding: 1.5rem;
-        cursor: pointer;
-        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        overflow: hidden;
-        background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
-        border: 2px solid transparent;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-    }
-    .dark .category-card {
-        background: linear-gradient(145deg, #1f2937 0%, #111827 100%);
-    }
-    .category-card::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        border-radius: 1.5rem;
-        padding: 2px;
-        background: linear-gradient(135deg, var(--cat-color-1), var(--cat-color-2));
-        -webkit-mask: 
-            linear-gradient(#fff 0 0) content-box, 
-            linear-gradient(#fff 0 0);
-        -webkit-mask-composite: xor;
-        mask-composite: exclude;
-        opacity: 0;
-        transition: opacity 0.4s ease;
-    }
-    .category-card:hover::before,
-    .category-card.active::before {
-        opacity: 1;
-    }
-    .category-card:hover,
-    .category-card.active {
-        transform: translateY(-8px) scale(1.02);
-        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-    }
-    .category-card.active {
-        background: linear-gradient(135deg, var(--cat-color-1), var(--cat-color-2));
-    }
-    .category-card.active .cat-icon,
-    .category-card.active .cat-name,
-    .category-card.active .cat-count {
-        color: #fff !important;
-    }
-    
-    .cat-icon-wrapper {
-        width: 80px;
-        height: 80px;
-        border-radius: 1.5rem;
         display: flex;
-        align-items: center;
-        justify-content: center;
-        background: linear-gradient(135deg, var(--cat-color-1), var(--cat-color-2));
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-        margin-bottom: 1.5rem;
-        transition: all 0.3s ease;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 150px;
+        padding: 22px 22px 18px;
+        border-radius: 16px;
+        background: #fff;
+        border: 1px solid #e5e9f2;
+        cursor: pointer;
+        transition: transform .3s ease, box-shadow .3s ease, background .3s ease, border-color .3s ease;
     }
-    .category-card:hover .cat-icon-wrapper {
-        transform: scale(1.1) rotate(-5deg);
+    .category-card:hover {
+        transform: translateY(-3px);
+        border-color: #d6def0;
+        box-shadow: 0 12px 28px rgba(23, 37, 84, 0.08);
     }
-    .category-card.active .cat-icon-wrapper {
-        background: rgba(255, 255, 255, 0.25);
-    }
-    
-    .cat-icon {
-        font-size: 2.5rem;
-        color: #fff;
-    }
-    
+    .category-card:focus-visible { outline: 2px solid #fbbf24; outline-offset: 3px; }
+
     .cat-name {
-        font-size: 1.5rem;
-        font-weight: 800;
-        color: #1e293b;
-        margin-bottom: 0.75rem;
-        line-height: 1.2;
+        font-family: 'Open Sans', sans-serif !important;
+        font-size: 15.5px;
+        font-weight: 600;
+        line-height: 1.4;
+        min-height: 2.8em;
+        color: #172554;
+        margin: 0;
     }
-    .dark .cat-name {
-        color: #f1f5f9;
+    .cat-foot {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-top: 18px;
+        padding-top: 14px;
+        border-top: 1px solid #eef1f6;
     }
-    
-    .cat-count {
-        font-size: 1.25rem;
-        color: #64748b;
-        font-weight: 700;
+    .cat-num {
+        font-family: var(--vvu-title-font) !important;
+        font-weight: 500;
+        font-size: 34px;
+        line-height: 1;
+        color: #b45309 !important;
     }
-    .dark .cat-count {
-        color: #94a3b8;
+    .cat-num-label {
+        display: block;
+        margin-top: 6px;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        color: #94a3b8 !important;
+    }
+    .cat-go {
+        font-size: 18px;
+        line-height: 1;
+        color: #cbd5e1 !important;
+        transition: color .3s ease, transform .3s ease;
+    }
+    .category-card:hover .cat-go { color: #1e3a8a !important; transform: translateX(4px); }
+
+    /* selected card */
+    .category-card.active {
+        background: #172554;
+        border-color: #172554;
+        box-shadow: 0 14px 30px rgba(23, 37, 84, 0.22);
+    }
+    .category-card.active .cat-name { color: #fff; }
+    .category-card.active .cat-foot { border-top-color: rgba(255, 255, 255, 0.12); }
+    .category-card.active .cat-num { color: #fbbf24 !important; }
+    .category-card.active .cat-num-label { color: rgba(255, 255, 255, 0.6) !important; }
+    .category-card.active .cat-go { color: #fbbf24 !important; }
+
+    .dark .category-card:not(.active) { background: #1f2937; border-color: #374151; }
+    .dark .category-card:not(.active) .cat-name { color: #f1f5f9; }
+    .dark .category-card:not(.active) .cat-foot { border-top-color: #374151; }
+
+    @media (prefers-reduced-motion: reduce) {
+        .category-card, .cat-go { transition: none !important; }
+        .category-card:hover { transform: none; }
     }
     
     /* ========================================
@@ -424,19 +419,6 @@ foreach ($db_categories as $cat) {
         .section-title {
             font-size: 1.75rem;
         }
-        .category-card {
-            padding: 1rem;
-        }
-        .cat-icon-wrapper {
-            width: 48px;
-            height: 48px;
-        }
-        .cat-icon {
-            font-size: 1.5rem;
-        }
-        .cat-name {
-            font-size: 0.85rem;
-        }
         .program-title {
             font-size: 1.1rem;
         }
@@ -557,25 +539,29 @@ foreach ($db_categories as $cat) {
                 <p class="section-subtitle mx-auto">Click on any category to explore programs of your choice</p>
             </div>
             
-            <div id="categoryGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+            <div id="categoryGrid" class="cat-grid">
                 <!-- All Categories Card -->
-                <div class="category-card active" data-category="" 
-                     style="--cat-color-1: #2563eb; --cat-color-2: #1d4ed8;">
-                    <div class="cat-icon-wrapper">
-                        <span class="material-symbols-outlined cat-icon">apps</span>
+                <div class="category-card active" data-category="" role="button" tabindex="0" aria-pressed="true">
+                    <div class="cat-name" role="heading" aria-level="3">All Programs</div>
+                    <div class="cat-foot">
+                        <div>
+                            <span class="cat-num"><?php echo count($db_programs); ?></span>
+                            <span class="cat-num-label">Programs</span>
+                        </div>
+                        <span class="cat-go" aria-hidden="true">&rarr;</span>
                     </div>
-                    <h3 class="cat-name">All Programs</h3>
-                    <p class="cat-count"><?php echo count($db_programs); ?> Programs</p>
                 </div>
-                
+
                 <?php foreach ($db_categories as $cat): ?>
-                <div class="category-card" data-category="<?php echo strip_tags($cat['name']); ?>"
-                     style="--cat-color-1: <?php echo $cat['color_1']; ?>; --cat-color-2: <?php echo $cat['color_2']; ?>;">
-                    <div class="cat-icon-wrapper">
-                        <span class="material-symbols-outlined cat-icon"><?php echo $cat['icon']; ?></span>
+                <div class="category-card" data-category="<?php echo htmlspecialchars(strip_tags($cat['name'])); ?>" role="button" tabindex="0" aria-pressed="false">
+                    <div class="cat-name" role="heading" aria-level="3"><?php echo htmlspecialchars(strip_tags($cat['name'])); ?></div>
+                    <div class="cat-foot">
+                        <div>
+                            <span class="cat-num"><?php echo (int) $cat['program_count']; ?></span>
+                            <span class="cat-num-label">Programs</span>
+                        </div>
+                        <span class="cat-go" aria-hidden="true">&rarr;</span>
                     </div>
-                    <h3 class="cat-name"><?php echo strip_tags($cat['name']); ?></h3>
-                    <p class="cat-count"><?php echo $cat['program_count']; ?> Programs</p>
                 </div>
                 <?php endforeach; ?>
             </div>
@@ -759,10 +745,9 @@ foreach ($db_categories as $cat) {
     function resetAllFilters() {
         selectedCategory = '';
         categoryCards.forEach(card => {
-            card.classList.remove('active');
-            if (card.getAttribute('data-category') === '') {
-                card.classList.add('active');
-            }
+            const isAll = card.getAttribute('data-category') === '';
+            card.classList.toggle('active', isAll);
+            card.setAttribute('aria-pressed', isAll ? 'true' : 'false');
         });
         filterPrograms();
     }
@@ -770,8 +755,9 @@ foreach ($db_categories as $cat) {
     // Category card click handler
     categoryCards.forEach(card => {
         card.addEventListener('click', () => {
-            categoryCards.forEach(c => c.classList.remove('active'));
+            categoryCards.forEach(c => { c.classList.remove('active'); c.setAttribute('aria-pressed', 'false'); });
             card.classList.add('active');
+            card.setAttribute('aria-pressed', 'true');
             selectedCategory = card.getAttribute('data-category');
             filterPrograms();
             
@@ -780,6 +766,12 @@ foreach ($db_categories as $cat) {
                 behavior: 'smooth',
                 block: 'start'
             });
+        });
+        card.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                card.click();
+            }
         });
     });
 

@@ -112,6 +112,103 @@ include 'includes/header.php';
     </div>
 </section>
 
+<!-- QUICK LINKS (under the banner) -->
+<?php
+$hp_quick = [
+    ['mod' => 'navy', 'kicker' => 'Study at VVU',  'title' => 'Programmes offered',     'text' => 'Undergraduate, graduate and diploma programmes across our schools and faculties.', 'btn' => 'Explore',     'url' => 'academic_programs_overview.php'],
+    ['mod' => 'gold', 'kicker' => 'Fees & Payment', 'title' => 'Tuition and other fees', 'text' => 'See the current fee schedule and the ways you can pay.',                        'btn' => 'Find out',    'url' => 'fees-structure.php'],
+    ['mod' => 'blue', 'kicker' => 'Admissions',     'title' => 'Make your application',  'text' => 'Start your online application and join the VVU community.',                     'btn' => 'Apply today', 'url' => $vvu_apply_url ?? 'apply.php'],
+];
+?>
+<style>
+.hp-quick { background: #fff; padding: 28px 0 8px; }
+.hp-quick-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px;
+}
+.hp-qcard {
+    position: relative; overflow: hidden; isolation: isolate;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 270px; padding: 36px 28px; border-radius: 6px;
+    text-align: center; color: #fff;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, .14);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+.hp-qcard--navy { background: linear-gradient(150deg, #22407c 0%, #172554 100%); }
+.hp-qcard--gold { background: linear-gradient(150deg, #9a7322 0%, #7a5814 100%); }
+.hp-qcard--blue { background: linear-gradient(150deg, #2e56a3 0%, #1e3a8a 100%); }
+/* soft rings and a thin inner frame */
+.hp-qcard::before {
+    content: ""; position: absolute; z-index: -1;
+    width: 260px; height: 260px; right: -90px; top: -110px; border-radius: 50%;
+    border: 40px solid rgba(255, 255, 255, .06);
+    transition: transform .5s ease;
+}
+.hp-qcard::after {
+    content: ""; position: absolute; z-index: -1; inset: 12px;
+    border: 1px solid rgba(255, 255, 255, .14); border-radius: 3px;
+    pointer-events: none;
+}
+.hp-qcard:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(15, 23, 42, .22); }
+.hp-qcard:hover::before { transform: scale(1.15) translate(-10px, 10px); }
+.hp-qcard-kicker {
+    display: block; margin-bottom: 10px;
+    font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+    color: #fcd34d !important;
+}
+.hp-qcard--gold .hp-qcard-kicker { color: #fde68a !important; }
+.hp-qcard-title {
+    max-width: 210px; margin: 0 auto;
+    font-family: var(--vvu-title-font); font-weight: var(--vvu-title-weight, 500);
+    font-size: 26px; line-height: 1.2; color: #fff;
+}
+.hp-qcard-rule { width: 40px; height: 2px; margin: 14px auto; background: #fbbf24; border-radius: 2px; }
+.hp-qcard--gold .hp-qcard-rule { background: #fde68a; }
+.hp-qcard-text {
+    max-width: 290px; margin: 0 auto 22px;
+    font-size: 14px; font-weight: 400; line-height: 1.6; color: rgba(255, 255, 255, .82);
+}
+.hp-qcard-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 28px; border-radius: 6px;
+    background: #d4a033; color: #fff !important;
+    font-size: 15px; font-weight: 600; text-decoration: none !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .18);
+    transition: background .25s ease, transform .25s ease;
+}
+.hp-qcard--gold .hp-qcard-btn { background: #1e3a8a; }
+.hp-qcard-btn:hover { background: #e0ad3e; transform: translateY(-1px); }
+.hp-qcard--gold .hp-qcard-btn:hover { background: #172554; }
+.hp-qcard-btn .hp-qcard-arrow { color: inherit !important; transition: transform .25s ease; }
+.hp-qcard-btn:hover .hp-qcard-arrow { transform: translateX(3px); }
+.hp-qcard-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+@media (max-width: 991px) {
+    .hp-quick-grid { grid-template-columns: 1fr; gap: 16px; }
+    .hp-qcard { min-height: 220px; padding: 30px 22px; }
+    .hp-qcard-title { font-size: 23px; max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hp-qcard, .hp-qcard::before, .hp-qcard-btn, .hp-qcard-arrow { transition: none !important; }
+    .hp-qcard:hover { transform: none; }
+}
+</style>
+
+<section class="hp-quick" aria-label="Quick links">
+    <div class="container">
+        <div class="hp-quick-grid">
+            <?php foreach ($hp_quick as $q): ?>
+            <div class="hp-qcard hp-qcard--<?php echo $q['mod']; ?>">
+                <span class="hp-qcard-kicker"><?php echo htmlspecialchars($q['kicker']); ?></span>
+                <div class="hp-qcard-title" role="heading" aria-level="2"><?php echo htmlspecialchars($q['title']); ?></div>
+                <div class="hp-qcard-rule" aria-hidden="true"></div>
+                <p class="hp-qcard-text"><?php echo htmlspecialchars($q['text']); ?></p>
+                <a class="hp-qcard-btn" href="<?php echo htmlspecialchars($q['url']); ?>"><?php echo htmlspecialchars($q['btn']); ?> <span class="hp-qcard-arrow" aria-hidden="true">&rarr;</span></a>
+            </div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+
 <!-- DISCOVER MORE -->
 <?php
 // Fallback line under each discover card title, picked by keyword. Only used
