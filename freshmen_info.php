@@ -183,31 +183,93 @@ $hero_image = $page_data['hero_image'] ?? 'images/freshmen_hero_bg.png';
                         <p class="text-3xl text-gray-600 dark:text-gray-400 font-medium leading-relaxed"><?php echo strip_tags($section['section_subtitle']); ?></p>
                     </div>
 
-                    <div class="max-w-5xl mx-auto overflow-hidden rounded-3xl shadow-2xl border border-gray-100 dark:border-gray-800">
-                        <table class="w-full text-left border-collapse">
+                    <style>
+                    .fg-wrap {
+                        max-width: 860px; margin: 0 auto;
+                        background: #fff; border: 1px solid #e5e9f2; border-radius: 18px;
+                        box-shadow: 0 18px 40px rgba(23, 37, 84, .08);
+                        overflow: hidden;
+                    }
+                    .fg-scroll { overflow-x: auto; }
+                    .fg-table { width: 100%; min-width: 520px; border-collapse: collapse; text-align: left; }
+                    .fg-table thead th {
+                        padding: 18px 26px;
+                        background: #172554;
+                        font-family: 'Open Sans', sans-serif; font-size: 12.5px; font-weight: 600;
+                        letter-spacing: .14em; text-transform: uppercase;
+                        color: #fff; border: 0;
+                    }
+                    .fg-table thead th:first-child { color: #fbbf24; }
+                    .fg-table thead tr { border-bottom: 3px solid #fbbf24; }
+                    .fg-table tbody td {
+                        padding: 14px 26px;
+                        font-size: 15px; font-weight: 500; color: #334155;
+                        border-bottom: 1px solid #eef1f6;
+                        vertical-align: middle;
+                    }
+                    .fg-table tbody tr:last-child td { border-bottom: 0; }
+                    .fg-table tbody tr { transition: background .2s ease; }
+                    .fg-table tbody tr:hover { background: #f8fafc; }
+                    .fg-grade {
+                        display: inline-flex; align-items: center; justify-content: center;
+                        min-width: 44px; height: 32px; padding: 0 10px; border-radius: 8px;
+                        background: #eef2ff; color: #1e3a8a !important;
+                        font-size: 14px; font-weight: 700; letter-spacing: .02em;
+                    }
+                    .fg-letter { color: #172554; font-weight: 600; }
+                    .fg-tag {
+                        display: inline-block; padding: 4px 12px; border-radius: 999px;
+                        font-size: 13px; font-weight: 600;
+                        background: #f1f5f9; color: #475569 !important;
+                    }
+                    .fg-tag p { margin: 0; color: inherit; }
+                    .fg-tag--top  { background: #172554; color: #fbbf24 !important; }
+                    .fg-tag--high { background: #eef2ff; color: #1e3a8a !important; }
+                    .fg-tag--pass { background: #fef3c7; color: #92400e !important; }
+                    .dark .fg-wrap { background: #111827; border-color: #1f2937; }
+                    .dark .fg-table tbody td { color: #e5e7eb; border-color: #1f2937; }
+                    .dark .fg-table tbody tr:hover { background: #1f2937; }
+                    .dark .fg-letter { color: #f1f5f9; }
+                    @media (max-width: 640px) {
+                        .fg-table thead th, .fg-table tbody td { padding-left: 16px; padding-right: 16px; }
+                    }
+                    </style>
+
+                    <div class="fg-wrap">
+                        <div class="fg-scroll">
+                        <table class="fg-table">
                             <thead>
-                                <tr class="bg-blue-600 text-white">
-                                    <th class="p-8 text-3xl text-white font-black uppercase tracking-wider">WASSCE</th>
-                                    <th class="p-8 text-3xl text-white font-black uppercase tracking-wider">SSSCE</th>
-                                    <th class="p-8 text-3xl text-white font-black uppercase tracking-wider">GBCE</th>
-                                    <th class="p-8 text-3xl text-white font-black uppercase tracking-wider">Interpretation</th>
+                                <tr>
+                                    <th scope="col">WASSCE</th>
+                                    <th scope="col">SSSCE</th>
+                                    <th scope="col">GBCE</th>
+                                    <th scope="col">Interpretation</th>
                                 </tr>
                             </thead>
-                            <tbody class="text-2xl font-bold bg-white dark:bg-gray-900">
+                            <tbody>
                                 <?php if (!empty($section_items)): ?>
-                                    <?php foreach ($section_items as $index => $item): ?>
-                                    <tr class="<?php echo $index % 2 == 0 ? 'bg-gray-50 dark:bg-gray-800/50' : ''; ?> border-b border-gray-100 dark:border-gray-700">
-                                        <td class="p-8 text-blue-600 dark:text-blue-400"><?php echo strip_tags($item['item_title']); ?></td>
-                                        <td class="p-8 dark:text-white"><?php echo strip_tags($item['item_subtitle']); ?></td>
-                                        <td class="p-8 dark:text-white"><?php echo strip_tags($item['item_stat_value']); ?></td>
-                                        <td class="p-8 text-gray-600 dark:text-gray-400"><?php echo $item['item_description']; ?></td>
+                                    <?php foreach ($section_items as $item):
+                                        $fg_interp = trim(strip_tags($item['item_description']));
+                                        $fg_key = strtolower($fg_interp);
+                                        if (strpos($fg_key, 'excellent') !== false)      $fg_mod = 'top';
+                                        elseif (strpos($fg_key, 'good') !== false)       $fg_mod = 'high';
+                                        elseif (strpos($fg_key, 'credit') !== false
+                                             || strpos($fg_key, 'pass') !== false)       $fg_mod = 'pass';
+                                        else                                              $fg_mod = '';
+                                    ?>
+                                    <tr>
+                                        <td><span class="fg-grade"><?php echo htmlspecialchars(strip_tags($item['item_title'])); ?></span></td>
+                                        <td class="fg-letter"><?php echo htmlspecialchars(strip_tags($item['item_subtitle'])); ?></td>
+                                        <td class="fg-letter"><?php echo htmlspecialchars(strip_tags($item['item_stat_value'])); ?></td>
+                                        <td><span class="fg-tag<?php echo $fg_mod ? ' fg-tag--' . $fg_mod : ''; ?>"><?php echo htmlspecialchars($fg_interp); ?></span></td>
                                     </tr>
                                     <?php endforeach; ?>
                                 <?php else: ?>
-                                    <tr><td colspan="4" class="p-10 text-center text-gray-400 italic">No grading data found.</td></tr>
+                                    <tr><td colspan="4" style="text-align:center; padding:28px; color:#94a3b8; font-style:italic;">No grading data found.</td></tr>
                                 <?php endif; ?>
                             </tbody>
                         </table>
+                        </div>
                     </div>
                 </div>
             </section>

@@ -124,29 +124,107 @@ $content += [
                     <div class="h-2 w-40 bg-blue-600 mx-auto rounded-full mb-8"></div>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-stretch">
-                    <div class="relative flex">
-                        <div class="absolute -top-6 -left-6 w-72 h-72 bg-blue-200 dark:bg-blue-900/30 rounded-full blur-3xl opacity-40"></div>
-                        <div class="relative rounded-3xl overflow-hidden shadow-2xl flex-1">
-                            <img src="<?php echo strip_tags($content['overview_image']); ?>" 
-                                 alt="Students Working" class="w-full h-full object-cover">
+                <style>
+                .ws-ov { display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: center; max-width: 1040px; margin: 0 auto; }
+                .ws-ov-media { position: relative; padding: 0 22px 22px 0; }
+                .ws-ov-media::before {
+                    content: ""; position: absolute; right: 0; bottom: 0; left: 22px; top: 22px;
+                    border: 2px solid #fbbf24; border-radius: 20px; z-index: 0;
+                }
+                .ws-ov-photo {
+                    position: relative; z-index: 1; height: 460px; border-radius: 20px; overflow: hidden;
+                    box-shadow: 0 20px 44px rgba(23, 37, 84, .16);
+                }
+                .ws-ov-photo--empty { background: linear-gradient(150deg, #22407c 0%, #172554 100%); }
+                .ws-ov-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+                .ws-ov-badge {
+                    position: absolute; z-index: 2; left: -18px; bottom: 44px;
+                    display: flex; align-items: center; gap: 12px;
+                    padding: 14px 20px 14px 16px; border-radius: 14px;
+                    background: #172554; box-shadow: 0 14px 30px rgba(23, 37, 84, .3);
+                }
+                .ws-ov-badge-num {
+                    font-family: var(--vvu-title-font) !important; font-weight: 500;
+                    font-size: 38px; line-height: 1; color: #fbbf24 !important;
+                }
+                .ws-ov-badge-txt { font-size: 12px; font-weight: 600; line-height: 1.35; letter-spacing: .06em; text-transform: uppercase; color: #fff !important; }
+                .ws-ov-badge-txt small { display: block; font-size: 11px; font-weight: 400; letter-spacing: .04em; text-transform: none; color: rgba(255,255,255,.7) !important; }
+
+                .ws-ov-kicker { display: inline-block; margin-bottom: 12px; font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #b45309 !important; }
+                .ws-ov-lead { margin: 0 0 26px; font-size: 18px; font-weight: 400; line-height: 1.75; color: #334155; }
+                .ws-ov-title {
+                    margin: 0 0 10px; font-family: var(--vvu-title-font); font-weight: var(--vvu-title-weight, 500);
+                    font-size: 24px; line-height: 1.25; color: #172554;
+                }
+                .ws-ov-rule { width: 44px; height: 2px; margin: 0 0 16px; border-radius: 2px; background: #fbbf24; }
+                .ws-ov-text { margin: 0 0 24px; font-size: 16px; font-weight: 400; line-height: 1.75; color: #475569; }
+                .ws-ov-text strong { font-weight: 600; color: #1e3a8a; }
+                .ws-ov-points { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+                .ws-ov-point {
+                    padding: 16px 18px; border-radius: 14px; background: #f8fafc; border: 1px solid #e8edf5;
+                    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+                }
+                .ws-ov-point:hover { transform: translateY(-3px); border-color: #d6def0; box-shadow: 0 12px 24px rgba(23, 37, 84, .08); }
+                .ws-ov-point-num { display: block; margin-bottom: 6px; font-family: var(--vvu-title-font) !important; font-size: 15px; color: #b45309 !important; }
+                .ws-ov-point-title { margin: 0 0 4px; font-size: 15px; font-weight: 600; color: #172554; }
+                .ws-ov-point-text { margin: 0; font-size: 13.5px; font-weight: 400; line-height: 1.55; color: #64748b; }
+
+                .dark .ws-ov-lead, .dark .ws-ov-text { color: #cbd5e1; }
+                .dark .ws-ov-title, .dark .ws-ov-point-title { color: #f1f5f9; }
+                .dark .ws-ov-point { background: #1f2937; border-color: #374151; }
+
+                @media (max-width: 1023px) {
+                    .ws-ov { grid-template-columns: 1fr; gap: 40px; }
+                    .ws-ov-photo { height: 360px; }
+                    .ws-ov-badge { left: 14px; bottom: 36px; }
+                }
+                @media (max-width: 540px) {
+                    .ws-ov-points { grid-template-columns: 1fr; }
+                    .ws-ov-photo { height: 280px; }
+                    .ws-ov-lead { font-size: 16.5px; }
+                }
+                @media (prefers-reduced-motion: reduce) {
+                    .ws-ov-point { transition: none; }
+                    .ws-ov-point:hover { transform: none; }
+                }
+                </style>
+
+                <?php $ws_hours = (int) $content['minimum_hours'] ?: 12; ?>
+                <div class="ws-ov">
+                    <div class="ws-ov-media">
+                        <?php $ws_img = trim(strip_tags((string) $content['overview_image'])); ?>
+                        <div class="ws-ov-photo<?php echo $ws_img === '' ? ' ws-ov-photo--empty' : ''; ?>">
+                            <?php if ($ws_img !== ''): ?>
+                            <img src="<?php echo htmlspecialchars($ws_img); ?>" alt="Students at work on campus">
+                            <?php endif; ?>
+                        </div>
+                        <div class="ws-ov-badge">
+                            <span class="ws-ov-badge-num"><?php echo $ws_hours; ?></span>
+                            <span class="ws-ov-badge-txt">Hours a week<small>minimum work time</small></span>
                         </div>
                     </div>
 
-                    <div class="space-y-8 flex flex-col justify-center">
-                        <div class="prose prose-lg dark:prose-invert max-w-none">
-                            <p class="text-3xl text-gray-700 dark:text-gray-300 leading-relaxed font-medium mb-8">
-                                <?php echo nl2br(strip_tags($content['overview_text'])); ?>
-                            </p>
+                    <div>
+                        <span class="ws-ov-kicker">Our Philosophy</span>
+                        <p class="ws-ov-lead"><?php echo nl2br(htmlspecialchars(strip_tags($content['overview_text']))); ?></p>
 
-                            <?php if (!empty($content['program_intro_heading'])): ?>
-                                <h3 class="text-4xl font-black text-gray-900 dark:text-white mb-6"><?php echo strip_tags($content['program_intro_heading']); ?></h3>
-                            <?php endif; ?>
+                        <?php if (!empty($content['program_intro_heading'])): ?>
+                        <div class="ws-ov-title" role="heading" aria-level="3"><?php echo htmlspecialchars(strip_tags($content['program_intro_heading'])); ?></div>
+                        <div class="ws-ov-rule" aria-hidden="true"></div>
+                        <?php endif; ?>
 
-                            <div class="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20 p-10 rounded-3xl border-l-8 border-blue-600 shadow-lg">
-                                <p class="text-3xl text-gray-800 dark:text-gray-200 font-bold leading-relaxed">
-                                    Students are expected to work <span class="text-blue-600 dark:text-blue-400 text-4xl">at least <?php echo strip_tags($content['minimum_hours']); ?> hours per week</span>, encouraging them to appreciate the value and dignity of labour while becoming self-reliant in financial matters.
-                                </p>
+                        <p class="ws-ov-text">Students are expected to work <strong>at least <?php echo $ws_hours; ?> hours per week</strong>, encouraging them to appreciate the value and dignity of labour while becoming self-reliant in financial matters.</p>
+
+                        <div class="ws-ov-points">
+                            <div class="ws-ov-point">
+                                <span class="ws-ov-point-num">01</span>
+                                <p class="ws-ov-point-title">Dignity of labour</p>
+                                <p class="ws-ov-point-text">Learn to value honest, hands-on work.</p>
+                            </div>
+                            <div class="ws-ov-point">
+                                <span class="ws-ov-point-num">02</span>
+                                <p class="ws-ov-point-title">Self-reliance</p>
+                                <p class="ws-ov-point-text">Grow independent in financial matters.</p>
                             </div>
                         </div>
                     </div>
@@ -188,44 +266,87 @@ $content += [
                 <p class="text-3xl text-gray-600 dark:text-gray-400 font-medium leading-relaxed"><?php echo strip_tags($content['opportunities_text'] ?: 'Explore diverse employment opportunities across campus departments and industries.'); ?></p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-6xl mx-auto">
-                <!-- Campus Industries -->
-                <div class="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20 rounded-3xl p-12 shadow-xl">
-                    <div class="mb-8">
-                        <span class="vm-kicker-sm">Opportunities</span>
-                        <h3 class="text-5xl font-black text-gray-900 dark:text-white">Campus Industries</h3>
-                    </div>
-                    <ul class="space-y-6">
-                        <?php 
-                        $industries = getWorkStudyOpportunities($pdo, 'Campus Industries');
-                        foreach ($industries as $opp): 
-                        ?>
-                        <li class="flex items-start gap-4">
-                            <span class="vm-dash" aria-hidden="true"></span>
-                            <span class="text-3xl text-gray-800 dark:text-gray-200 font-medium"><?php echo strip_tags($opp['opportunity_name']); ?></span>
-                        </li>
-                        <?php endforeach; ?>
-                    </ul>
-                </div>
+            <style>
+            .ws-opp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; max-width: 1000px; margin: 0 auto; }
+            .ws-opp {
+                background: #fff; border: 1px solid #e5e9f2; border-radius: 18px; overflow: hidden;
+                box-shadow: 0 10px 30px rgba(23, 37, 84, .06);
+                transition: transform .3s ease, box-shadow .3s ease;
+            }
+            .ws-opp:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(23, 37, 84, .12); }
+            .ws-opp-head {
+                position: relative; overflow: hidden;
+                display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+                padding: 26px 28px 22px;
+                background: linear-gradient(150deg, #22407c 0%, #172554 100%);
+                border-bottom: 3px solid #fbbf24;
+            }
+            .ws-opp-head::before {
+                content: ""; position: absolute; right: -60px; top: -80px; width: 200px; height: 200px;
+                border-radius: 50%; border: 30px solid rgba(255, 255, 255, .05);
+            }
+            .ws-opp-kicker { display: block; margin-bottom: 6px; font-size: 11.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #fcd34d !important; }
+            .ws-opp-title {
+                margin: 0; font-family: var(--vvu-title-font); font-weight: var(--vvu-title-weight, 500);
+                font-size: 24px; line-height: 1.2; color: #fff;
+            }
+            .ws-opp-count { position: relative; text-align: right; flex-shrink: 0; }
+            .ws-opp-count-num { display: block; font-family: var(--vvu-title-font) !important; font-size: 30px; line-height: 1; color: #fbbf24 !important; }
+            .ws-opp-count-lbl { display: block; margin-top: 4px; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: rgba(255, 255, 255, .65) !important; }
+            .ws-opp-list { list-style: none; margin: 0; padding: 8px 28px 14px; }
+            .ws-opp-item {
+                display: flex; align-items: center; gap: 16px;
+                padding: 14px 0; border-bottom: 1px solid #eef1f6;
 
-                <!-- Academic & Administrative -->
-                <div class="bg-gradient-to-br from-green-50 to-green-100 dark:from-green-900/20 dark:to-green-800/20 rounded-3xl p-12 shadow-xl">
-                    <div class="mb-8">
-                        <span class="vm-kicker-sm">Opportunities</span>
-                        <h3 class="text-5xl font-black text-gray-900 dark:text-white">Academic & Admin</h3>
+            }
+            .ws-opp-item:last-child { border-bottom: 0; }
+            .ws-opp-num { flex-shrink: 0; width: 26px; font-family: var(--vvu-title-font) !important; font-size: 14px; color: #b45309 !important; }
+            .ws-opp-name { flex: 1; font-size: 15.5px; font-weight: 500; line-height: 1.4; color: #1e293b !important; }
+            .ws-opp-empty { padding: 18px 0; font-size: 14px; font-style: italic; color: #94a3b8; }
+            .dark .ws-opp { background: #111827; border-color: #1f2937; }
+            .dark .ws-opp-item { border-color: #1f2937; }
+            .dark .ws-opp-name { color: #e5e7eb !important; }
+            @media (max-width: 767px) {
+                .ws-opp-grid { grid-template-columns: 1fr; gap: 20px; }
+                .ws-opp-head, .ws-opp-list { padding-left: 20px; padding-right: 20px; }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                .ws-opp:hover { transform: none; }
+            }
+            </style>
+
+            <?php
+            $ws_opp_groups = [
+                ['title' => 'Campus Industries', 'items' => getWorkStudyOpportunities($pdo, 'Campus Industries')],
+                ['title' => 'Academic & Admin',  'items' => getWorkStudyOpportunities($pdo, 'Academic & Admin')],
+            ];
+            ?>
+            <div class="ws-opp-grid">
+                <?php foreach ($ws_opp_groups as $grp): $n = count($grp['items']); ?>
+                <div class="ws-opp">
+                    <div class="ws-opp-head">
+                        <div>
+                            <span class="ws-opp-kicker">Opportunities</span>
+                            <div class="ws-opp-title" role="heading" aria-level="3"><?php echo htmlspecialchars($grp['title']); ?></div>
+                        </div>
+                        <div class="ws-opp-count">
+                            <span class="ws-opp-count-num"><?php echo $n; ?></span>
+                            <span class="ws-opp-count-lbl"><?php echo $n === 1 ? 'Area' : 'Areas'; ?></span>
+                        </div>
                     </div>
-                    <ul class="space-y-6">
-                        <?php 
-                        $academic = getWorkStudyOpportunities($pdo, 'Academic & Admin');
-                        foreach ($academic as $opp): 
-                        ?>
-                        <li class="flex items-start gap-4">
-                            <span class="vm-dash vm-dash--green" aria-hidden="true"></span>
-                            <span class="text-3xl text-gray-800 dark:text-gray-200 font-medium"><?php echo strip_tags($opp['opportunity_name']); ?></span>
+                    <ul class="ws-opp-list">
+                        <?php if ($n === 0): ?>
+                        <li class="ws-opp-empty">Openings will be listed here soon.</li>
+                        <?php endif; ?>
+                        <?php foreach ($grp['items'] as $i => $opp): ?>
+                        <li class="ws-opp-item">
+                            <span class="ws-opp-num"><?php echo str_pad($i + 1, 2, '0', STR_PAD_LEFT); ?></span>
+                            <span class="ws-opp-name"><?php echo htmlspecialchars(strip_tags($opp['opportunity_name'])); ?></span>
                         </li>
                         <?php endforeach; ?>
                     </ul>
                 </div>
+                <?php endforeach; ?>
             </div>
         </div>
     </section>

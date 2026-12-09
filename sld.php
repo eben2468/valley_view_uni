@@ -225,29 +225,94 @@ if (!$content) {
                     </p>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-stretch">
-                    <div class="relative flex">
-                        <div class="absolute -top-6 -left-6 w-72 h-72 bg-purple-200 dark:bg-purple-900/30 rounded-full blur-3xl opacity-40"></div>
-                        <div class="relative rounded-3xl overflow-hidden shadow-2xl flex-1">
-                            <img src="<?php echo strip_tags($content['welcome_image']); ?>" 
-                                 alt="Spiritual Life at VVU" class="w-full h-full object-cover">
+                <style>
+                .sld-ov { display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: center; max-width: 1040px; margin: 0 auto; }
+                .sld-ov-media { position: relative; padding: 0 22px 22px 0; }
+                .sld-ov-media::before {
+                    content: ""; position: absolute; right: 0; bottom: 0; left: 22px; top: 22px;
+                    border: 2px solid #fbbf24; border-radius: 20px; z-index: 0;
+                }
+                .sld-ov-photo {
+                    position: relative; z-index: 1; height: 480px; border-radius: 20px; overflow: hidden;
+                    box-shadow: 0 20px 44px rgba(23, 37, 84, .16);
+                }
+                .sld-ov-photo--empty { background: linear-gradient(150deg, #22407c 0%, #172554 100%); }
+                .sld-ov-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+                .sld-ov-badge {
+                    position: absolute; z-index: 2; left: -18px; bottom: 44px;
+                    padding: 14px 20px; border-radius: 14px;
+                    background: #172554; box-shadow: 0 14px 30px rgba(23, 37, 84, .3);
+                }
+                .sld-ov-badge-top { display: block; margin-bottom: 4px; font-size: 10.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: rgba(255,255,255,.65) !important; }
+                .sld-ov-badge-main { display: block; font-family: var(--vvu-title-font) !important; font-size: 18px; font-weight: 500; color: #fbbf24 !important; }
+
+                .sld-ov-kicker { display: inline-block; margin-bottom: 12px; font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #b45309 !important; }
+                .sld-ov-lead { margin: 0 0 18px; font-size: 17.5px; font-weight: 400; line-height: 1.75; color: #334155; }
+                .sld-ov-lead strong { font-weight: 600; color: #1e3a8a; }
+                .sld-ov-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 26px; padding: 0; list-style: none; }
+                .sld-ov-chip { padding: 6px 14px; border-radius: 999px; background: #f1f5f9; border: 1px solid #e5e9f2; font-size: 13px; font-weight: 600; color: #1e3a8a; }
+
+                .sld-ov-mission {
+                    position: relative; overflow: hidden;
+                    padding: 26px 28px 26px 30px; border-radius: 18px;
+                    background: linear-gradient(150deg, #22407c 0%, #172554 100%);
+                    box-shadow: 0 16px 34px rgba(23, 37, 84, .2);
+                }
+                .sld-ov-mission::before {
+                    content: "\201C"; position: absolute; right: 18px; top: -18px;
+                    font-family: Georgia, serif; font-size: 150px; line-height: 1; color: rgba(251, 191, 36, .16);
+                }
+                .sld-ov-mission-kicker { display: block; margin-bottom: 8px; font-size: 11.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #fcd34d !important; }
+                .sld-ov-mission-rule { width: 36px; height: 2px; margin: 0 0 14px; border-radius: 2px; background: #fbbf24; }
+                .sld-ov-mission-text {
+                    position: relative; margin: 0;
+                    font-family: "Open Sans", sans-serif; font-weight: 400; font-style: italic;
+                    font-size: 17.5px; line-height: 1.7; color: #fff;
+                }
+
+                .dark .sld-ov-lead { color: #cbd5e1; }
+                .dark .sld-ov-chip { background: #1f2937; border-color: #374151; color: #e5e7eb; }
+
+                @media (max-width: 1023px) {
+                    .sld-ov { grid-template-columns: 1fr; gap: 40px; }
+                    .sld-ov-photo { height: 360px; }
+                    .sld-ov-badge { left: 14px; bottom: 36px; }
+                }
+                @media (max-width: 540px) {
+                    .sld-ov-photo { height: 280px; }
+                    .sld-ov-lead { font-size: 16.5px; }
+                    .sld-ov-mission-text { font-size: 17px; }
+                }
+                </style>
+
+                <?php $sld_img = trim(strip_tags((string) ($content['welcome_image'] ?? ''))); ?>
+                <div class="sld-ov">
+                    <div class="sld-ov-media">
+                        <div class="sld-ov-photo<?php echo $sld_img === '' ? ' sld-ov-photo--empty' : ''; ?>">
+                            <?php if ($sld_img !== ''): ?>
+                            <img src="<?php echo htmlspecialchars($sld_img); ?>" alt="Spiritual Life at VVU">
+                            <?php endif; ?>
+                        </div>
+                        <div class="sld-ov-badge">
+                            <span class="sld-ov-badge-top">Whole-person growth</span>
+                            <span class="sld-ov-badge-main">Mind &middot; Body &middot; Spirit</span>
                         </div>
                     </div>
 
-                    <div class="space-y-8 flex flex-col justify-center">
-                        <div class="prose prose-lg dark:prose-invert max-w-none">
-                            <p class="text-3xl text-gray-700 dark:text-gray-300 leading-relaxed font-medium mb-8">
-                                At Valley View University, we believe that true education encompasses the development of the whole person—<strong class="text-blue-600 dark:text-blue-400">mind, body, and spirit</strong>. Our Spiritual Life and Development office provides comprehensive support through chaplaincy services, counseling, and student ministries.
-                            </p>
-                            
-                            <div class="bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20 p-10 rounded-3xl border-l-8 border-blue-600 shadow-lg">
-                                <h3 class="text-4xl font-black text-gray-900 dark:text-white mb-6 flex items-center gap-4">
-                                    Our Mission
-                                </h3>
-                                <p class="text-3xl text-gray-800 dark:text-gray-200 font-bold leading-relaxed">
-                                    To nurture spiritual growth, provide pastoral care, and empower students to live purpose-driven lives rooted in Christian values and service to humanity.
-                                </p>
-                            </div>
+                    <div>
+                        <span class="sld-ov-kicker">Who We Are</span>
+                        <p class="sld-ov-lead">At Valley View University, we believe that true education encompasses the development of the whole person&mdash;<strong>mind, body, and spirit</strong>. Our Spiritual Life and Development office provides comprehensive support through chaplaincy services, counseling, and student ministries.</p>
+
+                        <ul class="sld-ov-chips" aria-label="What we offer">
+                            <li class="sld-ov-chip">Chaplaincy</li>
+                            <li class="sld-ov-chip">Counseling</li>
+                            <li class="sld-ov-chip">Student Ministries</li>
+                        </ul>
+
+                        <div class="sld-ov-mission">
+                            <span class="sld-ov-mission-kicker">Our Mission</span>
+                            <div class="sld-ov-mission-rule" aria-hidden="true"></div>
+                            <p class="sld-ov-mission-text">To nurture spiritual growth, provide pastoral care, and empower students to live purpose-driven lives rooted in Christian values and service to humanity.</p>
                         </div>
                     </div>
                 </div>
