@@ -148,17 +148,28 @@ $discouraged = parseLineItems($content['discouraged_items'] ?? '');
                 <!-- Featured Image -->
                 <div class="relative animate-fadeInUp">
                     <div class="absolute -inset-8 bg-gradient-to-r from-purple-600 to-blue-600 rounded-[3rem] blur-2xl opacity-20 animate-pulse-glow"></div>
-                    <div class="image-frame relative">
-                        <img src="<?php echo strip_tags($content['intro_image']); ?>" alt="VVU Students in Proper Dress" class="w-full h-[550px] rounded-[2rem] shadow-2xl object-cover">
-                    </div>
-                    <div class="absolute -bottom-12 -right-6 lg:-right-12 glass p-12 rounded-[2.5rem] shadow-2xl animate-float" style="min-width: 380px;">
-                        <div class="flex items-center gap-8">
-                            <div>
-                                <p class="text-4xl md:text-5xl font-black text-gray-900 dark:text-white">Value-Based</p>
-                                <p class="text-2xl md:text-3xl text-gray-600 dark:text-gray-400 font-medium">Dress Standards</p>
-                            </div>
+                    <div class="relative" style="width: fit-content; max-width: 100%; margin: 0 auto;">
+                        <div class="image-frame relative">
+                            <video class="rounded-[2rem] shadow-2xl bg-gray-900" style="display: block; width: 360px; max-width: 100%; aspect-ratio: 9 / 16; object-fit: cover;" controls playsinline preload="metadata" aria-label="Valley View University philosophy on dress">
+                                <source src="images/dress_code.mp4" type='video/mp4; codecs="hvc1"'>
+                                <source src="images/dress_code_h264.mp4" type="video/mp4">
+                                Your browser does not support embedded video.
+                            </video>
+                        </div>
+                        <div class="pd-badge">
+                            <span class="pd-badge-title">Value-Based</span>
+                            <span class="pd-badge-sub">Dress Standards</span>
                         </div>
                     </div>
+                    <style>
+                        .pd-badge { position: absolute; top: 22px; left: -22px; z-index: 3; display: flex; flex-direction: column; gap: 2px; padding: 10px 16px 10px 14px; background: #fff; border-left: 3px solid #fbbf24; border-radius: 10px; box-shadow: 0 12px 28px -12px rgba(23,37,84,.45); }
+                        .pd-badge-title { font-family: var(--vvu-title-font); color: #172554 !important; font-size: 15px; font-weight: 600; line-height: 1.2; }
+                        .pd-badge-sub { color: #64748b !important; font-size: 12px; font-weight: 500; letter-spacing: .04em; }
+                        .dark .pd-badge { background: #111827; }
+                        .dark .pd-badge-title { color: #f1f5f9 !important; }
+                        .dark .pd-badge-sub { color: #94a3b8 !important; }
+                        @media (max-width: 640px) { .pd-badge { left: 10px; top: 12px; } }
+                    </style>
                 </div>
 
                 <!-- Introduction Text -->
