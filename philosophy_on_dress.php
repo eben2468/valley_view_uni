@@ -308,44 +308,57 @@ $discouraged = parseLineItems($content['discouraged_items'] ?? '');
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
-                <!-- Encouraged -->
-                <div class="bg-white dark:bg-gray-800 p-12 rounded-[2.5rem] shadow-xl border-l-8 border-green-500">
-                    <div class="mb-10">
-                        <span class="vm-kicker-sm">Guideline</span>
-                        <h3 class="text-4xl font-black text-gray-900 dark:text-white">Encouraged</h3>
+            <style>
+                .pd-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 1080px; margin: 0 auto; }
+                .pd-card { position: relative; background: #fff; border: 1px solid #e5e7eb; border-radius: 18px; padding: 30px 30px 14px; box-shadow: 0 16px 36px -24px rgba(23,37,84,.35); overflow: hidden; transition: transform .3s ease, box-shadow .3s ease; }
+                .pd-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--pd-accent); }
+                .pd-card:hover { transform: translateY(-3px); box-shadow: 0 22px 44px -24px rgba(23,37,84,.45); }
+                .pd-card--do { --pd-accent: #16a34a; --pd-tint: #f0fdf4; --pd-text: #15803d; }
+                .pd-card--avoid { --pd-accent: #dc2626; --pd-tint: #fef2f2; --pd-text: #b91c1c; }
+                .pd-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid #f1f5f9; }
+                .pd-tag { display: inline-block; margin-bottom: 10px; padding: 4px 10px; border-radius: 999px; background: var(--pd-tint); color: var(--pd-text) !important; font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+                .pd-title { font-family: var(--vvu-title-font); font-weight: 500; color: #172554; font-size: 26px; line-height: 1.2; }
+                .pd-count { color: #94a3b8 !important; font-size: 12.5px; font-weight: 500; white-space: nowrap; }
+                .pd-list { list-style: none; margin: 0; padding: 0; counter-reset: pd; }
+                .pd-item { counter-increment: pd; display: flex; align-items: baseline; gap: 16px; padding: 15px 0; border-bottom: 1px solid #f1f5f9; }
+                .pd-item:last-child { border-bottom: 0; }
+                .pd-item::before { content: counter(pd, decimal-leading-zero); flex-shrink: 0; width: 22px; font-family: var(--vvu-title-font); color: var(--pd-text); font-size: 14px; font-weight: 600; }
+                .pd-text { color: #475569 !important; font-size: 15.5px; font-weight: 400; line-height: 1.6; }
+                .dark .pd-card { background: #111827; border-color: #1f2937; }
+                .dark .pd-head, .dark .pd-item { border-color: #1f2937; }
+                .dark .pd-title { color: #f1f5f9; }
+                .dark .pd-text { color: #cbd5e1 !important; }
+                .dark .pd-card--do { --pd-tint: rgba(22,163,74,.15); --pd-text: #4ade80; }
+                .dark .pd-card--avoid { --pd-tint: rgba(220,38,38,.15); --pd-text: #f87171; }
+                @media (max-width: 768px) { .pd-grid { grid-template-columns: 1fr; } .pd-card { padding: 24px 22px 8px; } .pd-title { font-size: 22px; } }
+                @media (prefers-reduced-motion: reduce) { .pd-card { transition: none; } .pd-card:hover { transform: none; } }
+            </style>
+            <?php
+            // Fall back to the standard guidelines when the admin lists are empty
+            $encouraged  = parseLineItems($content['encouraged_items'] ?? '') ?: ['Neat, clean, and well-pressed clothing', 'Appropriate covering of shoulders and knees', 'Professional attire for academic settings'];
+            $discouraged = parseLineItems($content['discouraged_items'] ?? '') ?: ['Revealing or suggestive clothing', 'Extremely tight or body-hugging outfits', 'Clothing with inappropriate graphics or text'];
+            $pd_cards = [
+                ['do',    'Do Wear', 'Encouraged',  $encouraged],
+                ['avoid', 'Avoid',   'Discouraged', $discouraged],
+            ];
+            ?>
+            <div class="pd-grid">
+                <?php foreach ($pd_cards as [$mod, $tag, $title, $items]): ?>
+                <article class="pd-card pd-card--<?php echo $mod; ?>">
+                    <div class="pd-head">
+                        <div>
+                            <span class="pd-tag"><?php echo $tag; ?></span>
+                            <div class="pd-title" role="heading" aria-level="3"><?php echo $title; ?></div>
+                        </div>
+                        <span class="pd-count"><?php echo count($items); ?> <?php echo count($items) === 1 ? 'guideline' : 'guidelines'; ?></span>
                     </div>
-                    <ul class="space-y-6">
-                        <?php 
-                        $encouraged = parseLineItems($content['encouraged_items']);
-                        foreach ($encouraged as $item): 
-                        ?>
-                        <li class="flex items-start gap-5">
-                            <span class="vm-dash vm-dash--green" aria-hidden="true"></span>
-                            <span class="text-2xl text-gray-600 dark:text-gray-400 font-medium"><?php echo strip_tags($item); ?></span>
-                        </li>
+                    <ul class="pd-list">
+                        <?php foreach ($items as $item): ?>
+                        <li class="pd-item"><span class="pd-text"><?php echo htmlspecialchars(strip_tags($item), ENT_QUOTES, 'UTF-8'); ?></span></li>
                         <?php endforeach; ?>
                     </ul>
-                </div>
-
-                <!-- Discouraged -->
-                <div class="bg-white dark:bg-gray-800 p-12 rounded-[2.5rem] shadow-xl border-l-8 border-red-500">
-                    <div class="mb-10">
-                        <span class="vm-kicker-sm">Guideline</span>
-                        <h3 class="text-4xl font-black text-gray-900 dark:text-white">Discouraged</h3>
-                    </div>
-                    <ul class="space-y-6">
-                        <?php 
-                        $discouraged = parseLineItems($content['discouraged_items']);
-                        foreach ($discouraged as $item): 
-                        ?>
-                        <li class="flex items-start gap-5">
-                            <span class="vm-dash vm-dash--red" aria-hidden="true"></span>
-                            <span class="text-2xl text-gray-600 dark:text-gray-400 font-medium"><?php echo strip_tags($item); ?></span>
-                        </li>
-                        <?php endforeach; ?>
-                    </ul>
-                </div>
+                </article>
+                <?php endforeach; ?>
             </div>
         </div>
     </section>
