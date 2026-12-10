@@ -153,7 +153,7 @@ include 'includes/header.php';
                 </h1>
 
                 <p class="text-lg sm:text-xl md:text-2xl text-white/90 leading-relaxed max-w-4xl mx-auto animate-fadeInUp font-bold drop-shadow-lg italic" style="animation-delay: 0.2s;">
-                    "<?php echo strip_tags(getContent($pageContent, 'hero_section', 'subtitle', 'Your partner in academic success. We are committed to providing exceptional service to the Valley View University community from registration to graduation.')); ?>"
+                    <?php echo vvu_unquote(strip_tags(getContent($pageContent, 'hero_section', 'subtitle', 'Your partner in academic success. We are committed to providing exceptional service to the Valley View University community from registration to graduation.'))); ?>
                 </p>
             </div>
         </div>

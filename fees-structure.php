@@ -106,7 +106,7 @@ $fees = is_file(__DIR__ . '/includes/fees_2026_27.php') ? include __DIR__ . '/in
                 </h1>
                 
                 <p class="text-lg sm:text-xl md:text-2xl text-white/90 leading-relaxed max-w-5xl mx-auto animate-fadeInUp font-bold drop-shadow-lg italic" style="animation-delay: 0.2s;">
-                    "<?php echo strip_tags($page_data['hero_description']); ?>"
+                    <?php echo vvu_unquote(strip_tags($page_data['hero_description'])); ?>
                 </p>
             </div>
         </div>

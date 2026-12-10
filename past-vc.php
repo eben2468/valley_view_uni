@@ -188,7 +188,7 @@ include 'includes/header.php';
                 </h1>
 
                 <p class="text-lg sm:text-xl md:text-2xl text-white/90 leading-relaxed max-w-4xl mx-auto animate-fadeInUp font-bold drop-shadow-lg italic" style="animation-delay:.2s;">
-                    "<?php echo htmlspecialchars(pvcText($pageContent, 'hero_section', 'subtitle', 'From a modest seminary in Bekwai to Ghana\'s first chartered private university.')); ?>"
+                    <?php echo vvu_unquote(htmlspecialchars(pvcText($pageContent, 'hero_section', 'subtitle', 'From a modest seminary in Bekwai to Ghana\'s first chartered private university.'))); ?>
                 </p>
             </div>
         </div>

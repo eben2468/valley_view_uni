@@ -56,7 +56,7 @@ $g_albums     = $active_album ? [] : vvu_gallery_albums($pdo, $vvu_gallery_key);
                 </h1>
                 
                 <p class="text-lg sm:text-xl md:text-2xl text-white/90 leading-relaxed max-w-4xl mx-auto animate-fadeInUp font-bold drop-shadow-lg italic" style="animation-delay: 0.2s;">
-                    "Capturing the vibrant moments and memorable experiences that define Valley View University"
+                    Capturing the vibrant moments and memorable experiences that define Valley View University
                 </p>
             </div>
         </div>

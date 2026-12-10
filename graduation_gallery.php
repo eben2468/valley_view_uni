@@ -69,7 +69,7 @@ if ($g_hero === '') {
                 </h1>
 
                 <p class="text-lg sm:text-xl md:text-2xl text-white/90 leading-relaxed max-w-4xl mx-auto animate-fadeInUp font-bold drop-shadow-lg italic" style="animation-delay: 0.2s;">
-                    "Celebrating the graduates of Valley View University — every cap, gown and proud smile"
+                    Celebrating the graduates of Valley View University — every cap, gown and proud smile
                 </p>
             </div>
         </div>

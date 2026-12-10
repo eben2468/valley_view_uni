@@ -86,7 +86,7 @@ include 'includes/header.php';
                 </h1>
                 
                 <p class="text-lg sm:text-xl md:text-2xl text-white/90 leading-relaxed max-w-5xl mx-auto animate-fadeInUp font-bold drop-shadow-lg italic" style="animation-delay: 0.2s;">
-                    <?php echo strip_tags(strip_tags($hero['description'] ?? '')); ?>
+                    <?php echo vvu_unquote(strip_tags(strip_tags($hero['description'] ?? ''))); ?>
                 </p>
             </div>
         </div>

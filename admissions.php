@@ -537,7 +537,7 @@ include 'includes/header.php';
                 </h1>
                 
                 <p class="text-lg sm:text-xl md:text-2xl text-white/90 leading-relaxed max-w-4xl mx-auto animate-fadeInUp font-bold drop-shadow-lg italic" style="animation-delay: 0.2s;">
-                    "<?php echo strip_tags($page_data['hero_description'] ?? 'Join Ghana\'s first chartered private university and embark on a journey of holistic education and excellence.'); ?>"
+                    <?php echo vvu_unquote(strip_tags($page_data['hero_description'] ?? 'Join Ghana\'s first chartered private university and embark on a journey of holistic education and excellence.')); ?>
                 </p>
 
                 <?php $hero_btns = $items_map['hero_buttons'] ?? []; ?>

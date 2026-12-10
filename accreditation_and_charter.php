@@ -78,7 +78,7 @@ include 'includes/header.php';
                 </h1>
                 
                 <p class="text-lg sm:text-xl md:text-2xl text-white/90 leading-relaxed max-w-4xl mx-auto animate-fadeInUp font-bold drop-shadow-lg italic" style="animation-delay: 0.2s;">
-                    <?php echo $hero ? strip_tags($hero['hero_description']) : '"Valley View University is fully accredited and committed to the highest standards of academic excellence, recognized by national and international governing bodies."'; ?>
+                    <?php echo vvu_unquote($hero ? strip_tags($hero['hero_description']) : '"Valley View University is fully accredited and committed to the highest standards of academic excellence, recognized by national and international governing bodies."'); ?>
                 </p>
             </div>
         </div>

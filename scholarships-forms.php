@@ -111,7 +111,7 @@ include "includes/header.php";
                 </h1>
                 
                 <p class="text-lg sm:text-xl md:text-2xl text-white/90 leading-relaxed max-w-4xl mx-auto animate-fadeInUp font-bold drop-shadow-lg italic" style="animation-delay: 0.2s;">
-                    "<?php echo strip_tags($page_data['hero_description'] ?? 'Your journey to financial support begins here.'); ?>"
+                    <?php echo vvu_unquote(strip_tags($page_data['hero_description'] ?? 'Your journey to financial support begins here.')); ?>
                 </p>
             </div>
         </div>

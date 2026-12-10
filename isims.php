@@ -192,7 +192,7 @@ include 'includes/header.php';
                 </h1>
 
                 <p class="text-xl sm:text-2xl md:text-3xl text-white/90 leading-relaxed max-w-4xl mx-auto animate-fadeInUp font-bold drop-shadow-lg italic" style="animation-delay: 0.2s;">
-                    <?php echo strip_tags($hero['hero_description'] ?? ''); ?>
+                    <?php echo vvu_unquote(strip_tags($hero['hero_description'] ?? '')); ?>
                 </p>
 
                 <!-- Primary portal call to action -->

@@ -102,7 +102,7 @@ $hero_image = $page_data['hero_image'] ?? 'images/freshmen_hero_bg.png';
                 </h1>
                 
                 <p class="text-lg sm:text-xl md:text-2xl text-white/90 leading-relaxed max-w-4xl mx-auto animate-fadeInUp font-bold drop-shadow-lg italic" style="animation-delay: 0.2s;">
-                    <?php echo $hero_description; ?>
+                    <?php echo vvu_unquote($hero_description); ?>
                 </p>
             </div>
         </div>

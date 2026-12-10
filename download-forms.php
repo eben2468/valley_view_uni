@@ -195,7 +195,7 @@ function vvu_form_target($link)
                 </h1>
                 
                 <p class="text-2xl sm:text-3xl text-white/90 leading-relaxed max-w-4xl mx-auto animate-fadeInUp font-bold drop-shadow-lg italic" style="animation-delay: 0.2s;">
-                    <?php echo strip_tags($page_data['hero_description']); ?>
+                    <?php echo vvu_unquote(strip_tags($page_data['hero_description'])); ?>
                 </p>
             </div>
         </div>

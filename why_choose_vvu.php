@@ -349,7 +349,7 @@ foreach ($items_raw as $i) {
                 </h1>
                 
                 <p class="text-lg sm:text-xl md:text-2xl text-white/90 leading-relaxed max-w-5xl mx-auto animate-fadeInUp font-bold drop-shadow-lg italic" style="animation-delay: 0.2s;">
-                    "<?php echo strip_tags($page_data['hero_description']); ?>"
+                    <?php echo vvu_unquote(strip_tags($page_data['hero_description'])); ?>
                 </p>
 
                 <div class="mt-12 flex flex-wrap justify-center gap-6 animate-fadeInUp" style="animation-delay: 0.3s;">

@@ -109,6 +109,16 @@ if (!function_exists('vvu_e')) {
     }
 }
 
+/* Hero descriptions are often typed in admin wrapped in quote marks; drop them. */
+if (!function_exists('vvu_unquote')) {
+    function vvu_unquote($value)
+    {
+        $s = trim((string) $value);
+        $s = preg_replace('/^(?:"|&quot;|\x{201C}|\x{201D})+|(?:"|&quot;|\x{201C}|\x{201D})+$/u', '', $s);
+        return trim($s ?? (string) $value);
+    }
+}
+
 /**
  * First value that is actually set to something — ?? alone is not enough here,
  * because a setting cleared in the admin panel is stored as '' rather than

@@ -102,7 +102,7 @@ include 'includes/header.php';
                 </h1>
                 
                 <p class="text-lg sm:text-xl md:text-2xl text-white/90 leading-relaxed max-w-4xl mx-auto animate-fadeInUp font-bold drop-shadow-lg italic" style="animation-delay: 0.2s;">
-                    <?php echo strip_tags($hero['hero_description'] ?? '"Be part of a community dedicated to excellence in education, research, and service. Discover your next professional milestone."'); ?>
+                    <?php echo vvu_unquote(strip_tags($hero['hero_description'] ?? '"Be part of a community dedicated to excellence in education, research, and service. Discover your next professional milestone."')); ?>
                 </p>
             </div>
         </div>

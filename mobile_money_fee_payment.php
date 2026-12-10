@@ -95,7 +95,7 @@ include 'includes/header.php';
             </h1>
             
             <p class="text-lg sm:text-xl md:text-2xl text-white/90 leading-relaxed max-w-6xl mx-auto animate-fadeInUp font-bold drop-shadow-lg italic" style="animation-delay: 0.2s;">
-                <?php echo strip_tags($hero['hero_description'] ?? '"Convenient, secure, and instant. Pay your university fees from the comfort of your home using our approved USSD short codes."'); ?>
+                <?php echo vvu_unquote(strip_tags($hero['hero_description'] ?? '"Convenient, secure, and instant. Pay your university fees from the comfort of your home using our approved USSD short codes."')); ?>
             </p>
         </div>
     </section>

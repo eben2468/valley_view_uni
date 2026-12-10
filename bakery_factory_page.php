@@ -83,7 +83,7 @@ if (!$content) {
                     <span class="text-4xl sm:text-5xl md:text-6xl lg:text-6xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-yellow-200 to-yellow-500 block mt-4"><?php echo strip_tags($content['hero_subtitle']); ?></span>
                 </h1>
                 <p class="text-lg sm:text-xl md:text-2xl text-white/90 leading-relaxed max-w-4xl mx-auto animate-fadeInUp font-bold drop-shadow-lg italic" style="animation-delay: 0.2s;">
-                    <?php echo strip_tags($content['hero_description']); ?>
+                    <?php echo vvu_unquote(strip_tags($content['hero_description'])); ?>
                 </p>
             </div>
         </div>

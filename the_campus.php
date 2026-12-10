@@ -324,7 +324,7 @@ include 'includes/header.php';
                     <span class="text-4xl sm:text-5xl md:text-6xl lg:text-6xl font-semibold text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-yellow-200 to-yellow-500 block mt-4"><?php echo strip_tags($page_data['hero_subtitle'] ?? 'Experience'); ?></span>
                 </h1>
                 <p class="text-lg sm:text-xl md:text-2xl text-blue-100 max-w-4xl mx-auto leading-relaxed animate-fadeInUp font-bold drop-shadow-lg italic" style="animation-delay: 0.2s;">
-                    <?php echo strip_tags($page_data['hero_description'] ?? 'Explore our beautiful campuses, state-of-the-art facilities, and the vibrant community that makes Valley View University a home away from home.'); ?>
+                    <?php echo vvu_unquote(strip_tags($page_data['hero_description'] ?? 'Explore our beautiful campuses, state-of-the-art facilities, and the vibrant community that makes Valley View University a home away from home.')); ?>
                 </p>
             </div>
         </div>

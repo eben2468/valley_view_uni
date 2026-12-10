@@ -86,7 +86,7 @@ include 'includes/header.php';
                 </h1>
                 
                 <p class="text-lg sm:text-xl md:text-2xl text-white/90 leading-relaxed max-w-4xl mx-auto animate-fadeInUp font-bold drop-shadow-lg italic" style="animation-delay: 0.2s;">
-                    "Capturing the moments that shape our university's journey and celebrate our achievements"
+                    Capturing the moments that shape our university's journey and celebrate our achievements
                 </p>
             </div>
         </div>

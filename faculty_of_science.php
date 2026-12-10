@@ -70,7 +70,7 @@ $activePage = "academics";
                 </h1>
                 
                 <p class="text-2xl sm:text-3xl md:text-4xl text-white/90 leading-relaxed max-w-5xl mx-auto animate-fadeInUp font-bold drop-shadow-lg italic" style="animation-delay: 0.2s;">
-                    "Shaping the future through scientific exploration and groundbreaking discovery at Valley View University."
+                    Shaping the future through scientific exploration and groundbreaking discovery at Valley View University.
                 </p>
                 
                 <div class="mt-16 flex flex-wrap justify-center gap-6 animate-fadeInUp" style="animation-delay: 0.3s;">

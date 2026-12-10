@@ -200,7 +200,7 @@ $hero_cta_2_link = $hero_link($content['hero_cta_2_link'], '#schedule');
                 </h1>
 
                 <p class="text-lg sm:text-xl md:text-2xl text-white/90 leading-relaxed max-w-4xl mx-auto animate-fadeInUp font-bold drop-shadow-lg italic mb-12" style="animation-delay: 0.2s;">
-                    <?php echo vvu_e($content['hero_subtitle']); ?>
+                    <?php echo vvu_unquote(vvu_e($content['hero_subtitle'])); ?>
                 </p>
                 <div class="flex flex-wrap justify-center gap-6 animate-fadeInUp" style="animation-delay: 0.3s;">
                     <a href="<?php echo vvu_e($hero_cta_1_link); ?>" class="px-10 py-5 radio-gradient text-white text-xl font-black rounded-2xl hover:scale-105 transition-all shadow-[0_0_30px_rgba(124,58,237,0.5)] flex items-center gap-4">

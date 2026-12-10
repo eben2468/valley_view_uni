@@ -333,7 +333,7 @@ include 'includes/header.php';
                 </h1>
                 
                 <p class="text-lg sm:text-xl md:text-2xl text-white/90 leading-relaxed max-w-4xl mx-auto animate-fadeInUp font-bold drop-shadow-lg italic" style="animation-delay: 0.2s;">
-                    "<?php echo strip_tags($hero['hero_description'] ?? 'At Valley View University, we believe that caring for the environment is a sacred responsibility. Our campus is a living laboratory for sustainable development and ecological preservation.'); ?>"
+                    <?php echo vvu_unquote(strip_tags($hero['hero_description'] ?? 'At Valley View University, we believe that caring for the environment is a sacred responsibility. Our campus is a living laboratory for sustainable development and ecological preservation.')); ?>
                 </p>
             </div>
         </div>

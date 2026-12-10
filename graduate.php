@@ -48,7 +48,7 @@ $colors = ['from-blue-600 to-blue-800','from-purple-600 to-purple-800','from-eme
                     <span class="text-lg md:text-xl font-black tracking-widest uppercase text-yellow-400"><?php echo strip_tags($content['hero_badge']??''); ?></span>
                 </div>
                 <h1 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black leading-none tracking-tighter text-white mb-10 drop-shadow-2xl"><?php echo strip_tags($content['hero_title']??''); ?></h1>
-                <p class="text-lg sm:text-xl md:text-2xl text-white/90 leading-relaxed max-w-4xl mx-auto font-medium"><?php echo strip_tags($content['hero_subtitle']??''); ?></p>
+                <p class="text-lg sm:text-xl md:text-2xl text-white/90 leading-relaxed max-w-4xl mx-auto font-medium"><?php echo vvu_unquote(strip_tags($content['hero_subtitle']??'')); ?></p>
                 <div class="flex flex-col sm:flex-row gap-5 justify-center mt-12">
                     <a href="<?php echo strip_tags($content['cta_button_link']??''); ?>" target="_blank" class="px-10 py-5 bg-yellow-400 hover:bg-yellow-300 text-blue-900 text-xl font-bold rounded-2xl transition-all transform hover:scale-105 shadow-lg flex items-center justify-center gap-3">
                         <span class="material-symbols-outlined text-2xl">edit_note</span>
