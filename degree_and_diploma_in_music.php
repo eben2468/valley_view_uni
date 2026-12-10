@@ -27,7 +27,7 @@ foreach ($items_raw as $i) {
     $items[$i['section_key']][] = $i;
 }
 ?>
-<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 <style>
     .sc-num{flex:0 0 auto;font-family:var(--vvu-title-font);font-size:34px;font-weight:600;line-height:1;color:#fcd34d}
     .sc-dash{flex:0 0 14px;width:14px;height:2px;margin-top:.8em;background:#fcd34d;border-radius:1px}
@@ -89,7 +89,7 @@ foreach ($items_raw as $i) {
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
-    <section class="relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
         <!-- Background Image with Overlay -->
         <div class="absolute inset-0 z-0">
             <img src="<?php echo strip_tags($page_data['hero_image'] ?? 'https://images.unsplash.com/photo-1511379938547-c1f69419868d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); ?>" 
@@ -331,19 +331,16 @@ foreach ($items_raw as $i) {
         <div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-purple-500/10 rounded-full blur-[150px] -ml-72 -mb-72"></div>
         
         <div class="container relative z-10">
-            <div class="max-w-5xl mx-auto text-center">
-                <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white mb-8 leading-tight tracking-tight">
-                    <?php echo $page_data['cta_title']; ?> <br><span class="text-lg sm:text-xl md:text-2xl lg:text-4xl text-yellow-400 block mt-2 font-medium"><?php echo $page_data['cta_subtitle']; ?></span>
-                </h2>
-                <div class="flex flex-col sm:flex-row gap-6 justify-center">
-                    <a href="<?php echo strip_tags($page_data['cta_button_link'] ?? 'apply.php'); ?>" class="px-12 py-6 bg-yellow-400 hover:bg-yellow-300 text-purple-900 text-xl font-bold rounded-2xl transition-all transform hover:scale-105 shadow-xl flex items-center justify-center gap-4">
-                        <span class="material-symbols-outlined text-3xl">edit_square</span>
-                        <?php echo strip_tags($page_data['cta_button_text'] ?? 'Apply Now'); ?>
-                    </a>
-                    <a href="contact_us.php" class="px-12 py-6 bg-white/10 hover:bg-white/20 text-white text-xl font-bold rounded-2xl transition-all backdrop-blur-md border-2 border-white/30 transform hover:scale-105 shadow-lg flex items-center justify-center gap-4">
-                        <span class="material-symbols-outlined text-3xl">contact_support</span>
-                        Contact Us
-                    </a>
+            <div class="vm-cx">
+                <span class="vm-cx-kicker">Music at VVU</span>
+                <div class="vm-cx-title" role="heading" aria-level="2"><?php echo strip_tags($page_data['cta_title']); ?></div>
+                <div class="vm-cx-rule" aria-hidden="true"></div>
+                <?php if (trim(strip_tags($page_data['cta_subtitle'] ?? '')) !== ''): ?>
+                <p class="vm-cx-text"><?php echo strip_tags($page_data['cta_subtitle']); ?></p>
+                <?php endif; ?>
+                <div class="vm-cx-actions">
+                    <a href="<?php echo htmlspecialchars(strip_tags($page_data['cta_button_link'] ?? 'apply.php')); ?>" class="vm-cx-btn vm-cx-btn--gold"><?php echo strip_tags($page_data['cta_button_text'] ?? 'Apply Now'); ?> <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
+                    <a href="contact_us.php" class="vm-cx-btn vm-cx-btn--ghost">Contact Us</a>
                 </div>
             </div>
         </div>

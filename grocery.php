@@ -39,11 +39,11 @@ if (!$content) $content = ['hero_badge'=>'VVU Ventures','hero_title'=>'VVU Groce
     .grocery-gradient { background: linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%); }
     .grocery-gradient-warm { background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #fcd34d 100%); }
 </style>
-<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero -->
-    <section class="relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx vm-hx--green relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
         <div class="absolute inset-0 z-0">
             <img src="<?php echo strip_tags($content['hero_image']); ?>" alt="VVU Grocery" class="w-full h-full object-cover animate-slow-zoom opacity-60">
             <div class="absolute inset-0 bg-gradient-to-b from-emerald-900/80 via-emerald-900/40 to-gray-900"></div>
@@ -210,10 +210,12 @@ if (!$content) $content = ['hero_badge'=>'VVU Ventures','hero_title'=>'VVU Groce
         <div class="absolute inset-0 grocery-gradient"></div>
         <div class="container relative z-10">
             <div class="max-w-5xl mx-auto text-center">
-                <h2 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white mb-8 leading-tight tracking-tight">
-                    <?php echo strip_tags($content['cta_heading']); ?> <br><span class="text-emerald-200 text-5xl sm:text-6xl md:text-7xl lg:text-6xl block mt-2"><?php echo strip_tags($content['cta_subtitle']); ?></span>
-                </h2>
-                <p class="text-2xl sm:text-3xl md:text-4xl text-white/90 mb-12 max-w-4xl mx-auto leading-relaxed font-medium"><?php echo strip_tags($content['cta_text']); ?></p>
+                <div class="vm-cx vm-cx--green">
+                    <?php if (trim(strip_tags($content['cta_subtitle'] ?? '')) !== ''): ?><span class="vm-cx-kicker"><?php echo strip_tags($content['cta_subtitle']); ?></span><?php endif; ?>
+                    <div class="vm-cx-title" role="heading" aria-level="2"><?php echo strip_tags($content['cta_heading']); ?></div>
+                    <div class="vm-cx-rule" aria-hidden="true"></div>
+                    <p class="vm-cx-text" style="margin-bottom: 0;"><?php echo strip_tags($content['cta_text']); ?></p>
+                </div>
                 <?php if (!empty($stats)): ?>
                 <div class="mt-14 sm:mt-20 grid grid-cols-3 gap-3 sm:gap-12 border-t border-white/10 pt-10 sm:pt-16">
                     <?php foreach ($stats as $stat): ?>

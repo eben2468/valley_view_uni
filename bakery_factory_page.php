@@ -62,11 +62,11 @@ if (!$content) {
         transform: translateY(-10px);
     }
 </style>
-<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
-    <section class="relative min-h-[70vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[70vh] flex items-center overflow-hidden bg-gray-900">
         <div class="absolute inset-0 z-0">
             <img src="<?php echo strip_tags($content['hero_image']); ?>" 
                  alt="VVU Bakery Factory" class="w-full h-full object-cover animate-slow-zoom opacity-60">

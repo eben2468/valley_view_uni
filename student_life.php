@@ -3,6 +3,7 @@ $page_title = "Student Life - Valley View University";
 $active_page = "student_life";
 include 'includes/header.php';
 ?>
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.6">
 
 <!-- HeroSection -->
 <div class="w-full @container">
@@ -118,14 +119,16 @@ include 'includes/header.php';
 </div>
 <!-- CTA Banner -->
 <div class="p-4">
-<div class="bg-accent-orange rounded-xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
-<div class="flex-1">
-<h3 class="text-white text-2xl md:text-3xl font-bold">Ready to Experience Valley View?</h3>
-<p class="text-white/80 mt-2">The best way to know if we're the right fit is to see it for yourself.</p>
+<div class="rounded-xl px-6 py-12 md:px-12" style="background: linear-gradient(135deg, #172554 0%, #1e3a8a 100%);">
+<div class="vm-cx">
+    <span class="vm-cx-kicker">Visit Campus</span>
+    <div class="vm-cx-title" role="heading" aria-level="2">Ready to Experience Valley View?</div>
+    <div class="vm-cx-rule" aria-hidden="true"></div>
+    <p class="vm-cx-text">The best way to know if we&rsquo;re the right fit is to see it for yourself.</p>
+    <div class="vm-cx-actions">
+        <a href="take_a_tour.php" class="vm-cx-btn vm-cx-btn--gold">Schedule a Campus Visit <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
+    </div>
 </div>
-<button class="flex-shrink-0 min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-white text-primary text-base font-bold leading-normal tracking-[0.015em]">
-<span class="truncate">Schedule a Campus Visit</span>
-</button>
 </div>
 </div>
 

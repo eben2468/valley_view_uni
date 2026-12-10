@@ -147,6 +147,7 @@ foreach ([
 }
 ?>
 
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 <style>
 /* --------------------------------------------------------------------------
    Hero animations. Same keyframes and utility names every other page hero
@@ -1046,7 +1047,7 @@ foreach ([
          page header on the site (see entry-requirement.php, scholarships.php,
          mature-entrance.php). Only the wording and the two chips below the
          buttons are particular to this page. -->
-    <section class="relative min-h-[60vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[60vh] flex items-center overflow-hidden bg-gray-900">
         <div class="absolute inset-0 z-0">
             <img src="<?php echo $e($page_data['hero_image'] ?? 'images/happy_students.png'); ?>"
                  alt="ATHE @ Valley View University" class="w-full h-full object-cover animate-slow-zoom opacity-60">
@@ -1708,30 +1709,21 @@ foreach ([
         <?php if (!empty($page_data['cta_title'])): ?>
         <section class="athe-cta-band">
             <div class="athe-shell">
-                <div class="athe-cta-inner">
-                    <span class="athe-cta-tag">
-                        <span class="material-symbols-outlined" aria-hidden="true" style="font-size:18px;">auto_awesome</span>
-                        Start. Progress. Achieve.
-                    </span>
-                    <h2><?php echo $e($page_data['cta_title']); ?></h2>
+                <div class="vm-cx">
+                    <span class="vm-cx-kicker">Start. Progress. Achieve.</span>
+                    <div class="vm-cx-title" role="heading" aria-level="2"><?php echo $e($page_data['cta_title']); ?></div>
+                    <div class="vm-cx-rule" aria-hidden="true"></div>
                     <?php if (!empty($page_data['cta_subtitle'])): ?>
-                    <p><?php echo $e($page_data['cta_subtitle']); ?></p>
+                    <p class="vm-cx-text"><?php echo $e($page_data['cta_subtitle']); ?></p>
                     <?php endif; ?>
 
-                    <div class="athe-cta-actions">
-                        <a class="athe-btn athe-btn-gold" href="<?php echo $e($form_href); ?>"
-                           <?php echo $form_attrs; ?>>
-                            <span class="material-symbols-outlined"><?php echo $e($form_icon); ?></span>
-                            <?php echo $e($form_label); ?>
-                        </a>
-                        <a class="athe-btn athe-btn-wa" href="<?php echo $e($whatsapp); ?>" target="_blank" rel="noopener">
-                            <span class="material-symbols-outlined">chat</span>
-                            <?php echo $e($page_data['cta_button_text_2'] ?? 'Chat on WhatsApp'); ?>
-                        </a>
+                    <div class="vm-cx-actions">
+                        <a class="vm-cx-btn vm-cx-btn--gold" href="<?php echo $e($form_href); ?>" <?php echo $form_attrs; ?>><?php echo $e($form_label); ?> <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
+                        <a class="vm-cx-btn vm-cx-btn--ghost" href="<?php echo $e($whatsapp); ?>" target="_blank" rel="noopener"><?php echo $e($page_data['cta_button_text_2'] ?? 'Chat on WhatsApp'); ?></a>
                     </div>
 
                     <?php if (!empty($page_data['help_description'])): ?>
-                    <p style="margin-top:26px;font-size:14px;color:rgba(255,255,255,.62);">
+                    <p style="margin:26px auto 0;max-width:600px;font-size:13.5px;line-height:1.6;color:rgba(255,255,255,.62);">
                         <?php echo $e($page_data['help_description']); ?>
                     </p>
                     <?php endif; ?>

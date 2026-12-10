@@ -21,6 +21,7 @@ $is_admin = isset($_SESSION['admin_id']);
 include 'includes/header.php';
 ?>
 
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.6">
 <style>
     @keyframes fadeInUp {
         from { opacity: 0; transform: translateY(30px); }
@@ -264,13 +265,16 @@ include 'includes/header.php';
     <!-- CTA -->
     <section class="py-20 bg-blue-600">
         <div class="container text-center">
-            <h3 class="text-3xl md:text-4xl font-black text-white mb-6">Need assistance with your research?</h3>
-            <p class="text-xl text-blue-100 mb-10 max-w-2xl mx-auto">Our librarians are ready to help you navigate these resources and find exactly what you need.</p>
-            <a href="contact_us.php" class="inline-flex items-center gap-3 bg-white text-blue-600 px-10 py-4 rounded-2xl font-black text-xl hover:bg-blue-50 transition-colors">
-                <span class="material-symbols-outlined">support_agent</span>
-                Contact a Librarian
-            </a>
-        </div>
+            <div class="vm-cx">
+                <span class="vm-cx-kicker">Library Help</span>
+                <div class="vm-cx-title" role="heading" aria-level="2">Need assistance with your research?</div>
+                <div class="vm-cx-rule" aria-hidden="true"></div>
+                <p class="vm-cx-text">Our librarians are ready to help you navigate these resources and find exactly what you need.</p>
+                <div class="vm-cx-actions">
+                    <a href="contact_us.php" class="vm-cx-btn vm-cx-btn--gold">Contact a Librarian <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
+                </div>
+            </div>
+</div>
     </section>
 </main>
 

@@ -85,11 +85,11 @@ $content += [
     }
     .ws-step { display: block; } @media (min-width: 768px) { .ws-step { font-size: 40px; margin-bottom: 16px; } }
 </style>
-<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
-    <section class="relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
         <!-- Background Image with Overlay -->
         <div class="absolute inset-0 z-0">
             <img src="<?php echo strip_tags($content['hero_image']); ?>" 
@@ -443,22 +443,14 @@ $content += [
     <!-- CTA Section -->
     <section class="relative py-24 overflow-hidden bg-white dark:bg-gray-900">
         <div class="container relative z-10">
-            <div class="max-w-5xl mx-auto text-center">
-                <h2 class="text-5xl sm:text-6xl md:text-7xl lg:text-6xl font-black text-gray-900 dark:text-white mb-8 leading-tight tracking-tight">
-                    <?php echo strip_tags($content['cta_heading']); ?>
-                </h2>
-                <p class="text-2xl sm:text-3xl md:text-3xl text-gray-600 dark:text-gray-400 mb-12 max-w-4xl mx-auto leading-relaxed font-medium">
-                    <?php echo strip_tags($content['cta_text']); ?>
-                </p>
-                <div class="flex flex-col sm:flex-row gap-6 justify-center">
-                    <a href="contact_us.php" class="px-10 py-5 bg-blue-600 hover:bg-blue-700 text-white text-xl font-bold rounded-2xl transition-all transform hover:scale-105 shadow-lg flex items-center justify-center gap-3">
-                        <span class="material-symbols-outlined text-3xl">contact_support</span>
-                        Contact Student Affairs
-                    </a>
-                    <a href="student_life.php" class="px-10 py-5 bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-900 dark:text-white text-xl font-bold rounded-2xl transition-all border-2 border-gray-200 dark:border-gray-700 transform hover:scale-105 shadow-lg flex items-center justify-center gap-3">
-                        <span class="material-symbols-outlined text-3xl">explore</span>
-                        Explore Student Life
-                    </a>
+            <div class="vm-cx vm-cx--light">
+                <span class="vm-cx-kicker">Get Involved</span>
+                <div class="vm-cx-title" role="heading" aria-level="2"><?php echo strip_tags($content['cta_heading'] ?: 'Ready to Work &amp; Learn?'); ?></div>
+                <div class="vm-cx-rule" aria-hidden="true"></div>
+                <p class="vm-cx-text"><?php echo strip_tags($content['cta_text'] ?: 'Join our work study program and experience the value of combining academic excellence with practical work experience.'); ?></p>
+                <div class="vm-cx-actions">
+                    <a href="contact_us.php" class="vm-cx-btn vm-cx-btn--gold">Contact Student Affairs <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
+                    <a href="student_life.php" class="vm-cx-btn vm-cx-btn--ghost">Explore Student Life</a>
                 </div>
                 
                 <div class="mt-14 sm:mt-20 grid grid-cols-3 gap-3 sm:gap-12 border-t border-gray-200 dark:border-gray-800 pt-10 sm:pt-16">

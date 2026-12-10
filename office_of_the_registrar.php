@@ -67,6 +67,7 @@ include 'includes/header.php';
 ?>
 
 <link rel="stylesheet" href="css/vvu-office.css?v=1.0">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 <style>
     @keyframes fadeInUp {
         from { opacity: 0; transform: translateY(20px); }
@@ -131,7 +132,7 @@ include 'includes/header.php';
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
-    <section class="relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
         <!-- Background Image with Overlay -->
         <div class="absolute inset-0 z-0">
             <img src="<?php echo strip_tags(getContent($pageContent, 'hero_section', 'background_image', 'https://lh3.googleusercontent.com/aida-public/AB6AXuAdHExs_SfkRASqp5tKrJIPQm2VZK9c1BvGvLBAv5nnvBcvGb3kD9BM2ktYPXWMx5oLGiXJDsD7aG5MMSPKgKHBBFEQFRCr9nzMlWv3EEBFuwLKr7xL1FYAxNI9wI5NPS1lmxAMcZCH8bXbFvyOZDPXFXBu8IcyaBIYPHRZgvHXlnGiCcLGgHLxGw')); ?>"
@@ -566,23 +567,17 @@ include 'includes/header.php';
         <div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-blue-500/10 rounded-full blur-[150px] -ml-72 -mb-72"></div>
 
         <div class="container relative z-10">
-            <div class="reg-wrap text-center">
-                <h2 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white mb-6 leading-tight tracking-tight">
-                    <?php echo regOut($pageContent, 'cta_section', 'cta_title', 'Need Administrative'); ?>
-                    <span class="text-yellow-400 block mt-2"><?php echo regOut($pageContent, 'cta_section', 'cta_highlight', 'Support?'); ?></span>
-                </h2>
-                <p class="text-lg sm:text-xl lg:text-2xl text-blue-100 mb-10 max-w-4xl mx-auto leading-relaxed">
-                    <?php echo regOut($pageContent, 'cta_section', 'cta_description', ''); ?>
-                </p>
-                <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                    <a href="<?php echo regOut($pageContent, 'cta_section', 'button_1_url', 'contact_us.php'); ?>" class="px-10 py-5 bg-yellow-400 hover:bg-yellow-300 text-blue-900 text-lg font-black rounded-2xl transition-all transform hover:scale-105 shadow-lg flex items-center justify-center gap-3">
-                        <span class="material-symbols-outlined text-3xl">mail</span>
-                        <?php echo regOut($pageContent, 'cta_section', 'button_1_text', 'Contact the Registry'); ?>
-                    </a>
-                    <a href="<?php echo regOut($pageContent, 'cta_section', 'button_2_url', 'https://portal.vvu.edu.gh'); ?>" target="_blank" rel="noopener" class="px-10 py-5 bg-white/10 hover:bg-white/20 text-white text-lg font-black rounded-2xl transition-all backdrop-blur-md border-2 border-white/30 transform hover:scale-105 shadow-lg flex items-center justify-center gap-3">
-                        <span class="material-symbols-outlined text-3xl">account_circle</span>
-                        <?php echo regOut($pageContent, 'cta_section', 'button_2_text', 'Student Portal'); ?>
-                    </a>
+            <div class="vm-cx">
+                <span class="vm-cx-kicker">The Registry</span>
+                <div class="vm-cx-title" role="heading" aria-level="2"><?php echo regOut($pageContent, 'cta_section', 'cta_title', 'Need Administrative'); ?> <?php echo regOut($pageContent, 'cta_section', 'cta_highlight', 'Support?'); ?></div>
+                <div class="vm-cx-rule" aria-hidden="true"></div>
+                <?php $cx_desc = regOut($pageContent, 'cta_section', 'cta_description', ''); ?>
+                <?php if (trim(strip_tags($cx_desc)) !== ''): ?>
+                <p class="vm-cx-text"><?php echo $cx_desc; ?></p>
+                <?php endif; ?>
+                <div class="vm-cx-actions">
+                    <a href="<?php echo regOut($pageContent, 'cta_section', 'button_1_url', 'contact_us.php'); ?>" class="vm-cx-btn vm-cx-btn--gold"><?php echo regOut($pageContent, 'cta_section', 'button_1_text', 'Contact the Registry'); ?> <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
+                    <a href="<?php echo regOut($pageContent, 'cta_section', 'button_2_url', 'https://portal.vvu.edu.gh'); ?>" target="_blank" rel="noopener" class="vm-cx-btn vm-cx-btn--ghost"><?php echo regOut($pageContent, 'cta_section', 'button_2_text', 'Student Portal'); ?></a>
                 </div>
             </div>
         </div>

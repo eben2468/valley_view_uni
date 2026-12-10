@@ -2,7 +2,7 @@
 $page_title = "Academic Programs Overview - Valley View University";
 $active_page = "academics";
 include 'includes/header.php';
-echo '<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">';
+echo '<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">';
 require_once('includes/db_connect.php');
 
 // Fetch Page Content from new centralized table
@@ -492,7 +492,7 @@ foreach ($db_categories as $cat) {
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
-    <section class="relative min-h-[75vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[75vh] flex items-center overflow-hidden bg-gray-900">
         <!-- Background Image with Overlay -->
         <div class="absolute inset-0 z-0">
             <img src="<?php echo strip_tags($page_data['hero_image'] ?: 'images/home-2.jpg'); ?>" 
@@ -668,22 +668,16 @@ foreach ($db_categories as $cat) {
             <div class="absolute inset-0" style="background-image: url('data:image/svg+xml,%3Csvg width=\"60\" height=\"60\" viewBox=\"0 0 60 60\" xmlns=\"http://www.w3.org/2000/svg\"%3E%3Cg fill=\"none\" fill-rule=\"evenodd\"%3E%3Cg fill=\"%23ffffff\" fill-opacity=\"1\"%3E%3Cpath d=\"M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
         </div>
         
-        <div class="container max-w-4xl mx-auto relative z-10 text-center">
-            <h2 class="text-3xl md:text-4xl lg:text-5xl font-black text-white mb-6">
-                <?php echo strip_tags($page_data['cta_title'] ?? 'Ready to Shape Your Future?'); ?>
-            </h2>
-            <p class="text-xl text-blue-200 mb-10 max-w-2xl mx-auto">
-                <?php echo strip_tags($page_data['cta_subtitle'] ?? 'Join thousands of successful graduates who started their journey at Valley View University.'); ?>
-            </p>
-            <div class="flex flex-wrap justify-center gap-4">
-                <a href="<?php echo strip_tags($page_data['cta_button_link'] ?? 'admissions.php'); ?>" class="inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-yellow-400 to-orange-500 text-gray-900 font-bold rounded-full transition-all hover:transform hover:-translate-y-1 hover:shadow-lg hover:shadow-yellow-500/30">
-                    <span class="material-symbols-outlined">edit_note</span>
-                    <?php echo strip_tags($page_data['cta_button_text'] ?? 'Apply Now'); ?>
-                </a>
-                <a href="contact.php" class="inline-flex items-center gap-3 px-8 py-4 bg-white/10 backdrop-blur-md text-white font-bold rounded-full border border-white/30 transition-all hover:bg-white/20 hover:transform hover:-translate-y-1">
-                    <span class="material-symbols-outlined">mail</span>
-                    Contact Us
-                </a>
+        <div class="container relative z-10">
+            <div class="vm-cx">
+                <span class="vm-cx-kicker">Start Your Journey</span>
+                <div class="vm-cx-title" role="heading" aria-level="2"><?php echo strip_tags($page_data['cta_title'] ?? 'Ready to Shape Your Future?'); ?></div>
+                <div class="vm-cx-rule" aria-hidden="true"></div>
+                <p class="vm-cx-text"><?php echo strip_tags($page_data['cta_subtitle'] ?? 'Join thousands of successful graduates who started their journey at Valley View University.'); ?></p>
+                <div class="vm-cx-actions">
+                    <a href="<?php echo htmlspecialchars(strip_tags($page_data['cta_button_link'] ?? 'admissions.php')); ?>" class="vm-cx-btn vm-cx-btn--gold"><?php echo strip_tags($page_data['cta_button_text'] ?? 'Apply Now'); ?> <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
+                    <a href="contact_us.php" class="vm-cx-btn vm-cx-btn--ghost">Contact Us</a>
+                </div>
             </div>
         </div>
     </section>

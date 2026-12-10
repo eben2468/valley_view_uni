@@ -111,11 +111,11 @@ $discouraged = parseLineItems($content['discouraged_items'] ?? '');
         color: white !important;
     }
 </style>
-<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
-    <section class="relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
         <!-- Background Image with Overlay -->
         <div class="absolute inset-0 z-0">
             <img src="<?php echo strip_tags($content['hero_image']); ?>" 
@@ -378,25 +378,21 @@ $discouraged = parseLineItems($content['discouraged_items'] ?? '');
     </section>
 
     <!-- CTA Section -->
-    <section class="relative py-32 overflow-hidden">
+    <section class="relative py-24 overflow-hidden">
         <div class="absolute inset-0 bg-gradient-to-br from-purple-900 to-blue-900"></div>
         <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
         
         <div class="container relative z-10 mx-auto max-w-7xl px-8">
-            <div class="bg-white/10 backdrop-blur-xl rounded-[4rem] p-16 md:p-24 border border-white/20 text-center">
-                <h2 class="text-5xl md:text-6xl lg:text-7xl font-black text-white mb-8"><?php echo strip_tags($content['cta_heading']); ?></h2>
-                <p class="text-2xl md:text-3xl text-white/90 mb-16 max-w-4xl mx-auto leading-relaxed font-medium">
-                    <?php echo strip_tags($content['cta_text']); ?>
-                </p>
-                <div class="flex flex-col sm:flex-row gap-8 justify-center">
-                    <a href="contact_us.php" class="px-12 py-6 bg-yellow-400 hover:bg-yellow-300 text-purple-900 text-2xl font-black rounded-2xl transition-all transform hover:scale-105 shadow-xl flex items-center justify-center gap-4">
-                        <span class="material-symbols-outlined text-3xl">contact_support</span>
-                        Contact Student Affairs
-                    </a>
-                    <a href="student_handbook.php" class="px-12 py-6 bg-white/10 hover:bg-white/20 text-white text-2xl font-black rounded-2xl transition-all backdrop-blur-md border-2 border-white/30 transform hover:scale-105 shadow-lg flex items-center justify-center gap-4">
-                        <span class="material-symbols-outlined text-3xl">menu_book</span>
-                        Student Handbook
-                    </a>
+            <div class="bg-white/10 backdrop-blur-xl rounded-3xl px-6 py-12 md:px-12 md:py-14 border border-white/20 text-center">
+                <div class="vm-cx">
+                    <span class="vm-cx-kicker">Dress with Dignity</span>
+                    <div class="vm-cx-title" role="heading" aria-level="2"><?php echo strip_tags($content['cta_heading']); ?></div>
+                    <div class="vm-cx-rule" aria-hidden="true"></div>
+                    <p class="vm-cx-text"><?php echo strip_tags($content['cta_text']); ?></p>
+                    <div class="vm-cx-actions">
+                        <a href="contact_us.php" class="vm-cx-btn vm-cx-btn--gold">Contact Student Affairs <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
+                        <a href="student_handbook.php" class="vm-cx-btn vm-cx-btn--ghost">Student Handbook</a>
+                    </div>
                 </div>
             </div>
         </div>

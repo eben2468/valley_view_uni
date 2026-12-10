@@ -27,7 +27,7 @@ $cta = $adminContent->getSectionFields($page_id, 'cta');
 
 include 'includes/header.php';
 ?>
-<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 
 <style>
     @keyframes fadeInUp {
@@ -73,7 +73,7 @@ include 'includes/header.php';
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
-    <section class="relative min-h-[60vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[60vh] flex items-center overflow-hidden bg-gray-900">
         <div class="absolute inset-0 z-0">
             <img src="<?php echo strip_tags($hero['hero_image'] ?? 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f'); ?>" 
                  alt="Student Handbook" class="w-full h-full object-cover animate-slow-zoom opacity-60">
@@ -233,22 +233,16 @@ include 'includes/header.php';
         <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
         
         <div class="container relative z-10">
-            <div class="max-w-7xl mx-auto text-center">
-                <h2 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white mb-10 leading-tight">
-                    <?php echo strip_tags($cta['title_part1'] ?? 'Your Success'); ?> <br><span class="text-5xl sm:text-4xl md:text-7xl lg:text-7xl text-yellow-400 font-semibold"><?php echo strip_tags($cta['title_part2'] ?? 'Starts Here'); ?></span>
-                </h2>
-                <p class="text-2xl sm:text-3xl text-blue-100 mb-16 max-w-4xl mx-auto leading-relaxed font-medium">
-                    <?php echo strip_tags($cta['description'] ?? ''); ?>
-                </p>
-                <div class="flex flex-col sm:flex-row gap-8 justify-center">
-                    <a href="<?php echo strip_tags($download['pdf_link'] ?? '#'); ?>" download class="px-12 py-6 bg-yellow-400 hover:bg-yellow-300 text-blue-900 text-2xl font-bold rounded-2xl transition-all transform hover:scale-105 shadow-lg flex items-center justify-center gap-4">
-                        <span class="material-symbols-outlined text-4xl text-blue-900">download</span>
-                        Download Handbook
-                    </a>
-                    <a href="contact_us.php" class="px-12 py-6 bg-white/10 hover:bg-white/20 text-white text-2xl font-bold rounded-2xl transition-all backdrop-blur-md border-2 border-white/30 transform hover:scale-105 shadow-lg flex items-center justify-center gap-4">
-                        <span class="material-symbols-outlined text-4xl text-white">support_agent</span>
-                        Contact Support
-                    </a>
+            <div class="vm-cx">
+                <span class="vm-cx-kicker">Student Handbook</span>
+                <div class="vm-cx-title" role="heading" aria-level="2"><?php echo strip_tags(trim(($cta['title_part1'] ?? 'Your Success') . ' ' . ($cta['title_part2'] ?? 'Starts Here'))); ?></div>
+                <div class="vm-cx-rule" aria-hidden="true"></div>
+                <?php if (trim(strip_tags($cta['description'] ?? '')) !== ''): ?>
+                <p class="vm-cx-text"><?php echo strip_tags($cta['description']); ?></p>
+                <?php endif; ?>
+                <div class="vm-cx-actions">
+                    <a href="<?php echo htmlspecialchars(strip_tags($download['pdf_link'] ?? '#')); ?>" download class="vm-cx-btn vm-cx-btn--gold">Download Handbook <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
+                    <a href="contact_us.php" class="vm-cx-btn vm-cx-btn--ghost">Contact Support</a>
                 </div>
             </div>
         </div>

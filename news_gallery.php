@@ -4,6 +4,7 @@ $active_page = "stories";
 include 'includes/header.php';
 ?>
 
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 <style>
     @keyframes fadeInUp {
         from { opacity: 0; transform: translateY(20px); }
@@ -64,7 +65,7 @@ include 'includes/header.php';
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
-    <section class="relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
         <!-- Background Image with Overlay -->
         <div class="absolute inset-0 z-0">
             <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&q=80&w=1920" 
@@ -429,22 +430,14 @@ include 'includes/header.php';
     <!-- CTA Section -->
     <section class="relative py-24 overflow-hidden bg-white dark:bg-gray-900">
         <div class="container relative z-10">
-            <div class="max-w-5xl mx-auto text-center">
-                <h2 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-gray-900 dark:text-white mb-8 leading-tight tracking-tight">
-                    Stay Updated With VVU News
-                </h2>
-                <p class="text-2xl sm:text-3xl md:text-4xl text-gray-600 dark:text-gray-400 mb-12 max-w-4xl mx-auto leading-relaxed font-medium">
-                    Subscribe to our newsletter and never miss important updates, achievements, and stories from Valley View University.
-                </p>
-                <div class="flex flex-col sm:flex-row gap-6 justify-center">
-                    <a href="news_&_events.php" class="px-10 py-5 bg-blue-600 hover:bg-blue-700 text-white text-xl font-bold rounded-2xl transition-all transform hover:scale-105 shadow-lg flex items-center justify-center gap-3">
-                        <span class="material-symbols-outlined text-3xl text-white">article</span>
-                        Read Full Articles
-                    </a>
-                    <a href="gallery.php" class="px-10 py-5 bg-white dark:bg-gray-800 hover:bg-gray-100 dark:hover:bg-gray-700 text-gray-900 dark:text-white text-xl font-bold rounded-2xl transition-all border-2 border-gray-200 dark:border-gray-700 transform hover:scale-105 shadow-lg flex items-center justify-center gap-3">
-                        <span class="material-symbols-outlined text-3xl text-white">photo_library</span>
-                        View All Galleries
-                    </a>
+            <div class="vm-cx vm-cx--light">
+                <span class="vm-cx-kicker">Stay Informed</span>
+                <div class="vm-cx-title" role="heading" aria-level="2">Stay Updated With VVU News</div>
+                <div class="vm-cx-rule" aria-hidden="true"></div>
+                <p class="vm-cx-text">Subscribe to our newsletter and never miss important updates, achievements, and stories from Valley View University.</p>
+                <div class="vm-cx-actions">
+                    <a href="news_&_events.php" class="vm-cx-btn vm-cx-btn--gold">Read Full Articles <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
+                    <a href="gallery.php" class="vm-cx-btn vm-cx-btn--ghost">View All Galleries</a>
                 </div>
             </div>
         </div>

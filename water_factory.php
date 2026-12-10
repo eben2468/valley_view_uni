@@ -40,11 +40,11 @@ if (!$content) {
     .product-card:hover { transform: translateY(-10px); }
     .water-gradient { background: linear-gradient(135deg, #0077b6 0%, #00b4d8 50%, #90e0ef 100%); }
 </style>
-<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero -->
-    <section class="relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx vm-hx--cyan relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
         <div class="absolute inset-0 z-0">
             <img src="<?php echo strip_tags($content['hero_image']); ?>" alt="VVU Water Factory" class="w-full h-full object-cover animate-slow-zoom opacity-60">
             <div class="absolute inset-0 bg-gradient-to-b from-cyan-900/80 via-blue-900/40 to-gray-900"></div>
@@ -194,17 +194,15 @@ if (!$content) {
         <div class="absolute inset-0 water-gradient"></div>
         <div class="container relative z-10">
             <div class="max-w-5xl mx-auto text-center">
-                <h2 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white mb-8 leading-tight tracking-tight">
-                    <?php echo strip_tags($content['cta_heading']); ?> <br><span class="text-cyan-200 text-5xl sm:text-6xl md:text-7xl lg:text-6xl block mt-2"><?php echo strip_tags($content['cta_subtitle']); ?></span>
-                </h2>
-                <p class="text-2xl sm:text-3xl md:text-4xl text-white/90 mb-12 max-w-4xl mx-auto leading-relaxed font-medium"><?php echo strip_tags($content['cta_text']); ?></p>
-                <div class="flex flex-col sm:flex-row gap-6 justify-center">
-                    <a href="contact_us.php" class="px-10 py-5 bg-white hover:bg-gray-100 text-cyan-700 text-xl font-bold rounded-2xl transition-all transform hover:scale-105 shadow-lg flex items-center justify-center gap-3">
-                        <span class="material-symbols-outlined text-3xl">handshake</span> Distributor Inquiries
-                    </a>
-                    <a href="tel:<?php echo str_replace(' ', '', $content['contact_phone']); ?>" class="px-10 py-5 bg-white/10 hover:bg-white/20 text-white text-xl font-bold rounded-2xl transition-all backdrop-blur-md border-2 border-white/30 transform hover:scale-105 shadow-lg flex items-center justify-center gap-3">
-                        <span class="material-symbols-outlined text-3xl">call</span> Call Us Now
-                    </a>
+                <div class="vm-cx vm-cx--water">
+                    <?php if (trim(strip_tags($content['cta_subtitle'] ?? '')) !== ''): ?><span class="vm-cx-kicker"><?php echo strip_tags($content['cta_subtitle']); ?></span><?php endif; ?>
+                    <div class="vm-cx-title" role="heading" aria-level="2"><?php echo strip_tags($content['cta_heading']); ?></div>
+                    <div class="vm-cx-rule" aria-hidden="true"></div>
+                    <p class="vm-cx-text"><?php echo strip_tags($content['cta_text']); ?></p>
+                    <div class="vm-cx-actions">
+                        <a href="contact_us.php" class="vm-cx-btn vm-cx-btn--gold">Distributor Inquiries <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
+                        <a href="tel:<?php echo str_replace(' ', '', $content['contact_phone']); ?>" class="vm-cx-btn vm-cx-btn--ghost">Call Us Now</a>
+                    </div>
                 </div>
                 <?php if (!empty($stats)): ?>
                 <div class="mt-14 sm:mt-20 grid grid-cols-3 gap-3 sm:gap-12 border-t border-white/10 pt-10 sm:pt-16">

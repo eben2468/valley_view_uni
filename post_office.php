@@ -38,11 +38,11 @@ if (!$content) $content = ['hero_badge'=>'Campus Essential Services','hero_title
     .service-card:hover { transform: translateY(-10px); }
     .post-gradient { background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 50%, #60a5fa 100%); }
 </style>
-<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero -->
-    <section class="relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
         <div class="absolute inset-0 z-0">
             <img src="<?php echo strip_tags($content['hero_image']); ?>" alt="University Post Office" class="w-full h-full object-cover animate-slow-zoom opacity-60">
             <div class="absolute inset-0 bg-gradient-to-b from-blue-900/80 via-blue-900/40 to-gray-900"></div>
@@ -161,13 +161,13 @@ if (!$content) $content = ['hero_badge'=>'Campus Essential Services','hero_title
     <section class="relative py-24 overflow-hidden">
         <div class="absolute inset-0 post-gradient"></div>
         <div class="container relative z-10">
-            <div class="max-w-5xl mx-auto text-center">
-                <h2 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white mb-8 leading-tight tracking-tight"><?php echo strip_tags($content['cta_heading']); ?></h2>
-                <p class="text-2xl sm:text-3xl md:text-4xl text-white/90 mb-12 max-w-4xl mx-auto leading-relaxed font-medium"><?php echo strip_tags($content['cta_text']); ?></p>
-                <div class="flex flex-col sm:flex-row gap-6 justify-center">
-                    <a href="contact_us.php" class="px-10 py-5 bg-white hover:bg-gray-100 text-blue-700 text-xl font-bold rounded-2xl transition-all transform hover:scale-105 shadow-lg flex items-center justify-center gap-3">
-                        <span class="material-symbols-outlined text-3xl">contact_support</span> Contact Us
-                    </a>
+            <div class="vm-cx">
+                <span class="vm-cx-kicker">Post Office</span>
+                <div class="vm-cx-title" role="heading" aria-level="2"><?php echo strip_tags($content['cta_heading']); ?></div>
+                <div class="vm-cx-rule" aria-hidden="true"></div>
+                <p class="vm-cx-text"><?php echo strip_tags($content['cta_text']); ?></p>
+                <div class="vm-cx-actions">
+                    <a href="contact_us.php" class="vm-cx-btn vm-cx-btn--gold">Contact Us <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
                 </div>
             </div>
         </div>

@@ -328,31 +328,21 @@ $g_host_label = function ($url) {
     ?>
     <section class="vm-cta g-cta">
         <div class="container">
-            <div class="vm-cta-head">
-                <div class="vm-kicker">
-                    <span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>
-                    <?php echo vvu_e(vvu_gallery_text($g_content, 'stats_heading', 'Gallery Highlights')); ?>
-                </div>
-                <div class="vm-cta-heading" role="heading" aria-level="2">
-                    <?php echo vvu_e(vvu_gallery_text($g_content, 'cta_heading', 'Want to See More?')); ?>
-                </div>
+            <div class="vm-cx">
+                <span class="vm-cx-kicker"><?php echo vvu_e(vvu_gallery_text($g_content, 'stats_heading', 'Gallery Highlights')); ?></span>
+                <div class="vm-cx-title" role="heading" aria-level="2"><?php echo vvu_e(vvu_gallery_text($g_content, 'cta_heading', 'Want to See More?')); ?></div>
+                <div class="vm-cx-rule" aria-hidden="true"></div>
                 <?php if ($g_lead !== ''): ?>
-                    <p class="vm-cta-lead"><?php echo nl2br(vvu_e($g_lead)); ?></p>
+                    <p class="vm-cx-text"><?php echo nl2br(vvu_e($g_lead)); ?></p>
                 <?php endif; ?>
 
                 <?php if ($g_cta_1 !== '' || $g_cta_2 !== ''): ?>
-                    <div class="vm-actions">
+                    <div class="vm-cx-actions">
                         <?php if ($g_cta_1 !== ''): ?>
-                            <a href="<?php echo vvu_e(vvu_url(vvu_gallery_text($g_content, 'cta_1_link', '#'))); ?>" class="vm-btn vm-btn--gold">
-                                <span class="material-symbols-outlined" aria-hidden="true"><?php echo vvu_e(vvu_gallery_text($g_content, 'cta_1_icon', 'event')); ?></span>
-                                <?php echo vvu_e($g_cta_1); ?>
-                            </a>
+                            <a href="<?php echo vvu_e(vvu_url(vvu_gallery_text($g_content, 'cta_1_link', '#'))); ?>" class="vm-cx-btn vm-cx-btn--gold"><?php echo vvu_e($g_cta_1); ?> <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
                         <?php endif; ?>
                         <?php if ($g_cta_2 !== ''): ?>
-                            <a href="<?php echo vvu_e(vvu_url(vvu_gallery_text($g_content, 'cta_2_link', '#'))); ?>" class="vm-btn vm-btn--ghost">
-                                <span class="material-symbols-outlined" aria-hidden="true"><?php echo vvu_e(vvu_gallery_text($g_content, 'cta_2_icon', 'newspaper')); ?></span>
-                                <?php echo vvu_e($g_cta_2); ?>
-                            </a>
+                            <a href="<?php echo vvu_e(vvu_url(vvu_gallery_text($g_content, 'cta_2_link', '#'))); ?>" class="vm-cx-btn vm-cx-btn--ghost"><?php echo vvu_e($g_cta_2); ?></a>
                         <?php endif; ?>
                     </div>
                 <?php endif; ?>

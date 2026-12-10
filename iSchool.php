@@ -127,11 +127,11 @@ include 'includes/header.php';
         font-size: 40px;
     }
 </style>
-<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
-    <section class="relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
         <!-- Background Image with Overlay -->
         <div class="absolute inset-0 z-0">
             <img src="<?php echo strip_tags($hero['hero_image'] ?? 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&q=80&w=1920'); ?>"
@@ -250,10 +250,14 @@ include 'includes/header.php';
 
         <div class="relative z-10 w-full max-w-[95%] mx-auto px-8 md:px-16">
             <div class="max-w-5xl mx-auto text-center">
-                <h2 class="text-5xl sm:text-6xl md:text-7xl font-black text-white mb-8"><?php echo strip_tags($hero['cta_title'] ?? 'Having Trouble?'); ?></h2>
-                <p class="text-2xl sm:text-3xl text-blue-100 mb-12 max-w-4xl mx-auto leading-relaxed font-medium">
-                    <?php echo strip_tags($hero['cta_subtitle'] ?? ''); ?>
-                </p>
+                <div class="vm-cx" style="margin-bottom: 40px;">
+                    <span class="vm-cx-kicker">Help &amp; Support</span>
+                    <div class="vm-cx-title" role="heading" aria-level="2"><?php echo strip_tags($hero['cta_title'] ?? 'Having Trouble?'); ?></div>
+                    <div class="vm-cx-rule" aria-hidden="true"></div>
+                    <?php if (trim(strip_tags($hero['cta_subtitle'] ?? '')) !== ''): ?>
+                    <p class="vm-cx-text" style="margin-bottom: 0;"><?php echo strip_tags($hero['cta_subtitle']); ?></p>
+                    <?php endif; ?>
+                </div>
 
                 <?php if (!empty($items['support'])): ?>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-12 max-w-6xl mx-auto">
@@ -275,12 +279,8 @@ include 'includes/header.php';
                 <?php endif; ?>
 
                 <?php if (!empty($hero['cta_button_link'])): ?>
-                <div class="mt-16">
-                    <a href="<?php echo htmlspecialchars(ischool_link($hero['cta_button_link'])); ?>" target="_blank" rel="noopener"
-                       class="inline-flex items-center gap-4 px-12 py-6 bg-yellow-400 hover:bg-yellow-300 text-blue-900 text-2xl font-bold rounded-2xl transition-all transform hover:scale-105 shadow-xl">
-                        <?php echo strip_tags($hero['cta_button_text'] ?? 'Visit Help Desk'); ?>
-                        <span class="material-symbols-outlined text-3xl">arrow_forward</span>
-                    </a>
+                <div class="vm-cx-actions" style="margin-top: 40px;">
+                    <a href="<?php echo htmlspecialchars(ischool_link($hero['cta_button_link'])); ?>" target="_blank" rel="noopener" class="vm-cx-btn vm-cx-btn--gold"><?php echo strip_tags($hero['cta_button_text'] ?? 'Visit Help Desk'); ?> <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
                 </div>
                 <?php endif; ?>
             </div>

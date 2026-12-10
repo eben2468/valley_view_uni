@@ -30,7 +30,7 @@ if (!$cta_links) {
 include 'includes/header.php';
 ?>
 
-<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 <style>
     @keyframes fadeInUp {
         from { opacity: 0; transform: translateY(20px); }
@@ -425,7 +425,7 @@ include 'includes/header.php';
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
-    <section class="relative min-h-[75vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[75vh] flex items-center overflow-hidden bg-gray-900">
         <!-- Background Image with Overlay -->
         <div class="absolute inset-0 z-0">
             <img src="<?php echo strip_tags($hero['hero_image_url'] ?? 'https://lh3.googleusercontent.com/aida-public/AB6AXuBo5kZ6ARGIXa5op7ZfwzuPd_3xc-gFuuNqLtlQhfI9FuPove2RJVSOjvla0bPKFyCQOvwkTsYTIZdrFobxFPda_ADJkaxK8QL0qmmVPAKWk_9tEnOjMndUI5kaG1-10q1H3lzodyVSzIKbkMJ7WqnJu9KTZSW1d6XFiKZSRiTidjPlL62RZcBjVtugVdJVT5ppDqxQJA6zTqKqiuG3IU5tUDZ6EebyhVcSLQd5pruhpjRWsJ4DE2gmxOgB7LP1mLj5zrE5d-hXP6bE'); ?>" 
@@ -566,30 +566,22 @@ include 'includes/header.php';
     <!-- Call to Action Section: same dark-blue gradient as the Vision band -->
     <section class="mv-cta">
         <div class="container">
-            <div class="mv-cta-head">
-                <div class="mv-cta-heading" role="heading" aria-level="2">
-                    <?php echo htmlspecialchars($cta['heading'] ?? 'Join Our Community of Excellence'); ?>
-                </div>
+            <div class="vm-cx">
+                <span class="vm-cx-kicker">Our Community</span>
+                <div class="vm-cx-title" role="heading" aria-level="2"><?php echo htmlspecialchars($cta['heading'] ?? 'Join Our Community of Excellence'); ?></div>
+                <div class="vm-cx-rule" aria-hidden="true"></div>
                 <?php $cta_subtitle = $cta['subtitle'] ?? 'Discover how Valley View University can help you achieve holistic development and prepare for meaningful service to God and humanity.'; ?>
                 <?php if (trim($cta_subtitle) !== ''): ?>
-                <p class="mv-cta-lead"><?php echo nl2br(htmlspecialchars($cta_subtitle)); ?></p>
+                <p class="vm-cx-text"><?php echo nl2br(htmlspecialchars($cta_subtitle)); ?></p>
                 <?php endif; ?>
-
-                <div class="mv-cta-actions">
+                <div class="vm-cx-actions">
                     <?php $btn1_text = $cta['primary_btn_text'] ?? 'Learn More About VVU'; ?>
                     <?php if (trim($btn1_text) !== ''): ?>
-                    <a href="<?php echo htmlspecialchars($cta['primary_btn_link'] ?? 'about_us.php'); ?>" class="mv-btn mv-btn--gold">
-                        <span class="material-symbols-outlined"><?php echo htmlspecialchars($cta['primary_btn_icon'] ?? 'info'); ?></span>
-                        <?php echo htmlspecialchars($btn1_text); ?>
-                    </a>
+                    <a href="<?php echo htmlspecialchars($cta['primary_btn_link'] ?? 'about_us.php'); ?>" class="vm-cx-btn vm-cx-btn--gold"><?php echo htmlspecialchars($btn1_text); ?> <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
                     <?php endif; ?>
-
                     <?php $btn2_text = $cta['secondary_btn_text'] ?? 'Apply Now'; ?>
                     <?php if (trim($btn2_text) !== ''): ?>
-                    <a href="<?php echo htmlspecialchars($cta['secondary_btn_link'] ?? 'apply.php'); ?>" class="mv-btn mv-btn--ghost">
-                        <span class="material-symbols-outlined"><?php echo htmlspecialchars($cta['secondary_btn_icon'] ?? 'how_to_reg'); ?></span>
-                        <?php echo htmlspecialchars($btn2_text); ?>
-                    </a>
+                    <a href="<?php echo htmlspecialchars($cta['secondary_btn_link'] ?? 'apply.php'); ?>" class="vm-cx-btn vm-cx-btn--ghost"><?php echo htmlspecialchars($btn2_text); ?></a>
                     <?php endif; ?>
                 </div>
             </div>

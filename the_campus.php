@@ -42,7 +42,7 @@ try {
 include 'includes/header.php';
 ?>
 
-<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 <style>
     @keyframes fadeInUp {
         from { opacity: 0; transform: translateY(20px); }
@@ -305,7 +305,7 @@ include 'includes/header.php';
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
-    <section class="relative min-h-[60vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[60vh] flex items-center overflow-hidden bg-gray-900">
         <!-- Background Image with Overlay -->
         <div class="absolute inset-0 z-0">
             <img src="<?php echo strip_tags($page_data['hero_image'] ?? 'https://lh3.googleusercontent.com/aida-public/AB6AXuCwMQREF1DNTiVX8Mt0yT_NXwihbW7HzEPMJWSNgBQCilTtI-Pyqwx0uf9UU1yMrmyCrXnx6GTxjWDSvbYKs1wCTGuYSJMd2wgD6bECQqPP84Ec0-M-7ROpYFQ7abu2FYSfGFlKV67C1vCRZkwCpYOR8wyyFr2Hn4inae6smuiwWtZUcdoGjyb4hX0aZBacOylHmMC6mBzEJy-CcMqb-ACqd8gK33jYhXbzNUejTEVIO-hLydTXEXEKoFBlnayg56kMq5_r5-6juVQr'); ?>" 
@@ -400,18 +400,14 @@ include 'includes/header.php';
     <!-- CTA Section: same dark-blue gradient as the dark bands -->
     <section class="cp-cta">
         <div class="container">
-            <div class="cp-cta-head">
-                <div class="cp-cta-heading" role="heading" aria-level="2"><?php echo strip_tags($page_data['cta_title'] ?? 'Experience the Campus, Start Your Journey'); ?></div>
-                <p class="cp-cta-lead"><?php echo strip_tags($page_data['cta_subtitle'] ?? 'Join a university that values your future as much as you do. Explore our programs and apply today.'); ?></p>
-                <div class="cp-cta-actions">
-                    <a href="<?php echo strip_tags($page_data['cta_button_link'] ?? 'apply.php'); ?>" class="cp-btn cp-btn--gold">
-                        <span class="material-symbols-outlined">how_to_reg</span>
-                        <?php echo strip_tags($page_data['cta_button_text'] ?? 'Apply Now'); ?>
-                    </a>
-                    <a href="admissions.php" class="cp-btn cp-btn--ghost">
-                        <span class="material-symbols-outlined">info</span>
-                        Admission Info
-                    </a>
+            <div class="vm-cx">
+                <span class="vm-cx-kicker">Visit &amp; Apply</span>
+                <div class="vm-cx-title" role="heading" aria-level="2"><?php echo strip_tags($page_data['cta_title'] ?? 'Experience the Campus, Start Your Journey'); ?></div>
+                <div class="vm-cx-rule" aria-hidden="true"></div>
+                <p class="vm-cx-text"><?php echo strip_tags($page_data['cta_subtitle'] ?? 'Join a university that values your future as much as you do. Explore our programs and apply today.'); ?></p>
+                <div class="vm-cx-actions">
+                    <a href="<?php echo htmlspecialchars(strip_tags($page_data['cta_button_link'] ?? 'apply.php')); ?>" class="vm-cx-btn vm-cx-btn--gold"><?php echo strip_tags($page_data['cta_button_text'] ?? 'Apply Now'); ?> <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
+                    <a href="admissions.php" class="vm-cx-btn vm-cx-btn--ghost">Admission Info</a>
                 </div>
             </div>
         </div>

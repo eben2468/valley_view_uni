@@ -3,6 +3,7 @@ $pageTitle = "Research Opportunities | Valley View University";
 $activePage = "research_opportunities";
 include 'includes/header.php';
 ?>
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.6">
 
 <div class="relative flex h-auto min-h-screen w-full flex-col bg-background-light dark:bg-background-dark group/design-root overflow-x-hidden">
   <div class="layout-container flex h-full grow flex-col">
@@ -162,15 +163,15 @@ include 'includes/header.php';
           </section>
           <!-- Contact / Next Steps -->
           <section class="bg-neutral-white dark:bg-primary/10 p-8 md:p-12 rounded-xl text-center">
-            <h2 class="text-primary dark:text-neutral-white text-3xl font-bold leading-tight tracking-[-0.015em]">Ready to Innovate?</h2>
-            <p class="text-neutral-dark-gray/80 dark:text-neutral-light-gray/80 mt-2 mb-8 max-w-2xl mx-auto">Take the next step in your academic journey. Contact our research office, view application deadlines, or attend an info session.</p>
-            <div class="flex flex-col md:flex-row gap-4 justify-center">
-              <button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-primary text-neutral-white text-base font-bold leading-normal tracking-[0.015em] hover:opacity-90">
-                <span class="truncate">Contact Research Office</span>
-              </button>
-              <button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-5 bg-primary/10 dark:bg-primary/30 text-primary dark:text-neutral-light-gray text-base font-bold leading-normal tracking-[0.015em] hover:bg-primary/20 dark:hover:bg-primary/40">
-                <span class="truncate">View Deadlines</span>
-              </button>
+                        <div class="vm-cx vm-cx--light">
+                <span class="vm-cx-kicker">Research Office</span>
+                <div class="vm-cx-title" role="heading" aria-level="2">Ready to Innovate?</div>
+                <div class="vm-cx-rule" aria-hidden="true"></div>
+                <p class="vm-cx-text">Take the next step in your academic journey. Contact our research office, view application deadlines, or attend an info session.</p>
+                <div class="vm-cx-actions">
+                    <a href="office_of_rdir.php" class="vm-cx-btn vm-cx-btn--gold">Contact Research Office <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
+                    <a href="academic_calendar.php" class="vm-cx-btn vm-cx-btn--ghost">View Deadlines</a>
+                </div>
             </div>
           </section>
         </main>

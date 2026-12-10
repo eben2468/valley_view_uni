@@ -24,6 +24,7 @@ $active_page = "about";
 include 'includes/header.php';
 ?>
 
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 <style>
     @keyframes fadeInUp {
         from { opacity: 0; transform: translateY(20px); }
@@ -61,7 +62,7 @@ include 'includes/header.php';
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
-    <section class="relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
         <!-- Background Image with Overlay -->
         <div class="absolute inset-0 z-0">
             <img src="<?php echo strip_tags(getContent($pageContent, 'hero_section', 'background_image', 'https://lh3.googleusercontent.com/aida-public/AB6AXuBo5kZ6ARGIXa5op7ZfwzuPd_3xc-gFuuNqLtlQhfI9FuPove2RJVSOjvla0bPKFyCQOvwkTsYTIZdrFobxFPda_ADJkaxK8QL0qmmVPAKWk_9tEnOjMndUI5kaG1-10q1H3lzodyVSzIKbkMJ7WqnJu9KTZSW1d6XFiKZSRiTidjPlL62RZcBjVtugVdJVT5ppDqxQJA6zTqKqiuG3IU5tUDZ6EebyhVcSLQd5pruhpjRWsJ4DE2gmxOgB7LP1mLj5zrE5d-hXP6bE')); ?>" 
@@ -317,21 +318,15 @@ include 'includes/header.php';
         
         <div class="container relative z-10">
             <div class="max-w-5xl mx-auto text-center">
-                <h2 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white mb-8 leading-tight tracking-tight">
-                    <?php echo strip_tags(getContent($pageContent, 'cta_section', 'cta_title', 'Questions About')); ?> <br><span class="text-yellow-400 text-6xl sm:text-7xl md:text-8xl lg:text-6xl block mt-2"><?php echo strip_tags(getContent($pageContent, 'cta_section', 'cta_highlight', 'University Records?')); ?></span>
-                </h2>
-                <p class="text-2xl sm:text-3xl md:text-4xl text-blue-100 mb-12 max-w-4xl mx-auto leading-relaxed font-medium">
-                    <?php echo strip_tags(getContent($pageContent, 'cta_section', 'cta_description', 'Our administrative team is here to assist you with questions about university recorders, official documents, and institutional policies.')); ?>
-                </p>
-                <div class="flex flex-col sm:flex-row gap-6 justify-center">
-                    <a href="<?php echo strip_tags(getContent($pageContent, 'cta_section', 'button_1_url', 'office_of_the_registrar.php')); ?>" class="px-10 py-5 bg-yellow-400 hover:bg-yellow-300 text-blue-900 text-xl font-bold rounded-2xl transition-all transform hover:scale-105 shadow-lg flex items-center justify-center gap-3">
-                        <span class="material-symbols-outlined text-3xl">admin_panel_settings</span>
-                        <?php echo strip_tags(getContent($pageContent, 'cta_section', 'button_1_text', 'Office of the Registrar')); ?>
-                    </a>
-                    <a href="<?php echo strip_tags(getContent($pageContent, 'cta_section', 'button_2_url', 'contact_us.php')); ?>" class="px-10 py-5 bg-white/10 hover:bg-white/20 text-white text-xl font-bold rounded-2xl transition-all backdrop-blur-md border-2 border-white/30 transform hover:scale-105 shadow-lg flex items-center justify-center gap-3">
-                        <span class="material-symbols-outlined text-3xl">mail</span>
-                        <?php echo strip_tags(getContent($pageContent, 'cta_section', 'button_2_text', 'Contact Us')); ?>
-                    </a>
+                <div class="vm-cx">
+                    <span class="vm-cx-kicker">University Records</span>
+                    <div class="vm-cx-title" role="heading" aria-level="2"><?php echo strip_tags(getContent($pageContent, 'cta_section', 'cta_title', 'Questions About')); ?> <?php echo strip_tags(getContent($pageContent, 'cta_section', 'cta_highlight', 'University Records?')); ?></div>
+                    <div class="vm-cx-rule" aria-hidden="true"></div>
+                    <p class="vm-cx-text"><?php echo strip_tags(getContent($pageContent, 'cta_section', 'cta_description', 'Our administrative team is here to assist you with questions about university recorders, official documents, and institutional policies.')); ?></p>
+                    <div class="vm-cx-actions">
+                        <a href="<?php echo htmlspecialchars(strip_tags(getContent($pageContent, 'cta_section', 'button_1_url', 'office_of_the_registrar.php'))); ?>" class="vm-cx-btn vm-cx-btn--gold"><?php echo strip_tags(getContent($pageContent, 'cta_section', 'button_1_text', 'Office of the Registrar')); ?> <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
+                        <a href="<?php echo htmlspecialchars(strip_tags(getContent($pageContent, 'cta_section', 'button_2_url', 'contact_us.php'))); ?>" class="vm-cx-btn vm-cx-btn--ghost"><?php echo strip_tags(getContent($pageContent, 'cta_section', 'button_2_text', 'Contact Us')); ?></a>
+                    </div>
                 </div>
             </div>
         </div>

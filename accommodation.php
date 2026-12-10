@@ -85,6 +85,7 @@ $related = [
 $related = array_values(array_filter($related, fn($r) => is_file(__DIR__ . '/' . $r['href'])));
 ?>
 
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 <style>
     /* ==========================================================================
        ACCOMMODATION PAGE
@@ -868,7 +869,7 @@ $related = array_values(array_filter($related, fn($r) => is_file(__DIR__ . '/' .
 <main class="acc">
 
     <!-- Hero Section (Core Values Design) -->
-    <section class="relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
         <!-- Background Image with Overlay -->
         <div class="absolute inset-0 z-0">
             <img src="<?php echo strip_tags($content['hero_image']); ?>"
@@ -1098,18 +1099,15 @@ $related = array_values(array_filter($related, fn($r) => is_file(__DIR__ . '/' .
     <!-- ================================ CTA ================================ -->
     <section class="acc-cta">
         <div class="acc-shell acc-cta__inner">
-            <span class="acc-eyebrow">
-                <span class="material-symbols-outlined">bed</span> Housing
-            </span>
-            <h2><?php echo htmlspecialchars(strip_tags($content['cta_heading'])); ?></h2>
-            <p><?php echo htmlspecialchars(strip_tags($content['cta_text'])); ?></p>
-            <div class="acc-cta__btns">
-                <a class="acc-btn acc-btn--gold" href="https://admissions.vvu.edu.gh/">
-                    <span class="material-symbols-outlined">edit_document</span> Apply for Housing
-                </a>
-                <a class="acc-btn acc-btn--ghost" href="contact_us.php">
-                    <span class="material-symbols-outlined">contact_support</span> Contact Housing Office
-                </a>
+            <div class="vm-cx">
+                <span class="vm-cx-kicker">Housing</span>
+                <div class="vm-cx-title" role="heading" aria-level="2"><?php echo htmlspecialchars(strip_tags($content['cta_heading'] ?: 'Ready to Live on Campus?')); ?></div>
+                <div class="vm-cx-rule" aria-hidden="true"></div>
+                <p class="vm-cx-text" style="margin: 0 auto 30px; max-width: 600px; font-size: 16.5px; color: rgba(255,255,255,.82);"><?php echo htmlspecialchars(strip_tags($content['cta_text'] ?: 'Apply for a place in our residence halls, or contact the Housing Office with any questions.')); ?></p>
+                <div class="vm-cx-actions">
+                    <a class="vm-cx-btn vm-cx-btn--gold" href="https://admissions.vvu.edu.gh/">Apply for Housing <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
+                    <a class="vm-cx-btn vm-cx-btn--ghost" href="contact_us.php">Contact Housing Office</a>
+                </div>
             </div>
         </div>
     </section>

@@ -77,11 +77,11 @@ include 'includes/header.php';
         font-size: 32px;
     }
 </style>
-<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
-    <section class="relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
         <!-- Background Image with Overlay -->
         <div class="absolute inset-0 z-0">
             <img src="<?php echo strip_tags($hero['hero_image'] ?? 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&q=80&w=1920'); ?>" 
@@ -311,17 +311,18 @@ include 'includes/header.php';
     <!-- CTA Section -->
     <section class="py-24 bg-gray-50 dark:bg-gray-950 mt-24">
         <div class="w-full max-w-[95%] mx-auto px-8 md:px-16">
-            <div class="bg-gradient-to-r from-blue-600 to-blue-800 rounded-[3rem] p-16 text-center relative overflow-hidden">
+            <div class="bg-gradient-to-r from-blue-600 to-blue-800 rounded-3xl px-6 py-14 md:px-12 relative overflow-hidden">
                 <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
-                <h2 class="text-5xl sm:text-6xl font-black text-white mb-8 relative z-10"><?php echo strip_tags($hero['cta_title'] ?? 'Start Your Journey With Us'); ?></h2>
-                <p class="text-2xl sm:text-3xl text-blue-100 mb-12 max-w-4xl mx-auto relative z-10 font-medium">
-                    <?php echo strip_tags($hero['cta_subtitle'] ?? ''); ?>
-                </p>
-                <div class="flex flex-col sm:flex-row gap-6 justify-center relative z-10">
-                    <a href="<?php echo strip_tags($hero['cta_button_link'] ?? 'contact_us.php'); ?>" class="px-12 py-6 bg-white text-blue-900 text-2xl font-bold rounded-2xl hover:bg-gray-100 transition-all shadow-xl flex items-center justify-center gap-4">
-                        <span class="material-symbols-outlined text-3xl">mail</span>
-                        <?php echo strip_tags($hero['cta_button_text'] ?? 'Submit General Interest'); ?>
-                    </a>
+                <div class="vm-cx relative z-10">
+                    <span class="vm-cx-kicker">Careers at VVU</span>
+                    <div class="vm-cx-title" role="heading" aria-level="2"><?php echo strip_tags($hero['cta_title'] ?? 'Start Your Journey With Us'); ?></div>
+                    <div class="vm-cx-rule" aria-hidden="true"></div>
+                    <?php if (trim(strip_tags($hero['cta_subtitle'] ?? '')) !== ''): ?>
+                    <p class="vm-cx-text"><?php echo strip_tags($hero['cta_subtitle']); ?></p>
+                    <?php endif; ?>
+                    <div class="vm-cx-actions">
+                        <a href="<?php echo htmlspecialchars(strip_tags($hero['cta_button_link'] ?? 'contact_us.php')); ?>" class="vm-cx-btn vm-cx-btn--gold"><?php echo strip_tags($hero['cta_button_text'] ?? 'Submit General Interest'); ?> <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
+                    </div>
                 </div>
             </div>
         </div>

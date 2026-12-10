@@ -70,7 +70,7 @@ if ($q !== '') {
 include 'includes/header.php';
 ?>
 
-<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 <style>
     @keyframes fadeInUp {
         from { opacity: 0; transform: translateY(20px); }
@@ -148,7 +148,7 @@ include 'includes/header.php';
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
-    <section class="relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
         <!-- Background Image with Overlay -->
         <div class="absolute inset-0 z-0">
             <img src="<?php echo strip_tags($hero['hero_image'] ?? 'uploads/strategy/img_1770600004_69893644a6dec.jpg'); ?>" 
@@ -287,16 +287,16 @@ include 'includes/header.php';
     <!-- Call to action -->
     <section class="vm-cta">
         <div class="container">
-            <div class="vm-cta-head">
-                <div class="vm-cta-heading" role="heading" aria-level="2"><?php echo htmlspecialchars(trim(strip_tags($hero['cta_title'] ?? 'Committed to') . ' ' . strip_tags($hero['cta_subtitle'] ?? 'Integrity & Transparency'))); ?></div>
-                <p class="vm-cta-lead">Our policies are designed to protect and empower every member of the Valley View University family.</p>
-                <div class="vm-actions">
-                    <a href="mission_and_vision.php" class="vm-btn vm-btn--gold">
-                        <span class="material-symbols-outlined">visibility</span><?php echo htmlspecialchars(strip_tags($hero['cta_button_text'] ?? 'Our Mission')); ?>
+            <div class="vm-cx">
+                <span class="vm-cx-kicker">Our Commitment</span>
+                <div class="vm-cx-title" role="heading" aria-level="2"><?php echo htmlspecialchars(trim(strip_tags($hero['cta_title'] ?? 'Committed to') . ' ' . strip_tags($hero['cta_subtitle'] ?? 'Integrity & Transparency'))); ?></div>
+                <div class="vm-cx-rule" aria-hidden="true"></div>
+                <p class="vm-cx-text">Our policies are designed to protect and empower every member of the Valley View University family.</p>
+                <div class="vm-cx-actions">
+                    <a href="mission_and_vision.php" class="vm-cx-btn vm-cx-btn--gold">
+                        <?php echo htmlspecialchars(strip_tags($hero['cta_button_text'] ?? 'Our Mission')); ?> <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span>
                     </a>
-                    <a href="core_values.php" class="vm-btn vm-btn--ghost">
-                        <span class="material-symbols-outlined">verified</span>Our Values
-                    </a>
+                    <a href="core_values.php" class="vm-cx-btn vm-cx-btn--ghost">Our Values</a>
                 </div>
             </div>
         </div>

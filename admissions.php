@@ -147,7 +147,7 @@ function ad_t($s) {
 include 'includes/header.php';
 ?>
 
-<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 <style>
     @keyframes fadeInUp {
         from { opacity: 0; transform: translateY(20px); }
@@ -516,7 +516,7 @@ include 'includes/header.php';
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
-    <section class="relative min-h-[70vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[70vh] flex items-center overflow-hidden bg-gray-900">
         <!-- Background Image with Overlay -->
         <div class="absolute inset-0 z-0">
             <img src="<?php echo strip_tags($page_data['hero_image'] ?? 'vvu_admissions_hero_1766876689316.png'); ?>" 
@@ -876,17 +876,14 @@ include 'includes/header.php';
     <?php $cta_extra = $items_map['cta_extra'] ?? []; ?>
     <section class="vm-cta">
         <div class="container">
-            <div class="vm-cta-head">
-                <span class="vm-kicker">Take the Next Step</span>
-                <div class="vm-cta-heading" role="heading" aria-level="2"><?php echo ad_t($page_data['cta_title'] ?? 'Ready to start your journey?'); ?></div>
-                <p class="vm-cta-lead"><?php echo ad_t($page_data['cta_subtitle'] ?? 'Join thousands of students who have chosen Valley View University for a life-changing educational experience.'); ?></p>
-                <div class="vm-actions">
-                    <a href="<?php echo ad_t($page_data['cta_button_link'] ?? 'apply.php'); ?>" class="vm-btn vm-btn--gold">
-                        <span class="material-symbols-outlined">rocket_launch</span><?php echo ad_t($page_data['cta_button_text'] ?? 'Apply Now'); ?>
-                    </a>
-                    <a href="<?php echo ad_t($cta_extra[0]['item_link'] ?? 'contact_us.php'); ?>" class="vm-btn vm-btn--ghost">
-                        <span class="material-symbols-outlined"><?php echo ad_t($cta_extra[0]['item_icon'] ?? 'chat'); ?></span><?php echo ad_t($cta_extra[0]['item_title'] ?? 'Talk to an Advisor'); ?>
-                    </a>
+            <div class="vm-cx">
+                <span class="vm-cx-kicker">Take the Next Step</span>
+                <div class="vm-cx-title" role="heading" aria-level="2"><?php echo ad_t($page_data['cta_title'] ?? 'Ready to start your journey?'); ?></div>
+                <div class="vm-cx-rule" aria-hidden="true"></div>
+                <p class="vm-cx-text"><?php echo ad_t($page_data['cta_subtitle'] ?? 'Join thousands of students who have chosen Valley View University for a life-changing educational experience.'); ?></p>
+                <div class="vm-cx-actions">
+                    <a href="<?php echo ad_t($page_data['cta_button_link'] ?? 'apply.php'); ?>" class="vm-cx-btn vm-cx-btn--gold"><?php echo ad_t($page_data['cta_button_text'] ?? 'Apply Now'); ?> <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
+                    <a href="<?php echo ad_t($cta_extra[0]['item_link'] ?? 'contact_us.php'); ?>" class="vm-cx-btn vm-cx-btn--ghost"><?php echo ad_t($cta_extra[0]['item_title'] ?? 'Talk to an Advisor'); ?></a>
                 </div>
             </div>
         </div>

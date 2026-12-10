@@ -22,6 +22,7 @@ $downloads = $adminContent->getSectionFields($page_id, 'downloads');
 include 'includes/header.php';
 ?>
 
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 <style>
     @keyframes fadeInUp {
         from { opacity: 0; transform: translateY(30px); }
@@ -60,7 +61,7 @@ include 'includes/header.php';
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
-    <section class="relative min-h-[60vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[60vh] flex items-center overflow-hidden bg-gray-900">
         <div class="absolute inset-0 z-0">
             <img src="<?php echo strip_tags($hero['hero_image'] ?? 'https://images.unsplash.com/photo-1506784983877-45594efa4cbe'); ?>" 
                  alt="Academic Bulletin" class="w-full h-full object-cover animate-slow-zoom opacity-60">

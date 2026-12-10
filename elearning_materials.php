@@ -104,11 +104,11 @@ include 'includes/header.php';
         transform: translate(-50%, -50%) scale(1);
     }
 </style>
-<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900 overflow-hidden">
     <!-- Hero Section -->
-    <section class="relative min-h-[70vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[70vh] flex items-center overflow-hidden bg-gray-900">
         <!-- Background Image with Overlay -->
         <div class="absolute inset-0 z-0">
             <img src="<?php echo strip_tags($hero['hero_image'] ?? 'https://images.unsplash.com/photo-1510074377623-8cf13fb86c08?auto=format&fit=crop&q=80&w=1920'); ?>" 
@@ -287,23 +287,17 @@ include 'includes/header.php';
         <?php endif; ?>
 
         <!-- Support Section -->
-        <section class="py-32 text-center">
-            <div class="max-w-6xl mx-auto p-16 md:p-24 bg-gradient-to-br from-blue-600 to-blue-800 rounded-[4rem] shadow-2xl relative overflow-hidden">
+        <section class="py-24">
+            <div class="max-w-5xl mx-auto px-6 py-14 md:px-12 bg-gradient-to-br from-blue-600 to-blue-800 rounded-3xl shadow-2xl relative overflow-hidden">
                 <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
-                <div class="relative z-10">
-                    <h2 class="text-5xl md:text-6xl font-black text-white mb-8"><?php echo strip_tags($hero['cta_title'] ?? 'Still Lost? We\'re Online.'); ?></h2>
-                    <p class="text-2xl md:text-3xl text-blue-100 mb-16 leading-relaxed font-bold">
-                        <?php echo strip_tags($hero['cta_subtitle'] ?? 'Our IT support desk is available to help you navigate our digital learning platforms 24/7.'); ?>
-                    </p>
-                    <div class="flex flex-col lg:flex-row gap-10 justify-center items-center">
-                        <a href="mailto:it.support@vvu.edu.gh" class="w-full lg:w-auto px-16 py-8 bg-yellow-400 text-blue-900 text-3xl font-black rounded-[2rem] hover:bg-yellow-300 transition-all shadow-xl flex items-center justify-center gap-6">
-                            <span class="material-symbols-outlined text-5xl">mail</span>
-                            <?php echo strip_tags($hero['cta_button_text'] ?? 'it.support@vvu.edu.gh'); ?>
-                        </a>
-                        <a href="#" class="w-full lg:w-auto px-16 py-8 bg-white/10 text-white text-3xl font-black rounded-[2rem] border-2 border-white/30 backdrop-blur-xl hover:bg-white/20 transition-all flex items-center justify-center gap-6">
-                            <span class="material-symbols-outlined text-5xl">headset_mic</span>
-                            Live Chat Help
-                        </a>
+                <div class="vm-cx relative z-10">
+                    <span class="vm-cx-kicker">IT Support</span>
+                    <div class="vm-cx-title" role="heading" aria-level="2"><?php echo strip_tags($hero['cta_title'] ?? 'Still Lost? We\'re Online.'); ?></div>
+                    <div class="vm-cx-rule" aria-hidden="true"></div>
+                    <p class="vm-cx-text"><?php echo strip_tags($hero['cta_subtitle'] ?? 'Our IT support desk is available to help you navigate our digital learning platforms 24/7.'); ?></p>
+                    <div class="vm-cx-actions">
+                        <a href="mailto:it.support@vvu.edu.gh" class="vm-cx-btn vm-cx-btn--gold"><?php echo strip_tags($hero['cta_button_text'] ?? 'it.support@vvu.edu.gh'); ?> <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
+                        <a href="#" class="vm-cx-btn vm-cx-btn--ghost">Live Chat Help</a>
                     </div>
                 </div>
             </div>

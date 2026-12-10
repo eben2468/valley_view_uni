@@ -64,7 +64,7 @@ $category_colors = [
 ];
 ?>
 
-<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 <style>
     @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes slowZoom { 0% { transform: scale(1); } 100% { transform: scale(1.1); } }
@@ -82,7 +82,7 @@ $category_colors = [
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero -->
-    <section class="relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
         <div class="absolute inset-0 z-0">
             <div class="w-full h-full animate-slow-zoom opacity-60" style="background: url('<?php echo strip_tags($hero['hero_image']); ?>') center/cover no-repeat;"></div>
             <div class="absolute inset-0 bg-gradient-to-b from-blue-950/80 via-blue-900/40 to-gray-900"></div>
@@ -203,12 +203,14 @@ $category_colors = [
     <!-- Call to action -->
     <section class="vm-cta">
         <div class="container">
-            <div class="vm-cta-head">
-                <div class="vm-cta-heading" role="heading" aria-level="2"><?php echo htmlspecialchars(trim(strip_tags($hero['cta_heading']) . ' ' . strip_tags($hero['cta_subtitle']))); ?></div>
-                <p class="vm-cta-lead"><?php echo htmlspecialchars(strip_tags($hero['cta_text'])); ?></p>
-                <div class="vm-actions">
-                    <a href="<?php echo strip_tags($hero['cta_btn1_url']); ?>" class="vm-btn vm-btn--gold"><span class="material-symbols-outlined">school</span><?php echo htmlspecialchars(strip_tags($hero['cta_btn1_text'])); ?></a>
-                    <a href="<?php echo strip_tags($hero['cta_btn2_url']); ?>" class="vm-btn vm-btn--ghost"><span class="material-symbols-outlined">mail</span><?php echo htmlspecialchars(strip_tags($hero['cta_btn2_text'])); ?></a>
+            <div class="vm-cx">
+                <span class="vm-cx-kicker">Be Part of VVU</span>
+                <div class="vm-cx-title" role="heading" aria-level="2"><?php echo htmlspecialchars(trim(strip_tags($hero['cta_heading']) . ' ' . strip_tags($hero['cta_subtitle']))); ?></div>
+                <div class="vm-cx-rule" aria-hidden="true"></div>
+                <p class="vm-cx-text"><?php echo htmlspecialchars(strip_tags($hero['cta_text'])); ?></p>
+                <div class="vm-cx-actions">
+                    <a href="<?php echo htmlspecialchars(strip_tags($hero['cta_btn1_url'])); ?>" class="vm-cx-btn vm-cx-btn--gold"><?php echo htmlspecialchars(strip_tags($hero['cta_btn1_text'])); ?> <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
+                    <a href="<?php echo htmlspecialchars(strip_tags($hero['cta_btn2_url'])); ?>" class="vm-cx-btn vm-cx-btn--ghost"><?php echo htmlspecialchars(strip_tags($hero['cta_btn2_text'])); ?></a>
                 </div>
             </div>
             <div class="vm-stats">

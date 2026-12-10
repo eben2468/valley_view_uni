@@ -38,7 +38,7 @@ $active_page = "admissions";
 
 include "includes/header.php";
 ?>
-<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 <style>.sc-num{flex:0 0 auto;min-width:34px;padding-top:4px;font-family:var(--vvu-title-font);font-size:22px;font-weight:600;line-height:1;color:#fcd34d}</style>
 
 <style>
@@ -91,7 +91,7 @@ include "includes/header.php";
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
-    <section class="relative min-h-[60vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[60vh] flex items-center overflow-hidden bg-gray-900">
         <div class="absolute inset-0 z-0">
             <img src="<?php echo strip_tags($page_data['hero_image'] ?? 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80'); ?>" 
                  alt="Scholarship Forms" class="w-full h-full object-cover animate-slow-zoom opacity-60">
@@ -236,22 +236,14 @@ include "includes/header.php";
         <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
         
         <div class="container relative z-10">
-            <div class="max-w-5xl mx-auto text-center">
-                <h2 class="text-4xl sm:text-5xl font-black text-white mb-6 leading-tight">
-                    <?php echo strip_tags($page_data['cta_title']); ?>
-                </h2>
-                <p class="text-xl text-blue-100 mb-10 max-w-4xl mx-auto leading-relaxed font-normal">
-                    <?php echo strip_tags($page_data['cta_subtitle']); ?>
-                </p>
-                <div class="flex flex-col sm:flex-row gap-6 justify-center">
-                    <a href="<?php echo strip_tags($page_data['cta_button_link'] ?: 'scholarships.php'); ?>" class="px-12 py-6 bg-yellow-400 hover:bg-yellow-300 text-blue-900 text-2xl font-bold rounded-2xl transition-all transform hover:scale-105 shadow-xl flex items-center justify-center gap-4">
-                        <span class="material-symbols-outlined text-3xl text-blue-900">info</span>
-                        <?php echo strip_tags($page_data['cta_button_text'] ?: 'Scholarship Info'); ?>
-                    </a>
-                    <a href="contact_us.php" class="px-12 py-6 bg-white/10 hover:bg-white/20 text-white text-2xl font-bold rounded-2xl transition-all backdrop-blur-md border-2 border-white/30 transform hover:scale-105 shadow-lg flex items-center justify-center gap-4">
-                        <span class="material-symbols-outlined text-3xl text-white">support_agent</span>
-                        Contact Support
-                    </a>
+            <div class="vm-cx">
+                <span class="vm-cx-kicker">Scholarships</span>
+                <div class="vm-cx-title" role="heading" aria-level="2"><?php echo strip_tags($page_data['cta_title']); ?></div>
+                <div class="vm-cx-rule" aria-hidden="true"></div>
+                <p class="vm-cx-text"><?php echo strip_tags($page_data['cta_subtitle']); ?></p>
+                <div class="vm-cx-actions">
+                    <a href="<?php echo strip_tags($page_data['cta_button_link'] ?: 'scholarships.php'); ?>" class="vm-cx-btn vm-cx-btn--gold"><?php echo strip_tags($page_data['cta_button_text'] ?: 'Scholarship Info'); ?> <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
+                    <a href="contact_us.php" class="vm-cx-btn vm-cx-btn--ghost">Contact Support</a>
                 </div>
             </div>
         </div>

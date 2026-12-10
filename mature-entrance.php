@@ -28,6 +28,7 @@ foreach ($items_raw as $i) {
 }
 ?>
 
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 <style>
     @keyframes fadeInUp {
         from { opacity: 0; transform: translateY(20px); }
@@ -468,7 +469,7 @@ foreach ($items_raw as $i) {
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
-    <section class="relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
         <!-- Background Image with Overlay -->
         <div class="absolute inset-0 z-0">
             <img src="<?php echo strip_tags($page_data['hero_image'] ?? 'https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); ?>" 
@@ -898,26 +899,20 @@ foreach ($items_raw as $i) {
     <?php if (!empty($page_data['cta_title'])): ?>
     <section class="mte-band mte-cta">
         <div class="mte-shell">
-            <div class="mte-cta-inner">
-                <span class="mte-eyebrow">
-                    <span class="material-symbols-outlined" aria-hidden="true">rocket_launch</span>
-                    Get started
-                </span>
-                <h2><?php echo strip_tags($page_data['cta_title']); ?></h2>
-                <?php if (!empty($page_data['cta_subtitle'])): ?>
-                <p><?php echo strip_tags($page_data['cta_subtitle']); ?></p>
-                <?php endif; ?>
-
-                <div class="mte-cta-actions">
-                    <a class="mte-btn mte-btn-primary" href="<?php echo htmlspecialchars($mte_form_href, ENT_QUOTES); ?>" download>
-                        <span class="material-symbols-outlined" aria-hidden="true">download</span>
-                        Download the form
-                    </a>
-                    <a class="mte-btn mte-btn-ghost" href="<?php echo htmlspecialchars(strip_tags($page_data['cta_button_link'] ?: 'apply.php'), ENT_QUOTES); ?>">
-                        <span class="material-symbols-outlined" aria-hidden="true">edit_square</span>
-                        <?php echo strip_tags($page_data['cta_button_text'] ?: 'Apply Online'); ?>
-                    </a>
+            <div class="mte-cta-inner" style="margin-inline: auto; text-align: center;">
+                <div class="vm-cx">
+                    <span class="vm-cx-kicker">Get Started</span>
+                    <div class="vm-cx-title" role="heading" aria-level="2"><?php echo strip_tags($page_data['cta_title']); ?></div>
+                    <div class="vm-cx-rule" aria-hidden="true"></div>
+                    <?php if (!empty($page_data['cta_subtitle'])): ?>
+                    <p class="vm-cx-text" style="margin: 0 auto 30px; color: rgba(255,255,255,.82);"><?php echo strip_tags($page_data['cta_subtitle']); ?></p>
+                    <?php endif; ?>
+                    <div class="vm-cx-actions">
+                        <a href="<?php echo htmlspecialchars($mte_form_href, ENT_QUOTES); ?>" download class="vm-cx-btn vm-cx-btn--gold">Download the Form <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
+                        <a href="<?php echo htmlspecialchars(strip_tags($page_data['cta_button_link'] ?: 'apply.php'), ENT_QUOTES); ?>" class="vm-cx-btn vm-cx-btn--ghost"><?php echo strip_tags($page_data['cta_button_text'] ?: 'Apply Online'); ?></a>
+                    </div>
                 </div>
+
 
                 <div class="mte-stats">
                     <div>

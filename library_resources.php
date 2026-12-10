@@ -28,7 +28,7 @@ $is_admin = isset($_SESSION['admin_id']);
 
 include 'includes/header.php';
 ?>
-<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 
 <style>
     @keyframes fadeInUp {
@@ -394,7 +394,7 @@ include 'includes/header.php';
     </div>
     <?php endif; ?>
     <!-- Hero Section -->
-    <section class="relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
         <div class="absolute inset-0 z-0">
             <img src="<?php echo strip_tags($hero['hero_image'] ?? 'https://images.unsplash.com/photo-1507842217343-583bb7270b66'); ?>" 
                  alt="VVU Library" class="w-full h-full object-cover animate-slow-zoom opacity-60">

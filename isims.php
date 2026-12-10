@@ -167,11 +167,11 @@ include 'includes/header.php';
         border-color: #002147;
     }
 </style>
-<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
-    <section class="relative min-h-[70vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[70vh] flex items-center overflow-hidden bg-gray-900">
         <!-- Background Image with Overlay -->
         <div class="absolute inset-0 z-0">
             <img src="<?php echo htmlspecialchars(strip_tags($hero['hero_image'] ?? 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=1920')); ?>"
@@ -545,24 +545,15 @@ include 'includes/header.php';
         <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-yellow-500/10 rounded-full blur-[150px] -mr-72 -mt-72"></div>
 
         <div class="relative z-10 w-full max-w-[95%] mx-auto px-6 md:px-16">
-            <div class="max-w-5xl mx-auto text-center">
-                <h2 class="text-5xl sm:text-6xl md:text-7xl font-black text-white mb-8"><?php echo strip_tags($hero['cta_title'] ?? 'Ready to Get Started?'); ?></h2>
-                <p class="text-2xl sm:text-3xl text-blue-100 mb-12 max-w-4xl mx-auto leading-relaxed font-medium">
-                    <?php echo strip_tags($hero['cta_subtitle'] ?? ''); ?>
-                </p>
-
-                <div class="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center mb-14 sm:mb-20">
-                    <a href="<?php echo htmlspecialchars(isims_link($hero['cta_button_link'] ?? '') ?: $portal_url); ?>" target="_blank" rel="noopener"
-                       class="inline-flex items-center justify-center gap-3 sm:gap-4 px-6 py-3.5 sm:px-12 sm:py-6 bg-yellow-400 hover:bg-yellow-300 text-blue-900 text-lg sm:text-2xl font-black rounded-xl sm:rounded-2xl transition-all transform hover:scale-105 shadow-xl">
-                        <span class="material-symbols-outlined text-2xl sm:text-3xl">login</span>
-                        <?php echo strip_tags($hero['cta_button_text'] ?? 'Log In to ISIMS'); ?>
-                    </a>
+            <div class="vm-cx" style="margin-bottom: 56px;">
+                <span class="vm-cx-kicker">ISIMS Portal</span>
+                <div class="vm-cx-title" role="heading" aria-level="2"><?php echo strip_tags($hero['cta_title'] ?? 'Ready to Get Started?'); ?></div>
+                <div class="vm-cx-rule" aria-hidden="true"></div>
+                <p class="vm-cx-text"><?php echo strip_tags($hero['cta_subtitle'] ?? ''); ?></p>
+                <div class="vm-cx-actions">
+                    <a href="<?php echo htmlspecialchars(isims_link($hero['cta_button_link'] ?? '') ?: $portal_url); ?>" target="_blank" rel="noopener" class="vm-cx-btn vm-cx-btn--gold"><?php echo strip_tags($hero['cta_button_text'] ?? 'Log In to ISIMS'); ?> <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
                     <?php if (!empty($items['guides'])): ?>
-                    <a href="#guides"
-                       class="inline-flex items-center justify-center gap-3 sm:gap-4 px-6 py-3.5 sm:px-12 sm:py-6 bg-white/10 backdrop-blur-md border border-white/25 hover:bg-white/20 text-white text-lg sm:text-2xl font-bold rounded-xl sm:rounded-2xl transition-all transform hover:scale-105 shadow-xl">
-                        <span class="material-symbols-outlined text-2xl sm:text-3xl">menu_book</span>
-                        View the Guides
-                    </a>
+                    <a href="#guides" class="vm-cx-btn vm-cx-btn--ghost">View the Guides</a>
                     <?php endif; ?>
                 </div>
             </div>

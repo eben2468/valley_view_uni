@@ -4,7 +4,7 @@ $activePage = "academics";
 ?>
 
 <?php include "includes/header.php"; ?>
-<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 
 <style>
     @keyframes fadeInUp {
@@ -50,7 +50,7 @@ $activePage = "academics";
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section (Inspired by core_values.php) -->
-    <section class="relative min-h-[75vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[75vh] flex items-center overflow-hidden bg-gray-900">
         <div class="absolute inset-0 z-0">
             <img src="images/faculty_of_science_hero.png" 
                  alt="Faculty of Science" class="w-full h-full object-cover animate-slow-zoom opacity-60">
@@ -321,27 +321,19 @@ $activePage = "academics";
     </section>
 
     <!-- CTA Section -->
-    <section class="relative py-40 overflow-hidden">
+    <section class="relative py-24 overflow-hidden">
         <div class="absolute inset-0 bg-blue-900"></div>
         <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
         
         <div class="container relative z-10">
-            <div class="max-w-7xl mx-auto text-center">
-                <h2 class="text-7xl sm:text-8xl md:text-9xl lg:text-[10rem] font-black text-white mb-12 leading-tight">
-                    Ready to <br><span class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl text-yellow-400">Join Us?</span>
-                </h2>
-                <p class="text-4xl sm:text-5xl text-blue-100 mb-20 max-w-5xl mx-auto leading-relaxed font-medium">
-                    Start your journey towards becoming a globally-employable science professional today.
-                </p>
-                <div class="flex flex-col sm:flex-row gap-10 justify-center">
-                    <a href="apply.php" class="px-16 py-8 bg-yellow-400 hover:bg-yellow-300 text-blue-900 text-3xl font-bold rounded-[2rem] transition-all transform hover:scale-105 shadow-lg flex items-center justify-center gap-5">
-                        <span class="material-symbols-outlined text-5xl text-blue-900">how_to_reg</span>
-                        Apply Now
-                    </a>
-                    <a href="contact_us.php" class="px-16 py-8 bg-white/10 hover:bg-white/20 text-white text-3xl font-bold rounded-[2rem] transition-all backdrop-blur-md border-2 border-white/30 transform hover:scale-105 shadow-lg flex items-center justify-center gap-5">
-                        <span class="material-symbols-outlined text-5xl text-white">support_agent</span>
-                        Contact Us
-                    </a>
+            <div class="vm-cx">
+                <span class="vm-cx-kicker">Faculty of Science</span>
+                <div class="vm-cx-title" role="heading" aria-level="2">Ready to Join Us?</div>
+                <div class="vm-cx-rule" aria-hidden="true"></div>
+                <p class="vm-cx-text">Start your journey towards becoming a globally-employable science professional today.</p>
+                <div class="vm-cx-actions">
+                    <a href="apply.php" class="vm-cx-btn vm-cx-btn--gold">Apply Now <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
+                    <a href="contact_us.php" class="vm-cx-btn vm-cx-btn--ghost">Contact Us</a>
                 </div>
             </div>
         </div>

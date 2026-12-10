@@ -46,6 +46,7 @@ $quick_link = static function ($card) {
 include 'includes/header.php';
 ?>
 
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 <style>
     @keyframes fadeInUp {
         from { opacity: 0; transform: translateY(20px); }
@@ -431,7 +432,7 @@ include 'includes/header.php';
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
-    <section class="relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
         <div class="absolute inset-0 z-0">
             <img src="<?php echo strip_tags($hero['image_url'] ?? ''); ?>"
                  alt="Contact VVU" class="w-full h-full object-cover animate-slow-zoom opacity-60">
@@ -712,26 +713,21 @@ include 'includes/header.php';
     <!-- CTA Section -->
     <section class="ct-cta">
         <div class="container">
-            <div class="ct-cta-head">
+            <div class="vm-cx">
                 <?php if (trim($cta['subtitle'] ?? '') !== ''): ?>
-                <span class="ct-kicker"><?php echo strip_tags($cta['subtitle']); ?></span>
+                <span class="vm-cx-kicker"><?php echo strip_tags($cta['subtitle']); ?></span>
                 <?php endif; ?>
-                <div class="ct-cta-heading" role="heading" aria-level="2"><?php echo strip_tags($cta['title'] ?? ''); ?></div>
+                <div class="vm-cx-title" role="heading" aria-level="2"><?php echo strip_tags($cta['title'] ?? ''); ?></div>
+                <div class="vm-cx-rule" aria-hidden="true"></div>
                 <?php if (trim($cta['description'] ?? '') !== ''): ?>
-                <p class="ct-cta-lead"><?php echo strip_tags($cta['description']); ?></p>
+                <p class="vm-cx-text"><?php echo strip_tags($cta['description']); ?></p>
                 <?php endif; ?>
-                <div class="ct-cta-actions">
+                <div class="vm-cx-actions">
                     <?php if (trim($cta['btn1_text'] ?? '') !== ''): ?>
-                    <a href="<?php echo strip_tags($cta['btn1_url'] ?? '#'); ?>" class="ct-btn ct-btn--gold">
-                        <span class="material-symbols-outlined">info</span>
-                        <?php echo strip_tags($cta['btn1_text']); ?>
-                    </a>
+                    <a href="<?php echo htmlspecialchars(strip_tags($cta['btn1_url'] ?? '#')); ?>" class="vm-cx-btn vm-cx-btn--gold"><?php echo strip_tags($cta['btn1_text']); ?> <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
                     <?php endif; ?>
                     <?php if (trim($cta['btn2_text'] ?? '') !== ''): ?>
-                    <a href="<?php echo strip_tags($cta['btn2_url'] ?? '#'); ?>" class="ct-btn ct-btn--ghost">
-                        <span class="material-symbols-outlined">how_to_reg</span>
-                        <?php echo strip_tags($cta['btn2_text']); ?>
-                    </a>
+                    <a href="<?php echo htmlspecialchars(strip_tags($cta['btn2_url'] ?? '#')); ?>" class="vm-cx-btn vm-cx-btn--ghost"><?php echo strip_tags($cta['btn2_text']); ?></a>
                     <?php endif; ?>
                 </div>
             </div>

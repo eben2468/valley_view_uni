@@ -13,7 +13,7 @@ $cta = $pdo->query("SELECT * FROM history_cta WHERE is_active=1 ORDER BY id DESC
 include 'includes/header.php';
 ?>
 
-<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 <style>
     @keyframes fadeInUp {
         from { opacity: 0; transform: translateY(20px); }
@@ -70,7 +70,7 @@ include 'includes/header.php';
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
-    <section class="relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
         <!-- Background Image with Overlay -->
         <div class="absolute inset-0 z-0">
             <img src="<?php echo strip_tags($hero['hero_image_url'] ?? 'https://lh3.googleusercontent.com/aida-public/AB6AXuDlpqAxUpsNTDcRAQIlxSNJQ8SojHcCq-EJUtGi1fL4Ks81Fov4uUGjJrsaziEer_Gb2EzOGjNFYzIvSXn8BgUcJTOJ60Ln7ogU_UGxoqMGsnyt1wEkW1636dKPzO17EdOyoT7GZLZ7-VADxDD39JsJ31e3yOzPXyo_69Va5FW22seP0WfrtmjXil3J2I1YDq8D9rg2aEcx572kdiJMjcAlfXPO3bQ46H2PtAA2WpbTZN8cvvoWSPdLKzgJaKL0f6lY99R4t-07NQsh'); ?>" 
@@ -184,16 +184,16 @@ include 'includes/header.php';
     <!-- Call to action -->
     <section class="vm-cta">
         <div class="container">
-            <div class="vm-cta-head">
-                <div class="vm-cta-heading" role="heading" aria-level="2"><?php echo htmlspecialchars($cta ? trim(strip_tags($cta['cta_title_1']) . ' ' . strip_tags($cta['cta_title_2'])) : 'Be Part of Our Future History'); ?></div>
-                <p class="vm-cta-lead"><?php echo htmlspecialchars($cta ? strip_tags($cta['cta_description']) : 'Join a legacy of excellence and innovation. Your journey at Valley View University starts here.'); ?></p>
-                <div class="vm-actions">
-                    <a href="<?php echo $cta ? strip_tags($cta['button_1_url']) : 'admissions.php'; ?>" class="vm-btn vm-btn--gold">
-                        <span class="material-symbols-outlined">school</span><?php echo htmlspecialchars($cta ? strip_tags($cta['button_1_text']) : 'Apply Now'); ?>
+            <div class="vm-cx">
+                <span class="vm-cx-kicker">Join Our Story</span>
+                <div class="vm-cx-title" role="heading" aria-level="2"><?php echo htmlspecialchars($cta ? trim(strip_tags($cta['cta_title_1']) . ' ' . strip_tags($cta['cta_title_2'])) : 'Be Part of Our Future History'); ?></div>
+                <div class="vm-cx-rule" aria-hidden="true"></div>
+                <p class="vm-cx-text"><?php echo htmlspecialchars($cta ? strip_tags($cta['cta_description']) : 'Join a legacy of excellence and innovation. Your journey at Valley View University starts here.'); ?></p>
+                <div class="vm-cx-actions">
+                    <a href="<?php echo htmlspecialchars($cta ? strip_tags($cta['button_1_url']) : 'admissions.php'); ?>" class="vm-cx-btn vm-cx-btn--gold">
+                        <?php echo htmlspecialchars($cta ? strip_tags($cta['button_1_text']) : 'Apply Now'); ?> <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span>
                     </a>
-                    <a href="<?php echo $cta ? strip_tags($cta['button_2_url']) : 'contact_us.php'; ?>" class="vm-btn vm-btn--ghost">
-                        <span class="material-symbols-outlined">mail</span><?php echo htmlspecialchars($cta ? strip_tags($cta['button_2_text']) : 'Contact Us'); ?>
-                    </a>
+                    <a href="<?php echo htmlspecialchars($cta ? strip_tags($cta['button_2_url']) : 'contact_us.php'); ?>" class="vm-cx-btn vm-cx-btn--ghost"><?php echo htmlspecialchars($cta ? strip_tags($cta['button_2_text']) : 'Contact Us'); ?></a>
                 </div>
             </div>
         </div>

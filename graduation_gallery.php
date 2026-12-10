@@ -47,7 +47,8 @@ if ($g_hero === '') {
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
-    <section class="relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
+    <link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
+<section class="vm-hx relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
         <!-- Background Image with Overlay -->
         <div class="absolute inset-0 z-0">
             <img src="<?php echo vvu_e(vvu_gallery_img($g_hero, 1920)); ?>"

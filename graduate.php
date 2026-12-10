@@ -12,7 +12,7 @@ $items = []; foreach ($all_items as $i) $items[$i['section_key']][] = $i;
 $stats = $pdo->query("SELECT * FROM graduate_page_stats ORDER BY display_order")->fetchAll(PDO::FETCH_ASSOC);
 // Fetch graduate programs from academic_programs
 $programs = $pdo->query("SELECT ap.* FROM academic_programs ap JOIN program_categories pc ON ap.category_id = pc.id WHERE pc.name = 'School of Graduate Studies' AND ap.is_active = 1 ORDER BY ap.title")->fetchAll(PDO::FETCH_ASSOC);
-echo '<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">';
+echo '<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">';
 $colors = ['from-blue-600 to-blue-800','from-purple-600 to-purple-800','from-emerald-600 to-emerald-800','from-amber-600 to-amber-800','from-rose-600 to-rose-800','from-cyan-600 to-cyan-800','from-indigo-600 to-indigo-800','from-teal-600 to-teal-800','from-fuchsia-600 to-fuchsia-800','from-orange-600 to-orange-800','from-sky-600 to-sky-800','from-violet-600 to-violet-800'];
 ?>
 
@@ -32,7 +32,7 @@ $colors = ['from-blue-600 to-blue-800','from-purple-600 to-purple-800','from-eme
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
-    <section class="relative min-h-[75vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[75vh] flex items-center overflow-hidden bg-gray-900">
         <div class="absolute inset-0 z-0">
             <img src="<?php echo strip_tags($content['hero_image']??'images/home-2.jpg'); ?>" alt="Graduate Studies" class="w-full h-full object-cover animate-slow-zoom opacity-60">
             <div class="absolute inset-0 bg-gradient-to-br from-gray-900/95 via-blue-900/80 to-gray-900/90"></div>
@@ -238,18 +238,16 @@ $colors = ['from-blue-600 to-blue-800','from-purple-600 to-purple-800','from-eme
         <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
         <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-white/10 rounded-full blur-[150px] -mr-72 -mt-72"></div>
         <div class="container relative z-10 mx-auto px-4">
-            <div class="max-w-5xl mx-auto text-center">
-                <h2 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white mb-8 leading-tight tracking-tight"><?php echo strip_tags($content['cta_heading']??''); ?></h2>
-                <p class="text-2xl sm:text-3xl text-white/90 mb-12 max-w-4xl mx-auto leading-relaxed font-medium"><?php echo strip_tags($content['cta_subtitle']??''); ?></p>
-                <div class="flex flex-col sm:flex-row gap-6 justify-center">
-                    <a href="<?php echo strip_tags($content['cta_button_link']??''); ?>" target="_blank" class="px-10 py-5 bg-yellow-400 hover:bg-yellow-300 text-blue-900 text-xl font-bold rounded-2xl transition-all transform hover:scale-105 shadow-lg flex items-center justify-center gap-3">
-                        <span class="material-symbols-outlined text-3xl">volunteer_activism</span>
-                        <?php echo strip_tags($content['cta_button_text']??'Apply Now'); ?>
-                    </a>
-                    <a href="<?php echo strip_tags($content['cta_button2_link']??''); ?>" class="px-10 py-5 bg-white/10 hover:bg-white/20 text-white text-xl font-bold rounded-2xl transition-all backdrop-blur-md border-2 border-white/30 transform hover:scale-105 shadow-lg flex items-center justify-center gap-3">
-                        <span class="material-symbols-outlined text-3xl">mail</span>
-                        <?php echo strip_tags($content['cta_button2_text']??'Contact Us'); ?>
-                    </a>
+            <div class="vm-cx">
+                <span class="vm-cx-kicker">Graduate Studies</span>
+                <div class="vm-cx-title" role="heading" aria-level="2"><?php echo strip_tags($content['cta_heading']??''); ?></div>
+                <div class="vm-cx-rule" aria-hidden="true"></div>
+                <?php if (trim(strip_tags($content['cta_subtitle'] ?? '')) !== ''): ?>
+                <p class="vm-cx-text"><?php echo strip_tags($content['cta_subtitle']); ?></p>
+                <?php endif; ?>
+                <div class="vm-cx-actions">
+                    <a href="<?php echo htmlspecialchars(strip_tags($content['cta_button_link']??'')); ?>" target="_blank" rel="noopener" class="vm-cx-btn vm-cx-btn--gold"><?php echo strip_tags($content['cta_button_text']??'Apply Now'); ?> <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
+                    <a href="<?php echo htmlspecialchars(strip_tags($content['cta_button2_link']??'')); ?>" class="vm-cx-btn vm-cx-btn--ghost"><?php echo strip_tags($content['cta_button2_text']??'Contact Us'); ?></a>
                 </div>
             </div>
         </div>

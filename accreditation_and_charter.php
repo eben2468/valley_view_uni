@@ -14,7 +14,7 @@ $cta = $pdo->query("SELECT * FROM accreditation_cta WHERE is_active=1 ORDER BY i
 include 'includes/header.php';
 ?>
 
-<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 <style>
     @keyframes fadeInUp {
         from { opacity: 0; transform: translateY(20px); }
@@ -57,7 +57,7 @@ include 'includes/header.php';
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
-    <section class="relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
         <!-- Background Image with Overlay -->
         <div class="absolute inset-0 z-0">
             <img src="<?php echo strip_tags($hero['hero_image_url'] ?? 'https://lh3.googleusercontent.com/aida-public/AB6AXuBT_9onDZsW2FiO7PENWLZ2-zS-pH_w_0fx3u39rY8cLStB2LjjTqB_NPnq0lt2LmdWHLAzaopeU6I9zjaUkGISXnPVoe1MkE_vBUUM8fr-BTT82YhFdDVvGv_gnYuMw_90H1Bwgk-XZwEVJuSa1lsZ1KcgaBA0zyrOQ79syt1j9--cEd2d8A70P0b85kpPxbccquV8y__dCuLp29-lsMWdKu4P4i2zCriI0j3fszUQio1xwXzRactEz8y9Wswe6Lxfec9HTLdXILKs'); ?>" 
@@ -194,16 +194,16 @@ include 'includes/header.php';
     <!-- Call to action -->
     <section class="vm-cta">
         <div class="container">
-            <div class="vm-cta-head">
-                <div class="vm-cta-heading" role="heading" aria-level="2"><?php echo htmlspecialchars($cta ? trim(strip_tags($cta['cta_title_1']) . ' ' . strip_tags($cta['cta_title_2'])) : 'Committed to Academic Excellence'); ?></div>
-                <p class="vm-cta-lead"><?php echo htmlspecialchars($cta ? strip_tags($cta['cta_description']) : 'Our accreditation ensures that your degree is recognized and valued globally.'); ?></p>
-                <div class="vm-actions">
-                    <a href="<?php echo $cta ? strip_tags($cta['button_1_url']) : 'academic_programs_overview.php'; ?>" class="vm-btn vm-btn--gold">
-                        <span class="material-symbols-outlined">school</span><?php echo htmlspecialchars($cta ? strip_tags($cta['button_1_text']) : 'Explore Programs'); ?>
+            <div class="vm-cx">
+                <span class="vm-cx-kicker">Recognised Quality</span>
+                <div class="vm-cx-title" role="heading" aria-level="2"><?php echo htmlspecialchars($cta ? trim(strip_tags($cta['cta_title_1']) . ' ' . strip_tags($cta['cta_title_2'])) : 'Committed to Academic Excellence'); ?></div>
+                <div class="vm-cx-rule" aria-hidden="true"></div>
+                <p class="vm-cx-text"><?php echo htmlspecialchars($cta ? strip_tags($cta['cta_description']) : 'Our accreditation ensures that your degree is recognized and valued globally.'); ?></p>
+                <div class="vm-cx-actions">
+                    <a href="<?php echo htmlspecialchars($cta ? strip_tags($cta['button_1_url']) : 'academic_programs_overview.php'); ?>" class="vm-cx-btn vm-cx-btn--gold">
+                        <?php echo htmlspecialchars($cta ? strip_tags($cta['button_1_text']) : 'Explore Programs'); ?> <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span>
                     </a>
-                    <a href="<?php echo $cta ? strip_tags($cta['button_2_url']) : 'contact_us.php'; ?>" class="vm-btn vm-btn--ghost">
-                        <span class="material-symbols-outlined">mail</span><?php echo htmlspecialchars($cta ? strip_tags($cta['button_2_text']) : 'Contact Us'); ?>
-                    </a>
+                    <a href="<?php echo htmlspecialchars($cta ? strip_tags($cta['button_2_url']) : 'contact_us.php'); ?>" class="vm-cx-btn vm-cx-btn--ghost"><?php echo htmlspecialchars($cta ? strip_tags($cta['button_2_text']) : 'Contact Us'); ?></a>
                 </div>
             </div>
         </div>

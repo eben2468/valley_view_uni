@@ -11,7 +11,7 @@ $actions = $pdo->query("SELECT * FROM core_values_actions WHERE is_active=1 ORDE
 include 'includes/header.php';
 ?>
 
-<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 <style>
     @keyframes fadeInUp {
         from { opacity: 0; transform: translateY(20px); }
@@ -294,7 +294,7 @@ include 'includes/header.php';
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
-    <section class="relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
         <!-- Background Image with Overlay -->
         <div class="absolute inset-0 z-0">
             <img src="<?php echo strip_tags($hero['hero_image_url'] ?? 'https://lh3.googleusercontent.com/aida-public/AB6AXuBo5kZ6ARGIXa5op7ZfwzuPd_3xc-gFuuNqLtlQhfI9FuPove2RJVSOjvla0bPKFyCQOvwkTsYTIZdrFobxFPda_ADJkaxK8QL0qmmVPAKWk_9tEnOjMndUI5kaG1-10q1H3lzodyVSzIKbkMJ7WqnJu9KTZSW1d6XFiKZSRiTidjPlL62RZcBjVtugVdJVT5ppDqxQJA6zTqKqiuG3IU5tUDZ6EebyhVcSLQd5pruhpjRWsJ4DE2gmxOgB7LP1mLj5zrE5d-hXP6bE'); ?>" 
@@ -396,18 +396,14 @@ include 'includes/header.php';
     <!-- CTA Section: same dark-blue gradient as the Excellence band -->
     <section class="cv-cta">
         <div class="container">
-            <div class="cv-cta-head">
-                <div class="cv-cta-heading" role="heading" aria-level="2">Embrace Our Values, Join Our Community</div>
-                <p class="cv-cta-lead">Be part of a university that stands for excellence, integrity, and service. Discover how our core values can shape your future.</p>
-                <div class="cv-cta-actions">
-                    <a href="about_us.php" class="cv-btn cv-btn--gold">
-                        <span class="material-symbols-outlined">info</span>
-                        Learn More About VVU
-                    </a>
-                    <a href="apply.php" class="cv-btn cv-btn--ghost">
-                        <span class="material-symbols-outlined">how_to_reg</span>
-                        Apply Now
-                    </a>
+            <div class="vm-cx">
+                <span class="vm-cx-kicker">Live Our Values</span>
+                <div class="vm-cx-title" role="heading" aria-level="2">Embrace Our Values, Join Our Community</div>
+                <div class="vm-cx-rule" aria-hidden="true"></div>
+                <p class="vm-cx-text">Be part of a university that stands for excellence, integrity, and service. Discover how our core values can shape your future.</p>
+                <div class="vm-cx-actions">
+                    <a href="about_us.php" class="vm-cx-btn vm-cx-btn--gold">Learn More About VVU <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
+                    <a href="apply.php" class="vm-cx-btn vm-cx-btn--ghost">Apply Now</a>
                 </div>
             </div>
 

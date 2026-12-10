@@ -4,6 +4,7 @@ $activePage = "academics";
 ?>
 
 <?php include 'includes/header.php'; ?>
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.6">
 
 <main class="flex-1">
 <!-- HeroSection -->
@@ -132,15 +133,15 @@ $activePage = "academics";
 <div class="bg-white dark:bg-gray-800">
 <div class="px-4 md:px-8 lg:px-16 py-16 md:py-24">
 <div class="mx-auto max-w-4xl text-center flex flex-col items-center gap-6">
-<h2 class="font-display text-3xl md:text-4xl font-bold text-primary dark:text-white">Ready to Learn from the Best?</h2>
-<p class="text-lg text-gray-700 dark:text-gray-300">Explore our innovative academic programs and start your journey at Valley View University today.</p>
-<div class="flex flex-col sm:flex-row gap-4 mt-4">
-<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-12 px-8 bg-primary text-white text-base font-bold tracking-wide hover:bg-primary/90 transition-colors">
-<span class="truncate">Explore Programs</span>
-</button>
-<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full h-12 px-8 bg-secondary text-primary text-base font-bold tracking-wide hover:bg-secondary/90 transition-colors">
-<span class="truncate">Apply Now</span>
-</button>
+<div class="vm-cx vm-cx--light">
+    <span class="vm-cx-kicker">Study at VVU</span>
+    <div class="vm-cx-title" role="heading" aria-level="2">Ready to Learn from the Best?</div>
+    <div class="vm-cx-rule" aria-hidden="true"></div>
+    <p class="vm-cx-text">Explore our innovative academic programs and start your journey at Valley View University today.</p>
+    <div class="vm-cx-actions">
+        <a href="academic_programs_overview.php" class="vm-cx-btn vm-cx-btn--gold">Explore Programs <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
+        <a href="apply.php" class="vm-cx-btn vm-cx-btn--ghost">Apply Now</a>
+    </div>
 </div>
 </div>
 </div>

@@ -50,7 +50,7 @@ try {
 
 include 'includes/header.php';
 ?>
-<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 
 <style>
     @keyframes fadeInUp {
@@ -127,7 +127,7 @@ include 'includes/header.php';
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
-    <section class="relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
         <!-- Background Image with Overlay -->
         <div class="absolute inset-0 z-0">
             <img src="<?php echo strip_tags($page_data['hero_image'] ?? 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80'); ?>" 
@@ -321,21 +321,15 @@ include 'includes/header.php';
         
         <div class="container relative z-10">
             <div class="max-w-5xl mx-auto text-center">
-                <h2 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white mb-8 leading-tight tracking-tight">
-                    <?php echo strip_tags($page_data['cta_title'] ?? 'Begin Your Journey to Excellence'); ?>
-                </h2>
-                <p class="text-lg sm:text-xl md:text-2xl text-blue-100 mb-10 max-w-4xl mx-auto leading-relaxed font-medium">
-                    <?php echo strip_tags($page_data['cta_subtitle'] ?? 'Join the university that shapes leaders and builds futures. Your path to success starts here.'); ?>
-                </p>
-                <div class="flex flex-col sm:flex-row gap-8 justify-center mt-12">
-                    <a href="<?php echo strip_tags($page_data['cta_button_link'] ?? 'apply.php'); ?>" class="px-12 py-5 bg-yellow-400 hover:bg-yellow-300 text-blue-900 text-2xl font-black rounded-2xl transition-all shadow-xl flex items-center justify-center gap-4 group">
-                        <span class="material-symbols-outlined text-3xl group-hover:rotate-12 transition-transform">rocket_launch</span>
-                        <?php echo strip_tags($page_data['cta_button_text'] ?? 'Apply Now'); ?>
-                    </a>
-                    <a href="contact_us.php" class="px-12 py-5 bg-white/10 hover:bg-white/20 text-white text-2xl font-black rounded-2xl transition-all border-2 border-white/30 shadow-lg flex items-center justify-center gap-4 backdrop-blur-md group">
-                        <span class="material-symbols-outlined text-3xl group-hover:scale-110 transition-transform">chat</span>
-                        Contact Admissions
-                    </a>
+                <div class="vm-cx">
+                    <span class="vm-cx-kicker">Start Your Journey</span>
+                    <div class="vm-cx-title" role="heading" aria-level="2"><?php echo strip_tags($page_data['cta_title'] ?? 'Begin Your Journey to Excellence'); ?></div>
+                    <div class="vm-cx-rule" aria-hidden="true"></div>
+                    <p class="vm-cx-text"><?php echo strip_tags($page_data['cta_subtitle'] ?? 'Join the university that shapes leaders and builds futures. Your path to success starts here.'); ?></p>
+                    <div class="vm-cx-actions">
+                        <a href="<?php echo htmlspecialchars(strip_tags($page_data['cta_button_link'] ?? 'apply.php')); ?>" class="vm-cx-btn vm-cx-btn--gold"><?php echo strip_tags($page_data['cta_button_text'] ?? 'Apply Now'); ?> <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
+                        <a href="contact_us.php" class="vm-cx-btn vm-cx-btn--ghost">Contact Admissions</a>
+                    </div>
                 </div>
                 
                 <div class="mt-14 sm:mt-20 grid grid-cols-3 gap-3 sm:gap-12 border-t border-white/10 pt-10 sm:pt-16">

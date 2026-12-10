@@ -26,7 +26,7 @@ $cta = $adminContent->getSectionFields($page_id, 'cta');
 
 include 'includes/header.php';
 ?>
-<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 
 <style>
     @keyframes fadeInUp {
@@ -66,7 +66,7 @@ include 'includes/header.php';
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
-    <section class="relative min-h-[50vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[50vh] flex items-center overflow-hidden bg-gray-900">
         <div class="absolute inset-0 z-0">
             <img src="<?php echo strip_tags($hero['image'] ?? 'https://images.unsplash.com/photo-1506784365847-bbad939e9335'); ?>" 
                  alt="Sandwich Calendar" class="w-full h-full object-cover animate-slow-zoom opacity-60">
@@ -219,24 +219,18 @@ include 'includes/header.php';
         <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
         
         <div class="container relative z-10">
-            <div class="max-w-7xl mx-auto text-center">
-                <h2 class="text-5xl sm:text-6xl md:text-7xl font-black text-white mb-12 leading-tight">
-                    <?php echo strip_tags($cta['title_part1'] ?? ''); ?> <br><span class="text-4xl sm:text-5xl md:text-6xl text-yellow-400"><?php echo strip_tags($cta['title_part2'] ?? ''); ?></span>
-                </h2>
-                <p class="text-2xl sm:text-3xl text-emerald-100 mb-20 max-w-5xl mx-auto leading-relaxed font-medium">
-                    <?php echo strip_tags($cta['description'] ?? ''); ?>
-                </p>
-                <div class="flex flex-col sm:flex-row gap-[12px] sm:gap-10 justify-center">
+            <div class="vm-cx vm-cx--green">
+                <span class="vm-cx-kicker">Sandwich Programme</span>
+                <div class="vm-cx-title" role="heading" aria-level="2"><?php echo strip_tags(trim(($cta['title_part1'] ?? '') . ' ' . ($cta['title_part2'] ?? ''))); ?></div>
+                <div class="vm-cx-rule" aria-hidden="true"></div>
+                <?php if (trim(strip_tags($cta['description'] ?? '')) !== ''): ?>
+                <p class="vm-cx-text"><?php echo strip_tags($cta['description']); ?></p>
+                <?php endif; ?>
+                <div class="vm-cx-actions">
                     <?php if (!empty($document['calendar_pdf'])): ?>
-                    <a href="<?php echo strip_tags($document['calendar_pdf']); ?>" download class="px-[22px] py-[12px] sm:px-16 sm:py-8 bg-yellow-400 hover:bg-yellow-300 text-blue-900 text-[15px] sm:text-3xl font-bold rounded-[14px] sm:rounded-[3rem] transition-all transform hover:scale-105 shadow-lg flex items-center justify-center gap-[10px] sm:gap-5">
-                        <span class="material-symbols-outlined text-[20px] sm:text-4xl text-blue-900">picture_as_pdf</span>
-                        Download PDF
-                    </a>
+                    <a href="<?php echo htmlspecialchars(strip_tags($document['calendar_pdf'])); ?>" download class="vm-cx-btn vm-cx-btn--gold">Download PDF <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
                     <?php endif; ?>
-                    <a href="index.php" class="px-[22px] py-[12px] sm:px-16 sm:py-8 bg-white/10 hover:bg-white/20 text-white text-[15px] sm:text-3xl font-bold rounded-[14px] sm:rounded-[3rem] transition-all backdrop-blur-md border-2 border-white/30 transform hover:scale-105 shadow-lg flex items-center justify-center gap-[10px] sm:gap-5">
-                        <span class="material-symbols-outlined text-[20px] sm:text-4xl text-white">home</span>
-                        Back to Home
-                    </a>
+                    <a href="index.php" class="vm-cx-btn vm-cx-btn--ghost">Back to Home</a>
                 </div>
             </div>
         </div>

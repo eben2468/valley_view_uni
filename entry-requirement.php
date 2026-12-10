@@ -39,6 +39,7 @@ $active_page = "admissions";
 include 'includes/header.php';
 ?>
 
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 <style>
     @keyframes fadeInUp {
         from { opacity: 0; transform: translateY(30px); }
@@ -382,7 +383,7 @@ include 'includes/header.php';
 
 <main class="flex-grow bg-[#f8fafc] dark:bg-gray-950">
     <!-- Hero Section -->
-    <section class="relative min-h-[60vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[60vh] flex items-center overflow-hidden bg-gray-900">
         <div class="absolute inset-0 z-0">
             <img src="<?php echo strip_tags($page_data['hero_image'] ?? 'https://images.unsplash.com/photo-1523050853063-bd80e27433fb?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80'); ?>" 
                  alt="Entry Requirements" class="w-full h-full object-cover animate-slow-zoom opacity-60">
@@ -625,26 +626,19 @@ include 'includes/header.php';
 
     <!-- CTA Section -->
     <?php if ($page_data['cta_title']): ?>
-    <section class="relative py-40 overflow-hidden bg-blue-600">
+    <section class="relative py-24 overflow-hidden bg-blue-600">
         <div class="absolute inset-0 bg-gradient-to-br from-blue-700 to-blue-900 opacity-90"></div>
         <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] animate-slow-zoom"></div>
         
         <div class="container relative z-10">
-            <div class="max-w-5xl mx-auto text-center">
-                <h2 class="text-3xl sm:text-5xl font-black text-white mb-6 leading-[1.1] tracking-tight">
-                    <?php echo strip_tags($page_data['cta_title']); ?>
-                </h2>
-                <p class="text-xl text-blue-100 mb-10 max-w-4xl mx-auto leading-relaxed font-semibold italic">
-                    "<?php echo strip_tags($page_data['cta_subtitle']); ?>"
-                </p>
-                <div class="flex flex-col sm:flex-row gap-6 justify-center">
-                    <a href="<?php echo strip_tags($page_data['cta_button_link'] ?: 'apply.php'); ?>" class="group px-12 py-6 bg-white text-blue-900 text-2xl font-black rounded-2xl transition-all transform hover:scale-105 shadow-2xl flex items-center justify-center gap-4">
-                        <?php echo strip_tags($page_data['cta_button_text'] ?: 'Apply Now'); ?>
-                        <span class="material-symbols-outlined text-3xl transition-transform group-hover:translate-x-1">trending_flat</span>
-                    </a>
-                    <a href="contact_us.php" class="px-12 py-6 bg-white/10 hover:bg-white/20 text-white text-2xl font-black rounded-2xl transition-all backdrop-blur-xl border-2 border-white/30 transform hover:scale-105 shadow-xl flex items-center justify-center gap-4">
-                        Contact Admissions
-                    </a>
+            <div class="vm-cx">
+                <span class="vm-cx-kicker">Ready to Apply?</span>
+                <div class="vm-cx-title" role="heading" aria-level="2"><?php echo strip_tags($page_data['cta_title']); ?></div>
+                <div class="vm-cx-rule" aria-hidden="true"></div>
+                <p class="vm-cx-text"><?php echo strip_tags($page_data['cta_subtitle']); ?></p>
+                <div class="vm-cx-actions">
+                    <a href="<?php echo strip_tags($page_data['cta_button_link'] ?: 'apply.php'); ?>" class="vm-cx-btn vm-cx-btn--gold"><?php echo strip_tags($page_data['cta_button_text'] ?: 'Apply Now'); ?> <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
+                    <a href="contact_us.php" class="vm-cx-btn vm-cx-btn--ghost">Contact Admissions</a>
                 </div>
             </div>
         </div>

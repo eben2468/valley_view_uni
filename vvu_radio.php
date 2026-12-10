@@ -166,13 +166,13 @@ $hero_cta_2_link = $hero_link($content['hero_cta_2_link'], '#schedule');
         .animate-slow-zoom, .animate-fadeInUp { animation: none; }
     }
 </style>
-<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 
 <main class="vvr flex-grow bg-white dark:bg-gray-900">
     <!-- ================================================================
          Hero
          ================================================================ -->
-    <section class="relative min-h-[75vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[75vh] flex items-center overflow-hidden bg-gray-900">
         <div class="absolute inset-0 z-0">
             <img src="<?php echo vvu_e($content['hero_image']); ?>"
                  alt="Valley View Radio studio" class="w-full h-full object-cover animate-slow-zoom opacity-50">
@@ -584,27 +584,19 @@ $hero_cta_2_link = $hero_link($content['hero_cta_2_link'], '#schedule');
          Call to action
          ================================================================ -->
     <section class="py-16 md:py-24 vvr-gradient text-white">
-        <div class="container mx-auto px-4 text-center">
-            <h2 class="text-4xl md:text-5xl font-black mb-5"><?php echo vvu_e($content['cta_heading']); ?></h2>
-            <p class="text-lg md:text-xl text-purple-100 max-w-3xl mx-auto mb-10 leading-relaxed">
-                <?php echo vvu_e($content['cta_text']); ?>
-            </p>
-            <div class="flex flex-wrap justify-center gap-4">
-                <a href="tel:<?php echo vvu_e(str_replace(' ', '', $content['cta_phone'])); ?>"
-                   class="px-8 py-4 bg-white text-purple-900 text-lg font-black rounded-xl hover:scale-105 transition-transform shadow-xl flex items-center gap-3">
-                    <span class="material-symbols-outlined text-2xl">call</span> Call the Studio
-                </a>
-                <?php if (!empty($content['whatsapp_number'])): ?>
-                <a href="https://wa.me/<?php echo vvu_e(preg_replace('/\D+/', '', $content['whatsapp_number'])); ?>"
-                   target="_blank" rel="noopener"
-                   class="px-8 py-4 bg-green-500 text-white text-lg font-black rounded-xl hover:bg-green-600 transition-colors shadow-xl flex items-center gap-3">
-                    <i class="fab fa-whatsapp text-2xl"></i> WhatsApp the Studio
-                </a>
-                <?php endif; ?>
-                <a href="mailto:<?php echo vvu_e($content['cta_email']); ?>"
-                   class="px-8 py-4 bg-white/10 backdrop-blur-md border border-white/30 text-white text-lg font-black rounded-xl hover:bg-white/20 transition-colors flex items-center gap-3">
-                    <span class="material-symbols-outlined text-2xl">mail</span> Send a Message
-                </a>
+        <div class="container mx-auto px-4">
+            <div class="vm-cx">
+                <span class="vm-cx-kicker">On Air</span>
+                <div class="vm-cx-title" role="heading" aria-level="2"><?php echo vvu_e($content['cta_heading']); ?></div>
+                <div class="vm-cx-rule" aria-hidden="true"></div>
+                <p class="vm-cx-text"><?php echo vvu_e($content['cta_text']); ?></p>
+                <div class="vm-cx-actions">
+                    <a href="tel:<?php echo vvu_e(str_replace(' ', '', $content['cta_phone'])); ?>" class="vm-cx-btn vm-cx-btn--gold">Call the Studio <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
+                    <?php if (!empty($content['whatsapp_number'])): ?>
+                    <a href="https://wa.me/<?php echo vvu_e(preg_replace('/\D+/', '', $content['whatsapp_number'])); ?>" target="_blank" rel="noopener" class="vm-cx-btn vm-cx-btn--ghost">WhatsApp the Studio</a>
+                    <?php endif; ?>
+                    <a href="mailto:<?php echo vvu_e($content['cta_email']); ?>" class="vm-cx-btn vm-cx-btn--ghost">Send a Message</a>
+                </div>
             </div>
         </div>
     </section>

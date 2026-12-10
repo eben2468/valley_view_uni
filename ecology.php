@@ -13,7 +13,7 @@ $cta = $pdo->query("SELECT * FROM ecology_cta WHERE is_active=1 ORDER BY id DESC
 include 'includes/header.php';
 ?>
 
-<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 <style>
     @keyframes fadeInUp {
         from { opacity: 0; transform: translateY(20px); }
@@ -312,7 +312,7 @@ include 'includes/header.php';
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
-    <section class="relative min-h-[60vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx vm-hx--green relative min-h-[60vh] flex items-center overflow-hidden bg-gray-900">
         <!-- Background Image with Overlay -->
         <div class="absolute inset-0 z-0">
             <img src="<?php echo strip_tags($hero['hero_image_url'] ?? 'https://lh3.googleusercontent.com/aida-public/AB6AXuAmDxsoRYwbAdA-K6FnHtGy5wBKf5vqZyCFrV-HUs0bGBbSYDDD3Wneaa4B3Mghrt-m8pX84m8r7qCgwcfDWVTgZ50_6SQnuA8eFAgja8xXsyydOyiQerdpRe8ByyUddDBpqrZiEkjhGqS2kqGy0E8GeQPOwbB-ubqUVSYHeioclUPe1rVhk9B5n7d1x91PPmJdcrant8ajJ6wr62nzNnnytxiWlIHbUtB4rcls1XQWOj-_Fb4eja9I6pobhorje4VNZvJg6liAcbOK'); ?>" 
@@ -415,20 +415,14 @@ include 'includes/header.php';
     <!-- CTA Section with the impact stats: same green gradient as the dark bands -->
     <section class="eco-cta">
         <div class="container">
-            <div class="eco-cta-head">
-                <div class="eco-cta-heading" role="heading" aria-level="2">
-                    <?php echo strip_tags(trim(($cta['title_white'] ?? 'Join Our Green Revolution,') . ' ' . ($cta['title_green'] ?? 'Protect Our Future'))); ?>
-                </div>
-                <p class="eco-cta-lead"><?php echo strip_tags($cta['description'] ?? 'Be part of a community that values the earth as much as education. Discover how you can contribute to our ecological mission.'); ?></p>
-                <div class="eco-cta-actions">
-                    <a href="<?php echo strip_tags($cta['button_1_link'] ?? 'student_life.php'); ?>" class="eco-btn eco-btn--gold">
-                        <span class="material-symbols-outlined"><?php echo strip_tags($cta['button_1_icon'] ?? 'eco'); ?></span>
-                        <?php echo strip_tags($cta['button_1_text'] ?? 'Get Involved'); ?>
-                    </a>
-                    <a href="<?php echo strip_tags($cta['button_2_link'] ?? 'contact_us.php'); ?>" class="eco-btn eco-btn--ghost">
-                        <span class="material-symbols-outlined"><?php echo strip_tags($cta['button_2_icon'] ?? 'mail'); ?></span>
-                        <?php echo strip_tags($cta['button_2_text'] ?? 'Contact Eco-Office'); ?>
-                    </a>
+            <div class="vm-cx vm-cx--green">
+                <span class="vm-cx-kicker">Go Green with VVU</span>
+                <div class="vm-cx-title" role="heading" aria-level="2"><?php echo strip_tags(trim(($cta['title_white'] ?? 'Join Our Green Revolution,') . ' ' . ($cta['title_green'] ?? 'Protect Our Future'))); ?></div>
+                <div class="vm-cx-rule" aria-hidden="true"></div>
+                <p class="vm-cx-text"><?php echo strip_tags($cta['description'] ?? 'Be part of a community that values the earth as much as education. Discover how you can contribute to our ecological mission.'); ?></p>
+                <div class="vm-cx-actions">
+                    <a href="<?php echo htmlspecialchars(strip_tags($cta['button_1_link'] ?? 'student_life.php')); ?>" class="vm-cx-btn vm-cx-btn--gold"><?php echo strip_tags($cta['button_1_text'] ?? 'Get Involved'); ?> <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
+                    <a href="<?php echo htmlspecialchars(strip_tags($cta['button_2_link'] ?? 'contact_us.php')); ?>" class="vm-cx-btn vm-cx-btn--ghost"><?php echo strip_tags($cta['button_2_text'] ?? 'Contact Eco-Office'); ?></a>
                 </div>
             </div>
 

@@ -14,6 +14,7 @@ $items = []; foreach ($all_items as $item) $items[$item['section_key']][] = $ite
 $stats = $pdo->query("SELECT * FROM alumni_page_stats ORDER BY display_order")->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 <style>
     @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes slowZoom { 0% { transform: scale(1); } 100% { transform: scale(1.1); } }
@@ -37,7 +38,7 @@ $stats = $pdo->query("SELECT * FROM alumni_page_stats ORDER BY display_order")->
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section with Image Slider -->
-    <section class="relative min-h-[70vh] flex items-center overflow-hidden">
+    <section class="vm-hx relative min-h-[70vh] flex items-center overflow-hidden">
         <div class="absolute inset-0 z-0 hero-slider" id="heroSlider">
             <?php foreach ($slides as $i => $slide): ?>
             <div class="hero-slide <?php echo $i===0?'active':'';?>">
@@ -194,25 +195,23 @@ $stats = $pdo->query("SELECT * FROM alumni_page_stats ORDER BY display_order")->
         <div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-blue-500/10 rounded-full blur-[150px] -ml-72 -mb-72"></div>
         <div class="container relative z-10">
             <div class="max-w-5xl mx-auto text-center">
-                <h2 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white mb-8 leading-tight tracking-tight">
-                    <?php echo strip_tags($content['cta_heading']??''); ?> <br><span class="text-yellow-400 text-5xl sm:text-6xl md:text-7xl lg:text-6xl block mt-2"><?php echo strip_tags($content['cta_subtitle']??''); ?></span>
-                </h2>
-                <p class="text-2xl sm:text-3xl md:text-4xl text-white/90 mb-12 max-w-4xl mx-auto leading-relaxed font-medium"><?php echo strip_tags($content['cta_description']??''); ?></p>
-                <div class="flex flex-col sm:flex-row gap-6 justify-center">
-                    <?php if (!empty($content['cta_button_link'])): ?>
-                    <a href="<?php echo strip_tags($content['cta_button_link']); ?>" target="_blank" class="px-10 py-5 bg-yellow-400 hover:bg-yellow-300 text-blue-900 text-xl font-bold rounded-2xl transition-all transform hover:scale-105 shadow-lg flex items-center justify-center gap-3">
-                        <span class="material-symbols-outlined text-3xl">volunteer_activism</span>
-                        <?php echo strip_tags($content['cta_button_text']??'Donate Now'); ?>
-                    </a>
-                    <?php endif; ?>
-                    <?php if (!empty($content['cta_button2_link'])): ?>
-                    <a href="<?php echo strip_tags($content['cta_button2_link']); ?>" class="px-10 py-5 bg-white/10 hover:bg-white/20 text-white text-xl font-bold rounded-2xl transition-all backdrop-blur-md border-2 border-white/30 transform hover:scale-105 shadow-lg flex items-center justify-center gap-3">
-                        <span class="material-symbols-outlined text-3xl">info</span>
-                        <?php echo strip_tags($content['cta_button2_text']??'Learn More'); ?>
-                    </a>
+                <div class="vm-cx">
+                    <?php if (trim(strip_tags($content['cta_subtitle'] ?? '')) !== ''): ?><span class="vm-cx-kicker"><?php echo strip_tags($content['cta_subtitle']); ?></span><?php endif; ?>
+                    <div class="vm-cx-title" role="heading" aria-level="2"><?php echo strip_tags($content['cta_heading'] ?? ''); ?></div>
+                    <div class="vm-cx-rule" aria-hidden="true"></div>
+                    <p class="vm-cx-text"><?php echo strip_tags($content['cta_description'] ?? ''); ?></p>
+                    <?php if (!empty($content['cta_button_link']) || !empty($content['cta_button2_link'])): ?>
+                    <div class="vm-cx-actions">
+                        <?php if (!empty($content['cta_button_link'])): ?>
+                        <a href="<?php echo strip_tags($content['cta_button_link']); ?>" target="_blank" rel="noopener" class="vm-cx-btn vm-cx-btn--gold"><?php echo strip_tags($content['cta_button_text'] ?? 'Donate Now'); ?> <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
+                        <?php endif; ?>
+                        <?php if (!empty($content['cta_button2_link'])): ?>
+                        <a href="<?php echo strip_tags($content['cta_button2_link']); ?>" class="vm-cx-btn vm-cx-btn--ghost"><?php echo strip_tags($content['cta_button2_text'] ?? 'Learn More'); ?></a>
+                        <?php endif; ?>
+                    </div>
                     <?php endif; ?>
                 </div>
-                <!-- Social Links -->
+<!-- Social Links -->
                 <div class="mt-16 flex justify-center gap-6">
                     <?php if (!empty($content['social_facebook'])): ?>
                     <a href="<?php echo strip_tags($content['social_facebook']); ?>" target="_blank" class="w-14 h-14 rounded-full bg-white/20 flex items-center justify-center hover:bg-white/30 transition-all">

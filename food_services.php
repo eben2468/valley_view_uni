@@ -130,11 +130,11 @@ if (!$content) {
     }
     .fs-time { position: relative; margin: 0 0 8px; font-family: var(--vvu-title-font); font-size: 20px; font-weight: 600; color: #b45309; }
 </style>
-<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 
 <main class="bg-white dark:bg-gray-950 overflow-hidden">
     <!-- Hero Section -->
-    <section class="relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
         <!-- Background Image with Overlay -->
         <div class="absolute inset-0 z-0">
             <img src="<?php echo strip_tags($content['hero_image']); ?>" 
@@ -296,17 +296,18 @@ if (!$content) {
     </section>
 
     <!-- Feedback Section -->
-    <section class="py-32 bg-gray-950 text-white relative overflow-hidden">
+    <section class="py-24 bg-gray-950 text-white relative overflow-hidden">
         <div class="absolute top-0 right-0 w-1/2 h-full bg-blue-900/20 blur-[120px] rounded-full"></div>
-        <div class="container px-6 relative z-10 text-center">
-            <h2 class="text-5xl md:text-8xl font-black mb-10">How are we doing?</h2>
-            <p class="text-2xl md:text-3xl text-gray-400 max-w-3xl mx-auto mb-16">
-                Your feedback helps us improve. Tell us about your dining experience or suggest new menu items.
-            </p>
-            <a href="contact_us.php" class="inline-flex items-center gap-4 px-12 py-6 bg-white text-gray-950 text-2xl font-black rounded-2xl hover:bg-gold-500 hover:text-white transition-all group">
-                Send Feedback
-                <span class="material-symbols-outlined group-hover:translate-x-2 transition-transform">arrow_forward</span>
-            </a>
+        <div class="container px-6 relative z-10">
+            <div class="vm-cx">
+                <span class="vm-cx-kicker">Your Feedback</span>
+                <div class="vm-cx-title" role="heading" aria-level="2">How are we doing?</div>
+                <div class="vm-cx-rule" aria-hidden="true"></div>
+                <p class="vm-cx-text">Your feedback helps us improve. Tell us about your dining experience or suggest new menu items.</p>
+                <div class="vm-cx-actions">
+                    <a href="contact_us.php" class="vm-cx-btn vm-cx-btn--gold">Send Feedback <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
+                </div>
+            </div>
         </div>
     </section>
 </main>

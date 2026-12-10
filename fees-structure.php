@@ -32,7 +32,7 @@ foreach ($items_raw as $i) {
 // Financial Policies blocks, which did not match the official schedule.
 $fees = is_file(__DIR__ . '/includes/fees_2026_27.php') ? include __DIR__ . '/includes/fees_2026_27.php' : null;
 ?>
-<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 <style>
     .sc-num{flex:0 0 auto;min-width:34px;padding-top:4px;font-family:var(--vvu-title-font);font-size:22px;font-weight:600;line-height:1;color:#fcd34d}
     @keyframes fadeInUp {
@@ -84,7 +84,7 @@ $fees = is_file(__DIR__ . '/includes/fees_2026_27.php') ? include __DIR__ . '/in
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
-    <section class="relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
         <div class="absolute inset-0 z-0">
             <img src="<?php echo strip_tags($page_data['hero_image'] ?? 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80'); ?>" 
                  alt="Fee Structure" class="w-full h-full object-cover animate-slow-zoom opacity-60">
@@ -230,19 +230,19 @@ $fees = is_file(__DIR__ . '/includes/fees_2026_27.php') ? include __DIR__ . '/in
         <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
         
         <div class="container relative z-10">
-            <div class="max-w-7xl mx-auto text-center">
-                <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white mb-10 leading-tight">
-                    <?php echo $page_data['cta_title']; ?> <br><span class="text-lg sm:text-xl md:text-2xl lg:text-4xl text-white font-medium"><?php echo $page_data['cta_subtitle']; ?></span>
-                </h2>
-                <div class="flex flex-col sm:flex-row gap-10 justify-center">
-                    <a href="<?php echo strip_tags($page_data['cta_button_link'] ?? 'apply.php'); ?>" class="px-10 py-5 bg-yellow-400 hover:bg-yellow-300 text-blue-900 text-3xl font-bold rounded-full transition-all transform hover:scale-105 shadow-lg flex items-center justify-center gap-4">
-                        <span class="material-symbols-outlined text-5xl text-blue-900">how_to_reg</span>
-                        <?php echo strip_tags($page_data['cta_button_text'] ?? 'Apply Now'); ?>
+
+            <div class="vm-cx">
+                <span class="vm-cx-kicker">Next Steps</span>
+                <div class="vm-cx-title" role="heading" aria-level="2"><?php echo strip_tags($page_data['cta_title']); ?></div>
+                <div class="vm-cx-rule" aria-hidden="true"></div>
+                <?php if (!empty($page_data['cta_subtitle'])): ?>
+                <p class="vm-cx-text"><?php echo strip_tags($page_data['cta_subtitle']); ?></p>
+                <?php endif; ?>
+                <div class="vm-cx-actions">
+                    <a href="<?php echo htmlspecialchars(strip_tags($page_data['cta_button_link'] ?? 'apply.php')); ?>" class="vm-cx-btn vm-cx-btn--gold">
+                        <?php echo strip_tags($page_data['cta_button_text'] ?? 'Apply Now'); ?> <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span>
                     </a>
-                    <a href="scholarships.php" class="px-10 py-5 bg-white/10 hover:bg-white/20 text-white text-3xl font-bold rounded-full transition-all backdrop-blur-md border-2 border-white/30 transform hover:scale-105 shadow-lg flex items-center justify-center gap-4">
-                        <span class="material-symbols-outlined text-5xl text-white">info</span>
-                        Scholarship Info
-                    </a>
+                    <a href="scholarships.php" class="vm-cx-btn vm-cx-btn--ghost">Scholarship Info</a>
                 </div>
             </div>
         </div>

@@ -77,11 +77,11 @@ $hero_image = $page_data['hero_image'] ?? 'images/freshmen_hero_bg.png';
         /* color: white !important; */
     }
 </style>
-<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
-    <section class="relative min-h-[50vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[50vh] flex items-center overflow-hidden bg-gray-900">
         <!-- Background Image with Overlay -->
         <div class="absolute inset-0 z-0">
             <img src="<?php echo strip_tags($hero_image); ?>" 
@@ -362,18 +362,13 @@ $hero_image = $page_data['hero_image'] ?? 'images/freshmen_hero_bg.png';
         <div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-blue-500/10 rounded-full blur-[150px] -ml-72 -mb-72"></div>
         
         <div class="container relative z-10">
-            <div class="max-w-5xl mx-auto text-center">
-                <h2 class="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-white mb-8 leading-tight tracking-tight">
-                    <?php echo $page_data['cta_title']; ?>
-                </h2>
-                <p class="text-2xl sm:text-3xl md:text-4xl text-blue-100 mb-12 max-w-4xl mx-auto leading-relaxed font-medium">
-                    <?php echo strip_tags($page_data['cta_subtitle']); ?>
-                </p>
-                <div class="flex flex-col sm:flex-row gap-6 justify-center">
-                    <a href="<?php echo strip_tags($page_data['cta_button_link'] ?: 'apply.php'); ?>" class="px-10 py-5 bg-yellow-400 hover:bg-yellow-300 text-blue-900 text-3xl font-bold rounded-2xl transition-all transform hover:scale-105 shadow-lg flex items-center justify-center gap-3">
-                        <span class="material-symbols-outlined text-4xl">how_to_reg</span>
-                        <?php echo strip_tags($page_data['cta_button_text'] ?: 'Apply Now'); ?>
-                    </a>
+            <div class="vm-cx">
+                <span class="vm-cx-kicker">Welcome, Freshmen</span>
+                <div class="vm-cx-title" role="heading" aria-level="2"><?php echo $page_data['cta_title']; ?></div>
+                <div class="vm-cx-rule" aria-hidden="true"></div>
+                <p class="vm-cx-text"><?php echo strip_tags($page_data['cta_subtitle']); ?></p>
+                <div class="vm-cx-actions">
+                    <a href="<?php echo strip_tags($page_data['cta_button_link'] ?: 'apply.php'); ?>" class="vm-cx-btn vm-cx-btn--gold"><?php echo strip_tags($page_data['cta_button_text'] ?: 'Apply Now'); ?> <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
                 </div>
                 
                 <!-- Stats row if exists -->

@@ -34,7 +34,8 @@ $g_albums     = $active_album ? [] : vvu_gallery_albums($pdo, $vvu_gallery_key);
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
-    <section class="relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
+    <link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
+<section class="vm-hx relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
         <!-- Background Image with Overlay -->
         <div class="absolute inset-0 z-0">
             <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&q=80&w=1920"

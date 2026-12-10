@@ -169,11 +169,11 @@ function vvu_form_target($link)
     .df-step { flex: 0 0 auto; min-width: 40px; font-family: var(--vvu-title-font); font-size: 30px; font-weight: 600; line-height: 1.1; color: #1e3a8a; }
     .dark .df-step { color: #bfdbfe; }
 </style>
-<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
-    <section class="relative min-h-[60vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[60vh] flex items-center overflow-hidden bg-gray-900">
         <div class="absolute inset-0 z-0">
             <img src="<?php echo strip_tags($page_data['hero_image'] ?? 'Education-Website-and-AdminPanel/images/pro-bg.jpg'); ?>" 
                  alt="VVU Downloads" class="w-full h-full object-cover animate-slow-zoom opacity-50">
@@ -337,20 +337,14 @@ function vvu_form_target($link)
         <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
         
         <div class="container relative z-10 mx-auto max-w-7xl px-8">
-            <div class="bg-white/10 backdrop-blur-xl rounded-[4rem] p-16 md:p-24 border border-white/20 text-center">
-                <h2 class="text-3xl md:text-5xl font-black text-white mb-8"><?php echo $page_data['cta_title']; ?></h2>
-                <p class="text-xl text-blue-100 mb-12 max-w-4xl mx-auto leading-relaxed font-normal">
-                    <?php echo $page_data['cta_subtitle']; ?>
-                </p>
-                <div class="flex flex-col sm:flex-row gap-8 justify-center">
-                    <a href="<?php echo strip_tags($page_data['cta_button_link'] ?? 'https://admissions.vvu.edu.gh/'); ?>" class="px-12 py-6 bg-yellow-400 hover:bg-yellow-300 text-blue-900 text-2xl font-black rounded-2xl transition-all transform hover:scale-105 shadow-xl flex items-center justify-center gap-4">
-                        <span class="material-symbols-outlined text-3xl">rocket_launch</span>
-                        <?php echo strip_tags($page_data['cta_button_text'] ?? 'Apply Online Now'); ?>
-                    </a>
-                    <a href="contact_us.php" class="px-12 py-6 bg-white/10 hover:bg-white/20 text-white text-2xl font-black rounded-2xl transition-all backdrop-blur-md border-2 border-white/30 transform hover:scale-105 shadow-lg flex items-center justify-center gap-4">
-                        <span class="material-symbols-outlined text-3xl">chat</span>
-                        Contact Admissions
-                    </a>
+            <div class="vm-cx">
+                <span class="vm-cx-kicker">Apply Today</span>
+                <div class="vm-cx-title" role="heading" aria-level="2"><?php echo $page_data['cta_title']; ?></div>
+                <div class="vm-cx-rule" aria-hidden="true"></div>
+                <p class="vm-cx-text"><?php echo $page_data['cta_subtitle']; ?></p>
+                <div class="vm-cx-actions">
+                    <a href="<?php echo strip_tags($page_data['cta_button_link'] ?? 'https://admissions.vvu.edu.gh/'); ?>" class="vm-cx-btn vm-cx-btn--gold"><?php echo strip_tags($page_data['cta_button_text'] ?? 'Apply Online Now'); ?> <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
+                    <a href="contact_us.php" class="vm-cx-btn vm-cx-btn--ghost">Contact Admissions</a>
                 </div>
             </div>
         </div>

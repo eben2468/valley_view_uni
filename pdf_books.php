@@ -26,6 +26,7 @@ $is_admin = isset($_SESSION['admin_id']);
 include 'includes/header.php';
 ?>
 
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.6">
 <style>
     @keyframes fadeInUp {
         from { opacity: 0; transform: translateY(30px); }
@@ -356,17 +357,15 @@ include 'includes/header.php';
     <section class="py-24 bg-gradient-to-br from-slate-900 to-slate-800 relative overflow-hidden">
         <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#ef4444 1px, transparent 1px); background-size: 20px 20px;"></div>
         <div class="container text-center relative z-10">
-            <h3 class="text-4xl md:text-6xl font-black text-white mb-8">Need more resources?</h3>
-            <p class="text-xl md:text-2xl text-slate-400 mb-12 max-w-2xl mx-auto font-medium">Explore our full digital library for thousands of journals, research papers and online databases.</p>
-            <div class="flex flex-wrap justify-center gap-6">
-                <a href="online_resources.php" class="inline-flex items-center gap-3 bg-red-600 text-white px-10 py-5 rounded-2xl font-black text-xl hover:bg-red-500 transition-all shadow-xl hover:shadow-red-500/20">
-                    <span class="material-symbols-outlined">language</span>
-                    Online Resources
-                </a>
-                <a href="contact_us.php" class="inline-flex items-center gap-3 bg-slate-700 text-white px-10 py-5 rounded-2xl font-black text-xl hover:bg-slate-600 transition-all border border-slate-600">
-                    <span class="material-symbols-outlined">support_agent</span>
-                    Contact Librarian
-                </a>
+            <div class="vm-cx">
+                <span class="vm-cx-kicker">Digital Library</span>
+                <div class="vm-cx-title" role="heading" aria-level="2">Need more resources?</div>
+                <div class="vm-cx-rule" aria-hidden="true"></div>
+                <p class="vm-cx-text">Explore our full digital library for thousands of journals, research papers and online databases.</p>
+                <div class="vm-cx-actions">
+                    <a href="online_resources.php" class="vm-cx-btn vm-cx-btn--gold">Online Resources <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
+                    <a href="contact_us.php" class="vm-cx-btn vm-cx-btn--ghost">Contact Librarian</a>
+                </div>
             </div>
         </div>
     </section>

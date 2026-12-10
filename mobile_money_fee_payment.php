@@ -72,11 +72,11 @@ include 'includes/header.php';
         letter-spacing: -0.05em;
     }
 </style>
-<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
-    <section class="relative min-h-[60vh] flex items-center overflow-hidden bg-gray-900 px-4 md:px-8 lg:px-16">
+    <section class="vm-hx relative min-h-[60vh] flex items-center overflow-hidden bg-gray-900 px-4 md:px-8 lg:px-16">
         <div class="absolute inset-0 z-0">
             <img src="<?php echo strip_tags($hero['hero_image'] ?? 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&q=80&w=1600'); ?>" 
                  alt="Financial Services" class="w-full h-full object-cover animate-slow-zoom opacity-50">
@@ -234,10 +234,14 @@ include 'includes/header.php';
     <section class="py-24 bg-blue-900 relative overflow-hidden px-4 md:px-8 lg:px-16">
         <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
         <div class="relative z-10 text-center">
-            <h2 class="text-6xl font-black text-white mb-8 tracking-tight"><?php echo strip_tags($hero['cta_title'] ?? 'Need Assistance?'); ?></h2>
-            <p class="text-3xl text-blue-100 mb-16 max-w-5xl mx-auto leading-relaxed font-medium">
-                <?php echo strip_tags($hero['cta_subtitle'] ?? ''); ?>
-            </p>
+            <div class="vm-cx" style="margin-bottom: 40px;">
+                <span class="vm-cx-kicker">Payment Support</span>
+                <div class="vm-cx-title" role="heading" aria-level="2"><?php echo strip_tags($hero['cta_title'] ?? 'Need Assistance?'); ?></div>
+                <div class="vm-cx-rule" aria-hidden="true"></div>
+                <?php if (trim(strip_tags($hero['cta_subtitle'] ?? '')) !== ''): ?>
+                <p class="vm-cx-text" style="margin-bottom: 0;"><?php echo strip_tags($hero['cta_subtitle']); ?></p>
+                <?php endif; ?>
+            </div>
             <div class="flex flex-col lg:flex-row gap-10 justify-center items-stretch">
                 <div class="flex items-center gap-8 bg-white/10 backdrop-blur-xl p-10 rounded-[2.5rem] border border-white/20 hover:bg-white/20 transition-all flex-1 max-w-2xl">
                     <div class="text-left">

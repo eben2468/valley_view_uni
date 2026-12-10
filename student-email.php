@@ -119,11 +119,11 @@ include 'includes/header.php';
         font-size: 40px;
     }
 </style>
-<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
-    <section class="relative min-h-[70vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[70vh] flex items-center overflow-hidden bg-gray-900">
         <!-- Background Image with Overlay -->
         <div class="absolute inset-0 z-0">
             <img src="<?php echo strip_tags($hero['hero_image'] ?? 'https://images.unsplash.com/photo-1596526131083-e8c633c948d2?auto=format&fit=crop&q=80&w=1920'); ?>"
@@ -301,32 +301,22 @@ include 'includes/header.php';
         <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-yellow-500/10 rounded-full blur-[150px] -mr-72 -mt-72"></div>
 
         <div class="relative z-10 w-full max-w-[95%] mx-auto px-8 md:px-16">
-            <div class="max-w-5xl mx-auto text-center">
-                <h2 class="text-5xl sm:text-6xl md:text-7xl font-black text-white mb-8"><?php echo strip_tags($hero['cta_title'] ?? 'Ready to Check Your Mail?'); ?></h2>
-                <p class="text-2xl sm:text-3xl text-blue-100 mb-12 max-w-4xl mx-auto leading-relaxed font-medium">
-                    <?php echo strip_tags($hero['cta_subtitle'] ?? ''); ?>
-                </p>
-
-                <div class="flex flex-col sm:flex-row gap-6 justify-center mb-16">
+            <div class="vm-cx">
+                <span class="vm-cx-kicker">Student Email</span>
+                <div class="vm-cx-title" role="heading" aria-level="2"><?php echo strip_tags($hero['cta_title'] ?? 'Ready to Check Your Mail?'); ?></div>
+                <div class="vm-cx-rule" aria-hidden="true"></div>
+                <p class="vm-cx-text"><?php echo strip_tags($hero['cta_subtitle'] ?? ''); ?></p>
+                <div class="vm-cx-actions">
                     <?php if (!empty($hero['cta_button_link'])): ?>
-                    <a href="<?php echo htmlspecialchars(se_link($hero['cta_button_link'])); ?>" target="_blank" rel="noopener"
-                       class="inline-flex items-center justify-center gap-4 px-12 py-6 bg-yellow-400 hover:bg-yellow-300 text-blue-900 text-2xl font-black rounded-2xl transition-all transform hover:scale-105 shadow-xl">
-                        <span class="material-symbols-outlined text-3xl">mail</span>
-                        <?php echo strip_tags($hero['cta_button_text'] ?? 'Open Student Email'); ?>
-                    </a>
+                    <a href="<?php echo htmlspecialchars(se_link($hero['cta_button_link'])); ?>" target="_blank" rel="noopener" class="vm-cx-btn vm-cx-btn--gold"><?php echo strip_tags($hero['cta_button_text'] ?? 'Open Student Email'); ?> <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
                     <?php endif; ?>
-
                     <?php if (!empty($hero['cta_button_link_2'])): ?>
-                    <a href="<?php echo htmlspecialchars(se_link($hero['cta_button_link_2'])); ?>" target="_blank" rel="noopener"
-                       class="inline-flex items-center justify-center gap-4 px-12 py-6 bg-white/10 backdrop-blur-md border border-white/25 hover:bg-white/20 text-white text-2xl font-bold rounded-2xl transition-all transform hover:scale-105 shadow-xl">
-                        <span class="material-symbols-outlined text-3xl">menu_book</span>
-                        <?php echo strip_tags($hero['cta_button_text_2'] ?? 'Activation Guide'); ?>
-                    </a>
+                    <a href="<?php echo htmlspecialchars(se_link($hero['cta_button_link_2'])); ?>" target="_blank" rel="noopener" class="vm-cx-btn vm-cx-btn--ghost"><?php echo strip_tags($hero['cta_button_text_2'] ?? 'Activation Guide'); ?></a>
                     <?php endif; ?>
                 </div>
 
                 <?php if (!empty($hero['help_title'])): ?>
-                <div class="max-w-3xl mx-auto p-12 bg-white/10 backdrop-blur-md rounded-[2.5rem] border border-white/20">
+                <div class="max-w-3xl mx-auto p-12 bg-white/10 backdrop-blur-md rounded-[2.5rem] border border-white/20" style="margin-top: 48px;">
                     <h4 class="text-4xl font-black text-yellow-400 mb-6"><?php echo strip_tags($hero['help_title']); ?></h4>
                     <p class="text-2xl text-blue-100 leading-relaxed font-medium mb-6"><?php echo strip_tags($hero['help_description'] ?? ''); ?></p>
                     <?php if (!empty($hero['help_phone'])): ?>

@@ -144,11 +144,11 @@ $has_filters = ($search !== '' || $unit !== '' || $category !== '');
     }
 </style>
 <?php vvu_dir_styles('#1e3a8a', '#172f6e'); ?>
-<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900 dir-scope">
     <!-- Hero Section (Directly from faqs_about_vvu.php design) -->
-    <section class="relative min-h-[60vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[60vh] flex items-center overflow-hidden bg-gray-900">
         <div class="absolute inset-0 z-0">
             <img src="<?php echo strip_tags($page_content['hero_image'] ?: 'images/home-2.jpg'); ?>"
                  alt="Staff Hero" class="w-full h-full object-cover animate-slow-zoom opacity-60">
@@ -344,11 +344,13 @@ $has_filters = ($search !== '' || $unit !== '' || $category !== '');
     <!-- Call to action -->
     <section class="vm-cta" style="margin-top: 72px;">
         <div class="container">
-            <div class="vm-cta-head">
-                <div class="vm-cta-heading" role="heading" aria-level="2"><?php echo htmlspecialchars(strip_tags($page_content['cta_title'])); ?></div>
-                <p class="vm-cta-lead"><?php echo htmlspecialchars(strip_tags($page_content['cta_subtitle'])); ?></p>
-                <div class="vm-actions">
-                    <a href="contact_us.php" class="vm-btn vm-btn--gold"><span class="material-symbols-outlined">mail</span>Contact Administration</a>
+            <div class="vm-cx">
+                <span class="vm-cx-kicker">Careers at VVU</span>
+                <div class="vm-cx-title" role="heading" aria-level="2"><?php echo htmlspecialchars(strip_tags($page_content['cta_title'])); ?></div>
+                <div class="vm-cx-rule" aria-hidden="true"></div>
+                <p class="vm-cx-text"><?php echo htmlspecialchars(strip_tags($page_content['cta_subtitle'])); ?></p>
+                <div class="vm-cx-actions">
+                    <a href="contact_us.php" class="vm-cx-btn vm-cx-btn--gold">Contact Administration <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
                 </div>
             </div>
         </div>

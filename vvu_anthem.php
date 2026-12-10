@@ -14,7 +14,7 @@ $cta = $pdo->query("SELECT * FROM anthem_cta WHERE is_active=1 ORDER BY id DESC 
 include 'includes/header.php';
 ?>
 
-<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 <style>
     @keyframes fadeInUp {
         from { opacity: 0; transform: translateY(20px); }
@@ -304,7 +304,7 @@ include 'includes/header.php';
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
-    <section class="relative min-h-[55vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[55vh] flex items-center overflow-hidden bg-gray-900">
         <!-- Background Image with Overlay -->
         <div class="absolute inset-0 z-0">
             <img src="<?php echo strip_tags($hero['hero_image_url'] ?? 'https://lh3.googleusercontent.com/aida-public/AB6AXuCO7K3MdvhJBsjnRN7t5ahbUnpEsN6IBzUuZZwH7CLb_OOZoqM3pwpXrQV7wTMDVY18bMLximB5Zpi0iNvsgzXDtOrZt20qiq3aKc6ohFAZ7FtlLVdEfxa6mSjbk6EnoF25ccqAEmVf4y-AF3Xq6laGg5Oxwl6WoCqTAcdqgl5ZHKssfYqfv0_HJmwgVa0RIAiC8lKcDETXxxgrOLnYn8C_ELq9y7H2k5L_YYT2-KC8QAIpSMdEOtygPw4fv94jht34itrHs6p5i4rl'); ?>" 
@@ -442,23 +442,19 @@ include 'includes/header.php';
     <?php if ($cta): ?>
     <section class="an-cta">
         <div class="container">
-            <div class="an-cta-head">
-                <div class="an-cta-heading" role="heading" aria-level="2"><?php echo strip_tags(trim(($cta['title_line_1'] ?? '') . ' ' . ($cta['title_line_2'] ?? ''))); ?></div>
+            <div class="vm-cx">
+                <span class="vm-cx-kicker">Our Anthem</span>
+                <div class="vm-cx-title" role="heading" aria-level="2"><?php echo strip_tags(trim(($cta['title_line_1'] ?? '') . ' ' . ($cta['title_line_2'] ?? ''))); ?></div>
+                <div class="vm-cx-rule" aria-hidden="true"></div>
                 <?php if (trim($cta['description'] ?? '') !== ''): ?>
-                <p class="an-cta-lead"><?php echo strip_tags($cta['description']); ?></p>
+                <p class="vm-cx-text"><?php echo strip_tags($cta['description']); ?></p>
                 <?php endif; ?>
-                <div class="an-cta-actions">
+                <div class="vm-cx-actions">
                     <?php if (trim($cta['btn1_text'] ?? '') !== ''): ?>
-                    <a href="<?php echo strip_tags($cta['btn1_url'] ?? '#'); ?>" class="an-btn an-btn--gold">
-                        <span class="material-symbols-outlined"><?php echo strip_tags($cta['btn1_icon'] ?? 'download'); ?></span>
-                        <?php echo strip_tags($cta['btn1_text']); ?>
-                    </a>
+                    <a href="<?php echo htmlspecialchars(strip_tags($cta['btn1_url'] ?? '#')); ?>" class="vm-cx-btn vm-cx-btn--gold"><?php echo strip_tags($cta['btn1_text']); ?> <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
                     <?php endif; ?>
                     <?php if (trim($cta['btn2_text'] ?? '') !== ''): ?>
-                    <a href="<?php echo strip_tags($cta['btn2_url'] ?? '#'); ?>" class="an-btn an-btn--ghost">
-                        <span class="material-symbols-outlined"><?php echo strip_tags($cta['btn2_icon'] ?? 'share'); ?></span>
-                        <?php echo strip_tags($cta['btn2_text']); ?>
-                    </a>
+                    <a href="<?php echo htmlspecialchars(strip_tags($cta['btn2_url'] ?? '#')); ?>" class="vm-cx-btn vm-cx-btn--ghost"><?php echo strip_tags($cta['btn2_text']); ?></a>
                     <?php endif; ?>
                 </div>
             </div>

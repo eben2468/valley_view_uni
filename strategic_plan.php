@@ -25,7 +25,7 @@ if (!function_exists('spHeading')) {
 include 'includes/header.php';
 ?>
 
-<link rel="stylesheet" href="css/vvu-modern.css?v=2.4">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 <style>
     @keyframes fadeInUp {
         from { opacity: 0; transform: translateY(20px); }
@@ -169,7 +169,7 @@ include 'includes/header.php';
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
-    <section class="relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
         <!-- Background Image with Overlay -->
         <div class="absolute inset-0 z-0">
             <img src="<?php echo strip_tags($hero['hero_image_url'] ?? ''); ?>" 
@@ -329,21 +329,19 @@ include 'includes/header.php';
     <section class="vm-cta sp-cta">
         <div class="container">
             <?php if ($cta): ?>
-            <div class="vm-cta-head">
-                <div class="vm-cta-heading" role="heading" aria-level="2"><?php echo htmlspecialchars(trim(strip_tags($cta['cta_title_1']) . ' ' . strip_tags($cta['cta_title_2']))); ?></div>
+            <div class="vm-cx">
+                <span class="vm-cx-kicker">Our Strategy</span>
+                <div class="vm-cx-title" role="heading" aria-level="2"><?php echo htmlspecialchars(trim(strip_tags($cta['cta_title_1']) . ' ' . strip_tags($cta['cta_title_2']))); ?></div>
+                <div class="vm-cx-rule" aria-hidden="true"></div>
                 <?php if (trim(strip_tags($cta['cta_description'])) !== ''): ?>
-                <p class="vm-cta-lead"><?php echo htmlspecialchars(strip_tags($cta['cta_description'])); ?></p>
+                <p class="vm-cx-text"><?php echo htmlspecialchars(strip_tags($cta['cta_description'])); ?></p>
                 <?php endif; ?>
-                <div class="vm-actions">
+                <div class="vm-cx-actions">
                     <?php if (!empty($cta['button_1_text'])): ?>
-                    <a href="<?php echo strip_tags($cta['button_1_url']); ?>" download class="vm-btn vm-btn--gold">
-                        <span class="material-symbols-outlined">download</span><?php echo htmlspecialchars(strip_tags($cta['button_1_text'])); ?>
-                    </a>
+                    <a href="<?php echo htmlspecialchars(strip_tags($cta['button_1_url'])); ?>" download class="vm-cx-btn vm-cx-btn--gold"><?php echo htmlspecialchars(strip_tags($cta['button_1_text'])); ?> <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
                     <?php endif; ?>
                     <?php if (!empty($cta['button_2_text'])): ?>
-                    <a href="<?php echo strip_tags($cta['button_2_url']); ?>" class="vm-btn vm-btn--ghost">
-                        <span class="material-symbols-outlined">mail</span><?php echo htmlspecialchars(strip_tags($cta['button_2_text'])); ?>
-                    </a>
+                    <a href="<?php echo htmlspecialchars(strip_tags($cta['button_2_url'])); ?>" class="vm-cx-btn vm-cx-btn--ghost"><?php echo htmlspecialchars(strip_tags($cta['button_2_text'])); ?></a>
                     <?php endif; ?>
                 </div>
             </div>

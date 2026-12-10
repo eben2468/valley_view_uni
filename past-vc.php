@@ -62,6 +62,7 @@ $active_page = 'about';
 include 'includes/header.php';
 ?>
 
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 <style>
     @keyframes fadeInUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
     @keyframes slowZoom { 0% { transform: scale(1); } 100% { transform: scale(1.1); } }
@@ -167,7 +168,7 @@ include 'includes/header.php';
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
 
     <!-- ============================= HERO ============================= -->
-    <section class="relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
         <div class="absolute inset-0 z-0">
             <img src="<?php echo htmlspecialchars(pvcImage(getContent($pageContent, 'hero_section', 'background_image', ''), 'images/home-1.jpg')); ?>"
                  alt="Valley View University campus" class="w-full h-full object-cover animate-slow-zoom opacity-60">
@@ -366,25 +367,17 @@ include 'includes/header.php';
         <div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-blue-500/10 rounded-full blur-[150px] -ml-72 -mb-72"></div>
 
         <div class="container relative z-10">
-            <div class="max-w-4xl mx-auto text-center">
-                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white mb-6 leading-tight tracking-tight">
-                    <?php echo htmlspecialchars(pvcText($pageContent, 'cta_section', 'cta_title', 'Continuing a Legacy of')); ?>
-                    <span class="text-yellow-400 block mt-2"><?php echo htmlspecialchars(pvcText($pageContent, 'cta_section', 'cta_highlight', 'Excellence and Service')); ?></span>
-                </h2>
-                <p class="text-base sm:text-lg lg:text-xl text-blue-100 mb-10 max-w-2xl mx-auto leading-relaxed">
-                    <?php echo htmlspecialchars(pvcText($pageContent, 'cta_section', 'cta_description', '')); ?>
-                </p>
-                <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                    <a href="<?php echo htmlspecialchars(pvcText($pageContent, 'cta_section', 'button_1_url', 'office_of_the_vice_chancellor.php')); ?>"
-                       class="px-8 py-4 bg-yellow-400 hover:bg-yellow-300 text-blue-900 text-base font-black rounded-2xl transition-all transform hover:scale-105 shadow-lg flex items-center justify-center gap-3">
-                        <span class="material-symbols-outlined">account_balance</span>
-                        <?php echo htmlspecialchars(pvcText($pageContent, 'cta_section', 'button_1_text', 'Office of the Vice-Chancellor')); ?>
-                    </a>
-                    <a href="<?php echo htmlspecialchars(pvcText($pageContent, 'cta_section', 'button_2_url', 'history.php')); ?>"
-                       class="px-8 py-4 bg-white/10 hover:bg-white/20 text-white text-base font-black rounded-2xl transition-all backdrop-blur-md border-2 border-white/30 transform hover:scale-105 shadow-lg flex items-center justify-center gap-3">
-                        <span class="material-symbols-outlined">history_edu</span>
-                        <?php echo htmlspecialchars(pvcText($pageContent, 'cta_section', 'button_2_text', 'Our History')); ?>
-                    </a>
+            <div class="vm-cx">
+                <span class="vm-cx-kicker">Our Legacy</span>
+                <div class="vm-cx-title" role="heading" aria-level="2"><?php echo htmlspecialchars(trim(pvcText($pageContent, 'cta_section', 'cta_title', 'Continuing a Legacy of') . ' ' . pvcText($pageContent, 'cta_section', 'cta_highlight', 'Excellence and Service'))); ?></div>
+                <div class="vm-cx-rule" aria-hidden="true"></div>
+                <?php $cx_desc = pvcText($pageContent, 'cta_section', 'cta_description', ''); ?>
+                <?php if (trim($cx_desc) !== ''): ?>
+                <p class="vm-cx-text"><?php echo htmlspecialchars($cx_desc); ?></p>
+                <?php endif; ?>
+                <div class="vm-cx-actions">
+                    <a href="<?php echo htmlspecialchars(pvcText($pageContent, 'cta_section', 'button_1_url', 'office_of_the_vice_chancellor.php')); ?>" class="vm-cx-btn vm-cx-btn--gold"><?php echo htmlspecialchars(pvcText($pageContent, 'cta_section', 'button_1_text', 'Office of the Vice-Chancellor')); ?> <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
+                    <a href="<?php echo htmlspecialchars(pvcText($pageContent, 'cta_section', 'button_2_url', 'history.php')); ?>" class="vm-cx-btn vm-cx-btn--ghost"><?php echo htmlspecialchars(pvcText($pageContent, 'cta_section', 'button_2_text', 'Our History')); ?></a>
                 </div>
             </div>
         </div>

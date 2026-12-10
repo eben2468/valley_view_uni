@@ -42,6 +42,7 @@ include 'includes/header.php';
 ?>
 
 <link rel="stylesheet" href="css/vvu-office.css?v=1.0">
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 <style>
     @keyframes fadeInUp {
         from { opacity: 0; transform: translateY(20px); }
@@ -114,7 +115,7 @@ include 'includes/header.php';
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
     <!-- Hero Section -->
-    <section class="relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
+    <section class="vm-hx relative min-h-[65vh] flex items-center overflow-hidden bg-gray-900">
         <div class="absolute inset-0 z-0">
             <img src="<?php echo strip_tags(getContent($pageContent, 'hero_section', 'background_image', 'https://lh3.googleusercontent.com/aida-public/AB6AXuBo5kZ6ARGIXa5op7ZfwzuPd_3xc-gFuuNqLtlQhfI9FuPove2RJVSOjvla0bPKFyCQOvwkTsYTIZdrFobxFPda_ADJkaxK8QL0qmmVPAKWk_9tEnOjMndUI5kaG1-10q1H3lzodyVSzIKbkMJ7WqnJu9KTZSW1d6XFiKZSRiTidjPlL62RZcBjVtugVdJVT5ppDqxQJA6zTqKqiuG3IU5tUDZ6EebyhVcSLQd5pruhpjRWsJ4DE2gmxOgB7LP1mLj5zrE5d-hXP6bE')); ?>"
                  alt="VVU Campus" class="w-full h-full object-cover animate-slow-zoom opacity-60">
@@ -584,23 +585,17 @@ include 'includes/header.php';
         <div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-blue-500/10 rounded-full blur-[150px] -ml-72 -mb-72"></div>
 
         <div class="container relative z-10">
-            <div class="sls-wrap text-center">
-                <h2 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white mb-6 leading-tight tracking-tight">
-                    <?php echo slsOut($pageContent, 'cta_section', 'cta_title', 'Faith, Character &'); ?>
-                    <span class="text-yellow-400 block mt-2"><?php echo slsOut($pageContent, 'cta_section', 'cta_highlight', 'Service'); ?></span>
-                </h2>
-                <p class="text-lg sm:text-xl lg:text-2xl text-blue-100 mb-10 max-w-4xl mx-auto leading-relaxed">
-                    <?php echo slsOut($pageContent, 'cta_section', 'cta_description', ''); ?>
-                </p>
-                <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                    <a href="<?php echo slsOut($pageContent, 'cta_section', 'button_1_url', 'sld.php'); ?>" class="px-10 py-5 bg-yellow-400 hover:bg-yellow-300 text-blue-900 text-lg font-black rounded-2xl transition-all transform hover:scale-105 shadow-lg flex items-center justify-center gap-3">
-                        <span class="material-symbols-outlined text-3xl">church</span>
-                        <?php echo slsOut($pageContent, 'cta_section', 'button_1_text', 'Ministry Programs'); ?>
-                    </a>
-                    <a href="<?php echo slsOut($pageContent, 'cta_section', 'button_2_url', 'contact_us.php'); ?>" class="px-10 py-5 bg-white/10 hover:bg-white/20 text-white text-lg font-black rounded-2xl transition-all backdrop-blur-md border-2 border-white/30 transform hover:scale-105 shadow-lg flex items-center justify-center gap-3">
-                        <span class="material-symbols-outlined text-3xl">volunteer_activism</span>
-                        <?php echo slsOut($pageContent, 'cta_section', 'button_2_text', 'Get Involved'); ?>
-                    </a>
+            <div class="vm-cx">
+                <span class="vm-cx-kicker">Spiritual Life</span>
+                <div class="vm-cx-title" role="heading" aria-level="2"><?php echo slsOut($pageContent, 'cta_section', 'cta_title', 'Faith, Character &'); ?> <?php echo slsOut($pageContent, 'cta_section', 'cta_highlight', 'Service'); ?></div>
+                <div class="vm-cx-rule" aria-hidden="true"></div>
+                <?php $cx_desc = slsOut($pageContent, 'cta_section', 'cta_description', ''); ?>
+                <?php if (trim(strip_tags($cx_desc)) !== ''): ?>
+                <p class="vm-cx-text"><?php echo $cx_desc; ?></p>
+                <?php endif; ?>
+                <div class="vm-cx-actions">
+                    <a href="<?php echo slsOut($pageContent, 'cta_section', 'button_1_url', 'sld.php'); ?>" class="vm-cx-btn vm-cx-btn--gold"><?php echo slsOut($pageContent, 'cta_section', 'button_1_text', 'Ministry Programs'); ?> <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
+                    <a href="<?php echo slsOut($pageContent, 'cta_section', 'button_2_url', 'contact_us.php'); ?>" class="vm-cx-btn vm-cx-btn--ghost"><?php echo slsOut($pageContent, 'cta_section', 'button_2_text', 'Get Involved'); ?></a>
                 </div>
             </div>
         </div>

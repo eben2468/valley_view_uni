@@ -3,6 +3,7 @@ $page_title = "Current Students - Valley View University";
 $active_page = "resources";
 include 'includes/header.php';
 ?>
+<link rel="stylesheet" href="css/vvu-modern.css?v=2.6">
 
 <main class="flex-grow">
 <!-- HeroSection -->
@@ -58,12 +59,14 @@ include 'includes/header.php';
 </div>
 <!-- Call to Action Banner -->
 <div class="mt-16 rounded-xl bg-primary p-8 text-white shadow-lg md:p-12" data-alt="Abstract gradient background with shades of navy blue and gold.">
-<div class="flex flex-col items-center justify-between gap-6 text-center md:flex-row md:text-left">
-<div>
-<h2 class="text-2xl font-bold tracking-tight text-secondary md:text-3xl">Ready for the Next Semester?</h2>
-<p class="mt-2 text-gray-300">Course registration for the upcoming semester is now open. Plan your schedule and secure your spot in required classes today.</p>
-</div>
-<a class="flex-shrink-0 rounded-lg bg-secondary px-6 py-3 text-base font-bold text-primary transition-transform hover:scale-105" href="#">Register for Courses</a>
+<div class="vm-cx">
+    <span class="vm-cx-kicker">Course Registration</span>
+    <div class="vm-cx-title" role="heading" aria-level="2">Ready for the Next Semester?</div>
+    <div class="vm-cx-rule" aria-hidden="true"></div>
+    <p class="vm-cx-text">Course registration for the upcoming semester is now open. Plan your schedule and secure your spot in required classes today.</p>
+    <div class="vm-cx-actions">
+        <a href="isims.php" class="vm-cx-btn vm-cx-btn--gold">Register for Courses <span class="vm-cx-arrow" aria-hidden="true">&rarr;</span></a>
+    </div>
 </div>
 </div>
 <!-- News & Secondary Links -->
