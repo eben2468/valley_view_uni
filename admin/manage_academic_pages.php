@@ -36,8 +36,44 @@ $managed_pages = [
         'icon' => 'fa-award',
         'file' => 'learning_outcomes.php',
         'description' => 'Manage the learning outcomes page including the eleven pillars and methods.'
-    ]
+    ],
+    'faculty_of_science' => [
+        'title' => 'Faculty of Science',
+        'icon' => 'fa-flask',
+        'file' => 'faculty_of_science.php',
+        'description' => 'Manage the Faculty of Science page: hero, introduction, mission & vision, department descriptions, section headings and CTA.',
+        'faculty' => true,
+        'item_sections' => ['mission_vision', 'plan'],
+    ],
+    'school_of_business' => [
+        'title' => 'School of Business',
+        'icon' => 'fa-briefcase',
+        'file' => 'school_of_business.php',
+        'description' => 'Manage the School of Business page: hero, introduction, department descriptions, section headings and CTA.',
+        'faculty' => true,
+        'item_sections' => ['plan'],
+    ],
+    'faculty_of_arts_social_sciences' => [
+        'title' => 'Faculty of Arts & Social Sciences',
+        'icon' => 'fa-book-open',
+        'file' => 'faculty_of_arts_and_social_sciences.php',
+        'description' => 'Manage the Faculty of Arts & Social Sciences page: hero, introduction, department descriptions, section headings and CTA.',
+        'faculty' => true,
+        'item_sections' => ['plan'],
+    ],
 ];
+
+/* Faculty pages: what each section's fields do on the page */
+$faculty_section_notes = [
+    'intro'          => 'Subtitle = small label above the heading. Description = the introduction (leave a blank line between paragraphs). Image = the photo beside it. The figures under the text are counted automatically.',
+    'leadership'     => 'The Dean and heads of department are taken from the Directory (their job titles). Edit the heading and intro here.',
+    'mission_vision' => 'Each item is one column: Title = small gold label (e.g. Our Mission), Subtitle = heading, Description = the statement.',
+    'departments'    => 'Heading and intro for the department cards. Each card has its own section below.',
+    'programmes'     => 'Heading and intro for the programme list. The programmes themselves come from Programs.',
+    'research'       => 'Heading and text beside the research figures. The figures come from VVU Scholar.',
+    'plan'           => 'Each item is one link card: Title, Description, Link URL, and Subtitle = the link text (e.g. View requirements).',
+];
+$faculty_dept_note = 'One department card: Section Title = department name, Description = its summary. Its programmes and head of department are filled in automatically.';
 
 // Handle form submissions
 $message = '';
@@ -66,7 +102,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     cta_title = ?,
                     cta_subtitle = ?,
                     cta_button_text = ?,
-                    cta_button_link = ?
+                    cta_button_link = ?,
+                    cta_button_text_2 = ?,
+                    cta_button_link_2 = ?
                 WHERE page_key = ?
             ");
             $stmt->execute([
@@ -79,6 +117,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_POST['cta_subtitle'],
                 $_POST['cta_button_text'] ?? '',
                 $_POST['cta_button_link'] ?? '',
+                $_POST['cta_button_text_2'] ?? '',
+                $_POST['cta_button_link_2'] ?? '',
                 $page_key
             ]);
             
@@ -173,8 +213,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $message_type = "success";
             
         } elseif ($action === 'update_section') {
-            $stmt = $pdo->prepare("UPDATE academic_pages_sections SET section_title = ?, section_subtitle = ?, section_description = ? WHERE id = ?");
-            $stmt->execute([$_POST['section_title'], $_POST['section_subtitle'] ?? '', $_POST['section_description'] ?? '', $_POST['section_id']]);
+            $section_image = $_POST['section_image'] ?? '';
+            $uploaded = isset($_FILES['section_image_file']) ? handleAdminFileUpload($_FILES['section_image_file'], 'academic') : null;
+            if ($uploaded) $section_image = $uploaded;
+
+            $stmt = $pdo->prepare("UPDATE academic_pages_sections SET section_title = ?, section_subtitle = ?, section_description = ?, section_image = ?, is_active = ? WHERE id = ?");
+            $stmt->execute([
+                $_POST['section_title'],
+                $_POST['section_subtitle'] ?? '',
+                $_POST['section_description'] ?? '',
+                $section_image,
+                isset($_POST['section_is_active']) ? 1 : 0,
+                $_POST['section_id']
+            ]);
             $message = "Section updated successfully!";
             $message_type = "success";
             
@@ -248,7 +299,7 @@ include 'sidebar.php';
         <div class="page-header">
             <div class="page-header-content">
                 <h1><i class="fas fa-file-alt"></i> Manage Academic Overview Pages</h1>
-                <p class="page-description">Edit content for Admissions, Academic Programs, Campus, and Learning Outcomes pages.</p>
+                <p class="page-description">Edit content for Admissions, Academic Programs, Campus, Learning Outcomes and the faculty &amp; school pages.</p>
             </div>
         </div>
 
@@ -279,6 +330,20 @@ include 'sidebar.php';
                 <i class="fas fa-external-link-alt"></i> Preview Page
             </a>
         </div>
+
+        <?php $is_faculty = !empty($managed_pages[$current_page_key]['faculty']); ?>
+        <?php if ($is_faculty): ?>
+        <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-left: 4px solid #1e3a8a; border-radius: 12px; padding: 18px 22px; margin-bottom: 30px; color: #334155; line-height: 1.6;">
+            <strong style="display: block; margin-bottom: 6px; color: #172554;"><i class="fas fa-info-circle"></i> What is edited where</strong>
+            All the words, the hero image and the introduction photo on this page are edited here. The lists on the page update themselves from:
+            <ul style="margin: 8px 0 0 18px; padding: 0;">
+                <li><b>Programmes</b> (names, durations, which department): <a href="manage_programs.php">Programs</a></li>
+                <li><b>Dean, heads of department and staff numbers</b> (job titles and faculty group): <a href="manage_directory.php">Directory</a></li>
+                <li><b>Publications, citations and researchers</b>: <a href="manage_research.php">Research (VVU Scholar)</a></li>
+            </ul>
+            <span style="display: block; margin-top: 8px; font-size: .9rem; color: #64748b;">Hero: <b>Badge</b> also labels the CTA, <b>Title</b> is the white first line, <b>Subtitle</b> is the gold second line. Untick "Show on page" in a section to hide it.</span>
+        </div>
+        <?php endif; ?>
 
         <!-- Hero Section Editor -->
         <div class="content-card" style="background: #fff; border-radius: 16px; padding: 25px; margin-bottom: 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
@@ -360,11 +425,24 @@ include 'sidebar.php';
                     
                     <div class="form-group">
                         <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #555;">CTA Button Link</label>
-                        <input type="text" name="cta_button_link" value="<?php echo htmlspecialchars($page_content['cta_button_link'] ?? ''); ?>" 
+                        <input type="text" name="cta_button_link" value="<?php echo htmlspecialchars($page_content['cta_button_link'] ?? ''); ?>"
                                style="width: 100%; padding: 12px 16px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 1rem;">
                     </div>
                 </div>
-                
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 20px;">
+                    <div class="form-group">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #555;">CTA Second Button Text</label>
+                        <input type="text" name="cta_button_text_2" value="<?php echo htmlspecialchars($page_content['cta_button_text_2'] ?? ''); ?>"
+                               style="width: 100%; padding: 12px 16px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 1rem;">
+                    </div>
+                    <div class="form-group">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 600; color: #555;">CTA Second Button Link</label>
+                        <input type="text" name="cta_button_link_2" value="<?php echo htmlspecialchars($page_content['cta_button_link_2'] ?? ''); ?>"
+                               style="width: 100%; padding: 12px 16px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 1rem;">
+                    </div>
+                </div>
+
                 <div style="margin-top: 25px;">
                     <button type="submit" style="padding: 14px 30px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; border: none; border-radius: 10px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;">
                         <i class="fas fa-save"></i> Save Hero & CTA Content
@@ -438,22 +516,48 @@ include 'sidebar.php';
                             <i class="fas fa-layer-group"></i>
                         </span>
                         <?php echo htmlspecialchars($section['section_title'] ?: ucwords(str_replace('_', ' ', $section['section_key']))); ?>
+                        <?php if (isset($section['is_active']) && !$section['is_active']): ?>
+                        <span style="padding: 3px 10px; border-radius: 999px; background: #fee2e2; color: #991b1b; font-size: .75rem; font-weight: 600;">Hidden</span>
+                        <?php endif; ?>
                     </h3>
                     <p style="margin: 0; color: #777; font-size: 0.9rem;"><?php echo htmlspecialchars($section['section_subtitle'] ?? ''); ?></p>
+                    <?php
+                    $sk = $section['section_key'];
+                    $uses_items = !$is_faculty || in_array($sk, $managed_pages[$current_page_key]['item_sections'] ?? [], true);
+                    $note = $is_faculty ? ($faculty_section_notes[$sk] ?? (strpos($sk, 'dept_') === 0 ? $faculty_dept_note : '')) : '';
+                    ?>
+                    <?php if ($note): ?>
+                    <p style="margin: 8px 0 0; color: #64748b; font-size: 0.85rem; max-width: 720px;"><i class="fas fa-lightbulb" style="color: #94a3b8;"></i> <?php echo htmlspecialchars($note); ?></p>
+                    <?php endif; ?>
+                    <?php if ($is_faculty && !$uses_items && trim((string) $section['section_description']) !== ''): ?>
+                    <p style="margin: 8px 0 0; color: #475569; font-size: 0.9rem; max-width: 720px; white-space: pre-line;"><?php echo htmlspecialchars($section['section_description']); ?></p>
+                    <?php endif; ?>
+                    <?php if (!empty($section['section_image'])): ?>
+                    <img src="<?php echo htmlspecialchars(preg_match('#^https?://#', $section['section_image']) ? $section['section_image'] : '../' . $section['section_image']); ?>" alt="" style="margin-top: 10px; height: 70px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                    <?php endif; ?>
                 </div>
                 <div style="display: flex; gap: 10px;">
-                    <button onclick="editSection(<?php echo $section['id']; ?>, '<?php echo addslashes($section['section_title']); ?>', '<?php echo addslashes($section['section_subtitle'] ?? ''); ?>', '<?php echo addslashes($section['section_description'] ?? ''); ?>')" 
+                    <button type="button" onclick="editSection(this)"
+                            data-id="<?php echo (int) $section['id']; ?>"
+                            data-title="<?php echo htmlspecialchars($section['section_title'] ?? ''); ?>"
+                            data-subtitle="<?php echo htmlspecialchars($section['section_subtitle'] ?? ''); ?>"
+                            data-description="<?php echo htmlspecialchars($section['section_description'] ?? ''); ?>"
+                            data-image="<?php echo htmlspecialchars($section['section_image'] ?? ''); ?>"
+                            data-active="<?php echo (!isset($section['is_active']) || $section['is_active']) ? '1' : '0'; ?>"
                             style="padding: 8px 15px; background: #6c757d; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-size: 0.85rem;">
                         <i class="fas fa-edit"></i> Edit Section
                     </button>
-                    <button onclick="addItem('<?php echo $current_page_key; ?>', '<?php echo $section['section_key']; ?>')" 
+                    <?php if ($uses_items): ?>
+                    <button onclick="addItem('<?php echo $current_page_key; ?>', '<?php echo $section['section_key']; ?>')"
                             style="padding: 8px 15px; background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); color: #fff; border: none; border-radius: 8px; cursor: pointer; font-size: 0.85rem;">
                         <i class="fas fa-plus"></i> Add Item
                     </button>
+                    <?php endif; ?>
                 </div>
             </div>
-            
-            <?php if (!empty($page_items[$section['section_key']])): ?>
+
+            <?php if (!$uses_items): ?>
+            <?php elseif (!empty($page_items[$section['section_key']])): ?>
             <div style="display: grid; gap: 15px;">
                 <?php foreach ($page_items[$section['section_key']] as $item): ?>
                 <div style="background: <?php echo $item['is_active'] ? 'linear-gradient(145deg, #f8f9fa 0%, #fff 100%)' : '#f0f0f0'; ?>; padding: 20px; border-radius: 12px; border: 2px solid #eee; <?php echo !$item['is_active'] ? 'opacity: 0.7;' : ''; ?>">
@@ -635,9 +739,9 @@ include 'sidebar.php';
 
 <!-- Edit Section Modal -->
 <div id="editSectionModal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1000; align-items: center; justify-content: center;">
-    <div style="background: #fff; padding: 30px; border-radius: 16px; max-width: 500px; width: 90%;">
+    <div style="background: #fff; padding: 30px; border-radius: 16px; max-width: 560px; width: 90%; max-height: 92vh; overflow-y: auto;">
         <h3 style="margin: 0 0 20px 0;"><i class="fas fa-edit"></i> Edit Section</h3>
-        <form method="POST" action="">
+        <form method="POST" action="" enctype="multipart/form-data">
             <input type="hidden" name="action" value="update_section">
             <input type="hidden" name="section_id" id="editSectionId">
             
@@ -651,9 +755,24 @@ include 'sidebar.php';
             </div>
             <div style="margin-bottom: 20px;">
                 <label style="display: block; margin-bottom: 5px; font-weight: 600;">Section Description (optional)</label>
-                <textarea name="section_description" id="editSectionDescription" rows="3" style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px;"></textarea>
+                <textarea name="section_description" id="editSectionDescription" rows="6" style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px; resize: vertical;"></textarea>
+                <small style="color: #888;">Leave a blank line between paragraphs.</small>
             </div>
-            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 15px;">
+                <div>
+                    <label style="display: block; margin-bottom: 5px; font-weight: 600;">Image URL (optional)</label>
+                    <input type="text" name="section_image" id="editSectionImage" style="width: 100%; padding: 12px; border: 2px solid #e0e0e0; border-radius: 8px;">
+                </div>
+                <div>
+                    <label style="display: block; margin-bottom: 5px; font-weight: 600;">Or Upload Image</label>
+                    <input type="file" name="section_image_file" accept="image/*" style="width: 100%; padding: 9px; border: 2px solid #e0e0e0; border-radius: 8px;">
+                </div>
+            </div>
+            <label style="display: flex; align-items: center; gap: 8px; margin-bottom: 20px; cursor: pointer;">
+                <input type="checkbox" name="section_is_active" id="editSectionActive" value="1" style="width: 18px; height: 18px;">
+                <span style="font-weight: 600;">Show on page</span>
+            </label>
+
             <div style="display: flex; gap: 10px;">
                 <button type="submit" style="flex: 1; padding: 12px; background: #667eea; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">Save Section</button>
                 <button type="button" onclick="document.getElementById('editSectionModal').style.display='none'" style="padding: 12px 20px; background: #6c757d; color: #fff; border: none; border-radius: 8px; cursor: pointer;">Cancel</button>
@@ -694,11 +813,15 @@ function addItem(pageKey, sectionKey) {
     document.getElementById('addItemModal').style.display = 'flex';
 }
 
-function editSection(id, title, subtitle, description) {
-    document.getElementById('editSectionId').value = id;
-    document.getElementById('editSectionTitle').value = title;
-    document.getElementById('editSectionSubtitle').value = subtitle;
-    document.getElementById('editSectionDescription').value = description;
+/* Values come from data- attributes, so quotes and line breaks are safe */
+function editSection(btn) {
+    var d = btn.dataset;
+    document.getElementById('editSectionId').value = d.id;
+    document.getElementById('editSectionTitle').value = d.title || '';
+    document.getElementById('editSectionSubtitle').value = d.subtitle || '';
+    document.getElementById('editSectionDescription').value = d.description || '';
+    document.getElementById('editSectionImage').value = d.image || '';
+    document.getElementById('editSectionActive').checked = d.active !== '0';
     document.getElementById('editSectionModal').style.display = 'flex';
 }
 

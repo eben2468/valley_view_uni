@@ -3684,3 +3684,31 @@ a:is(
         background-image: linear-gradient(90deg, #5b8fd1, #7aa2dd) !important;
     }
 }
+
+/* ---- No decorative short lines (2026-12-10) ------------------------------
+   The small gold/colour bars under headings, beside labels and along card
+   edges are removed site-wide. */
+:is([class~="h-0.5"], [class~="h-1"], [class~="h-1.5"], [class~="h-2"], [class~="h-3"]):is([class~="w-8"], [class~="w-10"], [class~="w-12"], [class~="w-14"], [class~="w-16"], [class~="w-20"], [class~="w-24"], [class~="w-28"], [class~="w-32"], [class~="w-36"], [class~="w-40"], [class~="w-48"])[class~="rounded-full"][class*="bg-"]:not(:has(*)),
+.vm-cx-rule, .fsf-rule, .fsf-hero-rule, .vm-stat-rule, .vm-group-rule, .hp-qcard-rule,
+.ws-ov-rule, .sld-ov-mission-rule, .acc-rule, .vvr-rule, .vvu-rule {
+    display: none !important;
+}
+.vm-hx h1::after, .vm-heading::after, .vm-card-title::after, .vm-cta-heading::after,
+.vm-feat::after, .vm-prog::after, .vm-info::after, .fs-account::after,
+.media-head h4::after, .ed-eyebrow::before, .ed-headline::after, .ed-news .ed-section-head h2::after,
+.mv-heading::after, .mv-pillar-title::after, .mv-cta-heading::after,
+.cv-heading::after, .cv-card-title::after, .cv-cta-heading::after,
+.eco-heading::after, .eco-card-title::after, .eco-cta-heading::after,
+.cp-heading::after, .cp-card-title::after, .cp-cta-heading::after,
+.an-heading::after, .an-card-title::after, .an-cta-heading::after,
+.ct-heading::after, .ct-card-heading::after, .ct-cta-heading::after,
+.hp-heading::after, .hp-glance-title::after {
+    content: none !important;
+    display: none !important;
+}
+/* keep the heading-to-text spacing the rules used to provide */
+.vm-hx.vm-hx h1 { margin-bottom: 22px !important; }
+.vm-figure.vm-figure { border-top: 0 !important; padding-top: 0 !important; }
+.vm-cx-title { margin-bottom: 18px; }
+.fsf-hero-sub { margin-bottom: 22px; }
+.fsf-title { margin-bottom: 14px; }

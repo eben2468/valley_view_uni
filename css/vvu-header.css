@@ -793,8 +793,8 @@
     left: 0;
     right: 0;
     z-index: 5;
-    background: linear-gradient(180deg, #fff 0%, var(--vvu-paper-warm) 100%);
-    border-top: 3px solid var(--vvu-gold);
+    background: linear-gradient(180deg, #fff 0%, #f8fafc 100%);
+    border-top: 1px solid var(--vvu-hair);
     box-shadow: var(--vvu-shadow-lg);
     opacity: 0;
     visibility: hidden;
@@ -827,13 +827,13 @@
 }
 
 .vvu-search__field:focus-within {
-    border-color: var(--vvu-gold);
-    box-shadow: 0 0 0 4px rgba(240, 180, 41, .18);
+    border-color: #94a3b8;
+    box-shadow: 0 0 0 4px rgba(30, 58, 138, .08);
 }
 
 .vvu-search__field>i {
     font-size: 17px;
-    color: var(--vvu-gold-deep);
+    color: #64748b;
 }
 
 /* Materialize styles bare inputs aggressively — reset everything explicitly. */
@@ -883,7 +883,7 @@
 
 .vvu-search__submit:hover,
 .vvu-search__submit:focus {
-    background: var(--vvu-ember-deep);
+    background: var(--vvu-navy-deep);
     transform: translateY(-1px);
 }
 
@@ -919,8 +919,8 @@
 .vvu-search__hints a:hover,
 .vvu-search__hints a:focus {
     color: var(--vvu-navy-deep);
-    background: rgba(240, 180, 41, .18);
-    border-color: var(--vvu-gold);
+    background: #f1f5f9;
+    border-color: #cbd5e1;
 }
 
 .vvu-search__close {
@@ -1340,7 +1340,7 @@
     font-weight: 600;
     letter-spacing: .14em;
     text-transform: uppercase;
-    color: var(--vvu-gold-soft);
+    color: rgba(255, 255, 255, .72);
 }
 
 .vvu-drawer__close {
@@ -1358,7 +1358,7 @@
 
 .vvu-drawer__close:hover,
 .vvu-drawer__close:focus {
-    background: var(--vvu-ember);
+    background: rgba(255, 255, 255, .24);
 }
 
 .vvu-drawer__body {
@@ -1371,7 +1371,7 @@
 .vvu-drawer__search {
     padding: 16px 18px;
     border-bottom: 1px solid var(--vvu-hair);
-    background: var(--vvu-paper-warm);
+    background: #f8fafc;
 }
 
 .vvu-drawer__search .vvu-search__field {
@@ -1420,20 +1420,20 @@
 
 .vvu-acc__row>a:hover,
 .vvu-acc__row>button:hover {
-    color: var(--vvu-ember-deep);
-    background: var(--vvu-paper-warm);
+    color: var(--vvu-navy-deep);
+    background: #f8fafc;
 }
 
 .vvu-acc__row i {
     flex: 0 0 auto;
     font-size: 12px;
-    color: var(--vvu-gold-deep);
+    color: #94a3b8;
     transition: transform .3s var(--vvu-ease-out);
 }
 
 .vvu-acc>li.is-open>.vvu-acc__row>button {
-    color: var(--vvu-ember-deep);
-    background: var(--vvu-paper-warm);
+    color: var(--vvu-navy-deep);
+    background: #f8fafc;
 }
 
 .vvu-acc>li.is-open>.vvu-acc__row i {
@@ -1443,7 +1443,7 @@
 .vvu-acc__panel {
     display: grid;
     grid-template-rows: 0fr;
-    background: var(--vvu-paper-warm);
+    background: #f8fafc;
     transition: grid-template-rows .34s var(--vvu-ease-out);
 }
 
@@ -1470,7 +1470,7 @@
     font-weight: 700 !important;
     letter-spacing: .16em;
     text-transform: uppercase;
-    color: var(--vvu-gold-deep);
+    color: #64748b;
 }
 
 .vvu-acc__group a {
@@ -1485,8 +1485,8 @@
 }
 
 .vvu-acc__group a:hover {
-    color: var(--vvu-ember-deep);
-    border-color: var(--vvu-gold);
+    color: var(--vvu-navy-deep);
+    border-color: #94a3b8;
     padding-left: 22px;
 }
 
@@ -1512,7 +1512,7 @@
     color: var(--vvu-navy);
     font-size: 12.5px;
     font-weight: 600;
-    background: var(--vvu-paper-warm);
+    background: #fff;
     border: 1px solid var(--vvu-hair);
     border-radius: 999px;
     transition: color .2s var(--vvu-ease), background-color .2s var(--vvu-ease),
@@ -1521,8 +1521,8 @@
 
 .vvu-chips a:hover {
     color: var(--vvu-navy-deep);
-    background: rgba(240, 180, 41, .2);
-    border-color: var(--vvu-gold);
+    background: #f1f5f9;
+    border-color: #cbd5e1;
 }
 
 .vvu-drawer__cta {
@@ -1574,12 +1574,17 @@
 
 .vvu-drawer__contact i {
     font-size: 11px;
-    color: var(--vvu-gold);
+    color: rgba(255, 255, 255, .5);
 }
 
 .vvu-drawer__contact a:hover {
     color: #fff;
 }
+/* Drawer: neutral accents (no gold) */
+.vvu-drawer :focus-visible { outline-color: #94a3b8; }
+.vvu-drawer__head :focus-visible { outline-color: rgba(255, 255, 255, .55); }
+.vvu-drawer .vvu-panel-title::after { background: linear-gradient(90deg, #cbd5e1, rgba(203, 213, 225, 0)); }
+.vvu-drawer .vvu-cta i { background: rgba(255, 255, 255, .16); color: #fff; }
 
 /* --------------------------------------------------------------------------
    11. BREAKPOINT SWITCH

@@ -246,9 +246,9 @@ if (!function_exists('vvu_split_sections')) {
     <!-- HERO SLIDER BUTTONS (placement + styling, see includes/slider_buttons.php) -->
     <link href="<?php echo $vvu_root; ?>css/slider-buttons.css?v=1.2" rel="stylesheet" />
     <!-- MASTHEAD & NAVIGATION (loads last so it wins over the legacy theme) -->
-    <link href="<?php echo $vvu_root; ?>css/vvu-header.css?v=1.2" rel="stylesheet" />
+    <link href="<?php echo $vvu_root; ?>css/vvu-header.css?v=1.4" rel="stylesheet" />
     <!-- BRAND COLOURS for icon tiles, badges, chips and buttons (see file header) -->
-    <link href="<?php echo $vvu_root; ?>css/vvu-brand-icons.css?v=1.0" rel="stylesheet" />
+    <link href="<?php echo $vvu_root; ?>css/vvu-brand-icons.css?v=1.1" rel="stylesheet" />
     <script src="<?php echo $vvu_root; ?>js/vvu-header.js" defer></script>
 </head>
 

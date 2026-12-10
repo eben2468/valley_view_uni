@@ -128,8 +128,8 @@ try {
                     'column' => 4,
                     'links' => [
                         ['Faculty of Science', 'faculty_of_science.php'],
-                        ['School of Business', 'academic_programs_overview.php'],
-                        ['Faculty of Arts & Social Science', 'academic_programs_overview.php'],
+                        ['School of Business', 'school_of_business.php'],
+                        ['Faculty of Arts & Social Science', 'faculty_of_arts_and_social_sciences.php'],
                         ['School of Nursing and Midwifery', 'academic_programs_overview.php'],
                         ['School of Graduate Studies', 'academic_programs_overview.php'],
                         ['School of Theology & Missions', 'academic_programs_overview.php']
