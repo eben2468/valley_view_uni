@@ -230,7 +230,20 @@ if ($ready) {
     $avgComplete = $totalCount ? (int) round(array_sum(array_column($researchers, 'complete')) / $totalCount) : 0;
 }
 
-$views['claims'] .= !empty($pendingCount) ? ' (' . $pendingCount . ')' : '';
+$viewCounts = ['claims' => (int) ($pendingCount ?? 0)];
+$viewGroups = [
+    'Claims' => ['claims', 'history'],
+    'People' => ['researchers', 'accounts'],
+    'Office' => ['activity', 'settings'],
+];
+$viewNotes = [
+    'claims'      => 'Researchers asking to manage a profile. Check each request, then approve or decline it.',
+    'history'     => 'Claims that have already been approved or declined.',
+    'researchers' => 'Every researcher in VVU Scholar, with claim status and how complete each profile is.',
+    'accounts'    => 'Researcher sign-in accounts: suspend, restore or send a password reset link.',
+    'activity'    => 'Recent sign-ins and profile changes made by researchers.',
+    'settings'    => 'How claims and researcher accounts work.',
+];
 ?>
 
 <style>
@@ -266,16 +279,17 @@ $views['claims'] .= !empty($pendingCount) ? ' (' . $pendingCount . ')' : '';
 <main class="main-content">
 <div class="vvro">
 
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-        <div>
+    <header class="vx-pagehead">
+        <div class="vx-pagehead__text">
+            <span class="vx-pagehead__kicker">VVU Scholar</span>
             <h1>Research Office</h1>
-            <p class="vvro-lead">Approve profile claims, look after researchers and keep VVU Scholar up to date.</p>
+            <p>Approve profile claims, look after researchers and keep VVU Scholar up to date.</p>
         </div>
-        <div class="d-flex flex-wrap gap-2">
+        <div class="vx-pagehead__actions">
             <a class="btn btn-outline-secondary" href="../research/" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square me-1"></i> View portal</a>
-            <a class="btn btn-primary" style="background:#1e3a8a;border-color:#1e3a8a" href="manage_research.php"><i class="fas fa-pen-to-square me-1"></i> Edit portal content</a>
+            <a class="btn btn-primary" href="manage_research.php"><i class="fas fa-pen-to-square me-1"></i> <?php echo vvu_admin_role($pdo) === 'research' ? 'Researchers &amp; publications' : 'Edit portal content'; ?></a>
         </div>
-    </div>
+    </header>
 
     <?php if ($roleNotice): ?>
         <div class="alert alert-info"><?php echo h($roleNotice); ?></div>
@@ -306,56 +320,75 @@ $views['claims'] .= !empty($pendingCount) ? ' (' . $pendingCount . ')' : '';
 
     <!-- Summary -->
     <?php $claimedPct = $totalCount ? (int) round($claimedCount / $totalCount * 100) : 0; ?>
-    <div class="row g-3 mb-4">
-        <div class="col-6 col-lg-3">
-            <div class="stat-card<?php echo $pendingCount ? ' stat-card--alert' : ''; ?>">
-                <div class="stat-icon"><i class="fas fa-inbox"></i></div>
-                <div class="stat-content">
-                    <div class="stat-value"><?php echo number_format($pendingCount); ?></div>
-                    <div class="stat-label">Waiting for review</div>
-                    <div class="stat-sub"><?php echo $pendingCount ? 'Claims need a decision' : 'Nothing waiting'; ?></div>
-                </div>
+    <div class="vx-statrow vx-statrow--4">
+        <div class="stat-card<?php echo $pendingCount ? ' stat-card--alert' : ''; ?>">
+            <div class="stat-content">
+                <div class="stat-value"><?php echo number_format($pendingCount); ?></div>
+                <div class="stat-label">Waiting for review</div>
+                <div class="stat-sub"><?php echo $pendingCount ? 'Claims need a decision' : 'Nothing waiting'; ?></div>
             </div>
         </div>
-        <div class="col-6 col-lg-3">
-            <div class="stat-card">
-                <div class="stat-icon"><i class="fas fa-user-check"></i></div>
-                <div class="stat-content">
-                    <div class="stat-value"><?php echo number_format($claimedCount); ?><span class="stat-of">of <?php echo number_format($totalCount); ?></span></div>
-                    <div class="stat-label">Profiles claimed</div>
-                    <div class="stat-meter" title="<?php echo $claimedPct; ?>%"><i style="width:<?php echo $claimedPct; ?>%"></i></div>
-                    <div class="stat-sub"><?php echo $claimedPct; ?>% manage their own profile</div>
-                </div>
+        <div class="stat-card">
+            <div class="stat-content">
+                <div class="stat-value"><?php echo number_format($claimedCount); ?><span class="stat-of">of <?php echo number_format($totalCount); ?></span></div>
+                <div class="stat-label">Profiles claimed</div>
+                <div class="stat-meter" title="<?php echo $claimedPct; ?>%"><i style="width:<?php echo $claimedPct; ?>%"></i></div>
+                <div class="stat-sub"><?php echo $claimedPct; ?>% manage their own profile</div>
             </div>
         </div>
-        <div class="col-6 col-lg-3">
-            <div class="stat-card">
-                <div class="stat-icon"><i class="fas fa-key"></i></div>
-                <div class="stat-content">
-                    <div class="stat-value"><?php echo number_format($activeAccounts); ?></div>
-                    <div class="stat-label">Active accounts</div>
-                    <div class="stat-sub">Researchers who can sign in</div>
-                </div>
+        <div class="stat-card">
+            <div class="stat-content">
+                <div class="stat-value"><?php echo number_format($activeAccounts); ?></div>
+                <div class="stat-label">Active accounts</div>
+                <div class="stat-sub">Researchers who can sign in</div>
             </div>
         </div>
-        <div class="col-6 col-lg-3">
-            <div class="stat-card">
-                <div class="stat-icon"><i class="fas fa-chart-pie"></i></div>
-                <div class="stat-content">
-                    <div class="stat-value"><?php echo $avgComplete; ?>%</div>
-                    <div class="stat-label">Average completeness</div>
-                    <div class="stat-meter" title="<?php echo (int) $avgComplete; ?>%"><i style="width:<?php echo (int) $avgComplete; ?>%"></i></div>
-                    <div class="stat-sub">Photo, bio, ORCID, email and more</div>
-                </div>
+        <div class="stat-card">
+            <div class="stat-content">
+                <div class="stat-value"><?php echo $avgComplete; ?>%</div>
+                <div class="stat-label">Average completeness</div>
+                <div class="stat-meter" title="<?php echo (int) $avgComplete; ?>%"><i style="width:<?php echo (int) $avgComplete; ?>%"></i></div>
+                <div class="stat-sub">Photo, bio, ORCID, email and more</div>
             </div>
         </div>
     </div>
 
-    <ul class="nav nav-pills flex-wrap gap-2 mb-4">
-        <?php foreach ($views as $key => $label): ?>
-            <li class="nav-item"><a class="nav-link <?php echo $view === $key ? 'active' : ''; ?>" href="research_office.php?view=<?php echo h($key); ?>"><?php echo h($label); ?></a></li>
-        <?php endforeach; ?>
-    </ul>
+    <div class="vx-workspace">
+        <?php
+        // Two-level menu: the group tabs, then the sections inside the current group.
+        $navGroup = array_key_first($viewGroups);
+        foreach ($viewGroups as $g => $keys) { if (in_array($view, $keys, true)) { $navGroup = $g; } }
+        ?>
+        <nav class="vx-topnav" aria-label="Research Office sections">
+            <div class="vx-topnav__groups">
+                <?php foreach ($viewGroups as $groupLabel => $groupKeys):
+                    $groupKeys = array_values(array_filter($groupKeys, function ($k) use ($views) { return isset($views[$k]); }));
+                    if (!$groupKeys) { continue; }
+                    $groupCount = 0;
+                    foreach ($groupKeys as $k) { $groupCount += (int) ($viewCounts[$k] ?? 0); } ?>
+                    <a href="research_office.php?view=<?php echo h($groupKeys[0]); ?>"<?php echo $groupLabel === $navGroup ? ' class="is-active" aria-current="true"' : ''; ?>>
+                        <?php echo h($groupLabel); ?>
+                        <?php if ($groupCount): ?><span class="vx-topnav__count"><?php echo $groupCount; ?></span><?php endif; ?>
+                    </a>
+                <?php endforeach; ?>
+            </div>
+            <div class="vx-topnav__items">
+                <?php foreach ($viewGroups[$navGroup] as $key): if (!isset($views[$key])) { continue; } ?>
+                    <a href="research_office.php?view=<?php echo h($key); ?>"<?php echo $view === $key ? ' class="is-active" aria-current="page"' : ''; ?>>
+                        <?php echo h($views[$key]); ?>
+                        <?php if (!empty($viewCounts[$key])): ?><span class="vx-topnav__count"><?php echo (int) $viewCounts[$key]; ?></span><?php endif; ?>
+                    </a>
+                <?php endforeach; ?>
+            </div>
+        </nav>
+
+        <section class="vx-workspace__main">
+            <div class="vx-sectionhead">
+                <div>
+                    <h2><?php echo h($views[$view]); ?></h2>
+                    <?php if (!empty($viewNotes[$view])): ?><p><?php echo h($viewNotes[$view]); ?></p><?php endif; ?>
+                </div>
+            </div>
 
 <?php
 /* ==========================================================================
@@ -387,11 +420,11 @@ if ($view === 'claims'):
     </datalist>
 
     <?php if (!$claims): ?>
-        <div class="card"><div class="card-body text-center py-5">
-            <div class="fw-semibold" style="color:#1e3a8a">No claims are waiting</div>
-            <p class="text-muted mb-0">New requests from <a href="../research/claim.php" target="_blank">Claim Your Profile</a> appear here.
+        <div class="vx-empty">
+            <h3>No claims are waiting</h3>
+            <p>New requests from <a href="../research/claim.php" target="_blank">Claim Your Profile</a> appear here.
                 To get more researchers on board, invite them from the <a href="research_office.php?view=researchers&amp;status=unclaimed">Researchers</a> list.</p>
-        </div></div>
+        </div>
     <?php endif; ?>
 
     <?php foreach ($claims as $c):
@@ -850,6 +883,9 @@ else:
         </div>
     </div>
 <?php endif; ?>
+
+        </section>
+    </div>
 
 </div>
 </main>

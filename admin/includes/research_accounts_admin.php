@@ -226,7 +226,7 @@ function vvura_render(PDO $pdo)
 
     $scholarList = $pdo->query(
         "SELECT s.id, s.full_name FROM research_scholars s
-          WHERE s.is_active = 1
+          WHERE s.is_active = 1 AND s.merged_into IS NULL
             AND NOT EXISTS (SELECT 1 FROM research_accounts a WHERE a.scholar_id = s.id AND a.status IN ('active','suspended'))
           ORDER BY s.full_name"
     )->fetchAll(PDO::FETCH_KEY_PAIR);

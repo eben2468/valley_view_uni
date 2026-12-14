@@ -51,18 +51,58 @@ $tabs = [
     'reviews'      => ['Reviews', 'fa-star'],
 ];
 
+// Left-hand section menu: groups, and one line under each section's heading.
+$tabGroups = [
+    'Portal page'   => ['settings', 'sections', 'stats', 'highlights', 'partners'],
+    'Catalogue'     => ['scholars', 'publications', 'units', 'areas'],
+    'Data'          => ['import', 'quality', 'reviews'],
+    'People'        => ['accounts'],
+];
+$tabNotes = [
+    'settings'     => 'Hero, metrics, call to action and search-engine text for the portal landing page.',
+    'sections'     => 'Headings and introductions for each block of the landing page.',
+    'stats'        => 'The figures shown in the tiles under the hero.',
+    'scholars'     => 'Every researcher profile in the directory.',
+    'publications' => 'The publication catalogue.',
+    'units'        => 'Faculties and schools used to group researchers.',
+    'areas'        => 'Research areas shown on the portal.',
+    'highlights'   => 'Featured items on the landing page.',
+    'partners'     => 'Partner organisations shown on the portal.',
+    'import'       => 'Bring in researchers and publications from OpenAlex, ORCID or a file.',
+    'accounts'     => 'Researcher sign-in accounts and profile claims.',
+    'quality'      => 'Find duplicates and gaps, and refresh citation data.',
+    'reviews'      => 'Changes researchers made that are waiting for a check.',
+];
+$tabCounts = [];
+
 if ($vvurqPending = vvurq_pending_reviews($pdo)) {
-    $tabs['reviews'][0] .= ' (' . $vvurqPending . ')';
+    $tabCounts['reviews'] = $vvurqPending;
 }
 
 // Claims waiting for the Research Office show as a count on the tab.
 if ($vvuraPending = vvura_pending_count($pdo)) {
-    $tabs['accounts'][0] .= ' (' . $vvuraPending . ')';
+    $tabCounts['accounts'] = $vvuraPending;
 }
 
-$tab = $_GET['tab'] ?? 'settings';
+/* Research Office accounts (includes/admin_roles.php) look after researchers and
+   their data. How the portal looks and is structured (page text, sections, stat
+   tiles, highlights, partners, faculties, research areas, colours and icons)
+   stays with administrators. Enforced again below for saves and deletes. */
+$vvurOfficeTabs = ['scholars', 'publications', 'import', 'quality', 'reviews', 'accounts'];
+$vvurOfficeOnly = vvu_admin_role($pdo) === 'research';
+if ($vvurOfficeOnly) {
+    $tabs = array_intersect_key($tabs, array_flip($vvurOfficeTabs));
+    foreach ($tabGroups as $groupLabel => $groupKeys) {
+        $tabGroups[$groupLabel] = array_values(array_intersect($groupKeys, $vvurOfficeTabs));
+        if (!$tabGroups[$groupLabel]) {
+            unset($tabGroups[$groupLabel]);
+        }
+    }
+}
+
+$tab = $_GET['tab'] ?? array_key_first($tabs);
 if (!isset($tabs[$tab])) {
-    $tab = 'settings';
+    $tab = array_key_first($tabs);
 }
 
 $colorOptions = [
@@ -107,7 +147,8 @@ foreach ($pdo->query("SELECT id, name FROM research_areas ORDER BY display_order
     $areaOptions[$row['id']] = $row['name'];
 }
 $scholarOptions = [];
-foreach ($pdo->query("SELECT id, full_name FROM research_scholars ORDER BY full_name") as $row) {
+// Merged duplicates (merged_into set) are folded into another profile: never offer them.
+foreach ($pdo->query("SELECT id, full_name FROM research_scholars WHERE merged_into IS NULL ORDER BY full_name") as $row) {
     $scholarOptions[$row['id']] = $row['full_name'];
 }
 
@@ -336,6 +377,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && preg_match('/^(q|rv)_/', (string) (
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && strpos((string) ($_POST['action'] ?? ''), 'acct_') === 0) {
     vvu_require_csrf();
     vvura_handle_post($pdo);
+}
+
+if ($vvurOfficeOnly && $_SERVER['REQUEST_METHOD'] === 'POST'
+    && in_array($_POST['action'] ?? '', ['save_settings', 'save_row'], true)) {
+    vvu_require_csrf();
+    vvur_redirect($tab, 'danger', 'Only a website administrator can change how the portal looks.');
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -864,6 +911,9 @@ if (isset($_GET['delete'], $_GET['type'])) {
         'scholars'     => 'research_scholars',
         'publications' => 'research_publications',
     ];
+    if ($vvurOfficeOnly) {
+        $deletable = array_intersect_key($deletable, array_flip(['scholars', 'publications']));
+    }
     $type = $_GET['type'];
     if (!isset($deletable[$type])) {
         vvur_redirect($tab, 'danger', 'Unknown record type.');
@@ -1078,29 +1128,32 @@ function vvur_delete_link($type, $id, $what, $csrf)
 
 <main class="main-content">
 
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-        <div>
-            <h1 class="h3 mb-1">Research Portal <span class="text-muted">(VVU Scholar)</span></h1>
-            <p class="text-muted mb-0">
-                Everything published at <code>/research/</code> — the landing page, the researcher
-                directory, the publication catalogue and the faculty statistics.
-            </p>
+    <header class="vx-pagehead">
+        <div class="vx-pagehead__text">
+            <span class="vx-pagehead__kicker">VVU Scholar</span>
+            <h1>Research Portal</h1>
+            <?php if ($vvurOfficeOnly): ?>
+                <p>The researchers, publications and citation data behind VVU Scholar.</p>
+            <?php else: ?>
+                <p>Everything published at <code>/research/</code>: the landing page, the researcher directory,
+                   the publication catalogue and the faculty statistics.</p>
+            <?php endif; ?>
         </div>
-        <div class="d-flex gap-2">
+        <div class="vx-pagehead__actions">
             <a class="btn btn-outline-secondary" href="../research/index.php" target="_blank" rel="noopener">
                 <i class="fas fa-external-link-alt me-1"></i> View portal
             </a>
-            <form method="post" class="d-inline">
+            <form method="post">
                 <?php echo vvu_csrf_field(); ?>
                 <input type="hidden" name="action" value="recount">
                 <input type="hidden" name="back" value="<?php echo h($tab); ?>">
-                <button class="btn btn-outline-primary" type="submit"
+                <button class="btn btn-primary" type="submit"
                         title="Rebuild every researcher's citation totals from the publications in the catalogue">
                     <i class="fas fa-rotate me-1"></i> Recount metrics
                 </button>
             </form>
         </div>
-    </div>
+    </header>
 
     <?php if ($flash): ?>
         <div class="alert alert-<?php echo h($flash['type']); ?> alert-dismissible fade show">
@@ -1111,42 +1164,62 @@ function vvur_delete_link($type, $id, $what, $csrf)
     <?php endif; ?>
 
     <!-- Live figures, so an editor can see the effect of what they just saved -->
-    <div class="row g-3 mb-4">
+    <div class="vx-statrow">
         <?php
         $summary = [
-            ['Researchers',   $metrics['scholars'],     'fa-user-graduate', 'primary'],
-            ['Publications',  $metrics['publications'], 'fa-book-open',     'info'],
-            ['Citations',     $metrics['citations'],    'fa-quote-right',   'success'],
-            ['h-index',       $metrics['h_index'],      'fa-chart-line',    'warning'],
-            ['Faculties',     $metrics['units'],        'fa-building-columns', 'secondary'],
-            ['Research areas',$metrics['areas'],        'fa-flask',         'dark'],
+            ['Researchers',    $metrics['scholars']],
+            ['Publications',   $metrics['publications']],
+            ['Citations',      $metrics['citations']],
+            ['h-index',        $metrics['h_index']],
+            ['Faculties',      $metrics['units']],
+            ['Research areas', $metrics['areas']],
         ];
         foreach ($summary as $card): ?>
-            <div class="col-6 col-lg-2">
-                <div class="card border-0 shadow-sm h-100">
-                    <div class="card-body py-3">
-                        <div class="d-flex align-items-center gap-2 mb-1 text-<?php echo h($card[3]); ?>">
-                            <i class="fas <?php echo h($card[2]); ?>"></i>
-                            <small class="text-muted text-uppercase" style="font-size:11px;letter-spacing:.08em"><?php echo h($card[0]); ?></small>
-                        </div>
-                        <div class="h4 mb-0 fw-bold"><?php echo number_format($card[1]); ?></div>
-                    </div>
+            <div class="stat-card">
+                <div class="stat-content">
+                    <div class="stat-value"><?php echo number_format($card[1]); ?></div>
+                    <div class="stat-label"><?php echo h($card[0]); ?></div>
                 </div>
             </div>
         <?php endforeach; ?>
     </div>
 
-    <!-- Tabs -->
-    <ul class="nav nav-pills flex-wrap gap-2 mb-4">
-        <?php foreach ($tabs as $key => $meta): ?>
-            <li class="nav-item">
-                <a class="nav-link <?php echo $tab === $key ? 'active' : ''; ?>"
-                   href="manage_research.php?tab=<?php echo h($key); ?>">
-                    <i class="fas <?php echo h($meta[1]); ?> me-1"></i> <?php echo h($meta[0]); ?>
-                </a>
-            </li>
-        <?php endforeach; ?>
-    </ul>
+    <div class="vx-workspace">
+        <?php
+        // Two-level menu: the group tabs, then the sections inside the current group.
+        $navGroup = array_key_first($tabGroups);
+        foreach ($tabGroups as $g => $keys) { if (in_array($tab, $keys, true)) { $navGroup = $g; } }
+        ?>
+        <nav class="vx-topnav" aria-label="Research Portal sections">
+            <div class="vx-topnav__groups">
+                <?php foreach ($tabGroups as $groupLabel => $groupKeys):
+                    $groupKeys = array_values(array_filter($groupKeys, function ($k) use ($tabs) { return isset($tabs[$k]); }));
+                    if (!$groupKeys) { continue; }
+                    $groupCount = 0;
+                    foreach ($groupKeys as $k) { $groupCount += (int) ($tabCounts[$k] ?? 0); } ?>
+                    <a href="manage_research.php?tab=<?php echo h($groupKeys[0]); ?>"<?php echo $groupLabel === $navGroup ? ' class="is-active" aria-current="true"' : ''; ?>>
+                        <?php echo h($groupLabel); ?>
+                        <?php if ($groupCount): ?><span class="vx-topnav__count"><?php echo $groupCount; ?></span><?php endif; ?>
+                    </a>
+                <?php endforeach; ?>
+            </div>
+            <div class="vx-topnav__items">
+                <?php foreach ($tabGroups[$navGroup] as $key): if (!isset($tabs[$key])) { continue; } ?>
+                    <a href="manage_research.php?tab=<?php echo h($key); ?>"<?php echo $tab === $key ? ' class="is-active" aria-current="page"' : ''; ?>>
+                        <?php echo h($tabs[$key][0]); ?>
+                        <?php if (!empty($tabCounts[$key])): ?><span class="vx-topnav__count"><?php echo (int) $tabCounts[$key]; ?></span><?php endif; ?>
+                    </a>
+                <?php endforeach; ?>
+            </div>
+        </nav>
+
+        <section class="vx-workspace__main">
+            <div class="vx-sectionhead">
+                <div>
+                    <h2><?php echo h($tabs[$tab][0]); ?></h2>
+                    <?php if (!empty($tabNotes[$tab])): ?><p><?php echo h($tabNotes[$tab]); ?></p><?php endif; ?>
+                </div>
+            </div>
 
     <?php
     /* ======================================================================
@@ -1172,9 +1245,12 @@ function vvur_delete_link($type, $id, $what, $csrf)
                 </div>
             <?php endforeach; ?>
 
-            <button class="btn btn-primary btn-lg" type="submit">
-                <i class="fas fa-save me-1"></i> Save page content
-            </button>
+            <div class="vx-savebar">
+                <span>Changes go live on the portal as soon as you save.</span>
+                <button class="btn btn-primary" type="submit">
+                    <i class="fas fa-save me-1"></i> Save page content
+                </button>
+            </div>
         </form>
 
     <?php
@@ -1184,10 +1260,11 @@ function vvur_delete_link($type, $id, $what, $csrf)
     elseif ($tab === 'scholars'):
         $search  = trim((string) ($_GET['q'] ?? ''));
         $listSql = "SELECT s.*, u.name AS unit_name FROM research_scholars s
-                    LEFT JOIN research_units u ON u.id = s.unit_id";
+                    LEFT JOIN research_units u ON u.id = s.unit_id
+                    WHERE s.merged_into IS NULL";
         $params  = [];
         if ($search !== '') {
-            $listSql .= " WHERE s.full_name LIKE ? OR s.position LIKE ? OR s.interests LIKE ?";
+            $listSql .= " AND (s.full_name LIKE ? OR s.position LIKE ? OR s.interests LIKE ?)";
             $params = ["%$search%", "%$search%", "%$search%"];
         }
         $listSql .= " ORDER BY s.citations DESC, s.full_name LIMIT 300";
@@ -1196,7 +1273,7 @@ function vvur_delete_link($type, $id, $what, $csrf)
         $scholars = $stmt->fetchAll(PDO::FETCH_ASSOC);
     ?>
         <div class="row g-4">
-            <div class="col-xl-5">
+            <div class="col-12">
                 <div class="card border-0 shadow-sm">
                     <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
                         <h2 class="h6 mb-0 fw-bold">
@@ -1216,20 +1293,20 @@ function vvur_delete_link($type, $id, $what, $csrf)
 
                             <div class="row">
                                 <?php
-                                vvur_control('title', ['label' => 'Title', 'type' => 'text', 'col' => 3, 'help' => 'Prof., Dr., Mr., Mrs.'], $editRow['title'] ?? '');
-                                vvur_control('full_name', ['label' => 'Full name', 'type' => 'text', 'col' => 9, 'required' => true], $editRow['full_name'] ?? '');
-                                vvur_control('position', ['label' => 'Position', 'type' => 'text', 'col' => 12, 'help' => 'e.g. Senior Lecturer, Department of Computer Science'], $editRow['position'] ?? '');
-                                vvur_control('unit_id', ['label' => 'Faculty / School', 'type' => 'select', 'col' => 12, 'options_var' => 'unitOptions', 'blank' => '— not assigned —'], $editRow['unit_id'] ?? '', ['unitOptions' => $unitOptions]);
-                                vvur_control('email', ['label' => 'Email', 'type' => 'text', 'col' => 6], $editRow['email'] ?? '');
-                                vvur_control('phone', ['label' => 'Phone', 'type' => 'text', 'col' => 6], $editRow['phone'] ?? '');
-                                vvur_control('photo', ['label' => 'Photo', 'type' => 'image', 'col' => 12, 'help' => 'Square works best. Without one the profile shows the researcher\'s initials.'], $editRow['photo'] ?? '');
+                                vvur_control('title', ['label' => 'Title', 'type' => 'text', 'col' => 2, 'help' => 'Prof., Dr., Mr., Mrs.'], $editRow['title'] ?? '');
+                                vvur_control('full_name', ['label' => 'Full name', 'type' => 'text', 'col' => 5, 'required' => true], $editRow['full_name'] ?? '');
+                                vvur_control('position', ['label' => 'Position', 'type' => 'text', 'col' => 5, 'help' => 'e.g. Senior Lecturer, Department of Computer Science'], $editRow['position'] ?? '');
+                                vvur_control('unit_id', ['label' => 'Faculty / School', 'type' => 'select', 'col' => 4, 'options_var' => 'unitOptions', 'blank' => '— not assigned —'], $editRow['unit_id'] ?? '', ['unitOptions' => $unitOptions]);
+                                vvur_control('email', ['label' => 'Email', 'type' => 'text', 'col' => 4], $editRow['email'] ?? '');
+                                vvur_control('phone', ['label' => 'Phone', 'type' => 'text', 'col' => 4], $editRow['phone'] ?? '');
+                                vvur_control('photo', ['label' => 'Photo', 'type' => 'image', 'col' => 6, 'help' => 'Square works best. Without one the profile shows the researcher\'s initials.'], $editRow['photo'] ?? '');
+                                vvur_control('interests', ['label' => 'Research interests', 'type' => 'text', 'col' => 6, 'help' => 'Comma-separated. Shown as tags and searchable.'], $editRow['interests'] ?? '');
                                 vvur_control('bio', ['label' => 'Biography', 'type' => 'textarea', 'col' => 12, 'rows' => 4], $editRow['bio'] ?? '');
-                                vvur_control('interests', ['label' => 'Research interests', 'type' => 'text', 'col' => 12, 'help' => 'Comma-separated. Shown as tags and searchable.'], $editRow['interests'] ?? '');
                                 ?>
 
                                 <div class="col-12 mb-3">
                                     <label class="form-label fw-semibold">Research areas</label>
-                                    <div class="border rounded p-2" style="max-height:150px;overflow-y:auto">
+                                    <div class="border rounded p-3" style="columns:3 220px;column-gap:24px;max-height:220px;overflow-y:auto">
                                         <?php if (!$areaOptions): ?>
                                             <p class="text-muted small mb-0">No research areas defined yet — add them on the Research Areas tab.</p>
                                         <?php endif; ?>
@@ -1248,12 +1325,12 @@ function vvur_delete_link($type, $id, $what, $csrf)
                             <h3 class="h6 fw-bold mt-2 mb-3 text-muted text-uppercase" style="font-size:11px;letter-spacing:.1em">Scholarly profiles</h3>
                             <div class="row">
                                 <?php
-                                vvur_control('google_scholar_id', ['label' => 'Google Scholar', 'type' => 'text', 'col' => 6, 'help' => 'The id after <code>user=</code>, or paste the whole profile URL.'], $editRow['google_scholar_id'] ?? '');
-                                vvur_control('orcid', ['label' => 'ORCID iD', 'type' => 'text', 'col' => 6, 'help' => '0000-0002-1825-0097'], $editRow['orcid'] ?? '');
-                                vvur_control('researchgate_url', ['label' => 'ResearchGate URL', 'type' => 'text', 'col' => 6], $editRow['researchgate_url'] ?? '');
-                                vvur_control('scopus_id', ['label' => 'Scopus author id', 'type' => 'text', 'col' => 6], $editRow['scopus_id'] ?? '');
-                                vvur_control('linkedin_url', ['label' => 'LinkedIn', 'type' => 'text', 'col' => 6], $editRow['linkedin_url'] ?? '');
-                                vvur_control('website', ['label' => 'Personal website', 'type' => 'text', 'col' => 6], $editRow['website'] ?? '');
+                                vvur_control('google_scholar_id', ['label' => 'Google Scholar', 'type' => 'text', 'col' => 4, 'help' => 'The id after <code>user=</code>, or paste the whole profile URL.'], $editRow['google_scholar_id'] ?? '');
+                                vvur_control('orcid', ['label' => 'ORCID iD', 'type' => 'text', 'col' => 4, 'help' => '0000-0002-1825-0097'], $editRow['orcid'] ?? '');
+                                vvur_control('researchgate_url', ['label' => 'ResearchGate URL', 'type' => 'text', 'col' => 4], $editRow['researchgate_url'] ?? '');
+                                vvur_control('scopus_id', ['label' => 'Scopus author id', 'type' => 'text', 'col' => 4], $editRow['scopus_id'] ?? '');
+                                vvur_control('linkedin_url', ['label' => 'LinkedIn', 'type' => 'text', 'col' => 4], $editRow['linkedin_url'] ?? '');
+                                vvur_control('website', ['label' => 'Personal website', 'type' => 'text', 'col' => 4], $editRow['website'] ?? '');
                                 ?>
                             </div>
 
@@ -1267,15 +1344,15 @@ function vvur_delete_link($type, $id, $what, $csrf)
                             </p>
                             <div class="row">
                                 <?php
-                                vvur_control('citations', ['label' => 'Citations', 'type' => 'number', 'col' => 4], $editRow['citations'] ?? 0);
-                                vvur_control('h_index', ['label' => 'h-index', 'type' => 'number', 'col' => 4], $editRow['h_index'] ?? 0);
-                                vvur_control('i10_index', ['label' => 'i10-index', 'type' => 'number', 'col' => 4], $editRow['i10_index'] ?? 0);
-                                vvur_control('citations_5y', ['label' => 'Citations (5y)', 'type' => 'number', 'col' => 4], $editRow['citations_5y'] ?? 0);
-                                vvur_control('h_index_5y', ['label' => 'h-index (5y)', 'type' => 'number', 'col' => 4], $editRow['h_index_5y'] ?? 0);
-                                vvur_control('publications_count', ['label' => 'Publications', 'type' => 'number', 'col' => 4], $editRow['publications_count'] ?? 0);
-                                vvur_control('display_order', ['label' => 'Order', 'type' => 'number', 'col' => 4], $editRow['display_order'] ?? 0);
-                                vvur_control('is_featured', ['label' => 'Feature this researcher', 'type' => 'checkbox', 'col' => 4], $editRow['is_featured'] ?? 0);
-                                vvur_control('is_active', ['label' => 'Show on the portal', 'type' => 'checkbox', 'col' => 4], $editId ? ($editRow['is_active'] ?? 1) : 1);
+                                vvur_control('citations', ['label' => 'Citations', 'type' => 'number', 'col' => 3], $editRow['citations'] ?? 0);
+                                vvur_control('h_index', ['label' => 'h-index', 'type' => 'number', 'col' => 3], $editRow['h_index'] ?? 0);
+                                vvur_control('i10_index', ['label' => 'i10-index', 'type' => 'number', 'col' => 3], $editRow['i10_index'] ?? 0);
+                                vvur_control('citations_5y', ['label' => 'Citations (5y)', 'type' => 'number', 'col' => 3], $editRow['citations_5y'] ?? 0);
+                                vvur_control('h_index_5y', ['label' => 'h-index (5y)', 'type' => 'number', 'col' => 3], $editRow['h_index_5y'] ?? 0);
+                                vvur_control('publications_count', ['label' => 'Publications', 'type' => 'number', 'col' => 3], $editRow['publications_count'] ?? 0);
+                                vvur_control('display_order', ['label' => 'Order', 'type' => 'number', 'col' => 3], $editRow['display_order'] ?? 0);
+                                vvur_control('is_featured', ['label' => 'Feature this researcher', 'type' => 'checkbox', 'col' => 3], $editRow['is_featured'] ?? 0);
+                                vvur_control('is_active', ['label' => 'Show on the portal', 'type' => 'checkbox', 'col' => 3], $editId ? ($editRow['is_active'] ?? 1) : 1);
                                 ?>
                             </div>
 
@@ -1296,7 +1373,7 @@ function vvur_delete_link($type, $id, $what, $csrf)
                                 <?php echo vvu_csrf_field(); ?>
                                 <input type="hidden" name="action" value="sync_scholar">
                                 <input type="hidden" name="scholar_id" value="<?php echo (int) $editId; ?>">
-                                <button class="btn btn-outline-success w-100" type="submit">
+                                <button class="btn btn-outline-secondary" type="submit">
                                     <i class="fab fa-google me-1"></i> Sync metrics from Google Scholar
                                 </button>
                                 <div class="form-text">
@@ -1309,7 +1386,7 @@ function vvur_delete_link($type, $id, $what, $csrf)
                 </div>
             </div>
 
-            <div class="col-xl-7">
+            <div class="col-12">
                 <div class="card border-0 shadow-sm">
                     <div class="card-header bg-white py-3 d-flex flex-wrap gap-2 justify-content-between align-items-center">
                         <h2 class="h6 mb-0 fw-bold"><?php echo count($scholars); ?> researcher<?php echo count($scholars) === 1 ? '' : 's'; ?></h2>
@@ -1568,7 +1645,7 @@ function vvur_delete_link($type, $id, $what, $csrf)
     elseif ($tab === 'import'): ?>
 
         <?php if ($preview && !empty($preview['items'])): ?>
-            <div class="card border-0 shadow-sm mb-4 border-start border-4 border-primary">
+            <div class="card border-0 shadow-sm mb-4">
                 <div class="card-header bg-white py-3 d-flex flex-wrap gap-2 justify-content-between align-items-center">
                     <h2 class="h6 mb-0 fw-bold">
                         <i class="fas fa-list-check me-1"></i>
@@ -1703,7 +1780,7 @@ function vvur_delete_link($type, $id, $what, $csrf)
         <div class="row g-4">
             <!-- OpenAlex ---------------------------------------------------- -->
             <div class="col-12">
-                <div class="card border-0 shadow-sm border-start border-4 border-success">
+                <div class="card border-0 shadow-sm">
                     <div class="card-header bg-white py-3">
                         <h2 class="h6 mb-0 fw-bold">
                             <i class="fas fa-globe me-1 text-success"></i> OpenAlex &mdash; the whole University
@@ -1996,7 +2073,7 @@ function vvur_delete_link($type, $id, $what, $csrf)
         $rows = $pdo->query("SELECT * FROM `{$spec['table']}` ORDER BY {$spec['order']}")->fetchAll(PDO::FETCH_ASSOC);
     ?>
         <div class="row g-4">
-            <div class="col-xl-5">
+            <div class="col-12">
                 <div class="card border-0 shadow-sm">
                     <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
                         <h2 class="h6 mb-0 fw-bold">
@@ -2033,7 +2110,7 @@ function vvur_delete_link($type, $id, $what, $csrf)
                 </div>
             </div>
 
-            <div class="col-xl-7">
+            <div class="col-12">
                 <div class="card border-0 shadow-sm">
                     <div class="card-header bg-white py-3">
                         <h2 class="h6 mb-0 fw-bold">
@@ -2102,6 +2179,9 @@ function vvur_delete_link($type, $id, $what, $csrf)
             </div>
         </div>
     <?php endif; ?>
+
+        </section>
+    </div>
 
 </main>
 

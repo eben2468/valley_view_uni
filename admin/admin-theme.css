@@ -1179,3 +1179,98 @@ body.vvu-admin .stat-card--alert .stat-label::after {
     background: var(--vx-gold-ink);
     box-shadow: 0 0 0 3px rgba(250, 204, 21, .35);
 }
+
+/* ---------- 12. Workspace layout (Research Office, Research Portal) ----------
+   Page head → stat row → [section menu | section]. Reusable on any manager
+   page with many sections. */
+body.vvu-admin .vx-pagehead {
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+    gap: 16px 24px; margin-bottom: 22px;
+}
+body.vvu-admin .vx-pagehead__text { min-width: 0; max-width: 760px; }
+body.vvu-admin .vx-pagehead__kicker {
+    display: block; margin-bottom: 4px; font-size: 11px; font-weight: 600;
+    letter-spacing: .1em; text-transform: uppercase; color: var(--vx-gold-ink);
+}
+body.vvu-admin .vx-pagehead h1 { margin: 0 0 4px; color: var(--vx-navy); }
+body.vvu-admin .vx-pagehead p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--vx-muted); }
+body.vvu-admin .vx-pagehead p code { font-size: 12.5px; padding: 1px 6px; border-radius: 6px; background: var(--vx-tint); color: var(--vx-navy); }
+body.vvu-admin .vx-pagehead__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+body.vvu-admin .vx-pagehead__actions form { margin: 0; }
+
+body.vvu-admin .vx-statrow {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px; margin-bottom: 26px;
+}
+body.vvu-admin .vx-statrow--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+body.vvu-admin .vx-workspace { display: block; }
+body.vvu-admin .vx-workspace__main { min-width: 0; }
+
+/* Two-level section menu: group tabs, then the sections of the open group */
+body.vvu-admin .vx-topnav {
+    margin-bottom: 24px; background: #fff; border: 1px solid var(--vx-line);
+    border-radius: var(--vx-radius); box-shadow: var(--vx-shadow); overflow: hidden;
+}
+body.vvu-admin .vx-topnav__groups {
+    display: flex; gap: 4px; padding: 0 12px; overflow-x: auto; scrollbar-width: none;
+    border-bottom: 1px solid var(--vx-line);
+}
+body.vvu-admin .vx-topnav__items {
+    display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 12px; background: var(--vx-tint-2);
+}
+body.vvu-admin .vx-topnav__groups::-webkit-scrollbar { display: none; }
+body.vvu-admin .main-content .vx-topnav a {
+    display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; text-decoration: none;
+    transition: color .15s ease, background .15s ease, border-color .15s ease;
+}
+body.vvu-admin .main-content .vx-topnav__groups a {
+    position: relative; padding: 14px 14px 13px; font-size: 14px; font-weight: 600; color: var(--vx-muted);
+    border-bottom: 2px solid transparent; margin-bottom: -1px;
+}
+body.vvu-admin .main-content .vx-topnav__groups a:hover { color: var(--vx-navy); }
+body.vvu-admin .main-content .vx-topnav__groups a.is-active { color: var(--vx-navy); border-bottom-color: var(--vx-navy); }
+body.vvu-admin .main-content .vx-topnav__items a {
+    padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--vx-ink-2);
+    border: 1px solid transparent;
+}
+body.vvu-admin .main-content .vx-topnav__items a:hover { background: #fff; border-color: var(--vx-line); color: var(--vx-navy); }
+body.vvu-admin .main-content .vx-topnav__items a.is-active { background: var(--vx-navy); border-color: var(--vx-navy); color: #fff; font-weight: 600; }
+body.vvu-admin .vx-topnav__count {
+    min-width: 20px; padding: 0 6px; border-radius: 999px; text-align: center;
+    font-size: 11px; font-weight: 700; line-height: 18px; background: var(--vx-gold); color: var(--vx-navy);
+}
+
+body.vvu-admin .vx-sectionhead {
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+    gap: 10px 20px; margin-bottom: 16px;
+}
+body.vvu-admin .vx-sectionhead h2 { margin: 0; font-size: 18px; font-weight: 600; color: var(--vx-ink); }
+body.vvu-admin .vx-sectionhead p { margin: 3px 0 0; font-size: 13.5px; color: var(--vx-muted); }
+
+/* Save button that stays in reach on long forms */
+body.vvu-admin .vx-savebar {
+    position: sticky; bottom: 16px; z-index: 5;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    margin-top: 8px; padding: 12px 16px;
+    background: rgba(255, 255, 255, .92); backdrop-filter: blur(8px);
+    border: 1px solid var(--vx-line); border-radius: var(--vx-radius); box-shadow: var(--vx-shadow-lg);
+}
+body.vvu-admin .vx-savebar span { font-size: 13px; color: var(--vx-muted); }
+
+/* Empty states */
+body.vvu-admin .vx-empty {
+    padding: 48px 24px; text-align: center; background: #fff;
+    border: 1px dashed #cdd6ea; border-radius: var(--vx-radius);
+}
+body.vvu-admin .vx-empty h3 { margin: 0 0 6px; font-size: 16px; font-weight: 600; color: var(--vx-navy); }
+body.vvu-admin .vx-empty p { max-width: 520px; margin: 0 auto; font-size: 13.5px; line-height: 1.6; color: var(--vx-muted); }
+
+/* Cards inside a workspace: one rhythm */
+body.vvu-admin .vx-workspace__main > form > .card,
+body.vvu-admin .vx-workspace__main > .card,
+body.vvu-admin .vx-workspace__main > .row { margin-bottom: 18px; }
+
+@media (max-width: 1100px) {
+    body.vvu-admin .vx-statrow--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

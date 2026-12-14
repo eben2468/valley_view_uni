@@ -122,6 +122,23 @@ if ($showForm && $_SERVER['REQUEST_METHOD'] === 'POST') {
 
 $results = ($ready && !$showForm) ? ra_claimable($pdo, $q) : [];
 
+// Two profiles can share a name (different people, or one not yet merged).
+// For those, show each one's latest publication so people can tell which is theirs.
+$nameCount = array_count_values(array_map(function ($r) { return mb_strtolower(trim($r['full_name'])); }, $results));
+foreach ($results as &$r) {
+    $r['latest_work'] = '';
+    if (($nameCount[mb_strtolower(trim($r['full_name']))] ?? 0) > 1) {
+        $st = $pdo->prepare(
+            "SELECT p.title FROM research_publications p
+              WHERE p.scholar_id = ? OR p.id IN (SELECT publication_id FROM research_publication_authors WHERE scholar_id = ?)
+              ORDER BY p.pub_year DESC, p.id DESC LIMIT 1"
+        );
+        $st->execute([(int) $r['id'], (int) $r['id']]);
+        $r['latest_work'] = (string) $st->fetchColumn();
+    }
+}
+unset($r);
+
 ra_page_open($pdo, 'Claim Your Profile',
     'Take charge of your research profile: keep your position, faculty and links up to date, and make sure all of your publications are counted.');
 ?>
@@ -167,6 +184,9 @@ ra_page_open($pdo, 'Claim Your Profile',
                                                 <?php echo r_e($s['unit_name'] ?: ($s['position'] ?: 'Valley View University')); ?>
                                                 · <?php echo (int) $s['publications_count']; ?> publications
                                             </span>
+                                            <?php if ($s['latest_work'] !== ''): ?>
+                                                <span class="ra-result__meta">Latest: <?php echo r_e(mb_strimwidth($s['latest_work'], 0, 90, '…')); ?></span>
+                                            <?php endif; ?>
                                         </div>
                                         <?php if ($taken): ?>
                                             <span class="ra-badge">Already claimed</span>

@@ -345,7 +345,7 @@ function ra_claimable(PDO $pdo, $q, $limit = 12)
                   WHERE c.scholar_id = s.id AND c.status = 'pending') AS pending
            FROM research_scholars s
            LEFT JOIN research_units u ON u.id = s.unit_id
-          WHERE s.is_active = 1 AND s.full_name LIKE ?
+          WHERE s.is_active = 1 AND s.merged_into IS NULL AND s.full_name LIKE ?
           ORDER BY s.publications_count DESC, s.full_name ASC
           LIMIT " . (int) $limit
     );

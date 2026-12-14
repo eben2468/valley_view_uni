@@ -68,7 +68,7 @@ require_once('../includes/upload_helper.php');
     <script src="js/page-search.js?v=1.0" defer></script>
     <!-- Admin theme (admin-theme.css): the panel's look. Loaded last so it
          sets the final word over the older admin stylesheets. -->
-    <link href="admin-theme.css?v=1.5" rel="stylesheet" />
+    <link href="admin-theme.css?v=1.8" rel="stylesheet" />
 </head>
 <?php
 require_once __DIR__ . '/../includes/admin_roles.php';
