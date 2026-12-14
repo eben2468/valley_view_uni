@@ -37,7 +37,7 @@ $active_page = 'research';
 include __DIR__ . '/../includes/header.php';
 ?>
 
-<link rel="stylesheet" href="assets/research.css?v=1.3">
+<link rel="stylesheet" href="assets/research.css?v=1.5">
 <script src="assets/research.js?v=1.1" defer></script>
 
 <main id="main-content" class="vvus">
@@ -67,14 +67,12 @@ include __DIR__ . '/../includes/header.php';
         <section class="vvus__band">
             <div class="vvus__wrap">
                 <div class="vvus-units">
-                    <?php foreach ($units as $u):
+                    <?php foreach ($units as $ui => $u):
                         $share = $peak > 0 ? round($u['publication_count'] / $peak * 100) : 0;
                     ?>
                         <article class="vvus-unit vvus-reveal" id="<?php echo r_e($u['slug']); ?>"
                                  style="<?php echo r_accent($u['color']); ?>">
-                            <div class="vvus-unit__icon">
-                                <i class="<?php echo r_e(r_icon($u['icon'], 'fa-building-columns')); ?>" aria-hidden="true"></i>
-                            </div>
+                            <span class="vvus-unit__num"><?php echo str_pad((string) ($ui + 1), 2, '0', STR_PAD_LEFT); ?></span>
                             <h3><?php echo r_e($u['name']); ?></h3>
                             <?php if (!empty($u['description'])): ?>
                                 <p class="vvus-unit__desc"><?php echo r_e($u['description']); ?></p>
@@ -82,7 +80,7 @@ include __DIR__ . '/../includes/header.php';
 
                             <?php if (!empty($u['head_name'])): ?>
                                 <p class="vvus-unit__desc" style="margin-top:10px">
-                                    <i class="fa-solid fa-user-tie" aria-hidden="true"></i>
+                                    <span class="vvus-unit__head">Head</span>
                                     <strong><?php echo r_e($u['head_name']); ?></strong>
                                 </p>
                             <?php endif; ?>
@@ -93,7 +91,6 @@ include __DIR__ . '/../includes/header.php';
                                     <?php foreach ($departments as $d): ?>
                                         <li>
                                             <a href="authors.php?unit=<?php echo (int) $d['id']; ?>">
-                                                <i class="<?php echo r_e(r_icon($d['icon'], 'fa-diagram-project')); ?>" aria-hidden="true"></i>
                                                 <span><?php echo r_e($d['name']); ?></span>
                                                 <b><?php echo number_format($d['publication_count']); ?></b>
                                             </a>

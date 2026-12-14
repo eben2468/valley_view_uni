@@ -46,7 +46,7 @@ if (!$pub) {
     $page_title = 'Publication not found — VVU Scholar';
     include __DIR__ . '/../includes/header.php';
     ?>
-    <link rel="stylesheet" href="assets/research.css?v=1.3">
+    <link rel="stylesheet" href="assets/research.css?v=1.5">
     <main id="main-content" class="vvus">
         <?php r_pagehero('VVU Scholar', 'Publication not found', '', ['Research Portal' => 'index.php', 'Not found' => null]); ?>
         <?php r_subnav('publications.php'); ?>
@@ -134,7 +134,7 @@ $keywords  = array_filter(array_map('trim', explode(',', (string) $pub['keywords
 $page_title = mb_substr($pub['title'], 0, 120) . ' — VVU Scholar';
 include __DIR__ . '/../includes/header.php';
 ?>
-<link rel="stylesheet" href="assets/research.css?v=1.3">
+<link rel="stylesheet" href="assets/research.css?v=1.5">
 <script src="assets/research.js?v=1.1" defer></script>
 
 <main id="main-content" class="vvus" style="<?php echo r_accent($pub['area_color'] ?? 'blue'); ?>">

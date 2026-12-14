@@ -265,7 +265,7 @@ function r_scholar_impact(PDO $pdo, $scholarId)
     }
     try {
         $st = $pdo->prepare(
-            "SELECT COALESCE(SUM(p.views),0) reads, COALESCE(SUM(p.recommendations),0) recs,
+            "SELECT COALESCE(SUM(p.views),0) `reads`, COALESCE(SUM(p.recommendations),0) recs,
                     COALESCE(SUM(p.rating_sum),0) rs, COALESCE(SUM(p.rating_count),0) rc,
                     COALESCE(SUM(p.readers),0) readers, COALESCE(SUM(p.altmetric_score),0) alt,
                     AVG(p.fwci) fwci, SUM(p.citation_percentile >= 90) top10

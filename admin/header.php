@@ -55,8 +55,12 @@ require_once('../includes/upload_helper.php');
     <script>
         window.VVU_PAGE_INDEX = <?php
             require_once __DIR__ . '/includes/page_index.php';
+            require_once __DIR__ . '/../includes/admin_roles.php';
+            $vvuIndex = array_values(array_filter(vvu_admin_page_index(), function ($e) use ($pdo) {
+                return vvu_admin_may_open($pdo, strtok(strtok((string) ($e['url'] ?? ''), '?'), '#'));
+            }));
             echo json_encode(
-                vvu_admin_page_index(),
+                $vvuIndex,
                 JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP
             );
         ?>;

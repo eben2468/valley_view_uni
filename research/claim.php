@@ -104,7 +104,7 @@ if ($showForm && $_SERVER['REQUEST_METHOD'] === 'POST') {
                     $name . ' <' . $email . '> has ' . ($scholar ? 'claimed the profile "' . $scholar['full_name'] . '"' : 'asked for a new researcher profile')
                     . ".\n\nPosition: " . ($position ?: '—')
                     . "\nMessage: " . ($message ?: '—')
-                    . "\n\nReview it in Admin → Research Portal → Researcher Accounts:\n" . ra_base_url() . "admin/manage_research.php?tab=accounts\n");
+                    . "\n\nReview it in Admin → Research Office:\n" . ra_base_url() . "admin/research_office.php\n");
             }
 
             $acctRow = ra_find_by_email($pdo, $email);

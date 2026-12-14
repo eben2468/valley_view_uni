@@ -253,6 +253,7 @@ function vvura_render(PDO $pdo)
         <i class="fas fa-circle-info text-primary"></i>
         Researchers sign up at <a href="<?php echo h($claimUrl); ?>" target="_blank"><code>research/claim.php</code></a>
         (the “Claim Your Profile” button). Nothing they submit can be edited until you approve their claim here.
+        <a class="ms-auto btn btn-sm btn-primary" href="research_office.php">Open the Research Office workspace</a>
     </div>
 
     <!-- Pending claims -->

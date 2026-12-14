@@ -26,7 +26,7 @@ $active_page = 'research';
 include __DIR__ . '/../includes/header.php';
 ?>
 
-<link rel="stylesheet" href="assets/research.css?v=1.3">
+<link rel="stylesheet" href="assets/research.css?v=1.5">
 <script src="assets/research.js?v=1.1" defer></script>
 
 <main id="main-content" class="vvus">
@@ -51,15 +51,12 @@ include __DIR__ . '/../includes/header.php';
                 ); ?>
             <?php else: ?>
                 <div class="vvus-areas">
-                    <?php foreach ($areas as $a):
+                    <?php foreach ($areas as $ai => $a):
                         $sdgs  = array_filter(array_map('trim', explode(',', (string) $a['sdg_goals'])));
                         $share = $peak > 0 ? round($a['publication_count'] / $peak * 100) : 0;
                     ?>
-                        <article class="vvus-area vvus-reveal" id="<?php echo r_e($a['slug']); ?>"
-                                 style="<?php echo r_accent($a['color']); ?>">
-                            <div class="vvus-area__icon">
-                                <i class="<?php echo r_e(r_icon($a['icon'], 'fa-flask')); ?>" aria-hidden="true"></i>
-                            </div>
+                        <article class="vvus-area vvus-reveal" id="<?php echo r_e($a['slug']); ?>">
+                            <span class="vvus-area__num" aria-hidden="true"><?php echo str_pad((string) ($ai + 1), 2, '0', STR_PAD_LEFT); ?></span>
                             <h3><?php echo r_e($a['name']); ?></h3>
                             <?php if (!empty($a['description'])): ?>
                                 <p><?php echo r_e($a['description']); ?></p>
@@ -84,8 +81,9 @@ include __DIR__ . '/../includes/header.php';
                                 </p>
                             <?php endif; ?>
 
-                            <a class="vvus-area__count" href="publications.php?area=<?php echo (int) $a['id']; ?>">
-                                Browse this area <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            <a class="vvus-area__foot" href="publications.php?area=<?php echo (int) $a['id']; ?>">
+                                <span>Browse this area</span>
+                                <span class="vvus-area__go" aria-hidden="true">&rarr;</span>
                             </a>
                         </article>
                     <?php endforeach; ?>

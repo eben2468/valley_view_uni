@@ -70,7 +70,7 @@ $heroLead = $topScholars[0] ?? null;
 include __DIR__ . '/../includes/header.php';
 ?>
 
-<link rel="stylesheet" href="assets/research.css?v=1.3">
+<link rel="stylesheet" href="assets/research.css?v=1.5">
 <?php if ($trend): ?>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
 <?php endif; ?>
@@ -84,34 +84,48 @@ include __DIR__ . '/../includes/header.php';
     <?php
     $heroImage = r_set($pdo, 'hero_image', '');
     ?>
-    <header class="vvus-hero">
+    <?php
+    // The last two words of the title get the gold sheen ("…Research Portal").
+    $heroTitle = r_set($pdo, 'hero_title', 'Valley View University Research Portal');
+    $titleWords = preg_split('/\s+/', trim($heroTitle));
+    $titleTail  = count($titleWords) > 3 ? implode(' ', array_splice($titleWords, -2)) : '';
+    $titleHead  = implode(' ', $titleWords);
+    // Count up only figures printed as plain numbers (not "12.5K").
+    $countAttr = function ($shown) {
+        return preg_match('/^\d+$/', (string) $shown) ? ' data-count="' . (int) $shown . '"' : '';
+    };
+    ?>
+    <header class="vvus-hero vvus-hero--home">
         <?php if ($heroImage !== ''): ?>
             <div class="vvus-hero__bg" style="background-image:url('<?php echo r_e(r_asset($heroImage)); ?>')"></div>
         <?php endif; ?>
         <div class="vvus-hero__veil"></div>
+        <div class="vvus-hero__orbs" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 
         <div class="vvus__wrap vvus-hero__grid">
           <div class="vvus-hero__main">
-            <p class="vvus-hero__badge">
-                <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+            <p class="vvus-hero__badge vvus-in" style="--d:.05s">
+                <span class="vvus-hero__dot" aria-hidden="true"></span>
                 <?php echo r_e(r_set($pdo, 'hero_badge', 'VVU Scholar')); ?>
             </p>
 
-            <h1><?php echo r_e(r_set($pdo, 'hero_title', 'Valley View University Research Portal')); ?></h1>
+            <h1 class="vvus-in" style="--d:.15s"><?php echo r_e($titleHead); ?><?php if ($titleTail !== ''): ?> <span class="vvus-hero__accent"><?php echo r_e($titleTail); ?></span><?php endif; ?></h1>
 
             <?php $lead = r_set($pdo, 'hero_subtitle', ''); ?>
             <?php if ($lead !== ''): ?>
-                <p class="vvus-hero__lead"><?php echo r_e($lead); ?></p>
+                <p class="vvus-hero__lead vvus-in" style="--d:.28s"><?php echo r_e($lead); ?></p>
             <?php endif; ?>
 
             <?php $desc = r_set($pdo, 'hero_description', ''); ?>
             <?php if ($desc !== ''): ?>
-                <p class="vvus-hero__desc"><?php echo r_rich($desc); ?></p>
+                <p class="vvus-hero__desc vvus-in" style="--d:.36s"><?php echo r_rich($desc); ?></p>
             <?php endif; ?>
 
-            <?php r_searchbox(r_set($pdo, 'hero_search_placeholder', 'Search researchers, publications, topics…')); ?>
+            <div class="vvus-in" style="--d:.46s">
+                <?php r_searchbox(r_set($pdo, 'hero_search_placeholder', 'Search researchers, publications, topics…')); ?>
+            </div>
 
-            <div class="vvus-hero__quick">
+            <div class="vvus-hero__quick vvus-in" style="--d:.58s">
                 <span>Browse</span>
                 <a href="authors.php"><i class="fa-solid fa-user-graduate" aria-hidden="true"></i> Researchers</a>
                 <a href="publications.php"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Publications</a>
@@ -123,25 +137,20 @@ include __DIR__ . '/../includes/header.php';
           </div><!-- /.vvus-hero__main -->
 
             <?php if ($hasData): ?>
-                <aside class="vvus-hero__panel">
+                <aside class="vvus-hero__panel vvus-in vvus-in--side" style="--d:.35s">
                     <h2>The portal at a glance</h2>
                     <dl class="vvus-hero__rows">
+                        <?php foreach ([
+                            ['Researchers indexed',     r_compact($metrics['scholars'])],
+                            ['Publications catalogued', r_compact($metrics['publications'])],
+                            ['Citations to that work',  r_compact($metrics['citations'])],
+                            ['Institutional h-index',   (string) (int) $metrics['h_index']],
+                        ] as [$label, $shown]): ?>
                         <div class="vvus-hero__row">
-                            <dt>Researchers indexed</dt>
-                            <dd><?php echo r_e(r_compact($metrics['scholars'])); ?></dd>
+                            <dt><?php echo r_e($label); ?></dt>
+                            <dd<?php echo $countAttr($shown); ?>><?php echo r_e($shown); ?></dd>
                         </div>
-                        <div class="vvus-hero__row">
-                            <dt>Publications catalogued</dt>
-                            <dd><?php echo r_e(r_compact($metrics['publications'])); ?></dd>
-                        </div>
-                        <div class="vvus-hero__row">
-                            <dt>Citations to that work</dt>
-                            <dd><?php echo r_e(r_compact($metrics['citations'])); ?></dd>
-                        </div>
-                        <div class="vvus-hero__row">
-                            <dt>Institutional h-index</dt>
-                            <dd><?php echo (int) $metrics['h_index']; ?></dd>
-                        </div>
+                        <?php endforeach; ?>
                         <?php if ($metrics['first_year'] && $metrics['last_year']): ?>
                             <div class="vvus-hero__row">
                                 <dt>Years covered</dt>
@@ -165,6 +174,10 @@ include __DIR__ . '/../includes/header.php';
               <div></div>
             <?php endif; ?>
         </div>
+
+        <svg class="vvus-hero__wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,40 C240,72 480,72 720,46 C960,20 1200,14 1440,38 L1440,70 L0,70 Z"></path>
+        </svg>
     </header>
 
     <?php r_subnav('index.php'); ?>
@@ -187,11 +200,8 @@ include __DIR__ . '/../includes/header.php';
 
                 <div class="vvus-stats">
                     <?php foreach ($tiles as $tile): ?>
-                        <article class="vvus-stat vvus-reveal" style="<?php echo r_accent($tile['stat_color']); ?>"
+                        <article class="vvus-stat vvus-reveal"
                                  <?php if (!empty($tile['is_auto'])): ?>title="Counted from the catalogue each time the page loads"<?php endif; ?>>
-                            <div class="vvus-stat__icon">
-                                <i class="<?php echo r_e(r_icon($tile['stat_icon'], 'fa-chart-line')); ?>" aria-hidden="true"></i>
-                            </div>
                             <div class="vvus-stat__text">
                                 <p class="vvus-stat__value"
                                    <?php if (is_numeric($tile['resolved_value'])): ?>
@@ -368,13 +378,11 @@ include __DIR__ . '/../includes/header.php';
                 </div>
 
                 <div class="vvus-units">
-                    <?php foreach ($units as $u):
+                    <?php foreach ($units as $ui => $u):
                         $share = $unitPeak > 0 ? round($u['publication_count'] / $unitPeak * 100) : 0;
                     ?>
                         <article class="vvus-unit vvus-reveal" style="<?php echo r_accent($u['color']); ?>" id="<?php echo r_e($u['slug']); ?>">
-                            <div class="vvus-unit__icon">
-                                <i class="<?php echo r_e(r_icon($u['icon'], 'fa-building-columns')); ?>" aria-hidden="true"></i>
-                            </div>
+                            <span class="vvus-unit__num"><?php echo str_pad((string) ($ui + 1), 2, '0', STR_PAD_LEFT); ?></span>
                             <h3><?php echo r_e($u['name']); ?></h3>
                             <?php if (!empty($u['description'])): ?>
                                 <p class="vvus-unit__desc"><?php echo r_e($u['description']); ?></p>
@@ -390,8 +398,8 @@ include __DIR__ . '/../includes/header.php';
                                 <span><b><?php echo number_format($u['publication_count']); ?></b> publications</span>
                                 <span><b><?php echo r_e(r_compact($u['citation_count'])); ?></b> citations</span>
                             </p>
-                            <a class="vvus-unit__cta" href="authors.php?unit=<?php echo (int) $u['id']; ?>">
-                                Browse researchers <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            <a class="vvus-unit__foot" href="authors.php?unit=<?php echo (int) $u['id']; ?>">
+                                <span>Browse researchers</span><span class="vvus-unit__go" aria-hidden="true">&rarr;</span>
                             </a>
                         </article>
                     <?php endforeach; ?>
@@ -417,13 +425,11 @@ include __DIR__ . '/../includes/header.php';
                 </div>
 
                 <div class="vvus-areas">
-                    <?php foreach ($areas as $a):
+                    <?php foreach ($areas as $ai => $a):
                         $sdgs = array_filter(array_map('trim', explode(',', (string) $a['sdg_goals'])));
                     ?>
-                        <article class="vvus-area vvus-reveal" style="<?php echo r_accent($a['color']); ?>">
-                            <div class="vvus-area__icon">
-                                <i class="<?php echo r_e(r_icon($a['icon'], 'fa-flask')); ?>" aria-hidden="true"></i>
-                            </div>
+                        <article class="vvus-area vvus-reveal">
+                            <span class="vvus-area__num" aria-hidden="true"><?php echo str_pad((string) ($ai + 1), 2, '0', STR_PAD_LEFT); ?></span>
                             <h3><?php echo r_e($a['name']); ?></h3>
                             <?php if (!empty($a['description'])): ?>
                                 <p><?php echo r_e($a['description']); ?></p>
@@ -435,9 +441,9 @@ include __DIR__ . '/../includes/header.php';
                                     <?php endforeach; ?>
                                 </p>
                             <?php endif; ?>
-                            <a class="vvus-area__count" href="publications.php?area=<?php echo (int) $a['id']; ?>">
-                                <?php echo number_format($a['publication_count']); ?> publications
-                                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            <a class="vvus-area__foot" href="publications.php?area=<?php echo (int) $a['id']; ?>">
+                                <span><b><?php echo number_format($a['publication_count']); ?></b> publications</span>
+                                <span class="vvus-area__go" aria-hidden="true">&rarr;</span>
                             </a>
                         </article>
                     <?php endforeach; ?>

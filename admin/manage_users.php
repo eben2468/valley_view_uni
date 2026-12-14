@@ -3,8 +3,23 @@ include 'header.php';
 include 'sidebar.php';
 require_once('../includes/db_connect.php');
 
+require_once('../includes/admin_roles.php');
+
 $success_msg = "";
 $error_msg = "";
+
+$roles      = vvu_admin_roles();
+$rolesReady = vvu_admin_roles_ready($pdo);
+vvu_require_csrf();
+
+/** Number of full administrators other than $exceptId. */
+function vvu_other_full_admins(PDO $pdo, $exceptId)
+{
+    if (!vvu_admin_roles_ready($pdo)) { return 1; }
+    $st = $pdo->prepare("SELECT COUNT(*) FROM admin_users WHERE role = 'admin' AND id <> ?");
+    $st->execute([(int) $exceptId]);
+    return (int) $st->fetchColumn();
+}
 
 // Handle Delete
 if (isset($_GET['delete'])) {
@@ -12,6 +27,10 @@ if (isset($_GET['delete'])) {
     // Prevent deleting the currently logged-in user
     if ($id == $_SESSION['admin_id']) {
         $error_msg = "You cannot delete your own account while logged in.";
+    } elseif (!vvu_csrf_valid($_GET['token'] ?? null)) {
+        $error_msg = "That delete link has expired. Reload the page and try again.";
+    } elseif (vvu_admin_role($pdo, $id) === 'admin' && vvu_other_full_admins($pdo, $id) === 0) {
+        $error_msg = "This is the last Administrator account, so it cannot be deleted.";
     } else {
         $stmt = $pdo->prepare("DELETE FROM admin_users WHERE id = ?");
         if ($stmt->execute([$id])) {
@@ -29,6 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['add_user'])) {
     $email = trim($_POST['email']);
     $password = $_POST['password'];
     $confirm_password = $_POST['confirm_password'];
+    $role = isset($roles[$_POST['role'] ?? '']) ? $_POST['role'] : 'admin';
 
     if ($password !== $confirm_password) {
         $error_msg = "Passwords do not match.";
@@ -40,8 +60,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['add_user'])) {
             $error_msg = "Username already exists.";
         } else {
             $hashed_password = password_hash($password, PASSWORD_DEFAULT);
-            $stmt = $pdo->prepare("INSERT INTO admin_users (username, password, full_name, email) VALUES (?, ?, ?, ?)");
-            if ($stmt->execute([$username, $hashed_password, $full_name, $email])) {
+            if ($rolesReady) {
+                $stmt = $pdo->prepare("INSERT INTO admin_users (username, password, full_name, email, role) VALUES (?, ?, ?, ?, ?)");
+                $ok = $stmt->execute([$username, $hashed_password, $full_name, $email, $role]);
+            } else {
+                $stmt = $pdo->prepare("INSERT INTO admin_users (username, password, full_name, email) VALUES (?, ?, ?, ?)");
+                $ok = $stmt->execute([$username, $hashed_password, $full_name, $email]);
+            }
+            if ($ok) {
                 $success_msg = "New account created successfully.";
             } else {
                 $error_msg = "Failed to create account.";
@@ -57,8 +83,19 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['edit_user'])) {
     $email = trim($_POST['email']);
     $username = trim($_POST['username']);
     $new_password = $_POST['new_password'];
+    $role = isset($roles[$_POST['role'] ?? '']) ? $_POST['role'] : null;
 
     try {
+        if ($role !== null && $rolesReady) {
+            $current = vvu_admin_role($pdo, $user_id);
+            if ($current === 'admin' && $role !== 'admin' && vvu_other_full_admins($pdo, $user_id) === 0) {
+                throw new RuntimeException('This is the last Administrator account, so its role cannot be changed.');
+            }
+            if ($user_id == $_SESSION['admin_id'] && $role !== 'admin') {
+                throw new RuntimeException('You cannot remove your own Administrator access. Ask another Administrator to do it.');
+            }
+            $pdo->prepare("UPDATE admin_users SET role = ? WHERE id = ?")->execute([$role, $user_id]);
+        }
         if (!empty($new_password)) {
             $hashed_password = password_hash($new_password, PASSWORD_DEFAULT);
             $stmt = $pdo->prepare("UPDATE admin_users SET full_name = ?, email = ?, username = ?, password = ? WHERE id = ?");
@@ -75,6 +112,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['edit_user'])) {
 
 // Fetch all users
 $users = $pdo->query("SELECT * FROM admin_users ORDER BY id DESC")->fetchAll();
+foreach ($users as &$u) { unset($u['password']); }   // never send hashes to the page
+unset($u);
 ?>
 
 <style>
@@ -177,6 +216,15 @@ $users = $pdo->query("SELECT * FROM admin_users ORDER BY id DESC")->fetchAll();
         justify-content: center;
         font-weight: 800;
         text-transform: uppercase;
+    }
+
+    .badge-research {
+        background: #eef2ff;
+        color: #1e3a8a;
+        padding: 4px 10px;
+        border-radius: 8px;
+        font-size: 0.75rem;
+        font-weight: 800;
     }
 
     .badge-admin {
@@ -340,7 +388,8 @@ $users = $pdo->query("SELECT * FROM admin_users ORDER BY id DESC")->fetchAll();
                             </td>
                             <td><code style="background: #f1f5f9; padding: 4px 8px; border-radius: 6px; color: #2563eb;"><?php echo htmlspecialchars($user['username']); ?></code></td>
                             <td><?php echo htmlspecialchars($user['email']); ?></td>
-                            <td><span class="badge-admin">Administrator</span></td>
+                            <td><?php $ur = $user['role'] ?? 'admin'; ?>
+                                <span class="<?php echo $ur === 'research' ? 'badge-research' : 'badge-admin'; ?>"><?php echo htmlspecialchars($roles[$ur] ?? $ur); ?></span></td>
                             <td style="color: #94a3b8; font-size: 0.85rem;">
                                 <?php echo isset($user['last_login']) ? date('M d, Y', strtotime($user['last_login'])) : 'Never'; ?>
                             </td>
@@ -351,7 +400,7 @@ $users = $pdo->query("SELECT * FROM admin_users ORDER BY id DESC")->fetchAll();
                                         <i class="fas fa-edit"></i>
                                     </button>
                                     <?php if ($user['id'] != $_SESSION['admin_id']): ?>
-                                    <a href="?delete=<?php echo $user['id']; ?>" class="btn-action btn-delete" title="Delete User" onclick="return confirm('Are you sure you want to delete this account?');">
+                                    <a href="?delete=<?php echo $user['id']; ?>&amp;token=<?php echo urlencode(vvu_csrf_token()); ?>" class="btn-action btn-delete" title="Delete User" onclick="return confirm('Are you sure you want to delete this account?');">
                                         <i class="fas fa-trash"></i>
                                     </a>
                                     <?php endif; ?>
@@ -374,6 +423,7 @@ $users = $pdo->query("SELECT * FROM admin_users ORDER BY id DESC")->fetchAll();
             <span class="close" onclick="closeModal('addUserModal')">&times;</span>
         </div>
         <form method="POST" action="">
+            <?php echo vvu_csrf_field(); ?>
             <div class="form-group">
                 <label>Full Name</label>
                 <input type="text" name="full_name" class="form-control" placeholder="Enter full name" required>
@@ -394,6 +444,15 @@ $users = $pdo->query("SELECT * FROM admin_users ORDER BY id DESC")->fetchAll();
                 <label>Confirm Password</label>
                 <input type="password" name="confirm_password" class="form-control" placeholder="Repeat password" required>
             </div>
+            <div class="form-group">
+                <label>Access</label>
+                <select name="role" class="form-control">
+                    <?php foreach ($roles as $rk => $rl): ?>
+                        <option value="<?php echo $rk; ?>"><?php echo $rl; ?></option>
+                    <?php endforeach; ?>
+                </select>
+                <small style="color:#64748b;display:block;margin-top:6px">Research Office: can only review profile claims, manage researchers and edit the Research Portal.</small>
+            </div>
             <div style="margin-top: 30px;">
                 <button type="submit" name="add_user" class="btn-add-user" style="width: 100%; justify-content: center;">
                     Create Account
@@ -411,6 +470,7 @@ $users = $pdo->query("SELECT * FROM admin_users ORDER BY id DESC")->fetchAll();
             <span class="close" onclick="closeModal('editUserModal')">&times;</span>
         </div>
         <form method="POST" action="">
+            <?php echo vvu_csrf_field(); ?>
             <input type="hidden" name="user_id" id="edit_user_id">
             <div class="form-group">
                 <label>Full Name</label>
@@ -427,6 +487,15 @@ $users = $pdo->query("SELECT * FROM admin_users ORDER BY id DESC")->fetchAll();
             <div class="form-group">
                 <label>New Password (leave blank to keep current)</label>
                 <input type="password" name="new_password" class="form-control" placeholder="Enter new password">
+            </div>
+            <div class="form-group">
+                <label>Access</label>
+                <select name="role" id="edit_role" class="form-control">
+                    <?php foreach ($roles as $rk => $rl): ?>
+                        <option value="<?php echo $rk; ?>"><?php echo $rl; ?></option>
+                    <?php endforeach; ?>
+                </select>
+                <small style="color:#64748b;display:block;margin-top:6px">Research Office: can only review profile claims, manage researchers and edit the Research Portal.</small>
             </div>
             <div style="margin-top: 30px;">
                 <button type="submit" name="edit_user" class="btn-add-user" style="width: 100%; justify-content: center; background: linear-gradient(135deg, #10b981, #059669);">
@@ -447,6 +516,7 @@ $users = $pdo->query("SELECT * FROM admin_users ORDER BY id DESC")->fetchAll();
         document.getElementById('edit_full_name').value = user.full_name;
         document.getElementById('edit_username').value = user.username;
         document.getElementById('edit_email').value = user.email;
+        document.getElementById('edit_role').value = user.role || 'admin';
         document.getElementById('editUserModal').style.display = "block";
     }
 

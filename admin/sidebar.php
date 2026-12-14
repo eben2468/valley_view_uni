@@ -8,6 +8,47 @@
             </div>
             
             <div class="sidebar-nav">
+<?php
+require_once __DIR__ . '/../includes/admin_roles.php';
+$vvuSelf    = basename($_SERVER['PHP_SELF']);
+$vvuRole    = vvu_admin_role($pdo);
+$vvuPending = vvu_research_pending_claims($pdo);
+$vvuPendingBadge = $vvuPending
+    ? ' <span class="badge rounded-pill bg-warning text-dark ms-auto" title="Claims waiting for review">' . $vvuPending . '</span>'
+    : '';
+if ($vvuRole === 'research'):
+    // Research Office accounts see only what they may open.
+?>
+                <div class="nav-section">
+                    <p class="nav-label">Research Office</p>
+                    <ul>
+                        <li class="<?php echo $vvuSelf === 'research_office.php' ? 'active' : ''; ?>">
+                            <a href="research_office.php">
+                                <i class="fas fa-id-badge"></i>
+                                <span>Profile Claims &amp; Researchers</span><?php echo $vvuPendingBadge; ?>
+                            </a>
+                        </li>
+                        <li class="<?php echo $vvuSelf === 'manage_research.php' ? 'active' : ''; ?>">
+                            <a href="manage_research.php">
+                                <i class="fas fa-microscope"></i>
+                                <span>Research Portal Content</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="../research/" target="_blank" rel="noopener">
+                                <i class="fas fa-arrow-up-right-from-square"></i>
+                                <span>View Research Portal</span>
+                            </a>
+                        </li>
+                        <li class="<?php echo $vvuSelf === 'profile.php' ? 'active' : ''; ?>">
+                            <a href="profile.php">
+                                <i class="fas fa-user-circle"></i>
+                                <span>My Profile</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+<?php else: ?>
                 <div class="nav-section">
                     <p class="nav-label">Main Menu</p>
                     <ul>
@@ -93,6 +134,12 @@
                             <a href="manage_research.php">
                                 <i class="fas fa-microscope"></i>
                                 <span>Research Portal</span>
+                            </a>
+                        </li>
+                        <li class="<?php echo $vvuSelf === 'research_office.php' ? 'active' : ''; ?>">
+                            <a href="research_office.php">
+                                <i class="fas fa-id-badge"></i>
+                                <span>Research Office</span><?php echo $vvuPendingBadge; ?>
                             </a>
                         </li>                        <li class="<?php echo basename($_SERVER['PHP_SELF']) == 'manage_directory.php' || basename($_SERVER['PHP_SELF']) == 'edit_directory.php' ? 'active' : ''; ?>">
                             <a href="manage_directory.php">
@@ -186,5 +233,6 @@
                         </li>
                     </ul>
                 </div>
+<?php endif; ?>
             </div>
         </aside>

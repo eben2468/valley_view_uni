@@ -210,7 +210,7 @@ function r_publication_row(array $p, array $opts = [])
                     <span class="vvus-chip vvus-chip--plain"><?php echo (int) $p['pub_year']; ?></span>
                 <?php endif; ?>
                 <?php if (!empty($p['is_open_access'])): ?>
-                    <span class="vvus-chip vvus-chip--oa"><i class="fa-solid fa-unlock" aria-hidden="true"></i> Open Access</span>
+                    <span class="vvus-chip vvus-chip--oa">Open Access</span>
                 <?php endif; ?>
                 <?php if (!empty($p['area_name'])): ?>
                     <span class="vvus-chip vvus-chip--plain"><?php echo r_e($p['area_name']); ?></span>

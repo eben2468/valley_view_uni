@@ -38,6 +38,14 @@ if (!isset($_SESSION['admin_id'])) {
     exit;
 }
 
+// Roles: a Research Office account may open only the research pages
+// (includes/admin_roles.php). Checked here so standalone endpoints are covered too.
+if (basename(dirname($_SERVER['SCRIPT_FILENAME'] ?? '')) === 'admin') {
+    require_once __DIR__ . '/db_connect.php';
+    require_once __DIR__ . '/admin_roles.php';
+    vvu_admin_enforce_role($pdo);
+}
+
 /**
  * Reject state-changing requests that don't carry a valid CSRF token.
  * Call at the top of any admin POST handler:  vvu_require_csrf();
