@@ -198,7 +198,7 @@ $e = static fn ($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
                     <label for="imageInput" style="display:inline-flex;align-items:center;gap:8px;padding:10px 25px;background:<?php echo $accent;?>15;color:<?php echo $accent;?>;border-radius:12px;font-weight:700;cursor:pointer;">
                         <i class="fas fa-camera"></i> <?php echo $prev_img !== '' ? 'Change Photo' : 'Upload Photo'; ?>
                     </label>
-                    <input type="file" name="image" id="imageInput" style="display:none;" onchange="previewImage(this)" accept="image/*">
+                    <input type="file" name="image" id="imageInput" style="display:none;" onchange="previewImage(this)" accept="image/*" data-crop="1/1" data-crop-shape="round">
                     <p style="color:#94a3b8;font-size:.8rem;margin-top:10px;">Square, at least 500&times;500px.<br>Without a photo the site shows a monogram.</p>
                 </div>
 

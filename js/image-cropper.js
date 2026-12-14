@@ -1,5 +1,5 @@
 /**
- * Admin image cropper.
+ * Image cropper (admin pages and the researcher account page).
  *
  * Any file input marked with data-crop opens a crop dialog as soon as an
  * image is picked. The cropped result replaces the picked file in the input,
@@ -10,6 +10,12 @@
  * data-crop is the starting aspect ratio ("16/10", "1/1", "free"). The editor
  * can switch ratio, zoom, rotate and flip in the dialog, or keep the original
  * image untouched.
+ *
+ * Profile photos add data-crop-shape="round": the crop is locked to a square,
+ * the frame and the preview are drawn as a circle (how the site shows faces),
+ * and the ratio buttons are hidden.
+ *
+ *   <input type="file" accept="image/*" data-crop="1/1" data-crop-shape="round">
  *
  * Ordering with upload-guard.js: this listens in the capture phase and stops
  * the original change event, then re-dispatches "change" once the editor has
@@ -95,6 +101,9 @@
             '.vcrop-preview{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:12px;color:#15803d}',
             '.vcrop-preview img{width:84px;height:56px;object-fit:cover;border-radius:8px;border:1px solid #e5e7eb}',
             '.vcrop-preview button{border:0;background:none;color:#1e3a8a;font-weight:700;text-decoration:underline;cursor:pointer;padding:0}',
+            '.vcrop--round .cropper-view-box,.vcrop--round .cropper-face{border-radius:50%}',
+            '.vcrop--round .cropper-view-box{outline:0;box-shadow:0 0 0 2px #facc15}',
+            '.vcrop-preview--round img{width:64px;height:64px;border-radius:50%}',
             '@media (max-width:600px){.vcrop-stage{height:50vh}.vcrop-hint{display:none}}'
         ].join('');
         var st = document.createElement('style');
@@ -121,17 +130,17 @@
      * Opens the dialog for one file. Resolves with the cropped File, the
      * original File (Keep original), or null (dialog closed / cancelled).
      */
-    function openDialog(file, startRatio) {
+    function openDialog(file, startRatio, round) {
         return new Promise(function (resolve) {
             addStyles();
             var url = URL.createObjectURL(file);
-            var overlay = el('div', 'vcrop');
+            var overlay = el('div', round ? 'vcrop vcrop--round' : 'vcrop');
             overlay.setAttribute('role', 'dialog');
             overlay.setAttribute('aria-modal', 'true');
             var box = el('div', 'vcrop-box');
 
             var head = el('div', 'vcrop-head');
-            head.appendChild(el('h3', 'vcrop-title', 'Crop image'));
+            head.appendChild(el('h3', 'vcrop-title', round ? 'Crop profile photo' : 'Crop image'));
             var stage = el('div', 'vcrop-stage');
             var img = el('img');
             img.alt = '';
@@ -175,8 +184,10 @@
                 ratioButtons.push(b);
                 ratios.appendChild(b);
             });
-            tools.appendChild(ratios);
-            tools.appendChild(el('span', 'vcrop-sep'));
+            if (!round) {               // a profile photo is always square
+                tools.appendChild(ratios);
+                tools.appendChild(el('span', 'vcrop-sep'));
+            }
 
             var actions = el('div', 'vcrop-group');
             actions.appendChild(button('Zoom +', '', function () { cropper && cropper.zoom(0.1); }));
@@ -190,7 +201,7 @@
             }, 'Flip horizontally'));
             actions.appendChild(button('Reset', '', function () { cropper && cropper.reset(); }));
             tools.appendChild(actions);
-            tools.appendChild(el('span', 'vcrop-hint', 'Drag to move · scroll to zoom'));
+            tools.appendChild(el('span', 'vcrop-hint', round ? 'Drag to move · scroll to zoom · centre the face in the circle' : 'Drag to move · scroll to zoom'));
 
             var foot = el('div', 'vcrop-foot');
             foot.appendChild(button('Keep original', 'vcrop-keep', function () { finish(file); }));
@@ -234,7 +245,7 @@
                 cropper = new window.Cropper(img, {
                     aspectRatio: startRatio,
                     viewMode: 1,
-                    autoCropArea: 1,
+                    autoCropArea: round ? 0.9 : 1,
                     dragMode: 'move',
                     background: false,
                     responsive: true,
@@ -252,7 +263,7 @@
         var box = document.getElementById(id);
         if (!box) {
             addStyles();
-            box = el('div', 'vcrop-preview');
+            box = el('div', input.getAttribute('data-crop-shape') === 'round' ? 'vcrop-preview vcrop-preview--round' : 'vcrop-preview');
             box.id = id;
             input.parentNode.insertBefore(box, input.nextSibling);
         }
@@ -283,9 +294,10 @@
     }
 
     function run(input, file) {
-        var ratio = parseRatio(input.getAttribute('data-crop'));
+        var round = input.getAttribute('data-crop-shape') === 'round';
+        var ratio = round ? 1 : parseRatio(input.getAttribute('data-crop'));
         loadCropper().then(function () {
-            return openDialog(file, ratio);
+            return openDialog(file, ratio, round);
         }).then(function (result) {
             if (result === null) {
                 // Cancelled: clear the picker so nothing unintended uploads

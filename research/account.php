@@ -647,7 +647,7 @@ elseif ($tab === 'profile'):
                         <?php r_avatar($scholar, 'vvus-avatar vvus-avatar--lg'); ?>
                         <div class="vvus-field">
                             <label for="ra-photo">Photo</label>
-                            <input id="ra-photo" type="file" name="photo" accept="image/jpeg,image/png,image/webp" class="ra-file browser-default">
+                            <input id="ra-photo" type="file" name="photo" accept="image/jpeg,image/png,image/webp" class="ra-file browser-default" data-crop="1/1" data-crop-shape="round">
                             <small class="ra-hint">A clear, square head-and-shoulders photo works best. JPG, PNG or WebP, up to 5 MB.</small>
                             <?php if (!empty($scholar['photo'])): ?>
                                 <label class="ra-check ra-check--inline"><input type="checkbox" name="remove_photo" value="1"> <span>Remove current photo</span></label>

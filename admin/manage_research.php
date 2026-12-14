@@ -1094,7 +1094,9 @@ function vvur_control($name, array $field, $value, array $context = [])
                     h($value), h($value)
                 );
             }
-            printf('<input class="form-control" id="%s" name="%s" type="file" accept="image/*">', h($id), h($name));
+            // 'crop' => 'round' (researcher photos) opens the square, circle-guided crop dialog.
+            $cropAttr = ($field['crop'] ?? '') === 'round' ? ' data-crop="1/1" data-crop-shape="round"' : '';
+            printf('<input class="form-control" id="%s" name="%s" type="file" accept="image/*"%s>', h($id), h($name), $cropAttr);
             printf('<input type="hidden" name="%s_current" value="%s">', h($name), h($value));
             $help = $help ?: 'JPG, PNG, GIF or WebP. Leave empty to keep the current image.';
             break;
@@ -1299,7 +1301,7 @@ function vvur_delete_link($type, $id, $what, $csrf)
                                 vvur_control('unit_id', ['label' => 'Faculty / School', 'type' => 'select', 'col' => 4, 'options_var' => 'unitOptions', 'blank' => '— not assigned —'], $editRow['unit_id'] ?? '', ['unitOptions' => $unitOptions]);
                                 vvur_control('email', ['label' => 'Email', 'type' => 'text', 'col' => 4], $editRow['email'] ?? '');
                                 vvur_control('phone', ['label' => 'Phone', 'type' => 'text', 'col' => 4], $editRow['phone'] ?? '');
-                                vvur_control('photo', ['label' => 'Photo', 'type' => 'image', 'col' => 6, 'help' => 'Square works best. Without one the profile shows the researcher\'s initials.'], $editRow['photo'] ?? '');
+                                vvur_control('photo', ['label' => 'Photo', 'type' => 'image', 'crop' => 'round', 'col' => 6, 'help' => 'Square works best. Without one the profile shows the researcher\'s initials.'], $editRow['photo'] ?? '');
                                 vvur_control('interests', ['label' => 'Research interests', 'type' => 'text', 'col' => 6, 'help' => 'Comma-separated. Shown as tags and searchable.'], $editRow['interests'] ?? '');
                                 vvur_control('bio', ['label' => 'Biography', 'type' => 'textarea', 'col' => 12, 'rows' => 4], $editRow['bio'] ?? '');
                                 ?>

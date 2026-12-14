@@ -156,7 +156,7 @@ include 'sidebar.php';
                             </div>
                             
                             <form method="POST" enctype="multipart/form-data" id="pictureForm" style="display: none;">
-                                <input type="file" name="profile_picture" id="profilePictureInput" accept="image/*" onchange="document.getElementById('pictureForm').submit();">
+                                <input type="file" name="profile_picture" id="profilePictureInput" accept="image/*" data-crop="1/1" data-crop-shape="round" onchange="document.getElementById('pictureForm').submit();">
                             </form>
                             
                             <h5 class="mb-1"><?php echo htmlspecialchars($admin['full_name'] ?? $admin['username'] ?? 'Admin'); ?></h5>
