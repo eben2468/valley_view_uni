@@ -443,12 +443,12 @@ unset($u);
             </div>
             <div class="form-group">
                 <label>Access</label>
-                <select name="role" class="form-control">
+                <select name="role" class="form-select">
                     <?php foreach ($roles as $rk => $rl): ?>
                         <option value="<?php echo $rk; ?>"><?php echo $rl; ?></option>
                     <?php endforeach; ?>
                 </select>
-                <small style="color:#64748b;display:block;margin-top:6px">Research Office: can only review profile claims, manage researchers and edit the Research Portal.</small>
+                <small style="color:#64748b;display:block;margin-top:6px">Research Office: signs in at /research/login and can only review profile claims and manage researchers, publications and their data. Page design and content stay with administrators.</small>
             </div>
             <div style="margin-top: 30px;">
                 <button type="submit" name="add_user" class="btn-add-user" style="width: 100%; justify-content: center;">
@@ -487,12 +487,12 @@ unset($u);
             </div>
             <div class="form-group">
                 <label>Access</label>
-                <select name="role" id="edit_role" class="form-control">
+                <select name="role" id="edit_role" class="form-select">
                     <?php foreach ($roles as $rk => $rl): ?>
                         <option value="<?php echo $rk; ?>"><?php echo $rl; ?></option>
                     <?php endforeach; ?>
                 </select>
-                <small style="color:#64748b;display:block;margin-top:6px">Research Office: can only review profile claims, manage researchers and edit the Research Portal.</small>
+                <small style="color:#64748b;display:block;margin-top:6px">Research Office: signs in at /research/login and can only review profile claims and manage researchers, publications and their data. Page design and content stay with administrators.</small>
             </div>
             <div style="margin-top: 30px;">
                 <button type="submit" name="edit_user" class="btn-add-user" style="width: 100%; justify-content: center; background: #1e3a8a;">
