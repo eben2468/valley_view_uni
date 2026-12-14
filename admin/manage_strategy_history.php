@@ -261,21 +261,21 @@ include 'sidebar.php';
 }
 .nav-tabs .nav-link:hover {
     background: #e0e7ff;
-    color: #667eea;
+    color: #1e3a8a;
 }
 .nav-tabs .nav-link.active {
-    background: #667eea;
+    background: #1e3a8a;
     color: white;
     box-shadow: 0 -2px 8px rgba(102, 126, 234, 0.3);
 }
 .form-card-title {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #1e3a8a 0%, #2547a8 100%);
     color: white;
     font-weight: 600;
     font-size: 16px;
 }
 .inn-title {
-    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    background: linear-gradient(135deg, #1e3a8a 0%, #2547a8 100%);
     padding: 15px 20px;
     border-radius: 8px;
     margin-bottom: 20px;
@@ -307,11 +307,11 @@ include 'sidebar.php';
     transition: border-color 0.3s ease;
 }
 .form-control:focus, .form-select:focus {
-    border-color: #667eea;
+    border-color: #1e3a8a;
     box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
 }
 .btn-primary {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #1e3a8a 0%, #2547a8 100%);
     border: none;
     padding: 12px 28px;
     font-weight: 600;
@@ -331,11 +331,11 @@ include 'sidebar.php';
     font-weight: 500;
 }
 .alert-success {
-    background: linear-gradient(135deg, #00b09b 0%, #96c93d 100%);
+    background: linear-gradient(135deg, #15803d 0%, #16a34a 100%);
     color: white;
 }
 .alert-danger {
-    background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);
+    background: linear-gradient(135deg, #2547a8 0%, #1e3a8a 100%);
     color: white;
 }
 .page-header {
@@ -358,7 +358,7 @@ include 'sidebar.php';
 <!-- Main Content -->
 <main class="main-content">
     <div class="page-header">
-        <h2>Manage Strategy & History Pages</h2>
+        <h2 class="page-title">Manage Strategy & History Pages</h2>
         <p>Edit all content for Strategic Plan, Policies, History, and Accreditation & Charter pages</p>
     </div>
 
@@ -555,7 +555,7 @@ include 'sidebar.php';
 </div>
 <?php foreach ($strategic_pillars as $pillar): ?>
 <div class="form-card-title" style="background: #f8f9fa; padding: 12px 20px; margin: 20px 0 0 0; border-radius: 6px 6px 0 0; border-bottom: 2px solid #e0e0e0;">
-<i class="fa fa-flag" style="margin-right: 8px; color: #667eea;"></i>
+<i class="fa fa-flag" style="margin-right: 8px; color: #1e3a8a;"></i>
 <?php echo htmlspecialchars($pillar['title']); ?>
 </div>
 <form method="POST" class="row" style="border-radius: 0 0 6px 6px; margin-top: 0; padding: 20px; border: 1px solid #ddd;">
@@ -611,7 +611,7 @@ include 'sidebar.php';
 </div>
 <?php foreach ($strategic_timeline as $phase): ?>
 <div class="form-card-title" style="background: #f8f9fa; padding: 12px 20px; margin: 20px 0 0 0; border-radius: 6px 6px 0 0; border-bottom: 2px solid #e0e0e0;">
-<i class="fa fa-clock" style="margin-right: 8px; color: #667eea;"></i>
+<i class="fa fa-clock" style="margin-right: 8px; color: #1e3a8a;"></i>
 <?php echo htmlspecialchars($phase['phase_badge']); ?>: <?php echo htmlspecialchars($phase['phase_title']); ?>
 </div>
 <form method="POST" class="row" style="border-radius: 0 0 6px 6px; margin-top: 0; padding: 20px; border: 1px solid #ddd;">

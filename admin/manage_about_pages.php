@@ -393,7 +393,7 @@ include 'sidebar.php';
 </div>
 <?php foreach ($mission_vision_cards as $index => $card): ?>
 <div class="form-card-title" style="background: #f8f9fa; padding: 12px 20px; margin: 20px 0 0 0; border-radius: 6px 6px 0 0; border-bottom: 2px solid #e0e0e0;">
-<i class="fa fa-<?php echo $card['card_type'] == 'vision' ? 'eye' : 'flag'; ?>" style="margin-right: 8px; color: #667eea;"></i>
+<i class="fa fa-<?php echo $card['card_type'] == 'vision' ? 'eye' : 'flag'; ?>" style="margin-right: 8px; color: #1e3a8a;"></i>
 <?php echo ucfirst($card['card_type']); ?> Card
 </div>
 <form method="POST" class="row p-4 bg-white border border-top-0 rounded-bottom">
@@ -1712,7 +1712,7 @@ include '_legacy_editor_notice.php';
 .inn-title {
     margin: 30px 0 20px 0;
     padding: 18px 24px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #1e3a8a 0%, #2547a8 100%);
     border-radius: 8px;
     color: white;
 }

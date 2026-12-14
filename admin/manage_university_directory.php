@@ -67,7 +67,7 @@ $categories = [
 ];
 
 $page_title = "University Directory";
-$accent = '#002147';
+$accent = '#1e3a8a';
 
 include 'header.php';
 include 'sidebar.php';
@@ -111,10 +111,10 @@ include 'sidebar.php';
                 <input type="hidden" name="id" value="<?php echo $page_content['id']; ?>">
 
                 <!-- Hero Section -->
-                <div style="background:#fff;border-radius:20px;box-shadow:0 4px 25px rgba(0,0,0,0.05);border:1px solid #f1f5f9;padding:30px;margin-bottom:25px;">
+                <div style="background:#fff;border-radius:14px;box-shadow:0 4px 25px rgba(0,0,0,0.05);border:1px solid #e5e9f2;padding:30px;margin-bottom:25px;">
                     <div style="display:flex;align-items:center;gap:12px;margin-bottom:25px;">
                         <div style="width:45px;height:45px;background:<?php echo $accent;?>15;color:<?php echo $accent;?>;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;"><i class="fas fa-image"></i></div>
-                        <div><h3 style="margin:0;font-size:1.3rem;font-weight:800;color:#1e293b;">Hero Section</h3>
+                        <div><h3 style="margin:0;font-size:1.3rem;font-weight: 600;color:#1e293b;">Hero Section</h3>
                         <p style="margin:0;color:#64748b;font-size:.85rem;">Main header content of the directory page</p></div>
                     </div>
                     <div class="row g-3">
@@ -146,10 +146,10 @@ include 'sidebar.php';
                 </div>
 
                 <!-- CTA Section -->
-                <div style="background:#fff;border-radius:20px;box-shadow:0 4px 25px rgba(0,0,0,0.05);border:1px solid #f1f5f9;padding:30px;margin-bottom:25px;">
+                <div style="background:#fff;border-radius:14px;box-shadow:0 4px 25px rgba(0,0,0,0.05);border:1px solid #e5e9f2;padding:30px;margin-bottom:25px;">
                     <div style="display:flex;align-items:center;gap:12px;margin-bottom:25px;">
-                        <div style="width:45px;height:45px;background:#f2683815;color:#f26838;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;"><i class="fas fa-bullhorn"></i></div>
-                        <div><h3 style="margin:0;font-size:1.3rem;font-weight:800;color:#1e293b;">CTA Section</h3>
+                        <div style="width:45px;height:45px;background:#1e3a8a15;color:#1e3a8a;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;"><i class="fas fa-bullhorn"></i></div>
+                        <div><h3 style="margin:0;font-size:1.3rem;font-weight: 600;color:#1e293b;">CTA Section</h3>
                         <p style="margin:0;color:#64748b;font-size:.85rem;">Call-to-action at the bottom of the page</p></div>
                     </div>
                     <div class="row g-3">
@@ -185,10 +185,10 @@ include 'sidebar.php';
                 </div>
 
                 <!-- Stats -->
-                <div style="background:#fff;border-radius:20px;box-shadow:0 4px 25px rgba(0,0,0,0.05);border:1px solid #f1f5f9;padding:30px;margin-bottom:25px;">
+                <div style="background:#fff;border-radius:14px;box-shadow:0 4px 25px rgba(0,0,0,0.05);border:1px solid #e5e9f2;padding:30px;margin-bottom:25px;">
                     <div style="display:flex;align-items:center;gap:12px;margin-bottom:25px;">
-                        <div style="width:45px;height:45px;background:#10b98115;color:#10b981;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;"><i class="fas fa-chart-bar"></i></div>
-                        <div><h3 style="margin:0;font-size:1.3rem;font-weight:800;color:#1e293b;">CTA Statistics</h3>
+                        <div style="width:45px;height:45px;background:#eef2ff;color:#1e3a8a;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;"><i class="fas fa-chart-bar"></i></div>
+                        <div><h3 style="margin:0;font-size:1.3rem;font-weight: 600;color:#1e293b;">CTA Statistics</h3>
                         <p style="margin:0;color:#64748b;font-size:.85rem;">Three stat counters shown at the bottom</p></div>
                     </div>
                     <div class="row g-3">
@@ -209,10 +209,10 @@ include 'sidebar.php';
         <!-- Entries Tab -->
         <div class="tab-pane fade" id="tab_entries" role="tabpanel">
             <!-- Add New -->
-            <div style="background:linear-gradient(135deg,<?php echo $accent;?>cc,<?php echo $accent;?>);padding:30px;border-radius:20px;color:#fff;margin-bottom:35px;box-shadow:0 10px 25px rgba(0,0,0,0.1);position:relative;overflow:hidden;">
+            <div style="background:linear-gradient(135deg,<?php echo $accent;?>cc,<?php echo $accent;?>);padding:30px;border-radius:14px;color:#fff;margin-bottom:35px;box-shadow:0 10px 25px rgba(0,0,0,0.1);position:relative;overflow:hidden;">
                 <div style="position:absolute;right:-20px;top:-20px;font-size:12rem;opacity:0.08;"><i class="fas fa-sitemap"></i></div>
                 <div style="position:relative;z-index:1;">
-                    <h3 style="font-weight:900;font-size:1.5rem;margin-bottom:5px;">Add New Entry</h3>
+                    <h3 style="font-weight: 700;font-size:1.5rem;margin-bottom:5px;">Add New Entry</h3>
                     <form method="POST" class="mt-3">
                         <input type="hidden" name="action" value="add">
                         <div class="row g-3">
@@ -240,10 +240,10 @@ include 'sidebar.php';
 
             <!-- Entries by Category -->
             <?php foreach ($categories as $cat): ?>
-            <div style="background:#fff;border-radius:20px;box-shadow:0 4px 25px rgba(0,0,0,0.05);border:1px solid #f1f5f9;overflow:hidden;margin-bottom:30px;">
+            <div style="background:#fff;border-radius:14px;box-shadow:0 4px 25px rgba(0,0,0,0.05);border:1px solid #e5e9f2;overflow:hidden;margin-bottom:30px;">
                 <div style="padding:18px 25px;border-bottom:1px solid #f1f5f9;display:flex;justify-content:space-between;align-items:center;background:#f8fafc;">
-                    <h4 style="margin:0;font-weight:800;color:#1e293b;font-size:1.1rem;text-transform:uppercase;letter-spacing:.05em;"><?php echo $cat; ?></h4>
-                    <span style="background:<?php echo $accent;?>15;color:<?php echo $accent;?>;padding:4px 14px;border-radius:20px;font-weight:800;font-size:.8rem;">
+                    <h4 style="margin:0;font-weight: 600;color:#1e293b;font-size:1.1rem;text-transform:uppercase;letter-spacing:.05em;"><?php echo $cat; ?></h4>
+                    <span style="background:<?php echo $accent;?>15;color:<?php echo $accent;?>;padding:4px 14px;border-radius:14px;font-weight: 600;font-size:.8rem;">
                         <?php echo count(array_filter($entries, fn($e) => $e['category'] === $cat)); ?> entries
                     </span>
                 </div>
@@ -251,12 +251,12 @@ include 'sidebar.php';
                     <table style="width:100%;border-collapse:collapse;" class="admin-dir-table">
                         <thead>
                             <tr style="background:#fafbfc;">
-                                <th style="padding:10px 15px;text-align:left;font-weight:800;color:#475569;font-size:.75rem;text-transform:uppercase;width:50px;">#</th>
-                                <th style="padding:10px 15px;text-align:left;font-weight:800;color:#475569;font-size:.75rem;text-transform:uppercase;">Name</th>
-                                <th style="padding:10px 15px;text-align:left;font-weight:800;color:#475569;font-size:.75rem;text-transform:uppercase;">Position</th>
-                                <th style="padding:10px 15px;text-align:left;font-weight:800;color:#475569;font-size:.75rem;text-transform:uppercase;">Email</th>
-                                <th style="padding:10px 15px;text-align:center;font-weight:800;color:#475569;font-size:.75rem;text-transform:uppercase;width:60px;">Active</th>
-                                <th style="padding:10px 15px;text-align:center;font-weight:800;color:#475569;font-size:.75rem;text-transform:uppercase;width:120px;">Actions</th>
+                                <th style="padding:10px 15px;text-align:left;font-weight: 600;color:#475569;font-size:.75rem;text-transform:uppercase;width:50px;">#</th>
+                                <th style="padding:10px 15px;text-align:left;font-weight: 600;color:#475569;font-size:.75rem;text-transform:uppercase;">Name</th>
+                                <th style="padding:10px 15px;text-align:left;font-weight: 600;color:#475569;font-size:.75rem;text-transform:uppercase;">Position</th>
+                                <th style="padding:10px 15px;text-align:left;font-weight: 600;color:#475569;font-size:.75rem;text-transform:uppercase;">Email</th>
+                                <th style="padding:10px 15px;text-align:center;font-weight: 600;color:#475569;font-size:.75rem;text-transform:uppercase;width:60px;">Active</th>
+                                <th style="padding:10px 15px;text-align:center;font-weight: 600;color:#475569;font-size:.75rem;text-transform:uppercase;width:120px;">Actions</th>
                             </tr>
                         </thead>
                         <tbody>

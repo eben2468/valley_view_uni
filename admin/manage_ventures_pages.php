@@ -9,11 +9,11 @@ $page_title = "Manage Ventures & Services Pages";
 $current_page = 'manage_ventures_pages.php';
 
 $managed_pages = [
-    'bakery_factory' => ['title' => 'Bakery Factory', 'icon' => 'fa-bread-slice', 'file' => 'bakery_factory_page.php', 'color' => '#d97706'],
-    'water_factory' => ['title' => 'Water Factory', 'icon' => 'fa-tint', 'file' => 'water_factory.php', 'color' => '#0891b2'],
-    'grocery' => ['title' => 'VVU Grocery', 'icon' => 'fa-shopping-basket', 'file' => 'grocery.php', 'color' => '#059669'],
-    'post_office' => ['title' => 'Post Office', 'icon' => 'fa-envelope', 'file' => 'post_office.php', 'color' => '#2563eb'],
-    'vvu_radio' => ['title' => 'VVU Radio', 'icon' => 'fa-broadcast-tower', 'file' => 'vvu_radio.php', 'color' => '#7c3aed']
+    'bakery_factory' => ['title' => 'Bakery Factory', 'icon' => 'fa-bread-slice', 'file' => 'bakery_factory_page.php', 'color' => '#1e3a8a'],
+    'water_factory' => ['title' => 'Water Factory', 'icon' => 'fa-tint', 'file' => 'water_factory.php', 'color' => '#1e3a8a'],
+    'grocery' => ['title' => 'VVU Grocery', 'icon' => 'fa-shopping-basket', 'file' => 'grocery.php', 'color' => '#1e3a8a'],
+    'post_office' => ['title' => 'Post Office', 'icon' => 'fa-envelope', 'file' => 'post_office.php', 'color' => '#1e3a8a'],
+    'vvu_radio' => ['title' => 'VVU Radio', 'icon' => 'fa-broadcast-tower', 'file' => 'vvu_radio.php', 'color' => '#1e3a8a']
 ];
 
 $message = '';
@@ -159,24 +159,24 @@ include 'sidebar.php';
     </div>
 
     <!-- Page Preview Header -->
-    <div style="background:linear-gradient(135deg,<?php echo $info['color'];?>cc,<?php echo $info['color'];?>);padding:30px;border-radius:20px;color:#fff;margin-bottom:35px;box-shadow:0 10px 25px rgba(0,0,0,0.1);position:relative;overflow:hidden;">
+    <div style="background:linear-gradient(135deg,<?php echo $info['color'];?>cc,<?php echo $info['color'];?>);padding:30px;border-radius:14px;color:#fff;margin-bottom:35px;box-shadow:0 10px 25px rgba(0,0,0,0.1);position:relative;overflow:hidden;">
         <div style="position:absolute;right:-20px;top:-20px;font-size:12rem;opacity:0.08;"><i class="fas <?php echo $info['icon'];?>"></i></div>
         <div style="position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;">
             <div>
-                <span style="background:rgba(255,255,255,0.2);padding:5px 15px;border-radius:20px;font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;">Editing</span>
-                <h2 style="margin:10px 0 5px;font-size:2rem;font-weight:900;"><?php echo $info['title'];?></h2>
+                <span style="background:rgba(255,255,255,0.2);padding:5px 15px;border-radius:14px;font-size:.75rem;font-weight: 600;text-transform:uppercase;letter-spacing:1px;">Editing</span>
+                <h2 style="margin:10px 0 5px;font-size:2rem;font-weight: 700;"><?php echo $info['title'];?></h2>
             </div>
-            <a href="../<?php echo $info['file'];?>" target="_blank" style="padding:12px 25px;background:#fff;color:#1e293b;border-radius:12px;text-decoration:none;font-weight:800;display:flex;align-items:center;gap:10px;">
+            <a href="../<?php echo $info['file'];?>" target="_blank" style="padding:12px 25px;background:#fff;color:#1e293b;border-radius:12px;text-decoration:none;font-weight: 600;display:flex;align-items:center;gap:10px;">
                 <i class="fas fa-external-link-alt"></i> Live View
             </a>
         </div>
     </div>
 
     <!-- Hero Content Form -->
-    <div style="background:#fff;border-radius:20px;padding:35px;margin-bottom:40px;box-shadow:0 4px 25px rgba(0,0,0,0.05);border:1px solid #f1f5f9;">
+    <div style="background:#fff;border-radius:14px;padding:35px;margin-bottom:40px;box-shadow:0 4px 25px rgba(0,0,0,0.05);border:1px solid #e5e9f2;">
         <div style="display:flex;align-items:center;gap:15px;margin-bottom:30px;">
             <div style="width:50px;height:50px;background:<?php echo $info['color'];?>22;color:<?php echo $info['color'];?>;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;"><i class="fas fa-pager"></i></div>
-            <div><h3 style="margin:0;font-size:1.5rem;font-weight:800;color:#1e293b;">Hero & Page Content</h3>
+            <div><h3 style="margin:0;font-size:1.5rem;font-weight: 600;color:#1e293b;">Hero & Page Content</h3>
             <p style="margin:0;color:#64748b;">Main branding, about section, CTA, and contact info.</p></div>
         </div>
         <form method="POST" enctype="multipart/form-data">
@@ -232,26 +232,26 @@ include 'sidebar.php';
 
             <!-- CTA Section -->
             <div style="margin-top:25px;background:#eff6ff;padding:20px;border-radius:14px;border:1px solid #dbeafe;">
-                <h4 style="margin:0 0 15px;color:#1e40af;font-weight:800;">Call to Action & Contact</h4>
+                <h4 style="margin:0 0 15px;color:#1e3a8a;font-weight: 600;">Call to Action & Contact</h4>
                 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px;">
-                    <div><label style="display:block;margin-bottom:6px;font-weight:700;color:#1e40af;font-size:.9rem;">CTA Heading</label>
+                    <div><label style="display:block;margin-bottom:6px;font-weight:700;color:#1e3a8a;font-size:.9rem;">CTA Heading</label>
                     <input type="text" name="cta_heading" value="<?php echo htmlspecialchars($page_content['cta_heading']??'');?>" style="width:100%;padding:10px;border:1px solid #bfdbfe;border-radius:10px;"></div>
-                    <div><label style="display:block;margin-bottom:6px;font-weight:700;color:#1e40af;font-size:.9rem;">CTA Subtitle</label>
+                    <div><label style="display:block;margin-bottom:6px;font-weight:700;color:#1e3a8a;font-size:.9rem;">CTA Subtitle</label>
                     <input type="text" name="cta_subtitle" value="<?php echo htmlspecialchars($page_content['cta_subtitle']??'');?>" style="width:100%;padding:10px;border:1px solid #bfdbfe;border-radius:10px;"></div>
-                    <div><label style="display:block;margin-bottom:6px;font-weight:700;color:#1e40af;font-size:.9rem;">CTA Text</label>
+                    <div><label style="display:block;margin-bottom:6px;font-weight:700;color:#1e3a8a;font-size:.9rem;">CTA Text</label>
                     <input type="text" name="cta_text" value="<?php echo htmlspecialchars($page_content['cta_text']??'');?>" style="width:100%;padding:10px;border:1px solid #bfdbfe;border-radius:10px;"></div>
-                    <div><label style="display:block;margin-bottom:6px;font-weight:700;color:#1e40af;font-size:.9rem;">Phone</label>
+                    <div><label style="display:block;margin-bottom:6px;font-weight:700;color:#1e3a8a;font-size:.9rem;">Phone</label>
                     <input type="text" name="contact_phone" value="<?php echo htmlspecialchars($page_content['contact_phone']??'');?>" style="width:100%;padding:10px;border:1px solid #bfdbfe;border-radius:10px;"></div>
-                    <div><label style="display:block;margin-bottom:6px;font-weight:700;color:#1e40af;font-size:.9rem;">Email</label>
+                    <div><label style="display:block;margin-bottom:6px;font-weight:700;color:#1e3a8a;font-size:.9rem;">Email</label>
                     <input type="text" name="contact_email" value="<?php echo htmlspecialchars($page_content['contact_email']??'');?>" style="width:100%;padding:10px;border:1px solid #bfdbfe;border-radius:10px;"></div>
-                    <div><label style="display:block;margin-bottom:6px;font-weight:700;color:#1e40af;font-size:.9rem;">Location</label>
+                    <div><label style="display:block;margin-bottom:6px;font-weight:700;color:#1e3a8a;font-size:.9rem;">Location</label>
                     <input type="text" name="contact_location" value="<?php echo htmlspecialchars($page_content['contact_location']??'');?>" style="width:100%;padding:10px;border:1px solid #bfdbfe;border-radius:10px;"></div>
                     <?php if ($current_page_key !== 'vvu_radio'):?>
-                    <div><label style="display:block;margin-bottom:6px;font-weight:700;color:#1e40af;font-size:.9rem;">Address</label>
+                    <div><label style="display:block;margin-bottom:6px;font-weight:700;color:#1e3a8a;font-size:.9rem;">Address</label>
                     <input type="text" name="contact_address" value="<?php echo htmlspecialchars($page_content['contact_address']??'');?>" style="width:100%;padding:10px;border:1px solid #bfdbfe;border-radius:10px;"></div>
-                    <div><label style="display:block;margin-bottom:6px;font-weight:700;color:#1e40af;font-size:.9rem;">WhatsApp</label>
+                    <div><label style="display:block;margin-bottom:6px;font-weight:700;color:#1e3a8a;font-size:.9rem;">WhatsApp</label>
                     <input type="text" name="contact_whatsapp" value="<?php echo htmlspecialchars($page_content['contact_whatsapp']??'');?>" style="width:100%;padding:10px;border:1px solid #bfdbfe;border-radius:10px;"></div>
-                    <div><label style="display:block;margin-bottom:6px;font-weight:700;color:#1e40af;font-size:.9rem;">Hours</label>
+                    <div><label style="display:block;margin-bottom:6px;font-weight:700;color:#1e3a8a;font-size:.9rem;">Hours</label>
                     <input type="text" name="contact_hours" value="<?php echo htmlspecialchars($page_content['contact_hours']??'');?>" style="width:100%;padding:10px;border:1px solid #bfdbfe;border-radius:10px;"></div>
                     <?php endif;?>
                 </div>
@@ -259,24 +259,24 @@ include 'sidebar.php';
 
             <?php if ($current_page_key === 'vvu_radio'):?>
             <div style="margin-top:25px;background:#faf5ff;padding:20px;border-radius:14px;border:1px solid #e9d5ff;">
-                <h4 style="margin:0 0 15px;color:#7c3aed;font-weight:800;">Radio-Specific Fields</h4>
+                <h4 style="margin:0 0 15px;color:#2547a8;font-weight: 600;">Radio-Specific Fields</h4>
                 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px;">
-                    <div><label style="display:block;margin-bottom:6px;font-weight:700;color:#7c3aed;font-size:.9rem;">Frequency</label>
+                    <div><label style="display:block;margin-bottom:6px;font-weight:700;color:#2547a8;font-size:.9rem;">Frequency</label>
                     <input type="text" name="extra_field_1" value="<?php echo htmlspecialchars($page_content['extra_field_1']??'');?>" style="width:100%;padding:10px;border:1px solid #e9d5ff;border-radius:10px;"></div>
-                    <div><label style="display:block;margin-bottom:6px;font-weight:700;color:#7c3aed;font-size:.9rem;">Current Show</label>
+                    <div><label style="display:block;margin-bottom:6px;font-weight:700;color:#2547a8;font-size:.9rem;">Current Show</label>
                     <input type="text" name="extra_field_2" value="<?php echo htmlspecialchars($page_content['extra_field_2']??'');?>" style="width:100%;padding:10px;border:1px solid #e9d5ff;border-radius:10px;"></div>
-                    <div><label style="display:block;margin-bottom:6px;font-weight:700;color:#7c3aed;font-size:.9rem;">Current Host</label>
+                    <div><label style="display:block;margin-bottom:6px;font-weight:700;color:#2547a8;font-size:.9rem;">Current Host</label>
                     <input type="text" name="extra_field_3" value="<?php echo htmlspecialchars($page_content['extra_field_3']??'');?>" style="width:100%;padding:10px;border:1px solid #e9d5ff;border-radius:10px;"></div>
-                    <div><label style="display:block;margin-bottom:6px;font-weight:700;color:#7c3aed;font-size:.9rem;">Programs Heading</label>
+                    <div><label style="display:block;margin-bottom:6px;font-weight:700;color:#2547a8;font-size:.9rem;">Programs Heading</label>
                     <input type="text" name="programs_heading" value="<?php echo htmlspecialchars($page_content['programs_heading']??'');?>" style="width:100%;padding:10px;border:1px solid #e9d5ff;border-radius:10px;"></div>
-                    <div><label style="display:block;margin-bottom:6px;font-weight:700;color:#7c3aed;font-size:.9rem;">Programs Text</label>
+                    <div><label style="display:block;margin-bottom:6px;font-weight:700;color:#2547a8;font-size:.9rem;">Programs Text</label>
                     <input type="text" name="programs_text" value="<?php echo htmlspecialchars($page_content['programs_text']??'');?>" style="width:100%;padding:10px;border:1px solid #e9d5ff;border-radius:10px;"></div>
                 </div>
             </div>
             <?php endif;?>
 
             <div style="margin-top:25px;text-align:right;">
-                <button type="submit" style="padding:14px 35px;background:<?php echo $info['color'];?>;color:#fff;border:none;border-radius:14px;font-size:1.05rem;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:10px;box-shadow:0 10px 20px <?php echo $info['color'];?>33;">
+                <button type="submit" style="padding:14px 35px;background:<?php echo $info['color'];?>;color:#fff;border:none;border-radius:14px;font-size:1.05rem;font-weight: 600;cursor:pointer;display:inline-flex;align-items:center;gap:10px;box-shadow:0 10px 20px <?php echo $info['color'];?>33;">
                     <i class="fas fa-save"></i> Save Page Content
                 </button>
             </div>
@@ -285,8 +285,8 @@ include 'sidebar.php';
 
     <?php if ($current_page_key === 'vvu_radio' && !empty($radio_programs)):?>
     <!-- Radio Programs -->
-    <div style="background:#fff;border-radius:20px;padding:35px;margin-bottom:40px;box-shadow:0 4px 25px rgba(0,0,0,0.05);border:1px solid #f1f5f9;">
-        <h3 style="margin:0 0 25px;font-size:1.5rem;font-weight:800;color:#1e293b;"><i class="fas fa-podcast" style="color:#7c3aed;margin-right:10px;"></i>Radio Programs</h3>
+    <div style="background:#fff;border-radius:14px;padding:35px;margin-bottom:40px;box-shadow:0 4px 25px rgba(0,0,0,0.05);border:1px solid #e5e9f2;">
+        <h3 style="margin:0 0 25px;font-size:1.5rem;font-weight: 600;color:#1e293b;"><i class="fas fa-podcast" style="color:#2547a8;margin-right:10px;"></i>Radio Programs</h3>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(400px,1fr));gap:20px;">
         <?php foreach ($radio_programs as $prog):?>
             <form method="POST" style="background:#faf5ff;border:1px solid #e9d5ff;padding:20px;border-radius:16px;">
@@ -303,7 +303,7 @@ include 'sidebar.php';
                             <option value="inactive" <?php echo ($prog['status']??'')==='inactive'?'selected':'';?>>Inactive</option>
                         </select>
                     </div>
-                    <button type="submit" style="padding:10px;background:#7c3aed;color:#fff;border:none;border-radius:10px;font-weight:700;cursor:pointer;"><i class="fas fa-save"></i> Save</button>
+                    <button type="submit" style="padding:10px;background:#2547a8;color:#fff;border:none;border-radius:10px;font-weight:700;cursor:pointer;"><i class="fas fa-save"></i> Save</button>
                 </div>
             </form>
         <?php endforeach;?>
@@ -311,8 +311,8 @@ include 'sidebar.php';
     </div>
 
     <!-- Radio Features -->
-    <div style="background:#fff;border-radius:20px;padding:35px;margin-bottom:40px;box-shadow:0 4px 25px rgba(0,0,0,0.05);border:1px solid #f1f5f9;">
-        <h3 style="margin:0 0 25px;font-size:1.5rem;font-weight:800;color:#1e293b;"><i class="fas fa-star" style="color:#7c3aed;margin-right:10px;"></i>Radio Features</h3>
+    <div style="background:#fff;border-radius:14px;padding:35px;margin-bottom:40px;box-shadow:0 4px 25px rgba(0,0,0,0.05);border:1px solid #e5e9f2;">
+        <h3 style="margin:0 0 25px;font-size:1.5rem;font-weight: 600;color:#1e293b;"><i class="fas fa-star" style="color:#2547a8;margin-right:10px;"></i>Radio Features</h3>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;">
         <?php foreach ($radio_features as $feat):?>
             <form method="POST" style="background:#faf5ff;border:1px solid #e9d5ff;padding:20px;border-radius:16px;">
@@ -323,7 +323,7 @@ include 'sidebar.php';
                         <input type="text" name="feat_icon" value="<?php echo htmlspecialchars($feat['icon']??'');?>" style="padding:8px;border:1px solid #e2e8f0;border-radius:8px;" placeholder="Icon">
                         <input type="text" name="feat_color" value="<?php echo htmlspecialchars($feat['color_class']??'');?>" style="padding:8px;border:1px solid #e2e8f0;border-radius:8px;" placeholder="Color">
                     </div>
-                    <button type="submit" style="padding:10px;background:#7c3aed;color:#fff;border:none;border-radius:10px;font-weight:700;cursor:pointer;"><i class="fas fa-save"></i> Save</button>
+                    <button type="submit" style="padding:10px;background:#2547a8;color:#fff;border:none;border-radius:10px;font-weight:700;cursor:pointer;"><i class="fas fa-save"></i> Save</button>
                 </div>
             </form>
         <?php endforeach;?>
@@ -334,29 +334,29 @@ include 'sidebar.php';
     <?php if ($current_page_key !== 'vvu_radio'):?>
     <!-- Sections & Items -->
     <div style="margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;">
-        <h2 style="margin:0;font-size:1.8rem;font-weight:900;color:#1e293b;">Page Sections & Content</h2>
+        <h2 style="margin:0;font-size:1.8rem;font-weight: 700;color:#1e293b;">Page Sections & Content</h2>
         <div style="color:#64748b;font-weight:600;">Total: <?php echo count($page_sections);?> sections</div>
     </div>
 
     <?php if (empty($page_sections)):?>
-        <div style="background:#f8fafc;border:2px dashed #e2e8f0;padding:60px;border-radius:20px;text-align:center;">
+        <div style="background:#f8fafc;border:2px dashed #e2e8f0;padding:60px;border-radius:14px;text-align:center;">
             <i class="fas fa-folder-open" style="font-size:4rem;color:#cbd5e1;margin-bottom:20px;"></i>
             <h4 style="color:#64748b;">No sections found for this page.</h4>
         </div>
     <?php else:?>
         <?php foreach ($page_sections as $section):?>
-        <div style="background:#fff;border-radius:20px;margin-bottom:35px;box-shadow:0 4px 20px rgba(0,0,0,0.03);border:1px solid #f1f5f9;overflow:hidden;">
+        <div style="background:#fff;border-radius:14px;margin-bottom:35px;box-shadow:0 4px 20px rgba(0,0,0,0.03);border:1px solid #e5e9f2;overflow:hidden;">
             <div style="background:#fafafa;padding:20px 30px;border-bottom:1px solid #f1f5f9;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;">
                 <div>
                     <div style="display:flex;align-items:center;gap:10px;margin-bottom:5px;">
-                        <span style="background:<?php echo $info['color'];?>;color:#fff;padding:3px 10px;border-radius:6px;font-size:.7rem;font-weight:900;text-transform:uppercase;"><?php echo $section['section_key'];?></span>
-                        <h3 style="margin:0;font-size:1.2rem;font-weight:800;color:#1e293b;"><?php echo htmlspecialchars($section['section_title']);?></h3>
+                        <span style="background:<?php echo $info['color'];?>;color:#fff;padding:3px 10px;border-radius:6px;font-size:.7rem;font-weight: 700;text-transform:uppercase;"><?php echo $section['section_key'];?></span>
+                        <h3 style="margin:0;font-size:1.2rem;font-weight: 600;color:#1e293b;"><?php echo htmlspecialchars($section['section_title']);?></h3>
                     </div>
                     <p style="margin:0;color:#64748b;font-size:.9rem;font-style:italic;"><?php echo htmlspecialchars($section['section_subtitle']??'');?></p>
                 </div>
                 <div style="display:flex;gap:8px;">
                     <button onclick="editSection(<?php echo $section['id'];?>,'<?php echo addslashes($section['section_title']);?>','<?php echo addslashes($section['section_subtitle']??'');?>')" style="padding:8px 16px;border-radius:10px;background:#fff;border:1px solid #e2e8f0;color:#475569;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;"><i class="fas fa-edit"></i> Edit</button>
-                    <button onclick="addItem('<?php echo $current_page_key;?>','<?php echo $section['section_key'];?>')" style="padding:8px 16px;border-radius:10px;background:#10b981;border:none;color:#fff;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;"><i class="fas fa-plus"></i> Add</button>
+                    <button onclick="addItem('<?php echo $current_page_key;?>','<?php echo $section['section_key'];?>')" style="padding:8px 16px;border-radius:10px;background:#1e3a8a;border:none;color:#fff;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;"><i class="fas fa-plus"></i> Add</button>
                 </div>
             </div>
             <div style="padding:25px;">
@@ -369,7 +369,7 @@ include 'sidebar.php';
                             <form method="POST" enctype="multipart/form-data">
                                 <input type="hidden" name="action" value="update_item"><input type="hidden" name="item_id" value="<?php echo $item['id'];?>">
                                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-                                    <input type="text" name="item_title" value="<?php echo htmlspecialchars($item['item_title']);?>" style="font-weight:800;font-size:1rem;color:#1e293b;border:none;border-bottom:2px solid #f1f5f9;padding:4px;width:70%;background:transparent;">
+                                    <input type="text" name="item_title" value="<?php echo htmlspecialchars($item['item_title']);?>" style="font-weight: 600;font-size:1rem;color:#1e293b;border:none;border-bottom:2px solid #f1f5f9;padding:4px;width:70%;background:transparent;">
                                     <div style="display:flex;align-items:center;gap:8px;">
                                         <label style="display:flex;align-items:center;gap:4px;font-size:.75rem;font-weight:700;color:#64748b;cursor:pointer;"><input type="checkbox" name="is_active" <?php echo $item['is_active']?'checked':'';?> style="width:14px;height:14px;">On</label>
                                         <button type="button" onclick="deleteItem(<?php echo $item['id'];?>)" style="background:#fee2e2;color:#ef4444;border:none;width:28px;height:28px;border-radius:6px;cursor:pointer;"><i class="fas fa-trash-alt" style="font-size:.7rem;"></i></button>
@@ -377,19 +377,19 @@ include 'sidebar.php';
                                 </div>
                                 <textarea name="item_description" rows="2" style="width:100%;border:1px solid #e2e8f0;border-radius:8px;padding:8px;font-size:.85rem;margin-bottom:10px;"><?php echo htmlspecialchars($item['item_description']??'');?></textarea>
                                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
-                                    <div><label style="font-size:.7rem;font-weight:800;color:#94a3b8;text-transform:uppercase;">Subtitle</label>
+                                    <div><label style="font-size:.7rem;font-weight: 600;color:#94a3b8;text-transform:uppercase;">Subtitle</label>
                                     <input type="text" name="item_subtitle" value="<?php echo htmlspecialchars($item['item_subtitle']??'');?>" style="width:100%;border:1px solid #e2e8f0;border-radius:6px;padding:6px;font-size:.8rem;"></div>
-                                    <div><label style="font-size:.7rem;font-weight:800;color:#94a3b8;text-transform:uppercase;">Badge/Value</label>
+                                    <div><label style="font-size:.7rem;font-weight: 600;color:#94a3b8;text-transform:uppercase;">Badge/Value</label>
                                     <input type="text" name="item_stat_value" value="<?php echo htmlspecialchars($item['item_stat_value']??'');?>" style="width:100%;border:1px solid #e2e8f0;border-radius:6px;padding:6px;font-size:.8rem;"></div>
-                                    <div><label style="font-size:.7rem;font-weight:800;color:#94a3b8;text-transform:uppercase;">Icon</label>
+                                    <div><label style="font-size:.7rem;font-weight: 600;color:#94a3b8;text-transform:uppercase;">Icon</label>
                                     <input type="text" name="item_icon" value="<?php echo htmlspecialchars($item['item_icon']??'');?>" style="width:100%;border:1px solid #e2e8f0;border-radius:6px;padding:6px;font-size:.8rem;"></div>
-                                    <div><label style="font-size:.7rem;font-weight:800;color:#94a3b8;text-transform:uppercase;">Color</label>
+                                    <div><label style="font-size:.7rem;font-weight: 600;color:#94a3b8;text-transform:uppercase;">Color</label>
                                     <input type="text" name="item_color" value="<?php echo htmlspecialchars($item['item_color']??'');?>" style="width:100%;border:1px solid #e2e8f0;border-radius:6px;padding:6px;font-size:.8rem;"></div>
                                 </div>
                                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
-                                    <div><label style="font-size:.7rem;font-weight:800;color:#94a3b8;text-transform:uppercase;">Link</label>
+                                    <div><label style="font-size:.7rem;font-weight: 600;color:#94a3b8;text-transform:uppercase;">Link</label>
                                     <input type="text" name="item_link" value="<?php echo htmlspecialchars($item['item_link']??'');?>" style="width:100%;border:1px solid #e2e8f0;border-radius:6px;padding:6px;font-size:.8rem;"></div>
-                                    <div><label style="font-size:.7rem;font-weight:800;color:#94a3b8;text-transform:uppercase;">Stat Label</label>
+                                    <div><label style="font-size:.7rem;font-weight: 600;color:#94a3b8;text-transform:uppercase;">Stat Label</label>
                                     <input type="text" name="item_stat_label" value="<?php echo htmlspecialchars($item['item_stat_label']??'');?>" style="width:100%;border:1px solid #e2e8f0;border-radius:6px;padding:6px;font-size:.8rem;"></div>
                                 </div>
                                 <div style="background:#fafafa;padding:8px;border-radius:8px;margin-bottom:10px;">
@@ -409,13 +409,13 @@ include 'sidebar.php';
 
     <!-- Stats -->
     <?php if (!empty($page_stats)):?>
-    <div style="background:#fff;border-radius:20px;padding:35px;border:1px solid #f1f5f9;box-shadow:0 4px 20px rgba(0,0,0,0.03);margin-bottom:40px;">
-        <h3 style="margin:0 0 25px;font-size:1.5rem;font-weight:800;color:#1e293b;"><i class="fas fa-chart-bar" style="color:<?php echo $info['color'];?>;margin-right:10px;"></i>Statistics / Counters</h3>
+    <div style="background:#fff;border-radius:14px;padding:35px;border:1px solid #e5e9f2;box-shadow:0 4px 20px rgba(0,0,0,0.03);margin-bottom:40px;">
+        <h3 style="margin:0 0 25px;font-size:1.5rem;font-weight: 600;color:#1e293b;"><i class="fas fa-chart-bar" style="color:<?php echo $info['color'];?>;margin-right:10px;"></i>Statistics / Counters</h3>
         <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:15px;">
         <?php foreach ($page_stats as $stat):?>
             <form method="POST" style="background:#fafafa;border:1px solid #e2e8f0;padding:15px;border-radius:12px;">
                 <input type="hidden" name="action" value="update_stat"><input type="hidden" name="stat_id" value="<?php echo $stat['id'];?>">
-                <input type="text" name="stat_value" value="<?php echo htmlspecialchars($stat['stat_value']);?>" style="width:100%;border:none;border-bottom:2px solid #e2e8f0;background:transparent;font-size:1.3rem;font-weight:900;color:<?php echo $info['color'];?>;padding:4px;margin-bottom:8px;">
+                <input type="text" name="stat_value" value="<?php echo htmlspecialchars($stat['stat_value']);?>" style="width:100%;border:none;border-bottom:2px solid #e2e8f0;background:transparent;font-size:1.3rem;font-weight: 700;color:<?php echo $info['color'];?>;padding:4px;margin-bottom:8px;">
                 <input type="text" name="stat_label" value="<?php echo htmlspecialchars($stat['stat_label']);?>" style="width:100%;border:1px solid #e2e8f0;border-radius:6px;padding:6px;font-size:.85rem;margin-bottom:8px;">
                 <div style="display:flex;gap:6px;"><input type="text" name="stat_icon" value="<?php echo htmlspecialchars($stat['stat_icon']??'');?>" style="flex-grow:1;border:1px solid #e2e8f0;border-radius:6px;padding:6px;font-size:.8rem;" placeholder="Icon">
                 <button type="submit" style="background:<?php echo $info['color'];?>;color:#fff;border:none;padding:8px 12px;border-radius:6px;cursor:pointer;"><i class="fas fa-save"></i></button></div>
@@ -431,8 +431,8 @@ include 'sidebar.php';
 
 <!-- Modals -->
 <div id="addItemModal" class="admin-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:1000;align-items:flex-start;justify-content:center;padding:40px 20px;overflow-y:auto;backdrop-filter:blur(5px);">
-    <div style="background:#fff;width:90%;max-width:550px;padding:30px;border-radius:20px;box-shadow:0 25px 50px rgba(0,0,0,0.25);margin:auto;">
-        <h3 style="margin-top:0;font-size:1.4rem;font-weight:900;color:#1e293b;"><i class="fas fa-plus-circle" style="color:<?php echo $info['color'];?>;"></i> Add New Entry</h3>
+    <div style="background:#fff;width:90%;max-width:550px;padding:30px;border-radius:14px;box-shadow:0 25px 50px rgba(0,0,0,0.25);margin:auto;">
+        <h3 style="margin-top:0;font-size:1.4rem;font-weight: 700;color:#1e293b;"><i class="fas fa-plus-circle" style="color:<?php echo $info['color'];?>;"></i> Add New Entry</h3>
         <p style="color:#64748b;">Section: <strong id="sectionDisplay"></strong></p>
         <form method="POST" enctype="multipart/form-data">
             <input type="hidden" name="action" value="add_item"><input type="hidden" name="page_key" id="addItemPageKey"><input type="hidden" name="section_key" id="addItemSectionKey">
@@ -448,8 +448,8 @@ include 'sidebar.php';
                 <div style="display:flex;gap:8px;"><input type="text" name="item_image" placeholder="Image URL" style="flex-grow:1;padding:10px;border:2px solid #e2e8f0;border-radius:8px;">
                 <input type="file" name="item_image_file" style="width:120px;font-size:.7rem;"></div>
                 <div style="display:flex;gap:12px;justify-content:flex-end;">
-                    <button type="button" onclick="document.getElementById('addItemModal').style.display='none'" style="padding:12px 20px;background:#f1f5f9;color:#64748b;border:none;border-radius:10px;font-weight:800;cursor:pointer;">Cancel</button>
-                    <button type="submit" style="padding:12px 30px;background:<?php echo $info['color'];?>;color:#fff;border:none;border-radius:10px;font-weight:800;cursor:pointer;">Create</button>
+                    <button type="button" onclick="document.getElementById('addItemModal').style.display='none'" style="padding:12px 20px;background:#f1f5f9;color:#64748b;border:none;border-radius:10px;font-weight: 600;cursor:pointer;">Cancel</button>
+                    <button type="submit" style="padding:12px 30px;background:<?php echo $info['color'];?>;color:#fff;border:none;border-radius:10px;font-weight: 600;cursor:pointer;">Create</button>
                 </div>
             </div>
         </form>
@@ -457,16 +457,16 @@ include 'sidebar.php';
 </div>
 
 <div id="editSectionModal" class="admin-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:1000;align-items:flex-start;justify-content:center;padding:40px 20px;overflow-y:auto;backdrop-filter:blur(5px);">
-    <div style="background:#fff;width:90%;max-width:450px;padding:30px;border-radius:20px;box-shadow:0 25px 50px rgba(0,0,0,0.25);margin:auto;">
-        <h3 style="margin-top:0;font-size:1.4rem;font-weight:900;color:#1e293b;"><i class="fas fa-layer-group" style="color:<?php echo $info['color'];?>;"></i> Edit Section</h3>
+    <div style="background:#fff;width:90%;max-width:450px;padding:30px;border-radius:14px;box-shadow:0 25px 50px rgba(0,0,0,0.25);margin:auto;">
+        <h3 style="margin-top:0;font-size:1.4rem;font-weight: 700;color:#1e293b;"><i class="fas fa-layer-group" style="color:<?php echo $info['color'];?>;"></i> Edit Section</h3>
         <form method="POST">
             <input type="hidden" name="action" value="update_section"><input type="hidden" name="section_id" id="editSectionId">
             <div style="display:grid;gap:12px;">
                 <input type="text" name="section_title" id="editSectionTitle" required style="width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:10px;">
                 <input type="text" name="section_subtitle" id="editSectionSubtitle" style="width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:10px;" placeholder="Subtitle">
                 <div style="display:flex;gap:12px;justify-content:flex-end;">
-                    <button type="button" onclick="document.getElementById('editSectionModal').style.display='none'" style="padding:12px 20px;background:#f1f5f9;color:#64748b;border:none;border-radius:10px;font-weight:800;cursor:pointer;">Cancel</button>
-                    <button type="submit" style="padding:12px 30px;background:<?php echo $info['color'];?>;color:#fff;border:none;border-radius:10px;font-weight:800;cursor:pointer;">Save</button>
+                    <button type="button" onclick="document.getElementById('editSectionModal').style.display='none'" style="padding:12px 20px;background:#f1f5f9;color:#64748b;border:none;border-radius:10px;font-weight: 600;cursor:pointer;">Cancel</button>
+                    <button type="submit" style="padding:12px 30px;background:<?php echo $info['color'];?>;color:#fff;border:none;border-radius:10px;font-weight: 600;cursor:pointer;">Save</button>
                 </div>
             </div>
         </form>

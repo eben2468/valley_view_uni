@@ -177,7 +177,7 @@ include 'sidebar.php';
 
 .stat-card {
     background: white;
-    border-radius: 20px;
+    border-radius:14px;
     padding: 24px 15px;
     box-shadow: 0 4px 20px rgba(0,0,0,0.03);
     display: flex;
@@ -209,11 +209,11 @@ include 'sidebar.php';
 .stat-icon.total { background: rgba(0,33,71,0.08); color: #002147; }
 .stat-icon.published { background: rgba(46, 216, 182, 0.1); color: #2ed8b6; }
 .stat-icon.draft { background: rgba(255,193,7,0.1); color: #e5a500; }
-.stat-icon.featured { background: rgba(242,104,56,0.1); color: #f26838; }
+.stat-icon.featured { background: rgba(30, 58, 138,0.1); color: #1e3a8a; }
 
 .stat-content h4 {
     font-size: 28px;
-    font-weight: 800;
+    font-weight: 600;
     color: #002147;
     margin: 0;
     line-height: 1;
@@ -264,7 +264,7 @@ include 'sidebar.php';
 
 .filter-select:focus {
     outline: none;
-    border-color: #f26838;
+    border-color: #1e3a8a;
 }
 
 .search-box {
@@ -289,7 +289,7 @@ include 'sidebar.php';
 
 .search-box button {
     padding: 10px 16px;
-    background: #f26838;
+    background: #1e3a8a;
     color: white;
     border: none;
     cursor: pointer;
@@ -305,18 +305,18 @@ include 'sidebar.php';
     align-items: center;
     gap: 8px;
     padding: 12px 24px;
-    background: linear-gradient(135deg, #f26838 0%, #e85a2a 100%);
+    background: linear-gradient(135deg, #1e3a8a 0%, #172e6e 100%);
     color: white !important;
     border-radius: 8px;
     text-decoration: none;
     font-weight: 600;
     transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(242,104,56,0.3);
+    box-shadow: 0 4px 15px rgba(30, 58, 138,0.3);
 }
 
 .btn-add-new:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(242,104,56,0.4);
+    box-shadow: 0 6px 20px rgba(30, 58, 138,0.4);
     text-decoration: none;
 }
 
@@ -538,9 +538,9 @@ include 'sidebar.php';
 }
 
 .pagination a:hover {
-    background: #f26838;
+    background: #1e3a8a;
     color: white;
-    border-color: #f26838;
+    border-color: #1e3a8a;
 }
 
 .pagination a.active {

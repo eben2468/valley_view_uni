@@ -1,0 +1,1181 @@
+/* =============================================================================
+   VVU ADMIN THEME
+   The panel's look: university blue sidebar, quiet white top bar, soft grey
+   canvas, and one set of Bootstrap components for every manager page.
+
+   Loaded last in admin/header.php. Everything is scoped under body.vvu-admin
+   so it outranks the older sheets (admin-styles, admin-modern) and most
+   page-level <style> blocks without a fight; !important appears only where
+   an older rule already uses it.
+   ========================================================================== */
+
+body.vvu-admin {
+    --vx-navy: #1e3a8a;
+    --vx-navy-2: #172e6e;
+    --vx-navy-soft: #2547a8;
+    --vx-tint: #eef2ff;
+    --vx-tint-2: #f5f7ff;
+    --vx-gold: #facc15;
+    --vx-gold-ink: #b45309;
+    --vx-bg: #f4f6fb;
+    --vx-card: #ffffff;
+    --vx-line: #e5e9f2;
+    --vx-line-2: #eef1f6;
+    --vx-ink: #0f172a;
+    --vx-ink-2: #334155;
+    --vx-muted: #64748b;
+    --vx-faint: #94a3b8;
+    --vx-radius: 14px;
+    --vx-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 1px 3px rgba(15, 23, 42, .03);
+    --vx-shadow-lg: 0 18px 40px -18px rgba(30, 58, 138, .28);
+    --vx-side: 264px;
+    --vx-top: 68px;
+
+    background: var(--vx-bg) !important;
+    color: var(--vx-ink-2);
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif !important;
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+}
+
+body.vvu-admin ::selection { background: rgba(30, 58, 138, .16); }
+
+/* =============================================================================
+   1. SIDEBAR
+   ========================================================================== */
+body.vvu-admin .sidebar.vx-side {
+    position: fixed;
+    top: 0 !important;
+    left: 0;
+    width: var(--vx-side);
+    height: 100vh !important;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(180deg, #1e3a8a 0%, #19327a 55%, #152b69 100%) !important;
+    color: #fff !important;
+    border-right: 0 !important;
+    box-shadow: none !important;
+    overflow: hidden;
+    z-index: 1045 !important;
+    transform: none !important;
+    transition: transform .28s cubic-bezier(.4, 0, .2, 1) !important;
+}
+
+/* A faint dot grid in the brand corner */
+body.vvu-admin .vx-side::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 220px;
+    background-image: radial-gradient(rgba(255, 255, 255, .09) 1px, transparent 1px);
+    background-size: 14px 14px;
+    -webkit-mask-image: linear-gradient(180deg, #000, transparent);
+    mask-image: linear-gradient(180deg, #000, transparent);
+    pointer-events: none;
+}
+
+body.vvu-admin .vx-brand {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: var(--vx-top);
+    flex: 0 0 auto;
+    padding: 0 22px;
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+    color: #fff;
+    text-decoration: none;
+}
+body.vvu-admin .vx-brand img {
+    width: 34px;
+    height: 34px;
+    padding: 4px;
+    border-radius: 10px;
+    background: #fff;
+    object-fit: contain;
+}
+body.vvu-admin .vx-brand span { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+body.vvu-admin .vx-brand strong { font-size: 14px; font-weight: 600; letter-spacing: .01em; color: #fff; white-space: nowrap; }
+body.vvu-admin .vx-brand small { font-size: 11.5px; color: rgba(255, 255, 255, .55); }
+
+body.vvu-admin .vx-nav {
+    position: relative;
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 14px 0 18px !important;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, .18) transparent;
+}
+body.vvu-admin .vx-nav::-webkit-scrollbar { width: 6px; }
+body.vvu-admin .vx-nav::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .18); border-radius: 6px; }
+
+body.vvu-admin .vx-group { margin: 0 0 14px; }
+body.vvu-admin .vx-group__label {
+    margin: 0 0 6px;
+    padding: 0 26px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, .42);
+}
+body.vvu-admin .vx-nav ul { list-style: none; margin: 0; padding: 0; }
+body.vvu-admin .vx-nav li { position: static; }
+body.vvu-admin .vx-nav li a {
+    display: flex !important;
+    align-items: center;
+    gap: 12px;
+    min-height: 38px;
+    margin: 1px 12px !important;
+    padding: 7px 14px !important;
+    border-radius: 10px !important;
+    font-size: 13.5px;
+    font-weight: 500 !important;
+    line-height: 1.35;
+    color: rgba(255, 255, 255, .74) !important;
+    background: transparent !important;
+    text-decoration: none;
+    transition: background-color .18s ease, color .18s ease !important;
+}
+body.vvu-admin .vx-nav li a::after { display: none !important; }
+body.vvu-admin .vx-nav li a i {
+    width: 18px !important;
+    margin: 0 !important;
+    font-size: 14.5px !important;
+    text-align: center;
+    color: rgba(255, 255, 255, .6);
+    transition: color .18s ease;
+}
+body.vvu-admin .vx-nav li a span { flex: 1 1 auto; min-width: 0; }
+body.vvu-admin .vx-nav li a:hover {
+    background: rgba(255, 255, 255, .08) !important;
+    color: #fff !important;
+}
+body.vvu-admin .vx-nav li a:hover i { color: #fff; }
+body.vvu-admin .vx-nav li.active > a {
+    background: #fff !important;
+    color: var(--vx-navy) !important;
+    font-weight: 600 !important;
+    box-shadow: 0 8px 20px -10px rgba(0, 0, 0, .45);
+}
+body.vvu-admin .vx-nav li.active > a i { color: var(--vx-navy); }
+body.vvu-admin .vx-count {
+    flex: 0 0 auto;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--vx-gold);
+    color: #1f2937;
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 20px;
+    text-align: center;
+}
+
+body.vvu-admin .vx-side__foot {
+    position: relative;
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 12px;
+    border-top: 1px solid rgba(255, 255, 255, .08);
+}
+body.vvu-admin .vx-side__foot a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 36px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, .72);
+    background: rgba(255, 255, 255, .06);
+    text-decoration: none;
+    transition: background-color .18s ease, color .18s ease;
+}
+body.vvu-admin .vx-side__foot a:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+
+/* =============================================================================
+   2. TOP BAR
+   ========================================================================== */
+body.vvu-admin .top-header.vx-top {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1030 !important;
+    height: var(--vx-top) !important;
+    margin-left: var(--vx-side);
+    padding: 0 28px !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: rgba(255, 255, 255, .86) !important;
+    -webkit-backdrop-filter: saturate(160%) blur(12px);
+    backdrop-filter: saturate(160%) blur(12px);
+    border-bottom: 1px solid var(--vx-line);
+    box-shadow: none !important;
+    transition: margin-left .28s cubic-bezier(.4, 0, .2, 1);
+}
+body.vvu-admin .vx-top .header-left,
+body.vvu-admin .vx-top .header-right { display: flex; align-items: center; gap: 10px; min-width: 0; }
+body.vvu-admin .vx-top .header-left { gap: 14px; }
+
+body.vvu-admin .vx-icon-btn {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid var(--vx-line);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--vx-ink-2);
+    font-size: 15px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+body.vvu-admin .vx-icon-btn:hover { background: var(--vx-tint-2); border-color: #cdd6ea; color: var(--vx-navy); }
+body.vvu-admin .vx-dot {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border: 2px solid #fff;
+    border-radius: 999px;
+    background: var(--vx-gold);
+    color: #1f2937;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 14px;
+    text-align: center;
+}
+
+body.vvu-admin .vx-title { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+body.vvu-admin .vx-title__group {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--vx-faint);
+}
+body.vvu-admin .vx-title__page {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--vx-ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+body.vvu-admin button.search-box.vx-search {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+    width: 280px;
+    height: 38px;
+    margin: 0 4px 0 0;
+    padding: 0 8px 0 14px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: #f1f4f9;
+    color: var(--vx-faint);
+    font-size: 13.5px;
+    text-align: left;
+    box-shadow: none;
+    transition: background-color .18s ease, border-color .18s ease;
+}
+body.vvu-admin button.search-box.vx-search:hover { background: #fff; border-color: var(--vx-line); }
+body.vvu-admin button.search-box.vx-search i { position: static; color: var(--vx-faint); font-size: 13px; }
+body.vvu-admin .vx-search .vvu-search-placeholder { flex: 1 1 auto; }
+body.vvu-admin .vx-search .vvu-search-kbd {
+    padding: 2px 7px;
+    border: 1px solid var(--vx-line);
+    border-radius: 6px;
+    background: #fff;
+    color: var(--vx-muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+body.vvu-admin .vx-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 44px;
+    margin-left: 4px;
+    padding: 3px 10px 3px 3px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: transparent;
+    cursor: pointer;
+    transition: background-color .18s ease, border-color .18s ease;
+}
+body.vvu-admin .vx-user:hover,
+body.vvu-admin .vx-user[aria-expanded="true"] { background: #fff; border-color: var(--vx-line); }
+body.vvu-admin .vx-avatar {
+    width: 36px;
+    height: 36px;
+    margin: 0 !important;
+    border-radius: 50% !important;
+    object-fit: cover;
+    flex: 0 0 auto;
+}
+body.vvu-admin .vx-avatar--text {
+    display: grid;
+    place-items: center;
+    background: var(--vx-navy);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: .02em;
+}
+body.vvu-admin .vx-user__text { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.25; }
+body.vvu-admin .vx-user__name { font-size: 13.5px; font-weight: 600; color: var(--vx-ink); white-space: nowrap; }
+body.vvu-admin .vx-user__role { font-size: 11.5px; color: var(--vx-muted); }
+body.vvu-admin .vx-user__caret { font-size: 10px; color: var(--vx-faint); }
+
+body.vvu-admin .vx-menu {
+    min-width: 240px;
+    margin-top: 8px !important;
+    padding: 6px;
+    border: 1px solid var(--vx-line);
+    border-radius: 14px;
+    box-shadow: 0 20px 44px -16px rgba(15, 23, 42, .25);
+}
+body.vvu-admin .vx-menu__head { display: flex; flex-direction: column; padding: 10px 12px 12px; margin-bottom: 4px; border-bottom: 1px solid var(--vx-line-2); }
+body.vvu-admin .vx-menu__head strong { font-size: 14px; font-weight: 600; color: var(--vx-ink); }
+body.vvu-admin .vx-menu__head small { font-size: 12px; color: var(--vx-muted); word-break: break-all; }
+body.vvu-admin .vx-menu .dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    color: var(--vx-ink-2);
+}
+body.vvu-admin .vx-menu .dropdown-item i { width: 16px; text-align: center; color: var(--vx-faint); }
+body.vvu-admin .vx-menu .dropdown-item:hover { background: var(--vx-tint-2); color: var(--vx-navy); }
+body.vvu-admin .vx-menu .dropdown-item:hover i { color: var(--vx-navy); }
+body.vvu-admin .vx-menu .vx-menu__danger:hover,
+body.vvu-admin .vx-menu .vx-menu__danger:hover i { background: #fef2f2; color: #b91c1c; }
+body.vvu-admin .vx-menu .dropdown-divider { margin: 4px 0; border-color: var(--vx-line-2); }
+
+/* =============================================================================
+   3. CONTENT AREA
+   ========================================================================== */
+body.vvu-admin .main-content,
+body.vvu-admin .sb2-2 {
+    margin-left: var(--vx-side) !important;
+    padding: 28px 32px 48px !important;
+    min-height: calc(100vh - var(--vx-top));
+    background: transparent !important;
+    transition: margin-left .28s cubic-bezier(.4, 0, .2, 1) !important;
+}
+/* The older fade-up used a transform, which turns every page into the
+   containing block for position:fixed overlays. Fade only. */
+body.vvu-admin .main-content > div { animation: vxFade .35s ease both !important; }
+@keyframes vxFade { from { opacity: 0; } to { opacity: 1; } }
+
+/* Messages printed between the top bar and the page (upload errors) */
+body.vvu-admin .admin-wrapper > .alert { margin: 20px 32px 0 calc(var(--vx-side) + 32px) !important; }
+
+/* Headings and text */
+/* No colour is set on headings here: several pages put them on a blue
+   banner and they must inherit its white. */
+body.vvu-admin .main-content :is(h1, h2, h3, h4, h5, h6) { letter-spacing: -.005em; }
+/* Page titles: one size, one weight, no decorative icon in front */
+body.vvu-admin .main-content :is(h1, .page-title) {
+    font-size: 24px !important;
+    font-weight: 600 !important;
+    line-height: 1.25 !important;
+}
+body.vvu-admin .main-content :is(h1, .page-title) > i:first-child { display: none !important; }
+body.vvu-admin .main-content .text-muted { color: var(--vx-muted) !important; }
+body.vvu-admin .main-content a:not([class]) { color: var(--vx-navy-soft); }
+body.vvu-admin .main-content a:not([class]):hover { color: var(--vx-navy); }
+body.vvu-admin code { color: var(--vx-navy-soft); background: var(--vx-tint-2); padding: 1px 6px; border-radius: 6px; font-size: .86em; }
+
+/* =============================================================================
+   4. COMPONENTS
+   ========================================================================== */
+
+/* Cards */
+body.vvu-admin .card,
+body.vvu-admin .dashboard-card,
+body.vvu-admin .content-card,
+body.vvu-admin .form-card {
+    background: var(--vx-card);
+    border: 1px solid var(--vx-line) !important;
+    border-radius: var(--vx-radius) !important;
+    box-shadow: var(--vx-shadow) !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+body.vvu-admin .dashboard-card:hover { transform: none !important; box-shadow: var(--vx-shadow) !important; }
+body.vvu-admin .card.border-0 { border: 1px solid var(--vx-line) !important; }
+body.vvu-admin .card-header {
+    padding: 16px 20px !important;
+    background: #fff !important;
+    border-bottom: 1px solid var(--vx-line-2) !important;
+    border-radius: var(--vx-radius) var(--vx-radius) 0 0 !important;
+}
+body.vvu-admin .card-header h1, body.vvu-admin .card-header h2, body.vvu-admin .card-header h3,
+body.vvu-admin .card-header h4, body.vvu-admin .card-header h5, body.vvu-admin .card-header h6 {
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    color: var(--vx-ink) !important;
+}
+body.vvu-admin .card-header.bg-primary,
+body.vvu-admin .card-header.bg-dark { background: var(--vx-navy) !important; color: #fff !important; }
+body.vvu-admin .card-header.bg-primary *,
+body.vvu-admin .card-header.bg-dark * { color: #fff !important; }
+body.vvu-admin .card-body { padding: 20px; }
+body.vvu-admin .card-footer { background: #fafbfe; border-top: 1px solid var(--vx-line-2); border-radius: 0 0 var(--vx-radius) var(--vx-radius) !important; }
+
+/* Buttons */
+body.vvu-admin .btn {
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: .005em;
+    padding: .5rem 1rem;
+    box-shadow: none;
+    transition: background-color .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease;
+}
+body.vvu-admin .btn:focus-visible { box-shadow: 0 0 0 3px rgba(30, 58, 138, .2) !important; }
+body.vvu-admin .btn-sm { padding: .32rem .7rem !important; font-size: 12.5px; border-radius: 8px; }
+body.vvu-admin .btn-lg { padding: .7rem 1.4rem !important; font-size: 15px; }
+body.vvu-admin .btn-primary {
+    background: var(--vx-navy) !important;
+    border: 1px solid var(--vx-navy) !important;
+    color: #fff !important;
+    padding: .5rem 1rem;
+    box-shadow: 0 6px 16px -8px rgba(30, 58, 138, .6) !important;
+    transform: none !important;
+}
+body.vvu-admin .btn-primary:hover,
+body.vvu-admin .btn-primary:focus { background: var(--vx-navy-soft) !important; border-color: var(--vx-navy-soft) !important; transform: none !important; }
+body.vvu-admin .btn-outline-primary { color: var(--vx-navy); border-color: #c7d2ee; background: #fff; }
+body.vvu-admin .btn-outline-primary:hover { background: var(--vx-navy); border-color: var(--vx-navy); color: #fff; }
+body.vvu-admin .btn-secondary { background: #fff; border: 1px solid var(--vx-line); color: var(--vx-ink-2); }
+body.vvu-admin .btn-secondary:hover { background: var(--vx-tint-2); border-color: #cdd6ea; color: var(--vx-navy); }
+body.vvu-admin .btn-outline-secondary { color: var(--vx-ink-2); border-color: var(--vx-line); background: #fff; }
+body.vvu-admin .btn-outline-secondary:hover { background: var(--vx-tint-2); border-color: #cdd6ea; color: var(--vx-navy); }
+body.vvu-admin .btn-light { background: #f1f4f9; border-color: #f1f4f9; color: var(--vx-ink-2); }
+body.vvu-admin .btn-success { background: var(--vx-navy); border-color: var(--vx-navy); color: #fff; }
+body.vvu-admin .btn-success:hover { background: var(--vx-navy-soft); border-color: var(--vx-navy-soft); color: #fff; }
+body.vvu-admin .btn-success.vx-approve { background: #15803d; border-color: #15803d; }
+body.vvu-admin .btn-success.vx-approve:hover { background: #166534; border-color: #166534; }
+body.vvu-admin .btn-danger { background: #b91c1c; border-color: #b91c1c; }
+body.vvu-admin .btn-warning { background: var(--vx-gold); border-color: var(--vx-gold); color: #1f2937; }
+body.vvu-admin .btn-info { background: var(--vx-navy-soft); border-color: var(--vx-navy-soft); color: #fff; }
+body.vvu-admin .btn-link { color: var(--vx-navy-soft); font-weight: 500; }
+
+/* Forms */
+body.vvu-admin .form-label,
+body.vvu-admin .main-content label:not(.form-check-label):not(.btn) {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--vx-ink-2);
+    margin-bottom: 6px;
+}
+body.vvu-admin .form-control,
+body.vvu-admin .form-select {
+    min-height: 40px;
+    padding: .5rem .8rem;
+    border: 1px solid #d8deea;
+    border-radius: 10px;
+    background-color: #fff;
+    color: var(--vx-ink);
+    font-size: 14px;
+    box-shadow: none;
+    transition: border-color .18s ease, box-shadow .18s ease;
+}
+body.vvu-admin .form-select { padding-right: 2.2rem; }
+body.vvu-admin textarea.form-control { min-height: 96px; line-height: 1.6; }
+body.vvu-admin .form-control-sm,
+body.vvu-admin .form-select-sm { min-height: 32px; padding: .3rem .6rem; font-size: 13px; border-radius: 8px; }
+body.vvu-admin .form-control::placeholder { color: var(--vx-faint); }
+body.vvu-admin .form-control:focus,
+body.vvu-admin .form-select:focus {
+    border-color: var(--vx-navy-soft);
+    box-shadow: 0 0 0 3px rgba(37, 71, 168, .14);
+    outline: 0;
+}
+body.vvu-admin .form-text,
+body.vvu-admin .main-content small.text-muted { font-size: 12.5px; }
+body.vvu-admin .form-check-input { border-color: #c3cbdb; }
+body.vvu-admin .form-check-input:checked { background-color: var(--vx-navy); border-color: var(--vx-navy); }
+body.vvu-admin .form-check-input:focus { box-shadow: 0 0 0 3px rgba(30, 58, 138, .16); border-color: var(--vx-navy-soft); }
+body.vvu-admin .input-group-text { background: #f6f8fc; border-color: #d8deea; color: var(--vx-muted); border-radius: 10px; }
+
+/* Tables */
+body.vvu-admin .main-content .table { --bs-table-bg: transparent; margin-bottom: 0; color: var(--vx-ink-2); }
+body.vvu-admin .main-content .table > thead > tr > th,
+body.vvu-admin .main-content .table thead.table-light th,
+body.vvu-admin .main-content table thead th {
+    padding: 11px 16px;
+    background: #f8fafc !important;
+    border-bottom: 1px solid var(--vx-line) !important;
+    color: var(--vx-muted) !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+body.vvu-admin .main-content .table > tbody > tr > td,
+body.vvu-admin .main-content .table > tbody > tr > th { padding: 12px 16px; border-color: var(--vx-line-2); vertical-align: middle; }
+body.vvu-admin .main-content .table-hover > tbody > tr:hover > * { --bs-table-accent-bg: #f8faff; background: #f8faff; }
+body.vvu-admin .main-content .table-sm > tbody > tr > td { padding: 8px 14px; }
+
+/* Tabs and pills */
+body.vvu-admin .main-content .nav-tabs {
+    gap: 4px;
+    border-bottom: 1px solid var(--vx-line);
+}
+body.vvu-admin .main-content .nav-tabs .nav-link {
+    margin-bottom: -1px;
+    padding: 10px 14px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    color: var(--vx-muted);
+    font-size: 13.5px;
+    font-weight: 500;
+}
+body.vvu-admin .main-content .nav-tabs .nav-link:hover { color: var(--vx-navy); border-bottom-color: #c7d2ee; }
+body.vvu-admin .main-content .nav-tabs .nav-link.active {
+    color: var(--vx-navy);
+    font-weight: 600;
+    background: transparent;
+    border-bottom-color: var(--vx-navy);
+}
+body.vvu-admin .main-content .nav-pills { gap: 6px; }
+body.vvu-admin .main-content .nav-pills .nav-link {
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid var(--vx-line);
+    color: var(--vx-ink-2);
+    font-size: 13px;
+    font-weight: 500;
+}
+body.vvu-admin .main-content .nav-pills .nav-link i { color: var(--vx-faint); }
+body.vvu-admin .main-content .nav-pills .nav-link:hover { border-color: #c7d2ee; color: var(--vx-navy); }
+body.vvu-admin .main-content .nav-pills .nav-link.active {
+    background: var(--vx-navy);
+    border-color: var(--vx-navy);
+    color: #fff;
+    box-shadow: 0 6px 16px -8px rgba(30, 58, 138, .6);
+}
+body.vvu-admin .main-content .nav-pills .nav-link.active i { color: rgba(255, 255, 255, .8); }
+
+/* Badges */
+body.vvu-admin .main-content .badge { font-weight: 600; letter-spacing: .02em; border-radius: 6px; padding: .35em .6em; }
+body.vvu-admin .main-content .badge.bg-primary { background: var(--vx-navy) !important; }
+body.vvu-admin .main-content .badge.bg-info { background: var(--vx-tint) !important; color: var(--vx-navy) !important; }
+body.vvu-admin .main-content .badge.bg-secondary { background: #e9edf5 !important; color: var(--vx-ink-2) !important; }
+body.vvu-admin .main-content .badge.bg-light { background: #f1f4f9 !important; color: var(--vx-ink-2) !important; }
+body.vvu-admin .main-content .badge.bg-warning { background: #fef3c7 !important; color: #92400e !important; }
+body.vvu-admin .main-content .badge.bg-success { background: #dcfce7 !important; color: #166534 !important; }
+body.vvu-admin .main-content .badge.bg-danger { background: #fee2e2 !important; color: #991b1b !important; }
+
+/* Alerts */
+body.vvu-admin .alert {
+    border-radius: 12px;
+    border: 1px solid transparent;
+    padding: 12px 16px;
+    font-size: 13.5px;
+    box-shadow: none;
+}
+body.vvu-admin .alert-success { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
+body.vvu-admin .alert-danger { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+body.vvu-admin .alert-warning { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+body.vvu-admin .alert-info,
+body.vvu-admin .alert-primary { background: var(--vx-tint-2); border-color: #d6defa; color: var(--vx-navy); }
+body.vvu-admin .alert-light { background: #fff; border-color: var(--vx-line); color: var(--vx-ink-2); }
+
+/* Dropdowns, modals, pagination, lists */
+body.vvu-admin .dropdown-menu { border: 1px solid var(--vx-line); border-radius: 12px; box-shadow: 0 18px 40px -16px rgba(15, 23, 42, .25); }
+body.vvu-admin .dropdown-item:active { background: var(--vx-navy); }
+body.vvu-admin .modal-content { border-radius: 16px !important; border: 1px solid var(--vx-line) !important; }
+body.vvu-admin .modal-header { border-bottom: 1px solid var(--vx-line-2); padding: 16px 20px; }
+body.vvu-admin .modal-title { font-size: 16px; font-weight: 600; color: var(--vx-ink); }
+body.vvu-admin .modal-footer { border-top: 1px solid var(--vx-line-2); }
+body.vvu-admin .page-link { color: var(--vx-navy); border-color: var(--vx-line); }
+body.vvu-admin .page-item.active .page-link { background: var(--vx-navy); border-color: var(--vx-navy); }
+body.vvu-admin .list-group-item { border-color: var(--vx-line-2); }
+body.vvu-admin .progress { background: #eef2fa; border-radius: 999px; }
+body.vvu-admin .progress-bar { background: var(--vx-navy); }
+
+/* Older stat tiles (admin-modern.css): plain white, one colour */
+body.vvu-admin .stat-card {
+    min-height: 0 !important;
+    padding: 20px !important;
+    border: 1px solid var(--vx-line) !important;
+    border-radius: var(--vx-radius) !important;
+    box-shadow: var(--vx-shadow) !important;
+}
+body.vvu-admin .stat-card:hover { transform: none !important; box-shadow: var(--vx-shadow-lg) !important; }
+body.vvu-admin .stat-icon,
+body.vvu-admin .stat-card .stat-icon { background: var(--vx-tint) !important; color: var(--vx-navy) !important; border-radius: 12px; }
+body.vvu-admin .stat-value,
+body.vvu-admin .stat-content h4 { color: var(--vx-ink) !important; font-weight: 700 !important; font-size: 26px !important; }
+body.vvu-admin .stat-label,
+body.vvu-admin .stat-content p { color: var(--vx-muted) !important; font-size: 12.5px !important; }
+
+/* Page headers used by several managers */
+body.vvu-admin .main-content .page-header { margin-bottom: 22px; }
+body.vvu-admin .main-content .page-header p { color: var(--vx-muted); }
+
+/* =============================================================================
+   5. DASHBOARD (admin/index.php)
+   ========================================================================== */
+body.vvu-admin .vx-hero {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 24px;
+    padding: 28px 32px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #1e3a8a 0%, #2547a8 60%, #2c56c4 100%);
+    color: #fff;
+    box-shadow: var(--vx-shadow-lg);
+}
+body.vvu-admin .vx-hero::after {
+    content: '';
+    position: absolute;
+    right: -40px;
+    top: -60px;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, .14), transparent 65%);
+    pointer-events: none;
+}
+body.vvu-admin .vx-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, .1) 1px, transparent 1px);
+    background-size: 16px 16px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 40%, #000);
+    mask-image: linear-gradient(90deg, transparent 40%, #000);
+    pointer-events: none;
+}
+body.vvu-admin .vx-hero > * { position: relative; z-index: 1; }
+body.vvu-admin .vx-hero__date { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--vx-gold); }
+body.vvu-admin .main-content .vx-hero h1 { margin: 6px 0 6px; font-size: 26px !important; font-weight: 600 !important; color: #fff !important; }
+body.vvu-admin .vx-hero p { margin: 0; max-width: 560px; font-size: 14.5px; color: rgba(255, 255, 255, .78); }
+body.vvu-admin .vx-hero__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+body.vvu-admin .vx-hero .btn-light { background: #fff; border-color: #fff; color: var(--vx-navy); }
+body.vvu-admin .vx-hero .btn-light:hover { background: #f1f4ff; }
+body.vvu-admin .vx-hero .btn-ghost { background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .25); color: #fff; }
+body.vvu-admin .vx-hero .btn-ghost:hover { background: rgba(255, 255, 255, .18); color: #fff; }
+
+body.vvu-admin .vx-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+body.vvu-admin .vx-stat {
+    display: block;
+    padding: 18px 20px;
+    background: #fff;
+    border: 1px solid var(--vx-line);
+    border-radius: var(--vx-radius);
+    box-shadow: var(--vx-shadow);
+    text-decoration: none !important;
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+body.vvu-admin a.vx-stat:hover { transform: translateY(-2px); border-color: #c7d2ee; box-shadow: var(--vx-shadow-lg); }
+body.vvu-admin .vx-stat__label { font-size: 11px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--vx-faint); }
+body.vvu-admin .vx-stat__value { display: block; margin-top: 8px; font-size: 28px; font-weight: 700; line-height: 1.1; color: var(--vx-navy); font-variant-numeric: tabular-nums; }
+body.vvu-admin .vx-stat__sub { display: block; margin-top: 4px; font-size: 12.5px; color: var(--vx-muted); }
+body.vvu-admin .vx-stat--alert .vx-stat__value { color: var(--vx-gold-ink); }
+
+body.vvu-admin .vx-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 20px; margin-bottom: 20px; }
+body.vvu-admin .vx-col-3 { grid-column: span 3; }
+body.vvu-admin .vx-col-4 { grid-column: span 4; }
+body.vvu-admin .vx-col-5 { grid-column: span 5; }
+body.vvu-admin .vx-col-6 { grid-column: span 6; }
+body.vvu-admin .vx-col-7 { grid-column: span 7; }
+body.vvu-admin .vx-col-8 { grid-column: span 8; }
+body.vvu-admin .vx-col-12 { grid-column: span 12; }
+
+body.vvu-admin .vx-panel {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: #fff;
+    border: 1px solid var(--vx-line);
+    border-radius: var(--vx-radius);
+    box-shadow: var(--vx-shadow);
+}
+body.vvu-admin .vx-panel__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--vx-line-2);
+}
+body.vvu-admin .main-content .vx-panel__head h2 { margin: 0; font-size: 15px; font-weight: 600; color: var(--vx-ink); }
+body.vvu-admin .vx-panel__head small { color: var(--vx-faint); font-size: 12.5px; }
+body.vvu-admin .main-content a.vx-link { font-size: 12.5px; font-weight: 600; color: var(--vx-navy-soft); text-decoration: none; white-space: nowrap; }
+body.vvu-admin .main-content a.vx-link:hover { color: var(--vx-navy); }
+body.vvu-admin .vx-panel__body { padding: 8px 20px 14px; flex: 1 1 auto; }
+body.vvu-admin .vx-empty { padding: 26px 0; text-align: center; color: var(--vx-faint); font-size: 13.5px; }
+
+body.vvu-admin .vx-list { list-style: none; margin: 0; padding: 0; }
+body.vvu-admin .vx-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--vx-line-2);
+}
+body.vvu-admin .vx-list li:last-child { border-bottom: 0; }
+body.vvu-admin .vx-list__main { flex: 1 1 auto; min-width: 0; }
+body.vvu-admin .vx-list__title { display: block; font-size: 13.5px; font-weight: 600; color: var(--vx-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body.vvu-admin .vx-list__meta { display: block; font-size: 12.5px; color: var(--vx-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body.vvu-admin .vx-list__side { flex: 0 0 auto; font-size: 12px; color: var(--vx-faint); }
+body.vvu-admin .vx-initials {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--vx-tint);
+    color: var(--vx-navy);
+    font-size: 13px;
+    font-weight: 600;
+}
+body.vvu-admin .vx-datebox {
+    flex: 0 0 auto;
+    width: 44px;
+    padding: 5px 0;
+    border-radius: 10px;
+    background: var(--vx-tint-2);
+    text-align: center;
+    line-height: 1.1;
+}
+body.vvu-admin .vx-datebox b { display: block; font-size: 16px; font-weight: 700; color: var(--vx-navy); }
+body.vvu-admin .vx-datebox span { font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--vx-muted); }
+
+body.vvu-admin .vx-pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+body.vvu-admin .vx-pill--on { background: var(--vx-tint); color: var(--vx-navy); }
+body.vvu-admin .vx-pill--off { background: #f1f4f9; color: var(--vx-muted); }
+body.vvu-admin .vx-pill--gold { background: #fef3c7; color: #92400e; }
+
+/* Horizontal bars */
+body.vvu-admin .vx-bars { display: grid; gap: 14px; padding: 10px 0 6px; }
+body.vvu-admin .vx-bar__row { display: flex; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--vx-ink-2); margin-bottom: 6px; }
+body.vvu-admin .vx-bar__row b { color: var(--vx-ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+body.vvu-admin .vx-bar__track { height: 8px; border-radius: 999px; background: #eef2fa; overflow: hidden; }
+body.vvu-admin .vx-bar__track i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--vx-navy), var(--vx-navy-soft)); }
+
+/* Quick actions */
+body.vvu-admin .vx-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 12px 0 6px; }
+body.vvu-admin .main-content a.vx-action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid var(--vx-line);
+    border-radius: 12px;
+    background: #fff;
+    color: var(--vx-ink);
+    text-decoration: none;
+    transition: border-color .2s ease, background-color .2s ease, transform .2s ease;
+}
+body.vvu-admin .vx-action span { display: flex; flex-direction: column; min-width: 0; }
+body.vvu-admin .vx-action strong { font-size: 13.5px; font-weight: 600; }
+body.vvu-admin .vx-action small { font-size: 12px; color: var(--vx-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body.vvu-admin .vx-action em {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--vx-tint-2);
+    color: var(--vx-navy);
+    font-style: normal;
+    font-size: 13px;
+    transition: background-color .2s ease, color .2s ease, transform .2s ease;
+}
+body.vvu-admin .main-content a.vx-action:hover { border-color: #c7d2ee; background: #fafbff; color: var(--vx-ink); }
+body.vvu-admin .vx-action:hover em { background: var(--vx-navy); color: #fff; transform: translateX(2px); }
+
+/* Key / value rows */
+body.vvu-admin .vx-kv { list-style: none; margin: 0; padding: 6px 0; }
+body.vvu-admin .vx-kv li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--vx-line-2); font-size: 13.5px; }
+body.vvu-admin .vx-kv li:last-child { border-bottom: 0; }
+body.vvu-admin .vx-kv span { color: var(--vx-muted); }
+body.vvu-admin .vx-kv b { color: var(--vx-ink); font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* =============================================================================
+   6. COLLAPSE + RESPONSIVE
+   ========================================================================== */
+/* Desktop: the menu button hides the sidebar */
+body.vvu-admin.sidebar-collapsed .sidebar.vx-side { transform: translateX(-100%) !important; }
+body.vvu-admin.sidebar-collapsed .top-header.vx-top,
+body.vvu-admin.sidebar-collapsed .main-content,
+body.vvu-admin.sidebar-collapsed .sb2-2 { margin-left: 0 !important; }
+body.vvu-admin.sidebar-collapsed .admin-wrapper > .alert { margin-left: 32px !important; }
+
+@media (max-width: 1280px) {
+    body.vvu-admin button.search-box.vx-search { width: 220px; }
+    body.vvu-admin .vx-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 1100px) {
+    body.vvu-admin .vx-grid > [class*="vx-col-"] { grid-column: span 12; }
+}
+
+@media (max-width: 992px) {
+    body.vvu-admin .sidebar.vx-side { transform: translateX(-100%) !important; box-shadow: none !important; }
+    body.vvu-admin.sidebar-active .sidebar.vx-side { transform: none !important; box-shadow: 0 0 40px rgba(15, 23, 42, .35) !important; }
+    body.vvu-admin.sidebar-active::after { z-index: 1040 !important; background: rgba(15, 23, 42, .45) !important; }
+    body.vvu-admin .top-header.vx-top,
+    body.vvu-admin .main-content,
+    body.vvu-admin .sb2-2 { margin-left: 0 !important; }
+    body.vvu-admin .admin-wrapper > .alert { margin-left: 20px !important; margin-right: 20px !important; }
+    body.vvu-admin .top-header.vx-top { padding: 0 16px !important; }
+    body.vvu-admin .main-content,
+    body.vvu-admin .sb2-2 { padding: 22px 18px 40px !important; }
+    body.vvu-admin button.search-box.vx-search { display: flex !important; width: 38px; padding: 0; justify-content: center; }
+    body.vvu-admin .vx-search .vvu-search-placeholder,
+    body.vvu-admin .vx-search .vvu-search-kbd { display: none; }
+}
+
+@media (max-width: 640px) {
+    body.vvu-admin .vx-title__group,
+    body.vvu-admin .vx-user__text,
+    body.vvu-admin .vx-user__caret { display: none; }
+    body.vvu-admin .vx-user { padding: 3px; }
+    body.vvu-admin .vx-stats,
+    body.vvu-admin .vx-actions { grid-template-columns: minmax(0, 1fr); }
+    body.vvu-admin .vx-hero { padding: 22px; }
+    body.vvu-admin .main-content .vx-hero h1 { font-size: 22px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.vvu-admin *,
+    body.vvu-admin *::before,
+    body.vvu-admin *::after { animation: none !important; transition: none !important; }
+}
+
+/* Bootstrap's colour utilities, brought onto the palette */
+body.vvu-admin .main-content .text-primary { color: var(--vx-navy) !important; }
+body.vvu-admin .main-content .text-info { color: var(--vx-navy-soft) !important; }
+body.vvu-admin .main-content .text-warning { color: var(--vx-gold-ink) !important; }
+body.vvu-admin .main-content .bg-primary:not(.badge):not(.card-header) { background-color: var(--vx-navy) !important; }
+
+/* =============================================================================
+   7. SHARED PAGE PATTERNS
+   The managers were built one at a time, each with its own small buttons,
+   section titles and banners. These rules bring the recurring ones onto the
+   theme so every page reads the same.
+   ========================================================================== */
+
+/* Row action buttons (edit / view / toggle / delete) */
+body.vvu-admin .main-content :is(.action-btn, .btn-action, .btn-icon, .btn-edit) {
+    display: inline-grid !important;
+    place-items: center;
+    width: 34px !important;
+    height: 34px !important;
+    padding: 0 !important;
+    border: 1px solid var(--vx-line) !important;
+    border-radius: 9px !important;
+    background: #fff !important;
+    color: var(--vx-navy) !important;
+    font-size: 13px !important;
+    box-shadow: none !important;
+    transform: none !important;
+    transition: background-color .18s ease, color .18s ease, border-color .18s ease !important;
+}
+body.vvu-admin .main-content :is(.action-btn, .btn-action, .btn-icon, .btn-edit):hover {
+    background: var(--vx-navy) !important;
+    border-color: var(--vx-navy) !important;
+    color: #fff !important;
+}
+body.vvu-admin .main-content :is(.action-btn.delete, .btn-action.btn-delete, .btn-delete, .btn-icon.delete, .btn-icon.btn-danger) {
+    display: inline-grid !important;
+    place-items: center;
+    width: 34px !important;
+    height: 34px !important;
+    padding: 0 !important;
+    border: 1px solid #fde2e2 !important;
+    border-radius: 9px !important;
+    background: #fff5f5 !important;
+    color: #b91c1c !important;
+    transform: none !important;
+}
+body.vvu-admin .main-content :is(.action-btn.delete, .btn-action.btn-delete, .btn-delete, .btn-icon.delete, .btn-icon.btn-danger):hover {
+    background: #b91c1c !important;
+    border-color: #b91c1c !important;
+    color: #fff !important;
+}
+
+/* Page-level "add" buttons that predate the theme */
+body.vvu-admin .main-content :is(.btn-add-new, .btn-add-user) {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 8px;
+    padding: .55rem 1.1rem !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+    background: var(--vx-navy) !important;
+    color: #fff !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 6px 16px -8px rgba(30, 58, 138, .6) !important;
+    transform: none !important;
+}
+body.vvu-admin .main-content :is(.btn-add-new, .btn-add-user):hover { background: var(--vx-navy-soft) !important; }
+
+/* Coloured section title bars (About, Strategy & History, Encyclopedia):
+   a quiet white header with a navy title instead */
+body.vvu-admin .main-content :is(.inn-title, .form-card-title) {
+    background: #fafbfe !important;
+    color: var(--vx-ink) !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--vx-line-2) !important;
+    border-radius: 12px 12px 0 0 !important;
+    box-shadow: none !important;
+}
+body.vvu-admin .main-content :is(.inn-title, .form-card-title) :is(h1, h2, h3, h4, h5, h6, i, span) { color: var(--vx-ink) !important; }
+body.vvu-admin .main-content :is(.inn-title, .form-card-title) :is(h1, h2, h3, h4, h5, h6) { font-size: 15px !important; font-weight: 600 !important; margin: 0; }
+body.vvu-admin .main-content :is(.inn-title, .form-card-title) i { color: var(--vx-navy) !important; }
+body.vvu-admin .main-content .card-header[style*="background"] { background: #fafbfe !important; color: var(--vx-ink) !important; }
+body.vvu-admin .main-content .card-header[style*="background"] * { color: var(--vx-ink) !important; }
+
+/* Status pills inside tables */
+body.vvu-admin .main-content :is(.status-badge, .badge-status) { font-weight: 600 !important; border-radius: 999px !important; }
+
+/* Section cards drawn with inline styles get the theme's border colour */
+body.vvu-admin .main-content [style*="border:1px solid #e5e9f2"],
+body.vvu-admin .main-content [style*="border: 1px solid #e5e9f2"] { box-shadow: var(--vx-shadow) !important; }
+
+/* =============================================================================
+   8. LEGACY HOMEPAGE MANAGER (manage_homepage.php)
+   Written for Materialize: inputs without classes, labels after their
+   fields, "col s6" columns and btn-large buttons.
+   ========================================================================== */
+body.vvu-admin .sb2-2 .sb2-2-2 { display: none; }
+body.vvu-admin .sb2-2 .sb2-2-1 > h2 { margin: 0 0 4px; font-size: 24px; font-weight: 600; color: var(--vx-ink); }
+body.vvu-admin .sb2-2 .sb2-2-1 > p { margin: 0 0 20px; color: var(--vx-muted); }
+
+body.vvu-admin .sb2-2 ul.nav-tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 4px; padding: 0; list-style: none; border-bottom: 1px solid var(--vx-line); }
+body.vvu-admin .sb2-2 ul.nav-tabs > li > a {
+    display: block;
+    margin-bottom: -1px;
+    padding: 10px 14px;
+    border-bottom: 2px solid transparent;
+    color: var(--vx-muted);
+    font-size: 13.5px;
+    font-weight: 500;
+    text-decoration: none;
+}
+body.vvu-admin .sb2-2 ul.nav-tabs > li > a:hover { color: var(--vx-navy); }
+body.vvu-admin .sb2-2 ul.nav-tabs > li.active > a { color: var(--vx-navy); font-weight: 600; border-bottom-color: var(--vx-navy); }
+
+body.vvu-admin .sb2-2 .box-inn-sp {
+    margin-top: 20px;
+    background: #fff;
+    border: 1px solid var(--vx-line);
+    border-radius: var(--vx-radius);
+    box-shadow: var(--vx-shadow);
+}
+body.vvu-admin .sb2-2 .inn-title { padding: 14px 20px; }
+body.vvu-admin .sb2-2 .tab-inn { padding: 20px; }
+
+body.vvu-admin .sb2-2 .row > .col.s12 { flex: 0 0 100%; max-width: 100%; }
+body.vvu-admin .sb2-2 .row > .col.s6 { flex: 0 0 50%; max-width: 50%; }
+body.vvu-admin .sb2-2 .row > .col.s4 { flex: 0 0 33.333%; max-width: 33.333%; }
+body.vvu-admin .sb2-2 .row > .col.s3 { flex: 0 0 25%; max-width: 25%; }
+body.vvu-admin .sb2-2 .input-field { display: flex; flex-direction: column; margin-bottom: 16px; }
+body.vvu-admin .sb2-2 .input-field > label { order: -1; }
+body.vvu-admin .sb2-2 :is(input[type="text"], input[type="url"], input[type="email"], input[type="number"], input[type="date"], textarea, select.browser-default) {
+    width: 100%;
+    min-height: 40px;
+    padding: .5rem .8rem;
+    border: 1px solid #d8deea;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--vx-ink);
+    font-size: 14px;
+}
+body.vvu-admin .sb2-2 textarea { min-height: 96px; }
+body.vvu-admin .sb2-2 :is(input, textarea, select):focus { border-color: var(--vx-navy-soft); box-shadow: 0 0 0 3px rgba(37, 71, 168, .14); outline: 0; }
+body.vvu-admin .sb2-2 .help-block { margin: 6px 0 0; font-size: 12.5px; color: var(--vx-muted); }
+body.vvu-admin .sb2-2 :is(.btn-large, .waves-effect.btn) {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: .55rem 1.1rem;
+    border: 0;
+    border-radius: 10px;
+    background: var(--vx-navy);
+    color: #fff;
+    font-size: 13.5px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+body.vvu-admin .sb2-2 :is(.btn-large, .waves-effect.btn):hover { background: var(--vx-navy-soft); color: #fff; }
+body.vvu-admin .sb2-2 .table { background: #fff; border: 1px solid var(--vx-line); border-radius: 12px; overflow: hidden; }
+body.vvu-admin .sb2-2 .table thead th {
+    padding: 11px 16px;
+    background: #f8fafc;
+    color: var(--vx-muted);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+}
+body.vvu-admin .sb2-2 .table td { padding: 12px 16px; vertical-align: middle; }
+@media (max-width: 767.98px) {
+    body.vvu-admin .sb2-2 .row > .col:is(.s6, .s4, .s3) { flex-basis: 100%; max-width: 100%; }
+}
+body.vvu-admin .sb2-2 a.btn-large { background: #fff; color: var(--vx-ink-2); border: 1px solid var(--vx-line); }
+body.vvu-admin .sb2-2 a.btn-large:hover { background: var(--vx-tint-2); color: var(--vx-navy); }
+
+/* ---------- 9. Consistency fixes (pass 2) ---------- */
+/* Coloured strips on legacy stat tiles: one quiet card style everywhere */
+body.vvu-admin .stat-card::before { display: none !important; }
+body.vvu-admin .stat-card[class*="stat-card-"] { border-top: 1px solid var(--vx-line) !important; }
+
+/* News toolbar search: one border, not two */
+body.vvu-admin .search-box { border: 1px solid var(--vx-line) !important; border-radius: 10px !important; }
+body.vvu-admin .search-box input { border: 0 !important; box-shadow: none !important; background: transparent !important; }
+body.vvu-admin .search-box button { background: var(--vx-navy) !important; color: #fff !important; align-self: stretch; }
+
+/* News table: give the title room, keep short cells on one line */
+body.vvu-admin .news-table .article-title-cell { min-width: 280px; }
+body.vvu-admin .news-table .article-slug { word-break: break-all; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+body.vvu-admin .news-table td:nth-last-child(2),
+body.vvu-admin .news-table td:nth-last-child(1),
+body.vvu-admin .news-table td:nth-child(4) { white-space: nowrap; }
+
+/* Material icon ligatures on the legacy homepage page (font not loaded) */
+body.vvu-admin .sb2-2 i.material-icons { display: none; }
+
+/* ---------- 10. Stat cards: one horizontal design ---------- */
+body.vvu-admin .stat-card {
+    position: relative;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 16px !important;
+    height: 100%;
+    padding: 18px 20px !important;
+    text-align: left !important;
+    background: #fff !important;
+    overflow: hidden;
+    transition: box-shadow .2s ease, border-color .2s ease, transform .2s ease;
+}
+body.vvu-admin .stat-card:hover { transform: translateY(-2px) !important; border-color: #c7d2ee !important; }
+body.vvu-admin .stat-card .stat-icon {
+    order: -1;
+    flex: 0 0 48px;
+    width: 48px !important;
+    height: 48px !important;
+    margin: 0 !important;
+    display: grid !important;
+    place-items: center;
+    border-radius: 14px !important;
+    background: linear-gradient(135deg, var(--vx-navy) 0%, var(--vx-navy-soft) 100%) !important;
+    color: #fff !important;
+    box-shadow: 0 6px 14px -6px rgba(30, 58, 138, .55);
+}
+body.vvu-admin .stat-card .stat-icon i {
+    font-size: 19px !important;
+    opacity: 1 !important;
+    color: #fff !important;
+}
+body.vvu-admin .stat-card .stat-content { display: flex; flex-direction: column; align-items: flex-start !important; text-align: left !important; min-width: 0; flex: 1 1 auto; }
+body.vvu-admin .stat-card .stat-value,
+body.vvu-admin .stat-card .stat-content h4 {
+    margin: 2px 0 0 !important;
+    font-size: 26px !important;
+    line-height: 1.1 !important;
+    font-weight: 700 !important;
+    color: var(--vx-navy) !important;
+    font-variant-numeric: tabular-nums;
+}
+body.vvu-admin .stat-card .stat-label,
+body.vvu-admin .stat-card .stat-content p {
+    margin: 0 !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--vx-faint) !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+body.vvu-admin .stat-card .stat-label,
+body.vvu-admin .stat-card .stat-content p { order: -1; }
+body.vvu-admin .stat-card .stat-of { margin-left: 6px; font-size: 14px; font-weight: 500; color: var(--vx-muted); }
+body.vvu-admin .stat-card .stat-sub { margin-top: 6px; font-size: 12.5px; line-height: 1.4; color: var(--vx-muted); }
+body.vvu-admin .stat-card .stat-meter { align-self: stretch; height: 6px; margin-top: 10px; border-radius: 999px; background: #eef2fa; overflow: hidden; }
+body.vvu-admin .stat-card .stat-meter i { display: block; height: 100%; min-width: 4px; border-radius: inherit; background: linear-gradient(90deg, var(--vx-navy), var(--vx-navy-soft)); }
+body.vvu-admin .stat-card .stat-meter + .stat-sub { margin-top: 6px; }
+/* Something needs attention: gold icon, amber number */
+body.vvu-admin .stat-card--alert { border-color: #fde68a !important; background: linear-gradient(180deg, #fffdf3, #fff) !important; }
+body.vvu-admin .stat-card--alert .stat-icon { background: var(--vx-gold) !important; color: var(--vx-navy) !important; box-shadow: 0 6px 14px -6px rgba(180, 83, 9, .5); }
+body.vvu-admin .stat-card--alert .stat-icon i { color: var(--vx-navy) !important; }
+body.vvu-admin .stat-card--alert .stat-value { color: var(--vx-gold-ink) !important; }
+/* Cards with extra lines: align icon to the top */
+body.vvu-admin .stat-card:has(.stat-sub) { align-items: flex-start !important; }
+
+/* ---------- 11. Stat cards without icons: typographic ---------- */
+body.vvu-admin .stat-card .stat-icon { display: none !important; }
+body.vvu-admin .stat-card {
+    align-items: stretch !important;
+    padding: 20px 22px !important;
+    background:
+        radial-gradient(120% 90% at 100% 0%, rgba(37, 71, 168, .09) 0%, rgba(37, 71, 168, 0) 55%),
+        #fff !important;
+}
+body.vvu-admin .stat-card .stat-value,
+body.vvu-admin .stat-card .stat-content h4 { margin-top: 8px !important; font-size: 30px !important; letter-spacing: -.01em; }
+body.vvu-admin .stat-card--alert {
+    background:
+        radial-gradient(120% 90% at 100% 0%, rgba(250, 204, 21, .22) 0%, rgba(250, 204, 21, 0) 60%),
+        #fff !important;
+}
+body.vvu-admin .stat-card--alert .stat-label::after {
+    content: "";
+    display: inline-block;
+    width: 7px; height: 7px;
+    margin-left: 8px;
+    vertical-align: 1px;
+    border-radius: 50%;
+    background: var(--vx-gold-ink);
+    box-shadow: 0 0 0 3px rgba(250, 204, 21, .35);
+}

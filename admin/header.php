@@ -66,67 +66,85 @@ require_once('../includes/upload_helper.php');
         ?>;
     </script>
     <script src="js/page-search.js?v=1.0" defer></script>
+    <!-- Admin theme (admin-theme.css): the panel's look. Loaded last so it
+         sets the final word over the older admin stylesheets. -->
+    <link href="admin-theme.css?v=1.5" rel="stylesheet" />
 </head>
+<?php
+require_once __DIR__ . '/../includes/admin_roles.php';
+require_once __DIR__ . '/includes/admin_nav.php';
 
-<body>
+$vvuSelf = basename($_SERVER['PHP_SELF']);
+[$vvuPageGroup, $vvuPageTitle] = vvu_admin_page_title($vvuSelf);
+$vvuRoleKey   = vvu_admin_role($pdo);
+$vvuRoleLabel = vvu_admin_roles()[$vvuRoleKey] ?? 'Administrator';
+
+// The signed-in admin's photo, falling back to their initials.
+$profile_pic_query = $pdo->prepare("SELECT profile_picture, email FROM admin_users WHERE id = ?");
+$profile_pic_query->execute([$_SESSION['admin_id']]);
+$admin_data = $profile_pic_query->fetch();
+$header_profile_pic = !empty($admin_data['profile_picture']) && file_exists('../' . $admin_data['profile_picture'])
+    ? '../' . $admin_data['profile_picture']
+    : '';
+$vvuAdminName = (string) ($_SESSION['admin_name'] ?? 'Admin');
+$vvuInitials  = strtoupper(implode('', array_map(function ($w) { return mb_substr($w, 0, 1); },
+    array_slice(preg_split('/\s+/', trim($vvuAdminName)) ?: ['A'], 0, 2))));
+$vvuClaims = vvu_admin_may_open($pdo, 'research_office.php') ? vvu_research_pending_claims($pdo) : 0;
+?>
+<body class="vvu-admin">
     <div class="admin-wrapper">
-        <!-- Top Header -->
-        <header class="top-header">
+        <!-- Top bar -->
+        <header class="top-header vx-top">
             <div class="header-left">
-                <button class="menu-toggle" id="menuToggle">
+                <button class="menu-toggle vx-icon-btn" id="menuToggle" type="button" aria-label="Show or hide the menu">
                     <i class="fas fa-bars"></i>
                 </button>
-                <!-- Opens the page-search overlay (admin/js/page-search.js).
-                     This box was previously an inert text input that did
-                     nothing when typed into. It is now a button so it is
-                     keyboard-reachable and announces itself correctly. -->
-                <button type="button" class="search-box" data-vvu-search-trigger
-                        aria-label="Search admin pages">
-                    <i class="fas fa-search"></i>
+                <div class="vx-title">
+                    <span class="vx-title__group"><?php echo htmlspecialchars($vvuPageGroup); ?></span>
+                    <span class="vx-title__page"><?php echo htmlspecialchars($vvuPageTitle); ?></span>
+                </div>
+            </div>
+            <div class="header-right">
+                <!-- Opens the page-search overlay (admin/js/page-search.js). -->
+                <button type="button" class="search-box vx-search" data-vvu-search-trigger aria-label="Search admin pages">
+                    <i class="fas fa-magnifying-glass"></i>
                     <span class="vvu-search-placeholder">Search pages…</span>
                     <span class="vvu-search-kbd">Ctrl K</span>
                 </button>
-            </div>
-            <div class="header-right">
-                <button class="header-icon">
-                    <i class="far fa-bell"></i>
-                    <span class="badge badge-danger">5</span>
-                </button>
-                <button class="header-icon">
-                    <i class="far fa-envelope"></i>
-                    <span class="badge badge-success">3</span>
-                </button>
+                <a class="vx-icon-btn" href="../" target="_blank" rel="noopener" title="View the website">
+                    <i class="fas fa-arrow-up-right-from-square"></i>
+                </a>
+                <?php if (vvu_admin_may_open($pdo, 'research_office.php')): ?>
+                    <a class="vx-icon-btn" href="research_office.php" title="<?php echo $vvuClaims ? $vvuClaims . ' profile claim' . ($vvuClaims > 1 ? 's' : '') . ' waiting for review' : 'No profile claims waiting'; ?>">
+                        <i class="far fa-bell"></i>
+                        <?php if ($vvuClaims): ?><span class="vx-dot"><?php echo (int) $vvuClaims; ?></span><?php endif; ?>
+                    </a>
+                <?php endif; ?>
                 <div class="user-profile dropdown">
-                    <button class="dropdown-toggle border-0 bg-transparent p-0 d-flex align-items-center" type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-                        <?php 
-                        // Fetch admin profile picture
-                        $profile_pic_query = $pdo->prepare("SELECT profile_picture FROM admin_users WHERE id = ?");
-                        $profile_pic_query->execute([$_SESSION['admin_id']]);
-                        $admin_data = $profile_pic_query->fetch();
-                        $header_profile_pic = !empty($admin_data['profile_picture']) && file_exists('../' . $admin_data['profile_picture']) 
-                            ? '../' . $admin_data['profile_picture'] 
-                            : '../Education-Website-and-AdminPanel/images/user/6.png';
-                        ?>
-                        <img src="<?php echo $header_profile_pic; ?>" alt="User" style="width: 35px; height: 35px; border-radius: 50%; object-fit: cover; margin-right: 10px;">
-                        <span class="user-name d-none d-md-inline"><?php echo $_SESSION['admin_name']; ?></span>
+                    <button class="vx-user" type="button" id="userDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                        <?php if ($header_profile_pic): ?>
+                            <img src="<?php echo htmlspecialchars($header_profile_pic); ?>" alt="" class="vx-avatar">
+                        <?php else: ?>
+                            <span class="vx-avatar vx-avatar--text"><?php echo htmlspecialchars($vvuInitials); ?></span>
+                        <?php endif; ?>
+                        <span class="vx-user__text">
+                            <span class="vx-user__name"><?php echo htmlspecialchars($vvuAdminName); ?></span>
+                            <span class="vx-user__role"><?php echo htmlspecialchars($vvuRoleLabel); ?></span>
+                        </span>
+                        <i class="fas fa-chevron-down vx-user__caret"></i>
                     </button>
-                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
-                        <li>
-                            <a class="dropdown-item" href="profile.php">
-                                <i class="fas fa-user-circle"></i> My Profile
-                            </a>
+                    <ul class="dropdown-menu dropdown-menu-end vx-menu" aria-labelledby="userDropdown">
+                        <li class="vx-menu__head">
+                            <strong><?php echo htmlspecialchars($vvuAdminName); ?></strong>
+                            <small><?php echo htmlspecialchars((string) ($admin_data['email'] ?? '')); ?></small>
                         </li>
-                        <li>
-                            <a class="dropdown-item" href="settings.php">
-                                <i class="fas fa-cog"></i> Settings
-                            </a>
-                        </li>
+                        <li><a class="dropdown-item" href="profile.php"><i class="far fa-user"></i> My profile</a></li>
+                        <?php if (vvu_admin_may_open($pdo, 'settings.php')): ?>
+                            <li><a class="dropdown-item" href="settings.php"><i class="fas fa-gear"></i> Settings</a></li>
+                        <?php endif; ?>
+                        <li><a class="dropdown-item" href="../" target="_blank" rel="noopener"><i class="fas fa-globe"></i> View website</a></li>
                         <li><hr class="dropdown-divider"></li>
-                        <li>
-                            <a class="dropdown-item text-danger" href="logout.php">
-                                <i class="fas fa-sign-out-alt"></i> Logout
-                            </a>
-                        </li>
+                        <li><a class="dropdown-item vx-menu__danger" href="logout.php"><i class="fas fa-arrow-right-from-bracket"></i> Sign out</a></li>
                     </ul>
                 </div>
             </div>

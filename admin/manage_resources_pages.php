@@ -273,14 +273,14 @@ include 'sidebar.php';
             <?php foreach ($managed_pages as $key => $info): ?>
             <a href="?page=<?php echo $key; ?>" 
                class="page-tab <?php echo $current_page_key === $key ? 'active' : ''; ?>"
-               style="display: flex; align-items: center; gap: 10px; padding: 15px 25px; background: <?php echo $current_page_key === $key ? 'linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%)' : '#fff'; ?>; color: <?php echo $current_page_key === $key ? '#fff' : '#333'; ?>; border-radius: 14px; text-decoration: none; font-weight: 700; white-space: nowrap; box-shadow: 0 4px 15px rgba(0,0,0,0.08); transition: all 0.3s ease;">
+               style="display: flex; align-items: center; gap: 10px; padding: 15px 25px; background: <?php echo $current_page_key === $key ? 'linear-gradient(135deg, #1e3a8a 0%, #2547a8 100%)' : '#fff'; ?>; color: <?php echo $current_page_key === $key ? '#fff' : '#333'; ?>; border-radius: 14px; text-decoration: none; font-weight: 700; white-space: nowrap; box-shadow: 0 4px 15px rgba(0,0,0,0.08); transition: all 0.3s ease;">
                 <i class="fas <?php echo $info['icon']; ?>"></i>
                 <?php echo $info['title']; ?>
             </a>
             <?php endforeach; ?>
         </div>
 
-        <div style="background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); padding: 25px 30px; border-radius: 20px; color: #fff; margin-bottom: 35px; box-shadow: 0 10px 25px rgba(30, 58, 138, 0.2);">
+        <div style="background: linear-gradient(135deg, #1e3a8a 0%, #2547a8 100%); padding: 25px 30px; border-radius:14px; color: #fff; margin-bottom: 35px; box-shadow: 0 10px 25px rgba(30, 58, 138, 0.2);">
             <div style="display: flex; justify-content: space-between; align-items: center;">
                 <div>
                     <h2 style="margin: 0 0 5px 0; font-size: 1.6rem;"><i class="fas <?php echo $managed_pages[$current_page_key]['icon']; ?> me-2"></i> <?php echo $managed_pages[$current_page_key]['title']; ?></h2>
@@ -293,8 +293,8 @@ include 'sidebar.php';
         </div>
 
         <!-- Hero & CTA Section -->
-        <div class="content-card" style="background: #fff; border-radius: 20px; padding: 30px; margin-bottom: 35px; box-shadow: 0 5px 20px rgba(0,0,0,0.05);">
-            <h3 style="margin: 0 0 25px 0; color: #1e3a8a; display: flex; align-items: center; gap: 12px; font-weight: 800;">
+        <div class="content-card" style="background: #fff; border-radius:14px; padding: 30px; margin-bottom: 35px; box-shadow: 0 5px 20px rgba(0,0,0,0.05);">
+            <h3 style="margin: 0 0 25px 0; color: #1e3a8a; display: flex; align-items: center; gap: 12px; font-weight: 600;">
                 <span style="width: 45px; height: 45px; background: #e0f2fe; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #0284c7;">
                     <i class="fas fa-paint-brush"></i>
                 </span>
@@ -367,10 +367,10 @@ include 'sidebar.php';
 
         <!-- Sections Editor -->
         <?php foreach ($page_sections as $section): ?>
-        <div class="content-card" style="background: #fff; border-radius: 20px; padding: 30px; margin-bottom: 35px; box-shadow: 0 5px 20px rgba(0,0,0,0.05);">
+        <div class="content-card" style="background: #fff; border-radius:14px; padding: 30px; margin-bottom: 35px; box-shadow: 0 5px 20px rgba(0,0,0,0.05);">
             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 25px;">
                 <div>
-                    <h3 style="margin: 0 0 5px 0; color: #1e3a8a; display: flex; align-items: center; gap: 12px; font-weight: 800;">
+                    <h3 style="margin: 0 0 5px 0; color: #1e3a8a; display: flex; align-items: center; gap: 12px; font-weight: 600;">
                         <span style="width: 45px; height: 45px; background: #fff1f2; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #e11d48;">
                             <i class="fas fa-layer-group"></i>
                         </span>
@@ -490,9 +490,9 @@ include 'sidebar.php';
 
 <!-- Modals -->
 <div id="addItemModal" class="admin-modal" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.75); z-index: 9999; backdrop-filter: blur(4px); align-items: center; justify-content: center; padding: 20px;">
-    <div style="background: #fff; width: 100%; max-width: 650px; border-radius: 20px; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);">
+    <div style="background: #fff; width: 100%; max-width: 650px; border-radius:14px; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);">
         <div style="padding: 25px 30px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center;">
-            <h3 style="margin: 0; font-size: 1.25rem; font-weight: 800; color: #1e293b;"><i class="fas fa-plus-circle me-2 text-primary"></i> Add New Entry</h3>
+            <h3 style="margin: 0; font-size: 1.25rem; font-weight: 600; color: #1e293b;"><i class="fas fa-plus-circle me-2 text-primary"></i> Add New Entry</h3>
             <button onclick="document.getElementById('addItemModal').style.display='none'" style="background: none; border: none; color: #94a3b8; font-size: 1.5rem; cursor: pointer;"><i class="fas fa-times"></i></button>
         </div>
         <form method="POST" action="" enctype="multipart/form-data" style="padding: 30px;">
@@ -552,9 +552,9 @@ include 'sidebar.php';
 </div>
 
 <div id="editSectionModal" class="admin-modal" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.75); z-index: 9999; backdrop-filter: blur(4px); align-items: center; justify-content: center; padding: 20px;">
-    <div style="background: #fff; width: 100%; max-width: 500px; border-radius: 20px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);">
+    <div style="background: #fff; width: 100%; max-width: 500px; border-radius:14px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);">
         <div style="padding: 25px 30px; background: #f8fafc; border-bottom: 1px solid #e2e8f0; display: flex; justify-content: space-between; align-items: center;">
-            <h3 style="margin: 0; font-size: 1.25rem; font-weight: 800; color: #1e293b;"><i class="fas fa-edit me-2 text-primary"></i> Edit Section Info</h3>
+            <h3 style="margin: 0; font-size: 1.25rem; font-weight: 600; color: #1e293b;"><i class="fas fa-edit me-2 text-primary"></i> Edit Section Info</h3>
             <button onclick="document.getElementById('editSectionModal').style.display='none'" style="background: none; border: none; color: #94a3b8; font-size: 1.5rem; cursor: pointer;"><i class="fas fa-times"></i></button>
         </div>
         <form method="POST" action="" enctype="multipart/form-data" style="padding: 30px;">
@@ -644,15 +644,15 @@ window.onclick = function(event) {
 
 <style>
 .form-control:focus {
-    border-color: #3b82f6;
+    border-color: #2547a8;
     box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
 }
 .btn-primary {
-    background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+    background: linear-gradient(135deg, #1e3a8a 0%, #2547a8 100%);
     border: none;
 }
 .btn-primary:hover {
-    background: linear-gradient(135deg, #1e40af 0%, #2563eb 100%);
+    background: linear-gradient(135deg, #1e3a8a 0%, #2547a8 100%);
     transform: translateY(-1px);
 }
 .main-content {

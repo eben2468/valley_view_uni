@@ -124,16 +124,11 @@ include 'sidebar.php';
     }
 
     .page-header {
-        background: linear-gradient(135deg, var(--vvu-blue) 0%, #004080 100%);
-        padding: 40px;
-        border-radius: 20px;
-        color: white;
-        margin-bottom: 30px;
-        box-shadow: 0 10px 30px rgba(0, 51, 102, 0.1);
+        margin-bottom: 24px;
     }
 
     .page-header h2 {
-        font-weight: 800;
+        font-weight: 600;
         letter-spacing: -1px;
     }
 
@@ -178,7 +173,7 @@ include 'sidebar.php';
     /* Card Styling */
     .dashboard-card {
         background: white;
-        border-radius: 20px;
+        border-radius:14px;
         border: 1px solid rgba(0,0,0,0.05);
         padding: 30px;
         box-shadow: 0 10px 40px rgba(0,0,0,0.03);
@@ -281,7 +276,7 @@ include 'sidebar.php';
         background: #e9ecef;
         color: #495057;
         padding: 4px 10px;
-        border-radius: 20px;
+        border-radius:14px;
         font-weight: 700;
     }
 </style>
@@ -289,7 +284,7 @@ include 'sidebar.php';
 <!-- Main Content -->
 <main class="main-content">
     <div class="page-header">
-        <h2><i class="fas fa-question-circle me-3"></i>Manage FAQ Page Content</h2>
+        <h2 class="page-title"><i class="fas fa-question-circle me-3"></i>Manage FAQ Page Content</h2>
         <p class="opacity-75 mb-0">Total control over hero, trending questions, categories, and faq items</p>
     </div>
 

@@ -453,7 +453,7 @@ include 'sidebar.php';
 }
 
 .card-header i {
-    color: #f26838;
+    color: #1e3a8a;
     font-size: 18px;
 }
 
@@ -493,8 +493,8 @@ include 'sidebar.php';
 
 .form-control:focus {
     outline: none;
-    border-color: #f26838;
-    box-shadow: 0 0 0 4px rgba(242,104,56,0.1);
+    border-color: #1e3a8a;
+    box-shadow: 0 0 0 4px rgba(30, 58, 138,0.1);
 }
 
 .form-control-lg {
@@ -542,8 +542,8 @@ textarea.form-control {
 }
 
 .image-upload-wrapper:hover {
-    border-color: #f26838;
-    background: rgba(242,104,56,0.02);
+    border-color: #1e3a8a;
+    background: rgba(30, 58, 138,0.02);
 }
 
 .image-upload-wrapper.has-image {
@@ -574,7 +574,7 @@ textarea.form-control {
 }
 
 .upload-placeholder strong {
-    color: #f26838;
+    color: #1e3a8a;
 }
 
 .image-input {
@@ -620,9 +620,9 @@ textarea.form-control {
     gap: 6px;
     padding: 5px 12px;
     border: 1px solid #e9ecef;
-    border-radius: 20px;
+    border-radius:14px;
     background: white;
-    color: #f26838;
+    color: #1e3a8a;
     font-size: 12px;
     font-weight: 600;
     cursor: pointer;
@@ -630,8 +630,8 @@ textarea.form-control {
 }
 
 .btn-inline:hover {
-    background: #f26838;
-    border-color: #f26838;
+    background: #1e3a8a;
+    border-color: #1e3a8a;
     color: white;
 }
 
@@ -807,8 +807,8 @@ textarea.form-control {
 
 .gallery-new .gallery-item {
     border-style: dashed;
-    border-color: #f26838;
-    background: rgba(242,104,56,0.03);
+    border-color: #1e3a8a;
+    background: rgba(30, 58, 138,0.03);
 }
 
 .gallery-new-badge {
@@ -817,7 +817,7 @@ textarea.form-control {
     font-weight: 700;
     letter-spacing: 0.5px;
     text-transform: uppercase;
-    color: #f26838;
+    color: #1e3a8a;
     margin-bottom: 6px;
 }
 
@@ -829,7 +829,7 @@ textarea.form-control {
 .select-wrapper::after {
     content: '\f107';
     font-family: 'Font Awesome 5 Free';
-    font-weight: 900;
+    font-weight: 700;
     position: absolute;
     right: 16px;
     top: 50%;
@@ -856,7 +856,7 @@ select.form-control {
 .form-check input[type="checkbox"] {
     width: 20px;
     height: 20px;
-    accent-color: #f26838;
+    accent-color: #1e3a8a;
     cursor: pointer;
 }
 
@@ -910,14 +910,14 @@ select.form-control {
 }
 
 .btn-primary {
-    background: linear-gradient(135deg, #f26838 0%, #e85a2a 100%);
+    background: linear-gradient(135deg, #1e3a8a 0%, #172e6e 100%);
     color: white;
-    box-shadow: 0 4px 15px rgba(242,104,56,0.3);
+    box-shadow: 0 4px 15px rgba(30, 58, 138,0.3);
 }
 
 .btn-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(242,104,56,0.4);
+    box-shadow: 0 6px 20px rgba(30, 58, 138,0.4);
 }
 
 .btn-secondary {
@@ -1415,8 +1415,8 @@ if (imageWrapper && imageInput) {
 
     ['dragenter', 'dragover'].forEach(eventName => {
         imageWrapper.addEventListener(eventName, () => {
-            imageWrapper.style.borderColor = '#f26838';
-            imageWrapper.style.backgroundColor = 'rgba(242,104,56,0.05)';
+            imageWrapper.style.borderColor = '#1e3a8a';
+            imageWrapper.style.backgroundColor = 'rgba(30, 58, 138,0.05)';
         }, false);
     });
 
@@ -1759,8 +1759,8 @@ if (galleryDropzone && galleryInput && galleryPreview) {
 
     ['dragenter', 'dragover'].forEach(function (name) {
         galleryDropzone.addEventListener(name, function () {
-            galleryDropzone.style.borderColor = '#f26838';
-            galleryDropzone.style.backgroundColor = 'rgba(242,104,56,0.05)';
+            galleryDropzone.style.borderColor = '#1e3a8a';
+            galleryDropzone.style.backgroundColor = 'rgba(30, 58, 138,0.05)';
         }, false);
     });
 

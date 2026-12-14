@@ -67,7 +67,7 @@ foreach ($links as $link) {
             <div class="col-12">
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
-                        <h2 class="fw-bold text-dark mb-1">Footer Management</h2>
+                        <h2 class="page-title text-dark mb-1">Footer Management</h2>
                         <p class="text-muted">Manage all content, links, and contact information displayed in the website footer.</p>
                     </div>
                 </div>

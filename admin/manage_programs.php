@@ -10,7 +10,7 @@ if (isset($_GET['delete_id'])) {
 
 $page_title = "Academic Programs";
 $current_page = 'manage_programs.php';
-$accent = '#2563eb';
+$accent = '#1e3a8a';
 
 include 'header.php';
 include 'sidebar.php';
@@ -35,12 +35,12 @@ $inactive_count = count($programs) - $active_count;
     <?php endif; ?>
 
     <!-- Page Header Card -->
-    <div style="background:linear-gradient(135deg,<?php echo $accent;?>cc,<?php echo $accent;?>);padding:30px;border-radius:20px;color:#fff;margin-bottom:35px;box-shadow:0 10px 25px rgba(0,0,0,0.1);position:relative;overflow:hidden;">
+    <div style="background:linear-gradient(135deg,<?php echo $accent;?>cc,<?php echo $accent;?>);padding:30px;border-radius:14px;color:#fff;margin-bottom:35px;box-shadow:0 10px 25px rgba(0,0,0,0.1);position:relative;overflow:hidden;">
         <div style="position:absolute;right:-20px;top:-20px;font-size:12rem;opacity:0.08;"><i class="fas fa-graduation-cap"></i></div>
         <div style="position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;">
             <div>
-                <span style="background:rgba(255,255,255,0.2);padding:5px 15px;border-radius:20px;font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;">Management</span>
-                <h2 style="margin:10px 0 5px;font-size:2rem;font-weight:900;">Programs & Courses</h2>
+                <span style="background:rgba(255,255,255,0.2);padding:5px 15px;border-radius:14px;font-size:.75rem;font-weight: 600;text-transform:uppercase;letter-spacing:1px;">Management</span>
+                <h2 style="margin:10px 0 5px;font-size:2rem;font-weight: 700;">Programs & Courses</h2>
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
                 <a href="manage_program_categories.php" style="padding:10px 20px;background:rgba(255,255,255,0.15);color:#fff;border-radius:12px;text-decoration:none;font-weight:700;display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,0.3);backdrop-filter:blur(5px);">
@@ -52,7 +52,7 @@ $inactive_count = count($programs) - $active_count;
                 <a href="manage_program_stats.php" style="padding:10px 20px;background:rgba(255,255,255,0.15);color:#fff;border-radius:12px;text-decoration:none;font-weight:700;display:flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,0.3);backdrop-filter:blur(5px);">
                     <i class="fas fa-chart-bar"></i> Stats
                 </a>
-                <a href="edit_program_detail.php?action=add" style="padding:10px 20px;background:#fff;color:#1e293b;border-radius:12px;text-decoration:none;font-weight:800;display:flex;align-items:center;gap:8px;">
+                <a href="edit_program_detail.php?action=add" style="padding:10px 20px;background:#fff;color:#1e293b;border-radius:12px;text-decoration:none;font-weight: 600;display:flex;align-items:center;gap:8px;">
                     <i class="fas fa-plus"></i> Add Program
                 </a>
             </div>
@@ -61,34 +61,42 @@ $inactive_count = count($programs) - $active_count;
 
     <!-- Stats Grid -->
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-bottom:35px;">
-        <div style="background:#fff;border-radius:20px;padding:25px;border:1px solid #f1f5f9;box-shadow:0 4px 15px rgba(0,0,0,0.03);position:relative;overflow:hidden;">
-            <div style="position:absolute;right:15px;top:15px;width:50px;height:50px;background:#eff6ff;color:<?php echo $accent;?>;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;"><i class="fas fa-graduation-cap"></i></div>
-            <div style="font-size:2.5rem;font-weight:900;color:<?php echo $accent;?>;line-height:1;"><?php echo count($programs); ?></div>
-            <div style="font-weight:700;color:#64748b;margin-top:5px;">Total Programs</div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-graduation-cap"></i></div>
+            <div class="stat-content">
+                <div class="stat-value"><?php echo count($programs); ?></div>
+                <div class="stat-label">Total Programs</div>
+            </div>
         </div>
-        <div style="background:#fff;border-radius:20px;padding:25px;border:1px solid #f1f5f9;box-shadow:0 4px 15px rgba(0,0,0,0.03);position:relative;overflow:hidden;">
-            <div style="position:absolute;right:15px;top:15px;width:50px;height:50px;background:#ecfdf5;color:#10b981;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;"><i class="fas fa-check-circle"></i></div>
-            <div style="font-size:2.5rem;font-weight:900;color:#10b981;line-height:1;"><?php echo $active_count; ?></div>
-            <div style="font-weight:700;color:#64748b;margin-top:5px;">Active</div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+            <div class="stat-content">
+                <div class="stat-value"><?php echo $active_count; ?></div>
+                <div class="stat-label">Active</div>
+            </div>
         </div>
-        <div style="background:#fff;border-radius:20px;padding:25px;border:1px solid #f1f5f9;box-shadow:0 4px 15px rgba(0,0,0,0.03);position:relative;overflow:hidden;">
-            <div style="position:absolute;right:15px;top:15px;width:50px;height:50px;background:#fef2f2;color:#ef4444;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;"><i class="fas fa-pause-circle"></i></div>
-            <div style="font-size:2.5rem;font-weight:900;color:#ef4444;line-height:1;"><?php echo $inactive_count; ?></div>
-            <div style="font-weight:700;color:#64748b;margin-top:5px;">Inactive</div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-pause-circle"></i></div>
+            <div class="stat-content">
+                <div class="stat-value"><?php echo $inactive_count; ?></div>
+                <div class="stat-label">Inactive</div>
+            </div>
         </div>
-        <div style="background:#fff;border-radius:20px;padding:25px;border:1px solid #f1f5f9;box-shadow:0 4px 15px rgba(0,0,0,0.03);position:relative;overflow:hidden;">
-            <div style="position:absolute;right:15px;top:15px;width:50px;height:50px;background:#fff7ed;color:#f59e0b;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;"><i class="fas fa-university"></i></div>
-            <div style="font-size:2.5rem;font-weight:900;color:#f59e0b;line-height:1;"><?php echo $cat_count; ?></div>
-            <div style="font-weight:700;color:#64748b;margin-top:5px;">Faculties</div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-university"></i></div>
+            <div class="stat-content">
+                <div class="stat-value"><?php echo $cat_count; ?></div>
+                <div class="stat-label">Faculties</div>
+            </div>
         </div>
     </div>
 
     <!-- Programs Table -->
-    <div style="background:#fff;border-radius:20px;box-shadow:0 4px 25px rgba(0,0,0,0.05);border:1px solid #f1f5f9;overflow:hidden;">
+    <div style="background:#fff;border-radius:14px;box-shadow:0 4px 25px rgba(0,0,0,0.05);border:1px solid #e5e9f2;overflow:hidden;">
         <div style="padding:25px 30px;border-bottom:1px solid #f1f5f9;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px;">
             <div style="display:flex;align-items:center;gap:12px;">
                 <div style="width:45px;height:45px;background:<?php echo $accent;?>15;color:<?php echo $accent;?>;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;"><i class="fas fa-list-ul"></i></div>
-                <div><h3 style="margin:0;font-size:1.3rem;font-weight:800;color:#1e293b;">Program List</h3>
+                <div><h3 style="margin:0;font-size:1.3rem;font-weight: 600;color:#1e293b;">Program List</h3>
                 <p style="margin:0;color:#64748b;font-size:.85rem;">All registered academic programs</p></div>
             </div>
             <input type="text" id="tableSearch" placeholder="🔍 Search programs..." style="padding:10px 20px;border:2px solid #e2e8f0;border-radius:12px;min-width:250px;font-size:.9rem;">
@@ -97,12 +105,12 @@ $inactive_count = count($programs) - $active_count;
             <table style="width:100%;border-collapse:collapse;" id="programsTable">
                 <thead>
                     <tr style="background:#f8fafc;">
-                        <th style="padding:14px 20px;text-align:left;font-weight:800;color:#475569;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;">Program Title</th>
-                        <th style="padding:14px 20px;text-align:left;font-weight:800;color:#475569;font-size:.8rem;text-transform:uppercase;">Category</th>
-                        <th style="padding:14px 20px;text-align:left;font-weight:800;color:#475569;font-size:.8rem;text-transform:uppercase;">Level</th>
-                        <th style="padding:14px 20px;text-align:left;font-weight:800;color:#475569;font-size:.8rem;text-transform:uppercase;">Duration</th>
-                        <th style="padding:14px 20px;text-align:center;font-weight:800;color:#475569;font-size:.8rem;text-transform:uppercase;">Status</th>
-                        <th style="padding:14px 20px;text-align:center;font-weight:800;color:#475569;font-size:.8rem;text-transform:uppercase;">Actions</th>
+                        <th style="padding:14px 20px;text-align:left;font-weight: 600;color:#475569;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;">Program Title</th>
+                        <th style="padding:14px 20px;text-align:left;font-weight: 600;color:#475569;font-size:.8rem;text-transform:uppercase;">Category</th>
+                        <th style="padding:14px 20px;text-align:left;font-weight: 600;color:#475569;font-size:.8rem;text-transform:uppercase;">Level</th>
+                        <th style="padding:14px 20px;text-align:left;font-weight: 600;color:#475569;font-size:.8rem;text-transform:uppercase;">Duration</th>
+                        <th style="padding:14px 20px;text-align:center;font-weight: 600;color:#475569;font-size:.8rem;text-transform:uppercase;">Status</th>
+                        <th style="padding:14px 20px;text-align:center;font-weight: 600;color:#475569;font-size:.8rem;text-transform:uppercase;">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -110,7 +118,7 @@ $inactive_count = count($programs) - $active_count;
                     <tr style="border-bottom:1px solid #f1f5f9;transition:background .2s;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background='#fff'">
                         <td style="padding:14px 20px;">
                             <div style="display:flex;align-items:center;gap:12px;">
-                                <div style="width:40px;height:40px;background:#eff6ff;color:<?php echo $accent;?>;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fas fa-book-open"></i></div>
+                                <div style="width:40px;height:40px;background:#eef2ff;color:#1e3a8a;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fas fa-book-open"></i></div>
                                 <div>
                                     <div style="font-weight:700;color:#1e293b;"><?php echo htmlspecialchars($program['title']); ?></div>
                                     <div style="font-size:.8rem;color:#94a3b8;"><?php echo htmlspecialchars($program['campus']); ?></div>
@@ -124,14 +132,14 @@ $inactive_count = count($programs) - $active_count;
                         <td style="padding:14px 20px;color:#64748b;"><?php echo htmlspecialchars($program['duration']); ?></td>
                         <td style="padding:14px 20px;text-align:center;">
                             <?php if ($program['is_active']): ?>
-                                <span style="padding:5px 14px;border-radius:20px;font-weight:800;font-size:.75rem;background:#ecfdf5;color:#059669;">● Active</span>
+                                <span style="padding:5px 14px;border-radius:14px;font-weight: 600;font-size:.75rem;background:#eef2ff;color:#1e3a8a;">● Active</span>
                             <?php else: ?>
-                                <span style="padding:5px 14px;border-radius:20px;font-weight:800;font-size:.75rem;background:#fef2f2;color:#dc2626;">● Inactive</span>
+                                <span style="padding:5px 14px;border-radius:14px;font-weight: 600;font-size:.75rem;background:#fef2f2;color:#dc2626;">● Inactive</span>
                             <?php endif; ?>
                         </td>
                         <td style="padding:14px 20px;text-align:center;">
                             <div style="display:flex;gap:6px;justify-content:center;">
-                                <a href="edit_program_detail.php?id=<?php echo $program['id']; ?>" style="width:34px;height:34px;border-radius:8px;background:#eff6ff;color:<?php echo $accent;?>;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:all .2s;" title="Edit" onmouseover="this.style.background='<?php echo $accent;?>';this.style.color='#fff'" onmouseout="this.style.background='#eff6ff';this.style.color='<?php echo $accent;?>'"><i class="fas fa-edit" style="font-size:.8rem;"></i></a>
+                                <a href="edit_program_detail.php?id=<?php echo $program['id']; ?>" style="width:34px;height:34px;border-radius:8px;background:#eef2ff;color:#1e3a8a;display:flex;align-items:center;justify-content:center;text-decoration:none;transition:all .2s;" title="Edit" onmouseover="this.style.background='<?php echo $accent;?>';this.style.color='#fff'" onmouseout="this.style.background='#eff6ff';this.style.color='<?php echo $accent;?>'"><i class="fas fa-edit" style="font-size:.8rem;"></i></a>
                                 <button onclick="confirmDelete(<?php echo $program['id']; ?>, '<?php echo addslashes($program['title']); ?>')" style="width:34px;height:34px;border-radius:8px;background:#fef2f2;color:#ef4444;display:flex;align-items:center;justify-content:center;border:none;cursor:pointer;transition:all .2s;" title="Delete" onmouseover="this.style.background='#ef4444';this.style.color='#fff'" onmouseout="this.style.background='#fef2f2';this.style.color='#ef4444'"><i class="fas fa-trash" style="font-size:.8rem;"></i></button>
                             </div>
                         </td>

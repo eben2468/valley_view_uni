@@ -152,7 +152,7 @@ if (isset($_GET['edit_id'])) {
             </div>
             
             <!-- Live Preview Card -->
-            <div class="dashboard-card mt-4 border-0" style="background: linear-gradient(135deg, #2563eb, #1e40af);">
+            <div class="dashboard-card mt-4 border-0" style="background: linear-gradient(135deg, #2547a8, #1e3a8a);">
                 <div class="card-header border-0 pb-0">
                     <h6 class="text-white-50 small text-uppercase fw-bold">Design Preview</h6>
                 </div>
@@ -173,7 +173,7 @@ if (isset($_GET['edit_id'])) {
 
 <style>
 .btn-icon { width: 32px; height: 32px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 8px; }
-.fw-black { font-weight: 900; }
+.fw-black { font-weight: 700; }
 </style>
 
 <?php include 'footer.php'; ?>

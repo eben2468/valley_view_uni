@@ -1534,4 +1534,20 @@ $study_options = $pdo->query("SELECT * FROM homepage_study_options ORDER BY disp
     </div>
 </div>
 
+<script>
+// The tabs above use Bootstrap 3 markup (data-toggle), which the panel's
+// Bootstrap 5 ignores, so only the first tab could be reached. Switch them here.
+document.querySelectorAll('.sb2-2 .nav-tabs a[data-toggle="tab"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var pane = document.querySelector(a.getAttribute('href'));
+        if (!pane) { return; }
+        a.closest('.nav-tabs').querySelectorAll('li').forEach(function (li) { li.classList.remove('active'); });
+        a.parentNode.classList.add('active');
+        pane.parentNode.querySelectorAll(':scope > .tab-pane').forEach(function (p) { p.classList.remove('active', 'show'); });
+        pane.classList.add('active', 'show');
+    });
+});
+</script>
+
 <?php include 'footer.php'; ?>

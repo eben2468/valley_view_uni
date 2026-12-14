@@ -912,7 +912,7 @@ $stats = [
     }
 
     .timing-head h6 i {
-        color: #f26838;
+        color: #1e3a8a;
         margin-right: 6px;
     }
 
@@ -939,7 +939,7 @@ $stats = [
     .timing-slider input[type="range"] {
         flex: 1;
         min-width: 0;
-        accent-color: #f26838;
+        accent-color: #1e3a8a;
         height: 6px;
         cursor: pointer;
     }
@@ -982,7 +982,7 @@ $stats = [
     .timing-presets .preset {
         border: 1px solid #d8e0ea;
         background: #fff;
-        border-radius: 20px;
+        border-radius:14px;
         padding: 3px 12px;
         font-size: 12px;
         font-weight: 600;
@@ -993,8 +993,8 @@ $stats = [
 
     .timing-presets .preset:hover,
     .timing-presets .preset.is-current {
-        background: #f26838;
-        border-color: #f26838;
+        background: #1e3a8a;
+        border-color: #1e3a8a;
         color: #fff;
     }
 
@@ -1020,7 +1020,7 @@ $stats = [
         width: 18px;
         height: 18px;
         margin-top: 2px;
-        accent-color: #f26838;
+        accent-color: #1e3a8a;
         cursor: pointer;
         flex-shrink: 0;
     }

@@ -111,7 +111,7 @@ $items = $pdo->query("SELECT * FROM navigation_items ORDER BY sort_order ASC")->
             <div class="col-12">
                 <div class="d-flex justify-content-between align-items-center">
                     <div>
-                        <h2 class="mb-0">Navigation Management</h2>
+                        <h2 class="page-title mb-0">Navigation Management</h2>
                         <p class="text-muted">Manage your website's header and mega menu content.</p>
                     </div>
                     <button class="btn btn-primary rounded-pill px-4 shadow-sm" onclick="addItem()">

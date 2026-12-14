@@ -6,7 +6,7 @@ if (!isset($_SESSION['admin_id'])) { header("Location: login.php"); exit(); }
 
 $page_title = "Edit Directory Profile";
 $current_page = 'manage_directory.php';
-$accent = '#7c3aed';
+$accent = '#1e3a8a';
 
 /* The staff tiers rendered as separate sections on staff_encyclopedia.php. */
 $STAFF_CATEGORIES = [
@@ -164,17 +164,17 @@ $e = static fn ($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
     <?php endif; ?>
 
     <!-- Header Card -->
-    <div style="background:linear-gradient(135deg,<?php echo $accent;?>cc,<?php echo $accent;?>);padding:30px;border-radius:20px;color:#fff;margin-bottom:35px;box-shadow:0 10px 25px rgba(0,0,0,0.1);position:relative;overflow:hidden;">
+    <div style="background:linear-gradient(135deg,<?php echo $accent;?>cc,<?php echo $accent;?>);padding:30px;border-radius:14px;color:#fff;margin-bottom:35px;box-shadow:0 10px 25px rgba(0,0,0,0.1);position:relative;overflow:hidden;">
         <div style="position:absolute;right:-20px;top:-20px;font-size:12rem;opacity:0.08;"><i class="fas fa-user-edit"></i></div>
         <div style="position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;">
             <div>
                 <a href="manage_directory.php" style="color:rgba(255,255,255,0.85);text-decoration:none;font-size:.85rem;font-weight:700;display:flex;align-items:center;gap:6px;margin-bottom:8px;"><i class="fas fa-chevron-left"></i> Back to Directory</a>
-                <h2 style="margin:0;font-size:2rem;font-weight:900;"><?php echo $id ? $e($item['name']) : 'New Profile'; ?></h2>
+                <h2 style="margin:0;font-size:2rem;font-weight: 700;"><?php echo $id ? $e($item['name']) : 'New Profile'; ?></h2>
             </div>
             <div style="display:flex;gap:10px;align-items:center;">
                 <?php if ($id): ?>
-                <a href="../profile.php?id=<?php echo $id; ?>" target="_blank" style="background:rgba(255,255,255,0.2);padding:10px 20px;border-radius:12px;font-size:.85rem;font-weight:800;color:#fff;text-decoration:none;"><i class="fas fa-up-right-from-square"></i> View on site</a>
-                <span style="background:rgba(255,255,255,0.2);padding:10px 20px;border-radius:12px;font-size:.85rem;font-weight:800;">ID: <?php echo $id; ?></span>
+                <a href="../profile.php?id=<?php echo $id; ?>" target="_blank" style="background:rgba(255,255,255,0.2);padding:10px 20px;border-radius:12px;font-size:.85rem;font-weight: 600;color:#fff;text-decoration:none;"><i class="fas fa-up-right-from-square"></i> View on site</a>
+                <span style="background:rgba(255,255,255,0.2);padding:10px 20px;border-radius:12px;font-size:.85rem;font-weight: 600;">ID: <?php echo $id; ?></span>
                 <?php endif; ?>
             </div>
         </div>
@@ -186,13 +186,13 @@ $e = static fn ($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
         <div style="display:grid;grid-template-columns:300px 1fr;gap:30px;margin-bottom:30px;" class="dir-split">
             <!-- Photo + placement -->
             <div style="display:flex;flex-direction:column;gap:20px;">
-                <div style="background:#fff;border-radius:20px;padding:30px;border:1px solid #f1f5f9;box-shadow:0 4px 20px rgba(0,0,0,0.03);text-align:center;">
+                <div style="background:#fff;border-radius:14px;padding:30px;border:1px solid #e5e9f2;box-shadow:0 4px 20px rgba(0,0,0,0.03);text-align:center;">
                     <div style="margin-bottom:20px;">
                         <?php if ($prev_img !== ''): ?>
                             <img src="<?php echo $e($prev_img); ?>" id="preview" style="width:180px;height:180px;border-radius:50%;object-fit:cover;border:6px solid #f1f5f9;box-shadow:0 10px 30px rgba(0,0,0,0.1);">
                         <?php else: ?>
                             <img src="" id="preview" style="display:none;width:180px;height:180px;border-radius:50%;object-fit:cover;border:6px solid #f1f5f9;">
-                            <div id="previewFallback" style="width:180px;height:180px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#4c1d95,#7c3aed);color:#fff;font-size:3.4rem;font-weight:900;border:6px solid #f1f5f9;"><?php echo $e($initials); ?></div>
+                            <div id="previewFallback" style="width:180px;height:180px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#4c1d95,#2547a8);color:#fff;font-size:3.4rem;font-weight: 700;border:6px solid #f1f5f9;"><?php echo $e($initials); ?></div>
                         <?php endif; ?>
                     </div>
                     <label for="imageInput" style="display:inline-flex;align-items:center;gap:8px;padding:10px 25px;background:<?php echo $accent;?>15;color:<?php echo $accent;?>;border-radius:12px;font-weight:700;cursor:pointer;">
@@ -203,8 +203,8 @@ $e = static fn ($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
                 </div>
 
                 <!-- Publishing -->
-                <div style="background:#fff;border-radius:20px;padding:25px;border:1px solid #f1f5f9;box-shadow:0 4px 20px rgba(0,0,0,0.03);">
-                    <h3 style="margin:0 0 18px;font-size:1.05rem;font-weight:800;color:#1e293b;display:flex;align-items:center;gap:8px;"><i class="fas fa-toggle-on" style="color:<?php echo $accent;?>;"></i> Publishing</h3>
+                <div style="background:#fff;border-radius:14px;padding:25px;border:1px solid #e5e9f2;box-shadow:0 4px 20px rgba(0,0,0,0.03);">
+                    <h3 style="margin:0 0 18px;font-size:1.05rem;font-weight: 600;color:#1e293b;display:flex;align-items:center;gap:8px;"><i class="fas fa-toggle-on" style="color:<?php echo $accent;?>;"></i> Publishing</h3>
 
                     <label style="display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;background:#f8fafc;cursor:pointer;margin-bottom:10px;">
                         <input type="checkbox" name="is_active" value="1" <?php echo $item['is_active'] ? 'checked' : ''; ?> style="width:18px;height:18px;accent-color:<?php echo $accent;?>;">
@@ -223,8 +223,8 @@ $e = static fn ($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
             </div>
 
             <!-- Basic info -->
-            <div style="background:#fff;border-radius:20px;padding:30px;border:1px solid #f1f5f9;box-shadow:0 4px 20px rgba(0,0,0,0.03);">
-                <h3 style="margin:0 0 25px;font-size:1.3rem;font-weight:800;color:#1e293b;display:flex;align-items:center;gap:10px;"><i class="fas fa-id-badge" style="color:<?php echo $accent;?>;"></i> Basic Information</h3>
+            <div style="background:#fff;border-radius:14px;padding:30px;border:1px solid #e5e9f2;box-shadow:0 4px 20px rgba(0,0,0,0.03);">
+                <h3 style="margin:0 0 25px;font-size:1.3rem;font-weight: 600;color:#1e293b;display:flex;align-items:center;gap:10px;"><i class="fas fa-id-badge" style="color:<?php echo $accent;?>;"></i> Basic Information</h3>
 
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;" class="dir-fields">
                     <div>
@@ -289,8 +289,8 @@ $e = static fn ($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
         </div>
 
         <!-- Bio & Academic Info -->
-        <div style="background:#fff;border-radius:20px;padding:30px;border:1px solid #f1f5f9;box-shadow:0 4px 20px rgba(0,0,0,0.03);margin-bottom:30px;">
-            <h3 style="margin:0 0 25px;font-size:1.3rem;font-weight:800;color:#1e293b;display:flex;align-items:center;gap:10px;"><i class="fas fa-book-reader" style="color:#059669;"></i> Profile Details</h3>
+        <div style="background:#fff;border-radius:14px;padding:30px;border:1px solid #e5e9f2;box-shadow:0 4px 20px rgba(0,0,0,0.03);margin-bottom:30px;">
+            <h3 style="margin:0 0 25px;font-size:1.3rem;font-weight: 600;color:#1e293b;display:flex;align-items:center;gap:10px;"><i class="fas fa-book-reader" style="color:#059669;"></i> Profile Details</h3>
             <div style="margin-bottom:20px;">
                 <label style="display:block;margin-bottom:8px;font-weight:700;color:#334155;font-size:.9rem;">Biography</label>
                 <textarea name="bio" id="editor-bio" rows="5" style="width:100%;padding:12px;border:2px solid #e2e8f0;border-radius:10px;resize:vertical;"><?php echo $e($item['bio']); ?></textarea>
@@ -312,8 +312,8 @@ $e = static fn ($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
         </div>
 
         <div style="display:flex;gap:15px;justify-content:flex-end;flex-wrap:wrap;">
-            <a href="manage_directory.php" style="padding:14px 30px;background:#f1f5f9;color:#475569;border-radius:14px;text-decoration:none;font-weight:800;display:flex;align-items:center;gap:8px;"><i class="fas fa-times"></i> Cancel</a>
-            <button type="submit" style="padding:14px 40px;background:<?php echo $accent;?>;color:#fff;border:none;border-radius:14px;font-size:1.05rem;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:10px;box-shadow:0 10px 20px <?php echo $accent;?>33;">
+            <a href="manage_directory.php" style="padding:14px 30px;background:#f1f5f9;color:#475569;border-radius:14px;text-decoration:none;font-weight: 600;display:flex;align-items:center;gap:8px;"><i class="fas fa-times"></i> Cancel</a>
+            <button type="submit" style="padding:14px 40px;background:<?php echo $accent;?>;color:#fff;border:none;border-radius:14px;font-size:1.05rem;font-weight: 600;cursor:pointer;display:flex;align-items:center;gap:10px;box-shadow:0 10px 20px <?php echo $accent;?>33;">
                 <i class="fas fa-save"></i> Save Profile
             </button>
         </div>

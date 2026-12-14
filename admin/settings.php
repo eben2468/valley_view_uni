@@ -66,7 +66,7 @@ $group_names = [
             <div class="col-12">
                 <div class="d-flex justify-content-between align-items-center bg-white p-4 rounded-4 shadow-sm">
                     <div>
-                        <h2 class="fw-bold text-dark mb-1">Global Site Settings</h2>
+                        <h2 class="page-title text-dark mb-1">Global Site Settings</h2>
                         <p class="text-muted mb-0">Manage core configurations, SEO, and system behaviors from one central hub.</p>
                     </div>
                     <div class="d-flex gap-2">

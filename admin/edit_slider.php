@@ -1213,7 +1213,7 @@ include 'sidebar.php';
     .vvu-preview-caption .vvu-slide-btns { pointer-events: auto; }
     .vvu-preview-caption .slider-con { max-width: 65%; color: #fff; text-shadow: 2px 2px 10px rgba(0, 0, 0, .8); }
     .vvu-preview-caption h2 {
-        font-size: 4.6cqi; font-weight: 900; text-transform: uppercase;
+        font-size: 4.6cqi; font-weight: 700; text-transform: uppercase;
         margin: 0 0 .4em; line-height: 1.05; color: #fff;
     }
     .vvu-preview-caption h2 span { color: #ff5722; }

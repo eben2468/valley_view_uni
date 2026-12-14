@@ -239,11 +239,6 @@ $views['claims'] .= !empty($pendingCount) ? ' (' . $pendingCount . ')' : '';
     .vvro .vvro-lead { color: #64748b; margin: 4px 0 0; }
     .vvro .card { border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 1px 2px rgba(15, 23, 42, .04); }
     .vvro .card-header { background: #fafbfe; border-bottom: 1px solid var(--line); border-radius: 14px 14px 0 0 !important; }
-    .vvro-stat { padding: 18px 20px; }
-    .vvro-stat b { display: block; font-size: 1.7rem; font-weight: 700; color: var(--navy); line-height: 1.1; }
-    .vvro-stat span { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #94a3b8; }
-    .vvro-stat small { display: block; margin-top: 4px; color: #64748b; }
-    .vvro-stat--alert b { color: var(--gold); }
     .vvro .nav-pills .nav-link { color: #475569; font-weight: 600; border-radius: 999px; padding: 7px 16px; }
     .vvro .nav-pills .nav-link.active { background: var(--navy); color: #fff; }
     .vvro-claim { border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-bottom: 16px; background: #fff; }
@@ -310,29 +305,48 @@ $views['claims'] .= !empty($pendingCount) ? ' (' . $pendingCount . ')' : '';
     <?php endif; ?>
 
     <!-- Summary -->
+    <?php $claimedPct = $totalCount ? (int) round($claimedCount / $totalCount * 100) : 0; ?>
     <div class="row g-3 mb-4">
         <div class="col-6 col-lg-3">
-            <div class="card vvro-stat <?php echo $pendingCount ? 'vvro-stat--alert' : ''; ?>">
-                <span>Waiting for review</span><b><?php echo number_format($pendingCount); ?></b>
-                <small><?php echo $pendingCount ? 'Claims need a decision' : 'Nothing waiting'; ?></small>
+            <div class="stat-card<?php echo $pendingCount ? ' stat-card--alert' : ''; ?>">
+                <div class="stat-icon"><i class="fas fa-inbox"></i></div>
+                <div class="stat-content">
+                    <div class="stat-value"><?php echo number_format($pendingCount); ?></div>
+                    <div class="stat-label">Waiting for review</div>
+                    <div class="stat-sub"><?php echo $pendingCount ? 'Claims need a decision' : 'Nothing waiting'; ?></div>
+                </div>
             </div>
         </div>
         <div class="col-6 col-lg-3">
-            <div class="card vvro-stat">
-                <span>Profiles claimed</span><b><?php echo number_format($claimedCount); ?> <small class="d-inline fs-6 text-muted fw-normal">of <?php echo number_format($totalCount); ?></small></b>
-                <small><?php echo $totalCount ? round($claimedCount / $totalCount * 100) : 0; ?>% of researchers manage their own profile</small>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-user-check"></i></div>
+                <div class="stat-content">
+                    <div class="stat-value"><?php echo number_format($claimedCount); ?><span class="stat-of">of <?php echo number_format($totalCount); ?></span></div>
+                    <div class="stat-label">Profiles claimed</div>
+                    <div class="stat-meter" title="<?php echo $claimedPct; ?>%"><i style="width:<?php echo $claimedPct; ?>%"></i></div>
+                    <div class="stat-sub"><?php echo $claimedPct; ?>% manage their own profile</div>
+                </div>
             </div>
         </div>
         <div class="col-6 col-lg-3">
-            <div class="card vvro-stat">
-                <span>Active accounts</span><b><?php echo number_format($activeAccounts); ?></b>
-                <small>Researchers who can sign in</small>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-key"></i></div>
+                <div class="stat-content">
+                    <div class="stat-value"><?php echo number_format($activeAccounts); ?></div>
+                    <div class="stat-label">Active accounts</div>
+                    <div class="stat-sub">Researchers who can sign in</div>
+                </div>
             </div>
         </div>
         <div class="col-6 col-lg-3">
-            <div class="card vvro-stat">
-                <span>Average completeness</span><b><?php echo $avgComplete; ?>%</b>
-                <small>Photo, bio, ORCID, email and more</small>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-chart-pie"></i></div>
+                <div class="stat-content">
+                    <div class="stat-value"><?php echo $avgComplete; ?>%</div>
+                    <div class="stat-label">Average completeness</div>
+                    <div class="stat-meter" title="<?php echo (int) $avgComplete; ?>%"><i style="width:<?php echo (int) $avgComplete; ?>%"></i></div>
+                    <div class="stat-sub">Photo, bio, ORCID, email and more</div>
+                </div>
             </div>
         </div>
     </div>
@@ -486,7 +500,7 @@ if ($view === 'claims'):
                             </optgroup>
                         </select>
                         <input type="text" name="note" class="form-control form-control-sm mb-2" maxlength="500" placeholder="Note to the researcher (optional)">
-                        <button class="btn btn-success btn-sm w-100"><i class="fas fa-check me-1"></i> Approve</button>
+                        <button class="btn btn-success vx-approve btn-sm w-100"><i class="fas fa-check me-1"></i> Approve</button>
                     </form>
                     <form method="post" onsubmit="return confirm('Reject this claim? The researcher is told by email.');">
                         <?php echo vvu_csrf_field(); ?>

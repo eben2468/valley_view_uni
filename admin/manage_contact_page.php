@@ -770,9 +770,9 @@ include 'sidebar.php';
         transition: all 0.3s ease;
     }
     .nav-tabs .nav-link.active {
-        color: #2563eb;
+        color: #2547a8;
         background: transparent;
-        border-bottom-color: #2563eb;
+        border-bottom-color: #2547a8;
     }
     .dashboard-card {
         border: none;

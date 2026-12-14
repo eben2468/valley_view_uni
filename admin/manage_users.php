@@ -139,12 +139,12 @@ unset($u);
     }
     .page-header h1 {
         font-size: 1.8rem;
-        font-weight: 800;
+        font-weight: 600;
         color: #1e293b;
         margin: 0;
     }
     .btn-add-user {
-        background: linear-gradient(135deg, #2563eb, #0891b2);
+        background: linear-gradient(135deg, #2547a8, #2547a8);
         color: #fff;
         padding: 12px 24px;
         border-radius: 12px;
@@ -159,13 +159,13 @@ unset($u);
     }
     .btn-add-user:hover {
         transform: translateY(-2px);
-        box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+        box-shadow: 0 10px 20px rgba(37, 71, 168, 0.2);
     }
     
     .users-card {
         background: #fff;
-        border-radius: 20px;
-        border: 1px solid #f1f5f9;
+        border-radius:14px;
+        border:1px solid #e5e9f2;
         box-shadow: 0 4px 20px rgba(0,0,0,0.03);
         overflow: hidden;
     }
@@ -209,31 +209,28 @@ unset($u);
         width: 40px;
         height: 40px;
         border-radius: 12px;
-        background: #eff6ff;
-        color: #2563eb;
+        background:#eef2ff;color:#1e3a8a;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-weight: 800;
+        font-weight: 600;
         text-transform: uppercase;
     }
 
     .badge-research {
-        background: #eef2ff;
-        color: #1e3a8a;
+        background:#eef2ff;color:#1e3a8a;
         padding: 4px 10px;
         border-radius: 8px;
         font-size: 0.75rem;
-        font-weight: 800;
+        font-weight: 600;
     }
 
     .badge-admin {
-        background: #ecfdf5;
-        color: #059669;
+        background:#eef2ff;color:#1e3a8a;
         padding: 4px 10px;
         border-radius: 8px;
         font-size: 0.75rem;
-        font-weight: 800;
+        font-weight: 600;
     }
 
     .action-btns {
@@ -274,7 +271,7 @@ unset($u);
         background-color: #fff;
         margin: 5% auto;
         padding: 30px;
-        border-radius: 24px;
+        border-radius:14px;
         width: 500px;
         max-width: 90%;
         box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
@@ -290,7 +287,7 @@ unset($u);
     .modal-header h2 {
         margin: 0;
         font-size: 1.5rem;
-        font-weight: 800;
+        font-weight: 600;
         color: #1e293b;
     }
 
@@ -323,8 +320,8 @@ unset($u);
 
     .form-control:focus {
         outline: none;
-        border-color: #2563eb;
-        box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+        border-color: #2547a8;
+        box-shadow: 0 0 0 4px rgba(37, 71, 168, 0.1);
     }
 
     .alert {
@@ -333,7 +330,7 @@ unset($u);
         margin-bottom: 20px;
         font-weight: 600;
     }
-    .alert-success { background: #ecfdf5; color: #059669; border: 1px solid #d1fae5; }
+    .alert-success { background:#eef2ff;color:#1e3a8a; border: 1px solid #d1fae5; }
     .alert-error { background: #fef2f2; color: #ef4444; border: 1px solid #fee2e2; }
 </style>
 
@@ -377,7 +374,7 @@ unset($u);
                         <tr>
                             <td>
                                 <div class="user-info">
-                                    <div class="user-avatar" style="background: <?php echo '#' . substr(md5($user['username']), 0, 6); ?>20; color: <?php echo '#' . substr(md5($user['username']), 0, 6); ?>;">
+                                    <div class="user-avatar" style="background:#eef2ff;color:#1e3a8a;">
                                         <?php echo strtoupper(substr($user['full_name'] ?? $user['username'], 0, 1)); ?>
                                     </div>
                                     <div>
@@ -386,12 +383,12 @@ unset($u);
                                     </div>
                                 </div>
                             </td>
-                            <td><code style="background: #f1f5f9; padding: 4px 8px; border-radius: 6px; color: #2563eb;"><?php echo htmlspecialchars($user['username']); ?></code></td>
+                            <td><code style="background: #f1f5f9; padding: 4px 8px; border-radius: 6px; color: #2547a8;"><?php echo htmlspecialchars($user['username']); ?></code></td>
                             <td><?php echo htmlspecialchars($user['email']); ?></td>
                             <td><?php $ur = $user['role'] ?? 'admin'; ?>
                                 <span class="<?php echo $ur === 'research' ? 'badge-research' : 'badge-admin'; ?>"><?php echo htmlspecialchars($roles[$ur] ?? $ur); ?></span></td>
                             <td style="color: #94a3b8; font-size: 0.85rem;">
-                                <?php echo isset($user['last_login']) ? date('M d, Y', strtotime($user['last_login'])) : 'Never'; ?>
+                                <?php $vvuLast = $user['last_login_at'] ?? $user['last_login'] ?? null; echo $vvuLast ? date('M d, Y', strtotime($vvuLast)) : 'Never'; ?>
                             </td>
                             <td>
                                 <div class="action-btns">
@@ -498,7 +495,7 @@ unset($u);
                 <small style="color:#64748b;display:block;margin-top:6px">Research Office: can only review profile claims, manage researchers and edit the Research Portal.</small>
             </div>
             <div style="margin-top: 30px;">
-                <button type="submit" name="edit_user" class="btn-add-user" style="width: 100%; justify-content: center; background: linear-gradient(135deg, #10b981, #059669);">
+                <button type="submit" name="edit_user" class="btn-add-user" style="width: 100%; justify-content: center; background: #1e3a8a;">
                     Update Account
                 </button>
             </div>

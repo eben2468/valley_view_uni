@@ -272,13 +272,13 @@ include 'sidebar.php';
 <main class="main-content">
     <div class="content-wrapper">
         <!-- Modern Header -->
-        <div class="resource-manage-header" style="background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%); padding: 40px; border-radius: 30px; color: #fff; margin-bottom: 40px; box-shadow: 0 15px 35px rgba(37, 99, 235, 0.2); position: relative; overflow: hidden;">
+        <div class="resource-manage-header" style="background: linear-gradient(135deg, #1e3a8a 0%, #2547a8 100%); padding: 40px; border-radius:14px; color: #fff; margin-bottom: 40px; box-shadow: 0 15px 35px rgba(37, 71, 168, 0.2); position: relative; overflow: hidden;">
             <div style="position: absolute; right: -50px; bottom: -50px; font-size: 15rem; opacity: 0.1; transform: rotate(-15deg);">
                 <i class="fas <?php echo $managed_pages[$current_page_key]['icon']; ?>"></i>
             </div>
             <div style="position: relative; z-index: 1;">
-                <h1 style="margin: 0; font-size: 2.5rem; font-weight: 900; letter-spacing: -1px; display: flex; align-items: center; gap: 20px;">
-                   <i class="fas <?php echo $managed_pages[$current_page_key]['icon']; ?>" style="background: rgba(255,255,255,0.2); width: 70px; height: 70px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem;"></i>
+                <h1 style="margin: 0; font-size: 2.5rem; font-weight: 700; letter-spacing: -1px; display: flex; align-items: center; gap: 20px;">
+                   <i class="fas <?php echo $managed_pages[$current_page_key]['icon']; ?>" style="background: rgba(255,255,255,0.2); width: 70px; height: 70px; border-radius:14px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem;"></i>
                    <?php echo $managed_pages[$current_page_key]['title']; ?> CMS
                 </h1>
                 <p style="margin: 15px 0 0 0; opacity: 0.9; font-size: 1.2rem; max-width: 700px;"><?php echo $managed_pages[$current_page_key]['description']; ?></p>
@@ -297,9 +297,9 @@ include 'sidebar.php';
             <?php foreach ($managed_pages as $key => $info): ?>
             <a href="?page=<?php echo $key; ?>" 
                class="resource-nav-card <?php echo $current_page_key === $key ? 'active' : ''; ?>"
-               style="background: <?php echo $current_page_key === $key ? '#fff' : 'rgba(255,255,255,0.5)'; ?>; padding: 20px; border-radius: 20px; text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 10px; border: 2px solid <?php echo $current_page_key === $key ? '#3b82f6' : 'transparent'; ?>; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: <?php echo $current_page_key === $key ? '0 10px 25px rgba(0,0,0,0.05)' : 'none'; ?>;">
-                <i class="fas <?php echo $info['icon']; ?>" style="font-size: 1.5rem; color: <?php echo $current_page_key === $key ? '#3b82f6' : '#94a3b8'; ?>;"></i>
-                <span style="font-weight: 800; text-align: center; color: <?php echo $current_page_key === $key ? '#1e293b' : '#64748b'; ?>; font-size: 0.9rem;"><?php echo $info['title']; ?></span>
+               style="background: <?php echo $current_page_key === $key ? '#fff' : 'rgba(255,255,255,0.5)'; ?>; padding: 20px; border-radius:14px; text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 10px; border: 2px solid <?php echo $current_page_key === $key ? '#2547a8' : 'transparent'; ?>; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: <?php echo $current_page_key === $key ? '0 10px 25px rgba(0,0,0,0.05)' : 'none'; ?>;">
+                <i class="fas <?php echo $info['icon']; ?>" style="font-size: 1.5rem; color: <?php echo $current_page_key === $key ? '#2547a8' : '#94a3b8'; ?>;"></i>
+                <span style="font-weight: 600; text-align: center; color: <?php echo $current_page_key === $key ? '#1e293b' : '#64748b'; ?>; font-size: 0.9rem;"><?php echo $info['title']; ?></span>
             </a>
             <?php endforeach; ?>
         </div>
@@ -308,13 +308,13 @@ include 'sidebar.php';
             <!-- Left Side: Section Management -->
             <div class="management-left">
                 <!-- Branding & Global Content Card -->
-                <div class="modern-card" style="background: #fff; border-radius: 25px; padding: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); border: 1px solid #f1f5f9; margin-bottom: 40px;">
+                <div class="modern-card" style="background: #fff; border-radius: 25px; padding: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); border:1px solid #e5e9f2; margin-bottom: 40px;">
                     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 35px;">
-                        <h3 style="margin: 0; font-size: 1.4rem; font-weight: 900; color: #1e293b; display: flex; align-items: center; gap: 12px;">
-                            <span style="width: 10px; height: 30px; background: #3b82f6; border-radius: 5px;"></span>
+                        <h3 style="margin: 0; font-size: 1.4rem; font-weight: 700; color: #1e293b; display: flex; align-items: center; gap: 12px;">
+                            <span style="width: 10px; height: 30px; background: #2547a8; border-radius: 5px;"></span>
                             Hero & Global Branding
                         </h3>
-                        <a href="../<?php echo $managed_pages[$current_page_key]['file']; ?>" target="_blank" style="padding: 10px 20px; background: #f8fafc; color: #3b82f6; border: 1px solid #e2e8f0; border-radius: 12px; text-decoration: none; font-weight: 800; font-size: 0.85rem;">Preview Live Page</a>
+                        <a href="../<?php echo $managed_pages[$current_page_key]['file']; ?>" target="_blank" style="padding: 10px 20px; background: #f8fafc; color: #2547a8; border: 1px solid #e2e8f0; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 0.85rem;">Preview Live Page</a>
                     </div>
 
                     <form method="POST" action="" enctype="multipart/form-data">
@@ -323,33 +323,33 @@ include 'sidebar.php';
                         
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 25px;">
                             <div class="form-field">
-                                <label style="display: block; font-weight: 800; color: #475569; font-size: 0.85rem; margin-bottom: 10px; text-transform: uppercase;">Hero Badge</label>
+                                <label style="display: block; font-weight: 600; color: #475569; font-size: 0.85rem; margin-bottom: 10px; text-transform: uppercase;">Hero Badge</label>
                                 <input type="text" name="hero_badge" value="<?php echo htmlspecialchars($page_content['hero_badge'] ?? ''); ?>" style="width: 100%; padding: 15px; border: 2px solid #f1f5f9; border-radius: 14px; background: #f8fafc; font-weight: 600;">
                             </div>
                             <div class="form-field">
-                                <label style="display: block; font-weight: 800; color: #475569; font-size: 0.85rem; margin-bottom: 10px; text-transform: uppercase;">Hero Title (Normal)</label>
+                                <label style="display: block; font-weight: 600; color: #475569; font-size: 0.85rem; margin-bottom: 10px; text-transform: uppercase;">Hero Title (Normal)</label>
                                 <input type="text" name="hero_title" value="<?php echo htmlspecialchars($page_content['hero_title'] ?? ''); ?>" style="width: 100%; padding: 15px; border: 2px solid #f1f5f9; border-radius: 14px; background: #f8fafc; font-weight: 600;">
                             </div>
                         </div>
 
                         <div class="form-field" style="margin-bottom: 25px;">
-                            <label style="display: block; font-weight: 800; color: #475569; font-size: 0.85rem; margin-bottom: 10px; text-transform: uppercase;">Hero Subtitle (Gradient/Highlight)</label>
+                            <label style="display: block; font-weight: 600; color: #475569; font-size: 0.85rem; margin-bottom: 10px; text-transform: uppercase;">Hero Subtitle (Gradient/Highlight)</label>
                             <input type="text" name="hero_subtitle" value="<?php echo htmlspecialchars($page_content['hero_subtitle'] ?? ''); ?>" style="width: 100%; padding: 15px; border: 2px solid #f1f5f9; border-radius: 14px; background: #f8fafc; font-weight: 600;">
                         </div>
 
                         <div class="form-field" style="margin-bottom: 25px;">
-                            <label style="display: block; font-weight: 800; color: #475569; font-size: 0.85rem; margin-bottom: 10px; text-transform: uppercase;">Hero Mission/Quote Description</label>
+                            <label style="display: block; font-weight: 600; color: #475569; font-size: 0.85rem; margin-bottom: 10px; text-transform: uppercase;">Hero Mission/Quote Description</label>
                             <textarea name="hero_description" rows="3" style="width: 100%; padding: 15px; border: 2px solid #f1f5f9; border-radius: 14px; background: #f8fafc; font-weight: 600; resize: vertical;"><?php echo htmlspecialchars($page_content['hero_description'] ?? ''); ?></textarea>
                         </div>
 
-                        <div style="background: #fdfaf2; padding: 25px; border-radius: 20px; border: 1px dashed #fcd34d; margin-bottom: 30px;">
+                        <div style="background: #fdfaf2; padding: 25px; border-radius:14px; border: 1px dashed #fcd34d; margin-bottom: 30px;">
                            <div style="display: flex; gap: 20px; align-items: end;">
                                 <div style="flex-grow: 1;">
-                                    <label style="display: block; font-weight: 800; color: #92400e; font-size: 0.85rem; margin-bottom: 10px;">Hero Background URL</label>
+                                    <label style="display: block; font-weight: 600; color: #92400e; font-size: 0.85rem; margin-bottom: 10px;">Hero Background URL</label>
                                     <input type="text" name="hero_image" value="<?php echo htmlspecialchars($page_content['hero_image'] ?? ''); ?>" style="width: 100%; padding: 12px; border: 2px solid #fef3c7; border-radius: 10px;">
                                 </div>
                                 <div style="width: 200px;">
-                                    <label style="display: block; font-weight: 800; color: #92400e; font-size: 0.85rem; margin-bottom: 10px;">Upload New</label>
+                                    <label style="display: block; font-weight: 600; color: #92400e; font-size: 0.85rem; margin-bottom: 10px;">Upload New</label>
                                     <input type="file" name="hero_image_file" style="font-size: 0.7rem;">
                                 </div>
                            </div>
@@ -357,23 +357,23 @@ include 'sidebar.php';
 
                         <div style="height: 2px; background: #f1f5f9; margin: 40px 0;"></div>
 
-                        <h4 style="margin: 0 0 25px 0; color: #1e293b; font-weight: 900; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px;">Bottom Call to Action (CTA)</h4>
+                        <h4 style="margin: 0 0 25px 0; color: #1e293b; font-weight: 700; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px;">Bottom Call to Action (CTA)</h4>
                         
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px;">
                             <div class="form-field">
-                                <label style="display: block; font-weight: 800; color: #475569; font-size: 0.8rem; margin-bottom: 8px;">CTA Main Heading</label>
+                                <label style="display: block; font-weight: 600; color: #475569; font-size: 0.8rem; margin-bottom: 8px;">CTA Main Heading</label>
                                 <input type="text" name="cta_title" value="<?php echo htmlspecialchars($page_content['cta_title'] ?? ''); ?>" style="width: 100%; padding: 12px; border: 2px solid #f1f5f9; border-radius: 12px;">
                             </div>
                             <div class="form-field">
-                                <label style="display: block; font-weight: 800; color: #475569; font-size: 0.8rem; margin-bottom: 8px;">CTA Sub-Heading</label>
+                                <label style="display: block; font-weight: 600; color: #475569; font-size: 0.8rem; margin-bottom: 8px;">CTA Sub-Heading</label>
                                 <input type="text" name="cta_subtitle" value="<?php echo htmlspecialchars($page_content['cta_subtitle'] ?? ''); ?>" style="width: 100%; padding: 12px; border: 2px solid #f1f5f9; border-radius: 12px;">
                             </div>
                             <div class="form-field">
-                                <label style="display: block; font-weight: 800; color: #475569; font-size: 0.8rem; margin-bottom: 8px;">Button Label</label>
+                                <label style="display: block; font-weight: 600; color: #475569; font-size: 0.8rem; margin-bottom: 8px;">Button Label</label>
                                 <input type="text" name="cta_button_text" value="<?php echo htmlspecialchars($page_content['cta_button_text'] ?? ''); ?>" style="width: 100%; padding: 12px; border: 2px solid #f1f5f9; border-radius: 12px;">
                             </div>
                             <div class="form-field">
-                                <label style="display: block; font-weight: 800; color: #475569; font-size: 0.8rem; margin-bottom: 8px;">Button Action (Link/Email)</label>
+                                <label style="display: block; font-weight: 600; color: #475569; font-size: 0.8rem; margin-bottom: 8px;">Button Action (Link/Email)</label>
                                 <input type="text" name="cta_button_link" value="<?php echo htmlspecialchars($page_content['cta_button_link'] ?? ''); ?>" style="width: 100%; padding: 12px; border: 2px solid #f1f5f9; border-radius: 12px;">
                             </div>
                         </div>
@@ -390,35 +390,35 @@ include 'sidebar.php';
                         <?php if ($supports_secondary_cta): ?>
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px;">
                             <div class="form-field">
-                                <label style="display: block; font-weight: 800; color: #475569; font-size: 0.8rem; margin-bottom: 8px;">Secondary Button Label</label>
+                                <label style="display: block; font-weight: 600; color: #475569; font-size: 0.8rem; margin-bottom: 8px;">Secondary Button Label</label>
                                 <input type="text" name="cta_button_text_2" value="<?php echo htmlspecialchars($page_content['cta_button_text_2'] ?? ''); ?>" style="width: 100%; padding: 12px; border: 2px solid #f1f5f9; border-radius: 12px;">
                             </div>
                             <div class="form-field">
-                                <label style="display: block; font-weight: 800; color: #475569; font-size: 0.8rem; margin-bottom: 8px;">Secondary Button Action (Link)</label>
+                                <label style="display: block; font-weight: 600; color: #475569; font-size: 0.8rem; margin-bottom: 8px;">Secondary Button Action (Link)</label>
                                 <input type="text" name="cta_button_link_2" value="<?php echo htmlspecialchars($page_content['cta_button_link_2'] ?? ''); ?>" style="width: 100%; padding: 12px; border: 2px solid #f1f5f9; border-radius: 12px;">
                             </div>
                         </div>
 
-                        <h4 style="margin: 0 0 25px 0; color: #1e293b; font-weight: 900; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px;">Help / Support Block</h4>
+                        <h4 style="margin: 0 0 25px 0; color: #1e293b; font-weight: 700; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px;">Help / Support Block</h4>
 
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px;">
                             <div class="form-field">
-                                <label style="display: block; font-weight: 800; color: #475569; font-size: 0.8rem; margin-bottom: 8px;">Help Heading</label>
+                                <label style="display: block; font-weight: 600; color: #475569; font-size: 0.8rem; margin-bottom: 8px;">Help Heading</label>
                                 <input type="text" name="help_title" value="<?php echo htmlspecialchars($page_content['help_title'] ?? ''); ?>" style="width: 100%; padding: 12px; border: 2px solid #f1f5f9; border-radius: 12px;">
                             </div>
                             <div class="form-field">
-                                <label style="display: block; font-weight: 800; color: #475569; font-size: 0.8rem; margin-bottom: 8px;">Help Phone</label>
+                                <label style="display: block; font-weight: 600; color: #475569; font-size: 0.8rem; margin-bottom: 8px;">Help Phone</label>
                                 <input type="text" name="help_phone" value="<?php echo htmlspecialchars($page_content['help_phone'] ?? ''); ?>" style="width: 100%; padding: 12px; border: 2px solid #f1f5f9; border-radius: 12px;">
                             </div>
                             <div class="form-field" style="grid-column: 1 / -1;">
-                                <label style="display: block; font-weight: 800; color: #475569; font-size: 0.8rem; margin-bottom: 8px;">Help Description</label>
+                                <label style="display: block; font-weight: 600; color: #475569; font-size: 0.8rem; margin-bottom: 8px;">Help Description</label>
                                 <textarea name="help_description" rows="2" style="width: 100%; padding: 12px; border: 2px solid #f1f5f9; border-radius: 12px; resize: vertical;"><?php echo htmlspecialchars($page_content['help_description'] ?? ''); ?></textarea>
                             </div>
                         </div>
                         <?php endif; ?>
 
                         <div style="text-align: right;">
-                            <button type="submit" style="padding: 15px 45px; background: #1e293b; color: #fff; border: none; border-radius: 14px; font-weight: 900; cursor: pointer; box-shadow: 0 10px 20px rgba(0,0,0,0.1); transition: transform 0.2s;">
+                            <button type="submit" style="padding: 15px 45px; background: #1e293b; color: #fff; border: none; border-radius: 14px; font-weight: 700; cursor: pointer; box-shadow: 0 10px 20px rgba(0,0,0,0.1); transition: transform 0.2s;">
                                 <i class="fas fa-save" style="margin-right: 10px;"></i> Update Global branding
                             </button>
                         </div>
@@ -427,8 +427,8 @@ include 'sidebar.php';
 
                 <!-- Page Content Sections -->
                 <div style="margin-bottom: 25px; display: flex; align-items: center; justify-content: space-between;">
-                    <h2 style="margin: 0; font-size: 1.8rem; font-weight: 900; color: #1e293b;">Structured Page Sections</h2>
-                    <span style="padding: 6px 15px; background: #e0f2fe; color: #075985; border-radius: 20px; font-weight: 900; font-size: 0.8rem;">Active Sections: <?php echo count($page_sections); ?></span>
+                    <h2 style="margin: 0; font-size: 1.8rem; font-weight: 700; color: #1e293b;">Structured Page Sections</h2>
+                    <span style="padding: 6px 15px; background: #e0f2fe; color: #075985; border-radius:14px; font-weight: 700; font-size: 0.8rem;">Active Sections: <?php echo count($page_sections); ?></span>
                 </div>
 
                 <?php if (empty($page_sections)): ?>
@@ -438,18 +438,18 @@ include 'sidebar.php';
                     </div>
                 <?php else: ?>
                     <?php foreach ($page_sections as $section): ?>
-                    <div class="dynamic-section-container" style="background: #fff; border-radius: 25px; margin-bottom: 40px; box-shadow: 0 10px 40px rgba(0,0,0,0.02); border: 1px solid #f1f5f9; overflow: hidden;">
+                    <div class="dynamic-section-container" style="background: #fff; border-radius: 25px; margin-bottom: 40px; box-shadow: 0 10px 40px rgba(0,0,0,0.02); border:1px solid #e5e9f2; overflow: hidden;">
                         <div style="background: #fafafa; padding: 30px; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
                             <div>
-                                <span style="font-size: 0.75rem; font-weight: 900; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px;"><?php echo $section['section_key']; ?></span>
-                                <h4 style="margin: 5px 0 0 0; font-size: 1.3rem; font-weight: 900; color: #1e293b;"><?php echo htmlspecialchars($section['section_title']); ?></h4>
+                                <span style="font-size: 0.75rem; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px;"><?php echo $section['section_key']; ?></span>
+                                <h4 style="margin: 5px 0 0 0; font-size: 1.3rem; font-weight: 700; color: #1e293b;"><?php echo htmlspecialchars($section['section_title']); ?></h4>
                                 <p style="margin: 5px 0 0 0; font-size: 0.9rem; color: #64748b; font-weight: 600;"><?php echo htmlspecialchars($section['section_subtitle'] ?? ''); ?></p>
                             </div>
                             <div style="display: flex; gap: 10px;">
-                                <button onclick="editSection(<?php echo $section['id']; ?>, '<?php echo addslashes($section['section_title']); ?>', '<?php echo addslashes($section['section_subtitle'] ?? ''); ?>', '<?php echo addslashes($section['section_image'] ?? ''); ?>')" style="padding: 10px 18px; border-radius: 12px; background: #fff; border: 2px solid #f1f5f9; color: #1e293b; font-weight: 800; font-size: 0.85rem; cursor: pointer;">
+                                <button onclick="editSection(<?php echo $section['id']; ?>, '<?php echo addslashes($section['section_title']); ?>', '<?php echo addslashes($section['section_subtitle'] ?? ''); ?>', '<?php echo addslashes($section['section_image'] ?? ''); ?>')" style="padding: 10px 18px; border-radius: 12px; background: #fff; border: 2px solid #f1f5f9; color: #1e293b; font-weight: 600; font-size: 0.85rem; cursor: pointer;">
                                     <i class="fas fa-edit"></i> Edit Header
                                 </button>
-                                <button onclick="addItem('<?php echo $current_page_key; ?>', '<?php echo $section['section_key']; ?>')" style="padding: 10px 18px; border-radius: 12px; background: #3b82f6; color: #fff; border: none; font-weight: 800; font-size: 0.85rem; cursor: pointer; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);">
+                                <button onclick="addItem('<?php echo $current_page_key; ?>', '<?php echo $section['section_key']; ?>')" style="padding: 10px 18px; border-radius: 12px; background: #2547a8; color: #fff; border: none; font-weight: 600; font-size: 0.85rem; cursor: pointer; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);">
                                     <i class="fas fa-plus"></i> Add Entry
                                 </button>
                             </div>
@@ -458,18 +458,18 @@ include 'sidebar.php';
                         <div style="padding: 30px;">
                             <div style="display: grid; grid-template-columns: 1fr; gap: 20px;">
                                 <?php if (empty($page_items[$section['section_key']])): ?>
-                                    <div style="text-align: center; padding: 40px; background: #f8fafc; border-radius: 20px; color: #94a3b8; font-weight: 700;">Section Workspace is Empty</div>
+                                    <div style="text-align: center; padding: 40px; background: #f8fafc; border-radius:14px; color: #94a3b8; font-weight: 700;">Section Workspace is Empty</div>
                                 <?php else: ?>
                                     <?php foreach ($page_items[$section['section_key']] as $item): ?>
-                                    <div class="modern-item-editor" style="background: <?php echo $item['is_active'] ? '#fff' : '#f8fafc'; ?>; border: 2px solid #f1f5f9; padding: 25px; border-radius: 20px; position: relative;">
+                                    <div class="modern-item-editor" style="background: <?php echo $item['is_active'] ? '#fff' : '#f8fafc'; ?>; border: 2px solid #f1f5f9; padding: 25px; border-radius:14px; position: relative;">
                                         <form method="POST" action="" enctype="multipart/form-data">
                                             <input type="hidden" name="action" value="update_item">
                                             <input type="hidden" name="item_id" value="<?php echo $item['id']; ?>">
 
                                             <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 20px;">
                                                 <div style="flex-grow: 1; display: flex; align-items: center; gap: 15px;">
-                                                    <input type="text" name="item_title" value="<?php echo htmlspecialchars($item['item_title']); ?>" style="font-size: 1.1rem; font-weight: 900; color: #1e293b; border: none; border-bottom: 2px solid transparent; background: transparent; padding: 5px; width: 70%;" placeholder="Entry Title" onfocus="this.style.borderBottomColor='#3b82f6'" onblur="this.style.borderBottomColor='transparent'">
-                                                    <label style="display: flex; align-items: center; gap: 8px; font-size: 0.8rem; font-weight: 800; color: #64748b; cursor: pointer;">
+                                                    <input type="text" name="item_title" value="<?php echo htmlspecialchars($item['item_title']); ?>" style="font-size: 1.1rem; font-weight: 700; color: #1e293b; border: none; border-bottom: 2px solid transparent; background: transparent; padding: 5px; width: 70%;" placeholder="Entry Title" onfocus="this.style.borderBottomColor='#2547a8'" onblur="this.style.borderBottomColor='transparent'">
+                                                    <label style="display: flex; align-items: center; gap: 8px; font-size: 0.8rem; font-weight: 600; color: #64748b; cursor: pointer;">
                                                         <input type="checkbox" name="is_active" <?php echo $item['is_active'] ? 'checked' : ''; ?> style="width: 18px; height: 18px; accent-color: #10b981;"> Active
                                                     </label>
                                                 </div>
@@ -482,28 +482,28 @@ include 'sidebar.php';
 
                                             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
                                                 <div class="mini-field">
-                                                    <label style="display: block; font-size: 0.75rem; font-weight: 900; color: #94a3b8; margin-bottom: 5px; text-transform: uppercase;">Tag / Subtitle</label>
+                                                    <label style="display: block; font-size: 0.75rem; font-weight: 700; color: #94a3b8; margin-bottom: 5px; text-transform: uppercase;">Tag / Subtitle</label>
                                                     <input type="text" name="item_subtitle" value="<?php echo htmlspecialchars($item['item_subtitle'] ?? ''); ?>" style="width: 100%; padding: 10px; border: 1px solid #e2e8f0; border-radius: 8px;">
                                                 </div>
                                                 <div class="mini-field">
-                                                    <label style="display: block; font-size: 0.75rem; font-weight: 900; color: #94a3b8; margin-bottom: 5px; text-transform: uppercase;">Stat / Badge Value</label>
+                                                    <label style="display: block; font-size: 0.75rem; font-weight: 700; color: #94a3b8; margin-bottom: 5px; text-transform: uppercase;">Stat / Badge Value</label>
                                                     <input type="text" name="item_stat_value" value="<?php echo htmlspecialchars($item['item_stat_value'] ?? ''); ?>" style="width: 100%; padding: 10px; border: 1px solid #e2e8f0; border-radius: 8px;">
                                                 </div>
                                                 <div class="mini-field">
-                                                    <label style="display: block; font-size: 0.75rem; font-weight: 900; color: #94a3b8; margin-bottom: 5px; text-transform: uppercase;">Icon / Color</label>
+                                                    <label style="display: block; font-size: 0.75rem; font-weight: 700; color: #94a3b8; margin-bottom: 5px; text-transform: uppercase;">Icon / Color</label>
                                                     <div style="display: flex; gap: 5px;">
                                                         <input type="text" name="item_icon" value="<?php echo htmlspecialchars($item['item_icon'] ?? ''); ?>" style="flex-grow: 1; padding: 10px; border: 1px solid #e2e8f0; border-radius: 8px;">
                                                         <input type="text" name="item_color" value="<?php echo htmlspecialchars($item['item_color'] ?? 'blue-600'); ?>" style="width: 50%; padding: 10px; border: 1px solid #e2e8f0; border-radius: 8px;">
                                                     </div>
                                                 </div>
                                                 <div class="mini-field">
-                                                    <label style="display: block; font-size: 0.75rem; font-weight: 900; color: #94a3b8; margin-bottom: 5px; text-transform: uppercase;">Link / Asset Path</label>
+                                                    <label style="display: block; font-size: 0.75rem; font-weight: 700; color: #94a3b8; margin-bottom: 5px; text-transform: uppercase;">Link / Asset Path</label>
                                                     <input type="text" name="item_link" value="<?php echo htmlspecialchars($item['item_link'] ?? ''); ?>" style="width: 100%; padding: 10px; border: 1px solid #e2e8f0; border-radius: 8px;">
                                                 </div>
                                             </div>
 
                                             <div style="margin-top: 15px; display: flex; justify-content: flex-end;">
-                                                <button type="submit" style="padding: 10px 25px; background: #e2e8f0; color: #475569; border: none; border-radius: 10px; font-weight: 800; cursor: pointer; transition: all 0.2s;">Save Item</button>
+                                                <button type="submit" style="padding: 10px 25px; background: #e2e8f0; color: #475569; border: none; border-radius: 10px; font-weight: 600; cursor: pointer; transition: all 0.2s;">Save Item</button>
                                             </div>
                                         </form>
                                     </div>
@@ -520,22 +520,22 @@ include 'sidebar.php';
             <div class="management-right">
                 <!-- Stats Editor (If applicable) -->
                 <?php if (!empty($page_stats)): ?>
-                <div class="modern-card" style="background: #fff; border-radius: 25px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); border: 1px solid #f1f5f9; margin-bottom: 30px;">
-                     <h3 style="margin: 0 0 25px 0; font-size: 1.2rem; font-weight: 900; color: #1e293b; display: flex; align-items: center; gap: 12px;">
-                        <i class="fas fa-chart-bar" style="color: #f97316;"></i>
+                <div class="modern-card" style="background: #fff; border-radius: 25px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); border:1px solid #e5e9f2; margin-bottom: 30px;">
+                     <h3 style="margin: 0 0 25px 0; font-size: 1.2rem; font-weight: 700; color: #1e293b; display: flex; align-items: center; gap: 12px;">
+                        <i class="fas fa-chart-bar" style="color: #b45309;"></i>
                         Counter Stats
                     </h3>
                     <div style="display: flex; flex-direction: column; gap: 15px;">
                         <?php foreach ($page_stats as $stat): ?>
-                        <div style="background: #fffaf0; padding: 20px; border-radius: 18px; border: 1px solid #ffedd5;">
+                        <div style="background: #fffaf0; padding: 20px; border-radius:14px; border: 1px solid #ffedd5;">
                             <form method="POST" action="">
                                 <input type="hidden" name="action" value="update_stat">
                                 <input type="hidden" name="stat_id" value="<?php echo $stat['id']; ?>">
-                                <input type="text" name="stat_value" value="<?php echo htmlspecialchars($stat['stat_value']); ?>" style="width: 100%; border: none; background: transparent; font-size: 1.4rem; font-weight: 900; color: #ea580c; margin-bottom: 5px;">
-                                <input type="text" name="stat_label" value="<?php echo htmlspecialchars($stat['stat_label']); ?>" style="width: 100%; border: none; background: transparent; font-size: 0.85rem; font-weight: 800; color: #9a3412; margin-bottom: 12px;">
+                                <input type="text" name="stat_value" value="<?php echo htmlspecialchars($stat['stat_value']); ?>" style="width: 100%; border: none; background: transparent; font-size: 1.4rem; font-weight: 700; color: #b45309; margin-bottom: 5px;">
+                                <input type="text" name="stat_label" value="<?php echo htmlspecialchars($stat['stat_label']); ?>" style="width: 100%; border: none; background: transparent; font-size: 0.85rem; font-weight: 600; color: #9a3412; margin-bottom: 12px;">
                                 <div style="display: flex; gap: 8px;">
                                     <input type="text" name="stat_icon" value="<?php echo htmlspecialchars($stat['stat_icon'] ?? ''); ?>" style="flex-grow: 1; padding: 8px; border: 1px solid #fed7aa; border-radius: 8px; font-size: 0.75rem;">
-                                    <button type="submit" style="background: #ea580c; color: #fff; border: none; padding: 5px 12px; border-radius: 8px; cursor: pointer;"><i class="fas fa-check"></i></button>
+                                    <button type="submit" style="background: #b45309; color: #fff; border: none; padding: 5px 12px; border-radius: 8px; cursor: pointer;"><i class="fas fa-check"></i></button>
                                 </div>
                             </form>
                         </div>
@@ -545,7 +545,7 @@ include 'sidebar.php';
                 <?php endif; ?>
 
                 <div class="modern-card" style="background: #1e293b; border-radius: 25px; padding: 30px; color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
-                    <h4 style="margin: 0 0 20px 0; font-size: 1.1rem; font-weight: 900;">Admin Guidelines</h4>
+                    <h4 style="margin: 0 0 20px 0; font-size: 1.1rem; font-weight: 700;">Admin Guidelines</h4>
                     <p style="font-size: 0.85rem; line-height: 1.6; opacity: 0.8;">
                         • Use high-quality imagery for hero banners.<br>
                         • Icon names refer to Google Material Symbols (e.g., 'school', 'bolt').<br>
@@ -560,9 +560,9 @@ include 'sidebar.php';
 
 <!-- Modals -->
 <div id="addItemModal" class="modern-modal" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(8px); z-index: 9999; align-items: start; justify-content: center; padding: 50px 20px; overflow-y: auto;">
-    <div style="background: #fff; width: 100%; max-width: 600px; border-radius: 30px; box-shadow: 0 25px 50px rgba(0,0,0,0.2); transition: all 0.3s ease; transform: translateY(20px);">
+    <div style="background: #fff; width: 100%; max-width: 600px; border-radius:14px; box-shadow: 0 25px 50px rgba(0,0,0,0.2); transition: all 0.3s ease; transform: translateY(20px);">
         <div style="padding: 30px 40px; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center;">
-            <h3 style="margin: 0; font-size: 1.5rem; font-weight: 900; color: #1e293b;"><i class="fas fa-plus-circle" style="color: #3b82f6; margin-right: 15px;"></i> New Content Entry</h3>
+            <h3 style="margin: 0; font-size: 1.5rem; font-weight: 700; color: #1e293b;"><i class="fas fa-plus-circle" style="color: #2547a8; margin-right: 15px;"></i> New Content Entry</h3>
             <button onclick="document.getElementById('addItemModal').style.display='none'" style="background: #f1f5f9; border: none; width: 35px; height: 35px; border-radius: 10px; color: #64748b; cursor: pointer;"><i class="fas fa-times"></i></button>
         </div>
         <form method="POST" action="" enctype="multipart/form-data" style="padding: 40px;">
@@ -571,38 +571,38 @@ include 'sidebar.php';
             <input type="hidden" name="section_key" id="addItemSectionKey">
             
             <div style="margin-bottom: 25px;">
-                <label style="display: block; font-weight: 800; color: #475569; font-size: 0.85rem; margin-bottom: 10px; text-transform: uppercase;">Entry Title / Heading</label>
+                <label style="display: block; font-weight: 600; color: #475569; font-size: 0.85rem; margin-bottom: 10px; text-transform: uppercase;">Entry Title / Heading</label>
                 <input type="text" name="item_title" required style="width: 100%; padding: 15px; border: 2px solid #f1f5f9; border-radius: 14px; background: #f8fafc;">
             </div>
 
             <div style="margin-bottom: 25px;">
-                <label style="display: block; font-weight: 800; color: #475569; font-size: 0.85rem; margin-bottom: 10px; text-transform: uppercase;">Description / Body</label>
+                <label style="display: block; font-weight: 600; color: #475569; font-size: 0.85rem; margin-bottom: 10px; text-transform: uppercase;">Description / Body</label>
                 <textarea name="item_description" rows="3" style="width: 100%; padding: 15px; border: 2px solid #f1f5f9; border-radius: 14px; background: #f8fafc;"></textarea>
             </div>
 
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px;">
                 <div>
-                    <label style="display: block; font-weight: 800; color: #475569; font-size: 0.8rem; margin-bottom: 8px;">Badge/Stat Value</label>
+                    <label style="display: block; font-weight: 600; color: #475569; font-size: 0.8rem; margin-bottom: 8px;">Badge/Stat Value</label>
                     <input type="text" name="item_stat_value" style="width: 100%; padding: 12px; border: 2px solid #f1f5f9; border-radius: 10px;">
                 </div>
                 <div>
-                    <label style="display: block; font-weight: 800; color: #475569; font-size: 0.8rem; margin-bottom: 8px;">Link URL</label>
+                    <label style="display: block; font-weight: 600; color: #475569; font-size: 0.8rem; margin-bottom: 8px;">Link URL</label>
                     <input type="text" name="item_link" style="width: 100%; padding: 12px; border: 2px solid #f1f5f9; border-radius: 10px;">
                 </div>
             </div>
 
             <div style="display: flex; gap: 20px; justify-content: flex-end;">
-                <button type="button" onclick="document.getElementById('addItemModal').style.display='none'" style="padding: 15px 30px; background: #f1f5f9; color: #64748b; border: none; border-radius: 14px; font-weight: 800; cursor: pointer;">Discard</button>
-                <button type="submit" style="padding: 15px 40px; background: #3b82f6; color: #fff; border: none; border-radius: 14px; font-weight: 900; cursor: pointer; box-shadow: 0 10px 20px rgba(59, 130, 246, 0.2);">Deploy Entry</button>
+                <button type="button" onclick="document.getElementById('addItemModal').style.display='none'" style="padding: 15px 30px; background: #f1f5f9; color: #64748b; border: none; border-radius: 14px; font-weight: 600; cursor: pointer;">Discard</button>
+                <button type="submit" style="padding: 15px 40px; background: #2547a8; color: #fff; border: none; border-radius: 14px; font-weight: 700; cursor: pointer; box-shadow: 0 10px 20px rgba(59, 130, 246, 0.2);">Deploy Entry</button>
             </div>
         </form>
     </div>
 </div>
 
 <div id="editSectionModal" class="modern-modal" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(8px); z-index: 9999; align-items: start; justify-content: center; padding: 50px 20px;">
-    <div style="background: #fff; width: 100%; max-width: 500px; border-radius: 30px; box-shadow: 0 25px 50px rgba(0,0,0,0.2);">
+    <div style="background: #fff; width: 100%; max-width: 500px; border-radius:14px; box-shadow: 0 25px 50px rgba(0,0,0,0.2);">
         <div style="padding: 30px 40px; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center;">
-            <h3 style="margin: 0; font-size: 1.4rem; font-weight: 900; color: #1e293b;">Section Settings</h3>
+            <h3 style="margin: 0; font-size: 1.4rem; font-weight: 700; color: #1e293b;">Section Settings</h3>
             <button onclick="document.getElementById('editSectionModal').style.display='none'" style="background: #f1f5f9; border: none; width: 35px; height: 35px; border-radius: 10px; color: #64748b; cursor: pointer;"><i class="fas fa-times"></i></button>
         </div>
         <form method="POST" action="" style="padding: 40px;">
@@ -610,17 +610,17 @@ include 'sidebar.php';
             <input type="hidden" name="section_id" id="editSectionId">
             
             <div style="margin-bottom: 25px;">
-                <label style="display: block; font-weight: 800; color: #475569; font-size: 0.85rem; margin-bottom: 10px; text-transform: uppercase;">Section Title</label>
+                <label style="display: block; font-weight: 600; color: #475569; font-size: 0.85rem; margin-bottom: 10px; text-transform: uppercase;">Section Title</label>
                 <input type="text" name="section_title" id="editSectionTitle" required style="width: 100%; padding: 15px; border: 2px solid #f1f5f9; border-radius: 14px; background: #f8fafc;">
             </div>
 
             <div style="margin-bottom: 30px;">
-                <label style="display: block; font-weight: 800; color: #475569; font-size: 0.85rem; margin-bottom: 10px; text-transform: uppercase;">Section Subtitle</label>
+                <label style="display: block; font-weight: 600; color: #475569; font-size: 0.85rem; margin-bottom: 10px; text-transform: uppercase;">Section Subtitle</label>
                 <input type="text" name="section_subtitle" id="editSectionSubtitle" style="width: 100%; padding: 15px; border: 2px solid #f1f5f9; border-radius: 14px; background: #f8fafc;">
             </div>
 
             <div style="text-align: right;">
-                <button type="submit" style="padding: 15px 40px; background: #3b82f6; color: #fff; border: none; border-radius: 14px; font-weight: 900; cursor: pointer;">Save Settings</button>
+                <button type="submit" style="padding: 15px 40px; background: #2547a8; color: #fff; border: none; border-radius: 14px; font-weight: 700; cursor: pointer;">Save Settings</button>
             </div>
         </form>
     </div>
@@ -662,9 +662,9 @@ window.onclick = function(event) {
 <style>
 .main-content { margin-left: 280px; padding: 40px; background: #f8fafc; min-height: 100vh; font-family: 'Inter', sans-serif; }
 @media (max-width: 1024px) { .main-content { margin-left: 0; padding: 20px; } }
-input:focus, textarea:focus { outline: none; border-color: #3b82f6 !important; background: #fff !important; }
-.resource-nav-card:hover { transform: translateY(-5px); background: #fff; border-color: #3b82f6; }
-.modern-item-editor:hover { border-color: #3b82f6; shadow: 0 10px 30px rgba(0,0,0,0.05); }
+input:focus, textarea:focus { outline: none; border-color: #2547a8 !important; background: #fff !important; }
+.resource-nav-card:hover { transform: translateY(-5px); background: #fff; border-color: #2547a8; }
+.modern-item-editor:hover { border-color: #2547a8; shadow: 0 10px 30px rgba(0,0,0,0.05); }
 @keyframes slideIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
 </style>
 

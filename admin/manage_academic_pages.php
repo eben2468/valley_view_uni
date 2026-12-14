@@ -315,7 +315,7 @@ include 'sidebar.php';
             <?php foreach ($managed_pages as $key => $info): ?>
             <a href="?page=<?php echo $key; ?>" 
                class="page-tab <?php echo $current_page_key === $key ? 'active' : ''; ?>"
-               style="display: flex; align-items: center; gap: 10px; padding: 15px 25px; background: <?php echo $current_page_key === $key ? 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)' : '#fff'; ?>; color: <?php echo $current_page_key === $key ? '#fff' : '#333'; ?>; border-radius: 12px; text-decoration: none; font-weight: 600; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: all 0.3s ease;">
+               style="display: flex; align-items: center; gap: 10px; padding: 15px 25px; background: <?php echo $current_page_key === $key ? 'linear-gradient(135deg, #1e3a8a 0%, #2547a8 100%)' : '#fff'; ?>; color: <?php echo $current_page_key === $key ? '#fff' : '#333'; ?>; border-radius: 12px; text-decoration: none; font-weight: 600; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: all 0.3s ease;">
                 <i class="fas <?php echo $info['icon']; ?>"></i>
                 <?php echo $info['title']; ?>
             </a>
@@ -323,7 +323,7 @@ include 'sidebar.php';
         </div>
 
         <!-- Current Page Info -->
-        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 20px 25px; border-radius: 16px; color: #fff; margin-bottom: 30px;">
+        <div style="background: linear-gradient(135deg, #1e3a8a 0%, #2547a8 100%); padding: 20px 25px; border-radius: 16px; color: #fff; margin-bottom: 30px;">
             <h2 style="margin: 0 0 5px 0; font-size: 1.5rem;"><i class="fas <?php echo $managed_pages[$current_page_key]['icon']; ?>"></i> <?php echo $managed_pages[$current_page_key]['title']; ?></h2>
             <p style="margin: 0; opacity: 0.9;"><?php echo $managed_pages[$current_page_key]['description']; ?></p>
             <a href="../<?php echo $managed_pages[$current_page_key]['file']; ?>" target="_blank" style="display: inline-block; margin-top: 10px; padding: 8px 16px; background: rgba(255,255,255,0.2); color: #fff; border-radius: 8px; text-decoration: none; font-size: 0.9rem;">
@@ -348,7 +348,7 @@ include 'sidebar.php';
         <!-- Hero Section Editor -->
         <div class="content-card" style="background: #fff; border-radius: 16px; padding: 25px; margin-bottom: 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
             <h3 style="margin: 0 0 20px 0; color: #333; display: flex; align-items: center; gap: 10px;">
-                <span style="width: 40px; height: 40px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #fff;">
+                <span style="width: 40px; height: 40px; background: linear-gradient(135deg, #1e3a8a 0%, #2547a8 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #fff;">
                     <i class="fas fa-image"></i>
                 </span>
                 Hero Section
@@ -444,7 +444,7 @@ include 'sidebar.php';
                 </div>
 
                 <div style="margin-top: 25px;">
-                    <button type="submit" style="padding: 14px 30px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #fff; border: none; border-radius: 10px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;">
+                    <button type="submit" style="padding: 14px 30px; background: linear-gradient(135deg, #1e3a8a 0%, #2547a8 100%); color: #fff; border: none; border-radius: 10px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;">
                         <i class="fas fa-save"></i> Save Hero & CTA Content
                     </button>
                 </div>
@@ -456,12 +456,12 @@ include 'sidebar.php';
         <div class="content-card" style="background: #fff; border-radius: 16px; padding: 25px; margin-bottom: 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
                 <h3 style="margin: 0; color: #333; display: flex; align-items: center; gap: 10px;">
-                    <span style="width: 40px; height: 40px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #fff;">
+                    <span style="width: 40px; height: 40px; background: linear-gradient(135deg, #1e3a8a 0%, #2547a8 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #fff;">
                         <i class="fas fa-chart-bar"></i>
                     </span>
                     Quick Stats
                 </h3>
-                <button onclick="document.getElementById('addStatModal').style.display='flex'" style="padding: 10px 20px; background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">
+                <button onclick="document.getElementById('addStatModal').style.display='flex'" style="padding: 10px 20px; background: linear-gradient(135deg, #1e3a8a 0%, #2547a8 100%); color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">
                     <i class="fas fa-plus"></i> Add Stat
                 </button>
             </div>
@@ -492,7 +492,7 @@ include 'sidebar.php';
                         </div>
                         
                         <div style="display: flex; gap: 10px; margin-top: 15px;">
-                            <button type="submit" style="flex: 1; padding: 10px; background: #667eea; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">
+                            <button type="submit" style="flex: 1; padding: 10px; background: #1e3a8a; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">
                                 <i class="fas fa-save"></i> Save
                             </button>
                             <button type="button" onclick="deleteStat(<?php echo $stat['id']; ?>)" style="padding: 10px 15px; background: #dc3545; color: #fff; border: none; border-radius: 8px; cursor: pointer;">
@@ -512,7 +512,7 @@ include 'sidebar.php';
             <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; flex-wrap: wrap; gap: 15px;">
                 <div>
                     <h3 style="margin: 0 0 5px 0; color: #333; display: flex; align-items: center; gap: 10px;">
-                        <span style="width: 40px; height: 40px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #fff;">
+                        <span style="width: 40px; height: 40px; background: linear-gradient(135deg, #1e3a8a 0%, #2547a8 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #fff;">
                             <i class="fas fa-layer-group"></i>
                         </span>
                         <?php echo htmlspecialchars($section['section_title'] ?: ucwords(str_replace('_', ' ', $section['section_key']))); ?>
@@ -549,7 +549,7 @@ include 'sidebar.php';
                     </button>
                     <?php if ($uses_items): ?>
                     <button onclick="addItem('<?php echo $current_page_key; ?>', '<?php echo $section['section_key']; ?>')"
-                            style="padding: 8px 15px; background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); color: #fff; border: none; border-radius: 8px; cursor: pointer; font-size: 0.85rem;">
+                            style="padding: 8px 15px; background: linear-gradient(135deg, #1e3a8a 0%, #2547a8 100%); color: #fff; border: none; border-radius: 8px; cursor: pointer; font-size: 0.85rem;">
                         <i class="fas fa-plus"></i> Add Item
                     </button>
                     <?php endif; ?>
@@ -623,7 +623,7 @@ include 'sidebar.php';
                                 <span style="font-weight: 600; color: #555;">Active</span>
                             </label>
                             <div style="display: flex; gap: 10px;">
-                                <button type="submit" style="padding: 10px 20px; background: #667eea; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">
+                                <button type="submit" style="padding: 10px 20px; background: #1e3a8a; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">
                                     <i class="fas fa-save"></i> Save
                                 </button>
                                 <button type="button" onclick="deleteItem(<?php echo $item['id']; ?>)" style="padding: 10px 15px; background: #dc3545; color: #fff; border: none; border-radius: 8px; cursor: pointer;">
@@ -666,7 +666,7 @@ include 'sidebar.php';
             </div>
             
             <div style="display: flex; gap: 10px;">
-                <button type="submit" style="flex: 1; padding: 12px; background: #667eea; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">Add Stat</button>
+                <button type="submit" style="flex: 1; padding: 12px; background: #1e3a8a; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">Add Stat</button>
                 <button type="button" onclick="document.getElementById('addStatModal').style.display='none'" style="padding: 12px 20px; background: #6c757d; color: #fff; border: none; border-radius: 8px; cursor: pointer;">Cancel</button>
             </div>
         </form>
@@ -730,7 +730,7 @@ include 'sidebar.php';
             </div>
             
             <div style="display: flex; gap: 10px; margin-top: 20px;">
-                <button type="submit" style="flex: 1; padding: 12px; background: #667eea; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">Add Item</button>
+                <button type="submit" style="flex: 1; padding: 12px; background: #1e3a8a; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">Add Item</button>
                 <button type="button" onclick="document.getElementById('addItemModal').style.display='none'" style="padding: 12px 20px; background: #6c757d; color: #fff; border: none; border-radius: 8px; cursor: pointer;">Cancel</button>
             </div>
         </form>
@@ -774,7 +774,7 @@ include 'sidebar.php';
             </label>
 
             <div style="display: flex; gap: 10px;">
-                <button type="submit" style="flex: 1; padding: 12px; background: #667eea; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">Save Section</button>
+                <button type="submit" style="flex: 1; padding: 12px; background: #1e3a8a; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">Save Section</button>
                 <button type="button" onclick="document.getElementById('editSectionModal').style.display='none'" style="padding: 12px 20px; background: #6c757d; color: #fff; border: none; border-radius: 8px; cursor: pointer;">Cancel</button>
             </div>
         </form>

@@ -161,7 +161,7 @@ include 'sidebar.php';
                             
                             <h5 class="mb-1"><?php echo htmlspecialchars($admin['full_name'] ?? $admin['username'] ?? 'Admin'); ?></h5>
                             <p class="text-muted mb-3"><?php echo htmlspecialchars($admin['email'] ?? $admin['username'] ?? ''); ?></p>
-                            <span class="badge badge-success" style="font-size: 13px; padding: 8px 16px;">Administrator</span>
+                            <span class="badge" style="font-size:12px;padding:6px 14px;background:#eef2ff;color:#1e3a8a;font-weight:600;">Administrator</span>
                             
                             <div class="mt-4 pt-4" style="border-top: 1px solid #e0e0e0;">
                                 <div class="d-flex justify-content-between mb-2">
@@ -256,7 +256,7 @@ include 'sidebar.php';
                                     </div>
                                 </div>
                                 
-                                <button type="submit" name="change_password" class="btn btn-warning">
+                                <button type="submit" name="change_password" class="btn btn-primary">
                                     <i class="fas fa-key"></i> Change Password
                                 </button>
                             </form>

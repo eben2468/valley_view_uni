@@ -41,7 +41,7 @@ if (!isset($_SESSION['admin_id'])) { header("Location: login.php"); exit(); }
 
 $page_title = "Edit Page Content";
 $current_page = 'manage_administration_pages.php';
-$accent = '#0891b2';
+$accent = '#1e3a8a';
 
 include 'header.php';
 include 'sidebar.php';
@@ -71,24 +71,24 @@ if (!empty($content_ids)) {
     </div></div>
 
     <!-- Header Card -->
-    <div style="background:linear-gradient(135deg,<?php echo $accent;?>cc,<?php echo $accent;?>);padding:30px;border-radius:20px;color:#fff;margin-bottom:35px;box-shadow:0 10px 25px rgba(0,0,0,0.1);position:relative;overflow:hidden;">
+    <div style="background:linear-gradient(135deg,<?php echo $accent;?>cc,<?php echo $accent;?>);padding:30px;border-radius:14px;color:#fff;margin-bottom:35px;box-shadow:0 10px 25px rgba(0,0,0,0.1);position:relative;overflow:hidden;">
         <div style="position:absolute;right:-20px;top:-20px;font-size:12rem;opacity:0.08;"><i class="fas fa-pen-nib"></i></div>
         <div style="position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;">
             <div>
                 <a href="manage_administration_pages.php" style="color:rgba(255,255,255,0.8);text-decoration:none;font-size:.85rem;font-weight:700;display:flex;align-items:center;gap:6px;margin-bottom:8px;"><i class="fas fa-chevron-left"></i> Back to Directory</a>
-                <h2 style="margin:0;font-size:2rem;font-weight:900;"><?php echo htmlspecialchars($page['page_name']); ?></h2>
+                <h2 style="margin:0;font-size:2rem;font-weight: 700;"><?php echo htmlspecialchars($page['page_name']); ?></h2>
                 <span style="font-family:monospace;font-size:.85rem;opacity:0.7;"><?php echo htmlspecialchars($page['page_slug']); ?>.php</span>
             </div>
             <div style="display:flex;gap:15px;align-items:center;">
                 <?php if ($page_id == 53): ?>
-                <a href="edit_administration_page.php?id=73" style="padding:12px 25px;background:rgba(255,255,255,0.2);color:#fff;border:2px solid #fff;border-radius:12px;text-decoration:none;font-weight:800;display:flex;align-items:center;gap:10px;transition:all 0.3s;backdrop-filter:blur(5px);">
+                <a href="edit_administration_page.php?id=73" style="padding:12px 25px;background:rgba(255,255,255,0.2);color:#fff;border:2px solid #fff;border-radius:12px;text-decoration:none;font-weight: 600;display:flex;align-items:center;gap:10px;transition:all 0.3s;backdrop-filter:blur(5px);">
                     <i class="fas fa-file-pdf"></i> Manage PDF Books
                 </a>
-                <a href="../online_resources.php" target="_blank" style="padding:12px 25px;background:rgba(255,255,255,0.2);color:#fff;border:2px solid #fff;border-radius:12px;text-decoration:none;font-weight:800;display:flex;align-items:center;gap:10px;transition:all 0.3s;backdrop-filter:blur(5px);">
+                <a href="../online_resources.php" target="_blank" style="padding:12px 25px;background:rgba(255,255,255,0.2);color:#fff;border:2px solid #fff;border-radius:12px;text-decoration:none;font-weight: 600;display:flex;align-items:center;gap:10px;transition:all 0.3s;backdrop-filter:blur(5px);">
                     <i class="fas fa-book-reader"></i> View Online Resources
                 </a>
                 <?php endif; ?>
-                <a href="../<?php echo $page['page_slug']; ?>.php" target="_blank" style="padding:12px 25px;background:#fff;color:#1e293b;border-radius:12px;text-decoration:none;font-weight:800;display:flex;align-items:center;gap:10px;box-shadow:0 4px 15px rgba(0,0,0,0.1);">
+                <a href="../<?php echo $page['page_slug']; ?>.php" target="_blank" style="padding:12px 25px;background:#fff;color:#1e293b;border-radius:12px;text-decoration:none;font-weight: 600;display:flex;align-items:center;gap:10px;box-shadow:0 4px 15px rgba(0,0,0,0.1);">
                     <i class="fas fa-external-link-alt"></i> Preview Page
                 </a>
             </div>
@@ -97,13 +97,13 @@ if (!empty($content_ids)) {
 
     <form id="editForm">
         <?php foreach ($sections as $section): ?>
-        <div style="background:#fff;border-radius:20px;margin-bottom:30px;box-shadow:0 4px 20px rgba(0,0,0,0.03);border:1px solid #f1f5f9;overflow:hidden;">
+        <div style="background:#fff;border-radius:14px;margin-bottom:30px;box-shadow:0 4px 20px rgba(0,0,0,0.03);border:1px solid #e5e9f2;overflow:hidden;">
             <div style="background:#fafafa;padding:20px 30px;border-bottom:1px solid #f1f5f9;display:flex;justify-content:space-between;align-items:center;">
                 <div style="display:flex;align-items:center;gap:12px;">
                     <div style="width:40px;height:40px;background:<?php echo $accent;?>15;color:<?php echo $accent;?>;border-radius:10px;display:flex;align-items:center;justify-content:center;"><i class="fas fa-layer-group"></i></div>
-                    <h4 style="margin:0;font-size:1.1rem;font-weight:800;color:#1e293b;text-transform:uppercase;letter-spacing:.03em;"><?php echo htmlspecialchars(str_replace('_', ' ', $section['section_key'])); ?></h4>
+                    <h4 style="margin:0;font-size:1.1rem;font-weight: 600;color:#1e293b;text-transform:uppercase;letter-spacing:.03em;"><?php echo htmlspecialchars(str_replace('_', ' ', $section['section_key'])); ?></h4>
                 </div>
-                <span style="padding:5px 14px;border-radius:8px;font-weight:800;font-size:.75rem;background:<?php echo $accent;?>15;color:<?php echo $accent;?>"><?php echo htmlspecialchars($section['section_type']); ?></span>
+                <span style="padding:5px 14px;border-radius:8px;font-weight: 600;font-size:.75rem;background:<?php echo $accent;?>15;color:<?php echo $accent;?>"><?php echo htmlspecialchars($section['section_type']); ?></span>
             </div>
             <div style="padding:30px;">
                 <?php $fields = $fields_by_section[$section['id']] ?? []; ?>
@@ -111,7 +111,7 @@ if (!empty($content_ids)) {
                 <div style="margin-bottom:25px;">
                     <label style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
                         <span style="font-weight:700;color:#334155;font-size:.95rem;"><?php echo htmlspecialchars(str_replace('_', ' ', ucwords($field['field_key']))); ?></span>
-                        <span style="font-size:.7rem;text-transform:uppercase;padding:3px 10px;border-radius:6px;background:#f1f5f9;color:#64748b;font-weight:800;"><?php echo $field['field_type']; ?></span>
+                        <span style="font-size:.7rem;text-transform:uppercase;padding:3px 10px;border-radius:6px;background:#f1f5f9;color:#64748b;font-weight: 600;"><?php echo $field['field_type']; ?></span>
                     </label>
 
                     <?php if ($field['field_type'] === 'textarea' || $field['field_type'] === 'html'): ?>
@@ -164,8 +164,8 @@ if (!empty($content_ids)) {
         <?php endforeach; ?>
 
         <!-- Sticky Save Bar -->
-        <div style="position:sticky;bottom:20px;background:rgba(255,255,255,0.9);backdrop-filter:blur(10px);padding:18px 30px;border-radius:20px;border:1px solid #f1f5f9;box-shadow:0 -5px 30px rgba(0,0,0,0.08);display:flex;align-items:center;justify-content:center;gap:20px;z-index:1000;">
-            <button type="submit" style="padding:14px 40px;background:<?php echo $accent;?>;color:#fff;border:none;border-radius:14px;font-size:1.05rem;font-weight:800;cursor:pointer;display:flex;align-items:center;gap:10px;box-shadow:0 10px 20px <?php echo $accent;?>33;">
+        <div style="position:sticky;bottom:20px;background:rgba(255,255,255,0.9);backdrop-filter:blur(10px);padding:18px 30px;border-radius:14px;border:1px solid #e5e9f2;box-shadow:0 -5px 30px rgba(0,0,0,0.08);display:flex;align-items:center;justify-content:center;gap:20px;z-index:1000;">
+            <button type="submit" style="padding:14px 40px;background:<?php echo $accent;?>;color:#fff;border:none;border-radius:14px;font-size:1.05rem;font-weight: 600;cursor:pointer;display:flex;align-items:center;gap:10px;box-shadow:0 10px 20px <?php echo $accent;?>33;">
                 <i class="fas fa-save"></i> Update All Sections
             </button>
             <div id="saveMsg"></div>
@@ -221,7 +221,7 @@ document.getElementById('editForm').addEventListener('submit', function(e) {
     .then(res => {
         btn.disabled = false; btn.innerHTML = '<i class="fas fa-save"></i> Update All Sections';
         if (res.success) {
-            msg.innerHTML = '<span style="color:#059669;font-weight:800;"><i class="fas fa-check-circle"></i> Saved!</span>';
+            msg.innerHTML = '<span style="color:#059669;font-weight: 600;"><i class="fas fa-check-circle"></i> Saved!</span>';
             setTimeout(() => location.reload(), 1500);
         } else alert('Error: ' + res.message);
     })
