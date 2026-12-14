@@ -95,13 +95,27 @@ function vvu_admin_may_open(PDO $pdo, string $file): bool
 /** Where a role lands after signing in or being turned away. */
 function vvu_admin_home(PDO $pdo): string
 {
-    return vvu_admin_role($pdo) === 'research' ? 'research_office.php' : 'index.php';
+    return vvu_admin_role($pdo) === 'research' ? '../research/office.php' : 'index.php';
 }
 
 /** Turns away a restricted admin from any page outside their role. */
 function vvu_admin_enforce_role(PDO $pdo): void
 {
     $script = basename($_SERVER['SCRIPT_NAME'] ?? '');
+    // Research Office staff work under /research/ (research/includes/office_frame.php);
+    // an /admin/ address sends them to the same page there.
+    $researchRoutes = [
+        'research_office.php' => 'office.php',
+        'manage_research.php' => 'office-content.php',
+        'profile.php'         => 'office-profile.php',
+        'logout.php'          => 'office-logout.php',
+    ];
+    if (vvu_admin_role($pdo) === 'research' && isset($researchRoutes[$script])
+        && in_array($_SERVER['REQUEST_METHOD'] ?? 'GET', ['GET', 'HEAD'], true)) {
+        $qs = (string) ($_SERVER['QUERY_STRING'] ?? '');
+        header('Location: ../research/' . $researchRoutes[$script] . ($qs !== '' ? '?' . $qs : ''));
+        exit;
+    }
     if ($script === '' || vvu_admin_may_open($pdo, $script)) {
         return;
     }

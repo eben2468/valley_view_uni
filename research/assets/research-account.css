@@ -127,6 +127,8 @@
 }
 .vvus .ra-tabs a:hover { background: var(--surface-2); color: var(--navy); }
 .vvus .ra-tabs a.is-active { background: var(--navy); color: #fff; }
+.ra-tabs--switch { margin-bottom: 18px; }
+.vvus .ra-tabs--switch a { flex: 1 1 0; justify-content: center; }
 
 .ra-overview { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
 .ra-overview .ra-card { margin: 0; }
