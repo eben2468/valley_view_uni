@@ -155,36 +155,21 @@ $hp_quick = vvu_deck_cards($pdo);
 .hp-card-fx::after { content: ""; position: absolute; top: 0; bottom: 0; left: -45%; width: 32%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .16), transparent); transform: skewX(-18deg); }
 .hp-card-img:not(.is-photo) { filter: drop-shadow(-4px -2px 6px rgba(15, 23, 42, .2)); }
 
-.hp-deck-nav { display: none; }
 @media (hover: hover) {
     .hp-card:hover .hp-card-fx i { transform: scale(1.07); }
     .hp-card:hover .hp-card-fx::after { left: 115%; transition: left .9s ease; }
-    .hp-deck:not(.is-stack) .hp-card:hover { transform: translateY(-4px); box-shadow: 0 2px 4px rgba(15, 23, 42, .06), 0 20px 34px -14px rgba(15, 23, 42, .36); }
+    .hp-card:hover { transform: translateY(-4px); box-shadow: 0 2px 4px rgba(15, 23, 42, .06), 0 20px 34px -14px rgba(15, 23, 42, .36); }
     .hp-card:hover .hp-card-img { transform: scale(1.05); }
     .hp-card:hover .hp-card-dot { transform: rotate(45deg); }
 }
-/* narrow cards: a little smaller, and the picture keeps clear of the title */
+/* narrow cards keep the desktop proportions, so the pictures look the same */
 @media (max-width: 1199px) and (min-width: 992px), (max-width: 480px) {
-    .hp-card { height: 188px; }
-    .hp-card-title { font-size: 19px; }
-    .hp-card-body { padding: 24px 0 22px 22px; }
-    .hp-card-img:not(.is-photo) { width: 45% !important; object-position: 10% 0; }
+    .hp-card { height: auto; aspect-ratio: 408 / 208; }
+    .hp-card-title { font-size: clamp(16px, 5vw, 19px); }
+    .hp-card-body { position: absolute; inset: 0; padding: 24px 0 22px 22px; }
+    .hp-card-img:not(.is-photo) { height: 112.5% !important; }
 }
-@media (max-width: 991px) { .hp-deck { padding: 44px 0 28px; } .hp-deck-stage { grid-template-columns: minmax(0, 420px); gap: 16px; } }
-
-/* phones and tablets: the cards become a stack to swipe through */
-.hp-deck.is-stack .hp-deck-stage { padding: 14px 12px 0 0; }
-.hp-deck.is-stack .hp-card { grid-area: 1 / 1; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transform-origin: 50% 100%; clip-path: inset(-40px -60px -60px round 18px); transition: transform .5s cubic-bezier(.22, .9, .3, 1), clip-path .4s ease; }
-/* only the top card's student stands out */
-.hp-deck.is-stack .hp-card[data-pos="1"], .hp-deck.is-stack .hp-card[data-pos="2"] { clip-path: inset(0 round 18px); }
-.hp-deck.is-stack .hp-card[data-pos="1"] { transform: translate3d(7px, -8px, 0) rotate(1.5deg) scale(.98); }
-.hp-deck.is-stack .hp-card[data-pos="2"] { transform: translate3d(13px, -15px, 0) rotate(3deg) scale(.96); }
-.hp-deck.is-stack .hp-card.is-drag { transition: none; }
-.hp-deck.is-stack .hp-card.is-out { z-index: 99 !important; transition: transform .32s cubic-bezier(.4, 0, .7, .4); }
-.hp-deck.is-stack .hp-deck-nav { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 18px; }
-.hp-deck-step { width: 38px; height: 38px; padding: 0; border: 1px solid #cbd5e1; border-radius: 50%; background: #fff; color: #1e3a8a; font-size: 16px; line-height: 1; cursor: pointer; }
-.hp-deck-step:focus-visible { outline: 2px solid #1e3a8a; outline-offset: 3px; }
-.hp-deck-hint { font-size: 13px; font-weight: 400; color: #64748b !important; }
+@media (max-width: 991px) { .hp-deck { padding: 52px 0 36px; } .hp-deck-stage { grid-template-columns: minmax(0, 408px); gap: 42px; } }
 @media (prefers-reduced-motion: reduce) { .hp-deck * { transition: none !important; } .hp-card-fx::after { display: none; } }
 </style>
 
@@ -209,110 +194,14 @@ $hp_quick = vvu_deck_cards($pdo);
             </a>
             <?php endforeach; ?>
         </div>
-        <div class="hp-deck-nav">
-            <button type="button" class="hp-deck-step" data-step="-1" aria-label="Previous card">&larr;</button>
-            <span class="hp-deck-hint">Swipe the cards</span>
-            <button type="button" class="hp-deck-step" data-step="1" aria-label="Next card">&rarr;</button>
-        </div>
     </div>
 </section>
 <script>
+// Desktop: the cards start as a stack and are dealt out into the row once.
 (function () {
-    var deck = document.getElementById('hpDeck');
-    if (!deck || !window.PointerEvent) return;
-    var stage = deck.querySelector('.hp-deck-stage');
+    var stage = document.querySelector('#hpDeck .hp-deck-stage');
     var cards = [].slice.call(stage.querySelectorAll('.hp-card'));
-    if (cards.length < 2) return;
-    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var small = window.matchMedia('(max-width: 991px)');
-    var order = cards.map(function (c, i) { return i; });   // order[0] is the top card
-    var stacked = false, busy = false, start = null, dragged = false;
-
-    function lay() {
-        order.forEach(function (n, pos) {
-            cards[n].dataset.pos = Math.min(pos, 2);         // deeper cards hide behind the third
-            cards[n].style.zIndex = stacked ? cards.length - pos : '';
-            cards[n].inert = stacked && pos !== 0;
-        });
-    }
-    function setMode() {
-        stacked = small.matches;
-        deck.classList.toggle('is-stack', stacked);
-        cards.forEach(function (c) { c.style.transform = ''; c.classList.remove('is-drag', 'is-out'); });
-        start = null;
-        lay();
-    }
-    function off(card, dir) {
-        card.style.transform = 'translate3d(' + dir * stage.offsetWidth * .95 + 'px, 8px, 0) rotate(' + dir * 12 + 'deg)';
-    }
-    // Throw the top card aside, then slide it in at the bottom of the stack.
-    function next(dir) {
-        if (busy) return;
-        var card = cards[order[0]];
-        if (still) { card.style.transform = ''; order.push(order.shift()); lay(); return; }
-        busy = true;
-        card.classList.add('is-out');
-        off(card, dir);
-        setTimeout(function () {
-            card.classList.remove('is-out');
-            order.push(order.shift()); lay();
-            card.style.transform = '';
-            setTimeout(function () { busy = false; }, 220);
-        }, 300);
-    }
-    // Pull the bottom card out and lay it on top.
-    function prev() {
-        if (busy) return;
-        var card = cards[order[order.length - 1]];
-        if (still) { order.unshift(order.pop()); lay(); return; }
-        busy = true;
-        off(card, -1);
-        setTimeout(function () {
-            order.unshift(order.pop()); lay();
-            card.style.transform = '';
-            setTimeout(function () { busy = false; }, 350);
-        }, 320);
-    }
-
-    stage.addEventListener('pointerdown', function (e) {
-        dragged = false;
-        var card = e.target.closest('.hp-card');
-        if (!stacked || busy || e.button || card !== cards[order[0]]) return;
-        start = { x: e.clientX, y: e.clientY, t: e.timeStamp, id: e.pointerId, card: card };
-    });
-    stage.addEventListener('pointermove', function (e) {
-        if (!start || e.pointerId !== start.id) return;
-        var dx = e.clientX - start.x, dy = e.clientY - start.y;
-        if (!dragged) {
-            if (Math.abs(dx) < 7 || Math.abs(dx) < Math.abs(dy)) return;
-            dragged = true;
-            stage.setPointerCapture(e.pointerId);
-            start.card.classList.add('is-drag');
-        }
-        start.card.style.transform = 'translate3d(' + dx + 'px,0,0) rotate(' + dx * .03 + 'deg)';
-    });
-    function release(e) {
-        if (!start || e.pointerId !== start.id) return;
-        var s = start, dx = e.clientX - s.x; start = null;
-        if (!dragged) return;
-        s.card.classList.remove('is-drag');
-        var quick = Math.abs(dx) > 25 && Math.abs(dx) / Math.max(1, e.timeStamp - s.t) > .4;
-        if (e.type === 'pointerup' && (Math.abs(dx) > 80 || quick)) next(dx < 0 ? -1 : 1);
-        else s.card.style.transform = '';
-    }
-    stage.addEventListener('pointerup', release);
-    stage.addEventListener('pointercancel', release);
-    // A swipe must not open the card's link.
-    stage.addEventListener('click', function (e) { if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; } }, true);
-    stage.addEventListener('dragstart', function (e) { e.preventDefault(); });
-    deck.querySelectorAll('.hp-deck-step').forEach(function (b) {
-        b.addEventListener('click', function () { b.dataset.step === '1' ? next(-1) : prev(); });
-    });
-    small.addEventListener('change', setMode);
-    setMode();
-
-    // Desktop: the cards start as a stack and are dealt out into the row once.
-    if (!still && !stacked && 'IntersectionObserver' in window && stage.animate) {
+    if (cards.length > 1 && window.matchMedia('(min-width: 992px) and (prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window && stage.animate) {
         var mid = stage.offsetWidth / 2;
         var deal = cards.map(function (c, i) {
             var x = mid - (c.offsetLeft - stage.offsetLeft + c.offsetWidth / 2);
@@ -322,7 +211,7 @@ $hp_quick = vvu_deck_cards($pdo);
                 { transform: 'none' }
             ], { duration: 800, delay: 120 + i * 70, easing: 'cubic-bezier(.22, .9, .3, 1)', fill: 'backwards' });
             a.pause();
-            a.onfinish = function () { if (!stacked) c.style.zIndex = ''; };
+            a.onfinish = function () { c.style.zIndex = ''; };
             return a;
         });
         var io = new IntersectionObserver(function (en) {
