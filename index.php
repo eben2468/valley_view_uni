@@ -112,102 +112,229 @@ include 'includes/header.php';
     </div>
 </section>
 
-<!-- QUICK LINKS (under the banner) -->
+<!-- QUICK LINKS (under the banner): three small cards, a swipeable stack on phones -->
 <?php
-$hp_quick = [
-    ['mod' => 'navy', 'kicker' => 'Study at VVU',  'title' => 'Programmes offered',     'text' => 'Undergraduate, graduate and diploma programmes across our schools and faculties.', 'btn' => 'Explore',     'url' => 'academic_programs_overview.php'],
-    ['mod' => 'gold', 'kicker' => 'Fees & Payment', 'title' => 'Tuition and other fees', 'text' => 'See the current fee schedule and the ways you can pay.',                        'btn' => 'Find out',    'url' => 'fees-structure.php'],
-    ['mod' => 'blue', 'kicker' => 'Admissions',     'title' => 'Make your application',  'text' => 'Start your online application and join the VVU community.',                     'btn' => 'Apply today', 'url' => $vvu_apply_url ?? 'apply.php'],
-];
+// Edited in the admin panel: Homepage Content → Banner Cards.
+require_once 'includes/homepage_cards.php';
+require_once 'includes/image_helper.php';
+$hp_quick = vvu_deck_cards($pdo);
 ?>
+<?php if ($hp_quick): ?>
 <style>
-.hp-quick { background: #fff; padding: 28px 0 8px; }
-.hp-quick-grid {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px;
-}
-.hp-qcard {
-    position: relative; overflow: hidden; isolation: isolate;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    min-height: 270px; padding: 36px 28px; border-radius: 6px;
-    text-align: center; color: #fff;
-    box-shadow: 0 10px 28px rgba(15, 23, 42, .14);
-    transition: transform .3s ease, box-shadow .3s ease;
-}
-.hp-qcard--navy { background: linear-gradient(150deg, #22407c 0%, #172554 100%); }
-.hp-qcard--gold { background: linear-gradient(150deg, #9a7322 0%, #7a5814 100%); }
-.hp-qcard--blue { background: linear-gradient(150deg, #2e56a3 0%, #1e3a8a 100%); }
-/* soft rings and a thin inner frame */
-.hp-qcard::before {
-    content: ""; position: absolute; z-index: -1;
-    width: 260px; height: 260px; right: -90px; top: -110px; border-radius: 50%;
-    border: 40px solid rgba(255, 255, 255, .06);
-    transition: transform .5s ease;
-}
-.hp-qcard::after {
-    content: ""; position: absolute; z-index: -1; inset: 12px;
-    border: 1px solid rgba(255, 255, 255, .14); border-radius: 3px;
-    pointer-events: none;
-}
-.hp-qcard:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(15, 23, 42, .22); }
-.hp-qcard:hover::before { transform: scale(1.15) translate(-10px, 10px); }
-.hp-qcard-kicker {
-    display: block; margin-bottom: 10px;
-    font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
-    color: #fcd34d !important;
-}
-.hp-qcard--gold .hp-qcard-kicker { color: #fde68a !important; }
-.hp-qcard-title {
-    max-width: 210px; margin: 0 auto;
-    font-family: var(--vvu-title-font); font-weight: var(--vvu-title-weight, 500);
-    font-size: 26px; line-height: 1.2; color: #fff;
-}
-.hp-qcard-rule { width: 40px; height: 2px; margin: 14px auto; background: #fbbf24; border-radius: 2px; }
-.hp-qcard--gold .hp-qcard-rule { background: #fde68a; }
-.hp-qcard-text {
-    max-width: 290px; margin: 0 auto 22px;
-    font-size: 14px; font-weight: 400; line-height: 1.6; color: rgba(255, 255, 255, .82);
-}
-.hp-qcard-btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 11px 28px; border-radius: 6px;
-    background: #d4a033; color: #fff !important;
-    font-size: 15px; font-weight: 600; text-decoration: none !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, .18);
-    transition: background .25s ease, transform .25s ease;
-}
-.hp-qcard--gold .hp-qcard-btn { background: #1e3a8a; }
-.hp-qcard-btn:hover { background: #e0ad3e; transform: translateY(-1px); }
-.hp-qcard--gold .hp-qcard-btn:hover { background: #172554; }
-.hp-qcard-btn .hp-qcard-arrow { color: inherit !important; transition: transform .25s ease; }
-.hp-qcard-btn:hover .hp-qcard-arrow { transform: translateX(3px); }
-.hp-qcard-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.hp-deck { background: #f1f4f9; padding: 66px 0 48px; overflow: hidden; }
+.hp-deck-stage { display: grid; grid-template-columns: repeat(<?php echo min(3, count($hp_quick)); ?>, minmax(0, 408px)); justify-content: center; gap: 46px 26px; }
 
-@media (max-width: 991px) {
-    .hp-quick-grid { grid-template-columns: 1fr; gap: 16px; }
-    .hp-qcard { min-height: 220px; padding: 30px 22px; }
-    .hp-qcard-title { font-size: 23px; max-width: none; }
+.hp-card {
+    position: relative; display: block; isolation: isolate; height: 208px; border-radius: 18px;
+    text-decoration: none !important; transition: transform .35s ease, box-shadow .35s ease;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 10px 24px -12px rgba(15, 23, 42, .28);
 }
-@media (prefers-reduced-motion: reduce) {
-    .hp-qcard, .hp-qcard::before, .hp-qcard-btn, .hp-qcard-arrow { transition: none !important; }
-    .hp-qcard:hover { transform: none; }
+.hp-card:focus-visible { outline: 3px solid #1e3a8a; outline-offset: 3px; }
+.hp-card-body { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; width: 62%; height: 100%; padding: 30px 0 28px 30px; }
+.hp-card-title { font-family: var(--vvu-title-font) !important; font-size: 23px; font-weight: 600; line-height: 1.28; overflow-wrap: break-word; }
+.hp-card-title span { display: block; font: inherit !important; }
+.hp-card-go { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+.hp-card-dot { display: grid; place-items: center; flex: none; width: 31px; height: 31px; border-radius: 50%; transition: transform .35s ease; }
+.hp-card-dot svg { display: block; width: 11px; height: 11px; }
+/* the student steps out of the card: the head rises above its top edge */
+.hp-card-img { position: absolute; z-index: 1; right: 0; bottom: 0; width: 50% !important; height: calc(100% + 26px) !important; max-width: none !important; border-radius: 0 0 18px 0; object-fit: cover; object-position: 50% 0; pointer-events: none; transform-origin: 100% 100%; transition: transform .5s ease; }
+/* an ordinary photo melts into the card colour; a cut-out stands free */
+.hp-card-img.is-photo { width: 58% !important; height: 100% !important; border-radius: 0 18px 18px 0; object-position: 50% 30%; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 55%); mask-image: linear-gradient(90deg, transparent 0, #000 55%); }
+
+/* colours come from vvu_deck_styles() */
+.hp-card { background: var(--c-bg); }
+.hp-card .t1, .hp-card .hp-card-go { color: var(--c-title) !important; }
+.hp-card .t2 { color: var(--c-second) !important; }
+.hp-card .hp-card-dot { background: var(--c-dot); color: var(--c-arrow) !important; }
+
+/* a little effect: a soft disc and ring behind the student, a light shadow
+   around the cut-out, and one sweep of light when the card is pointed at */
+.hp-card-fx { position: absolute; inset: 0; z-index: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
+.hp-card-fx i { position: absolute; right: 25%; top: 56%; width: 168px; height: 168px; margin: -84px -84px 0 0; border-radius: 50%; background: var(--c-second); opacity: .13; transition: transform .6s ease; }
+.hp-card-fx i + i { width: 232px; height: 232px; margin: -116px -116px 0 0; background: none; border: 1.5px solid var(--c-second); opacity: .24; }
+.hp-card-fx::after { content: ""; position: absolute; top: 0; bottom: 0; left: -45%; width: 32%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .16), transparent); transform: skewX(-18deg); }
+.hp-card-img:not(.is-photo) { filter: drop-shadow(-4px -2px 6px rgba(15, 23, 42, .2)); }
+
+.hp-deck-nav { display: none; }
+@media (hover: hover) {
+    .hp-card:hover .hp-card-fx i { transform: scale(1.07); }
+    .hp-card:hover .hp-card-fx::after { left: 115%; transition: left .9s ease; }
+    .hp-deck:not(.is-stack) .hp-card:hover { transform: translateY(-4px); box-shadow: 0 2px 4px rgba(15, 23, 42, .06), 0 20px 34px -14px rgba(15, 23, 42, .36); }
+    .hp-card:hover .hp-card-img { transform: scale(1.05); }
+    .hp-card:hover .hp-card-dot { transform: rotate(45deg); }
 }
+/* narrow cards: a little smaller, and the picture keeps clear of the title */
+@media (max-width: 1199px) and (min-width: 992px), (max-width: 480px) {
+    .hp-card { height: 188px; }
+    .hp-card-title { font-size: 19px; }
+    .hp-card-body { padding: 24px 0 22px 22px; }
+    .hp-card-img:not(.is-photo) { width: 45% !important; object-position: 10% 0; }
+}
+@media (max-width: 991px) { .hp-deck { padding: 44px 0 28px; } .hp-deck-stage { grid-template-columns: minmax(0, 420px); gap: 16px; } }
+
+/* phones and tablets: the cards become a stack to swipe through */
+.hp-deck.is-stack .hp-deck-stage { padding: 14px 12px 0 0; }
+.hp-deck.is-stack .hp-card { grid-area: 1 / 1; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transform-origin: 50% 100%; clip-path: inset(-40px -60px -60px round 18px); transition: transform .5s cubic-bezier(.22, .9, .3, 1), clip-path .4s ease; }
+/* only the top card's student stands out */
+.hp-deck.is-stack .hp-card[data-pos="1"], .hp-deck.is-stack .hp-card[data-pos="2"] { clip-path: inset(0 round 18px); }
+.hp-deck.is-stack .hp-card[data-pos="1"] { transform: translate3d(7px, -8px, 0) rotate(1.5deg) scale(.98); }
+.hp-deck.is-stack .hp-card[data-pos="2"] { transform: translate3d(13px, -15px, 0) rotate(3deg) scale(.96); }
+.hp-deck.is-stack .hp-card.is-drag { transition: none; }
+.hp-deck.is-stack .hp-card.is-out { z-index: 99 !important; transition: transform .32s cubic-bezier(.4, 0, .7, .4); }
+.hp-deck.is-stack .hp-deck-nav { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 18px; }
+.hp-deck-step { width: 38px; height: 38px; padding: 0; border: 1px solid #cbd5e1; border-radius: 50%; background: #fff; color: #1e3a8a; font-size: 16px; line-height: 1; cursor: pointer; }
+.hp-deck-step:focus-visible { outline: 2px solid #1e3a8a; outline-offset: 3px; }
+.hp-deck-hint { font-size: 13px; font-weight: 400; color: #64748b !important; }
+@media (prefers-reduced-motion: reduce) { .hp-deck * { transition: none !important; } .hp-card-fx::after { display: none; } }
 </style>
 
-<section class="hp-quick" aria-label="Quick links">
+<section class="hp-deck" id="hpDeck" aria-label="Quick links">
     <div class="container">
-        <div class="hp-quick-grid">
-            <?php foreach ($hp_quick as $q): ?>
-            <div class="hp-qcard hp-qcard--<?php echo $q['mod']; ?>">
-                <span class="hp-qcard-kicker"><?php echo htmlspecialchars($q['kicker']); ?></span>
-                <div class="hp-qcard-title" role="heading" aria-level="2"><?php echo htmlspecialchars($q['title']); ?></div>
-                <div class="hp-qcard-rule" aria-hidden="true"></div>
-                <p class="hp-qcard-text"><?php echo htmlspecialchars($q['text']); ?></p>
-                <a class="hp-qcard-btn" href="<?php echo htmlspecialchars($q['url']); ?>"><?php echo htmlspecialchars($q['btn']); ?> <span class="hp-qcard-arrow" aria-hidden="true">&rarr;</span></a>
-            </div>
+        <div class="hp-deck-stage">
+            <?php foreach ($hp_quick as $q):
+                $q_style = vvu_deck_style($q['style']);
+                $q_link  = trim($q['link_url']) !== '' ? $q['link_url'] : ($vvu_apply_url ?? 'apply.php');
+                [$q_t1, $q_t2] = vvu_deck_title_lines($q['title']);
+            ?>
+            <a class="hp-card" style="--c-bg:<?php echo $q_style['background']; ?>;--c-title:<?php echo $q_style['title']; ?>;--c-second:<?php echo $q_style['second']; ?>;--c-dot:<?php echo $q_style['dot']; ?>;--c-arrow:<?php echo $q_style['arrow']; ?>" draggable="false" href="<?php echo htmlspecialchars(vvu_url($q_link)); ?>">
+                <div class="hp-card-fx" aria-hidden="true"><i></i><i></i></div>
+                <img class="hp-card-img<?php echo $q['is_cutout'] ? '' : ' is-photo'; ?>" src="<?php echo htmlspecialchars(vvu_img_src($q['image_url'], 800)); ?>" alt="" loading="eager" decoding="sync" draggable="false">
+                <div class="hp-card-body">
+                    <div class="hp-card-title" role="heading" aria-level="2"><span class="t1"><?php echo htmlspecialchars($q_t1); ?></span> <?php if ($q_t2 !== ''): ?><span class="t2"><?php echo htmlspecialchars($q_t2); ?></span><?php endif; ?></div>
+                    <div class="hp-card-go">
+                        <div class="hp-card-dot" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10 10 2M3.5 2H10v6.5"/></svg></div>
+                        <?php echo htmlspecialchars($q['button_text']); ?>
+                    </div>
+                </div>
+            </a>
             <?php endforeach; ?>
+        </div>
+        <div class="hp-deck-nav">
+            <button type="button" class="hp-deck-step" data-step="-1" aria-label="Previous card">&larr;</button>
+            <span class="hp-deck-hint">Swipe the cards</span>
+            <button type="button" class="hp-deck-step" data-step="1" aria-label="Next card">&rarr;</button>
         </div>
     </div>
 </section>
+<script>
+(function () {
+    var deck = document.getElementById('hpDeck');
+    if (!deck || !window.PointerEvent) return;
+    var stage = deck.querySelector('.hp-deck-stage');
+    var cards = [].slice.call(stage.querySelectorAll('.hp-card'));
+    if (cards.length < 2) return;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var small = window.matchMedia('(max-width: 991px)');
+    var order = cards.map(function (c, i) { return i; });   // order[0] is the top card
+    var stacked = false, busy = false, start = null, dragged = false;
+
+    function lay() {
+        order.forEach(function (n, pos) {
+            cards[n].dataset.pos = Math.min(pos, 2);         // deeper cards hide behind the third
+            cards[n].style.zIndex = stacked ? cards.length - pos : '';
+            cards[n].inert = stacked && pos !== 0;
+        });
+    }
+    function setMode() {
+        stacked = small.matches;
+        deck.classList.toggle('is-stack', stacked);
+        cards.forEach(function (c) { c.style.transform = ''; c.classList.remove('is-drag', 'is-out'); });
+        start = null;
+        lay();
+    }
+    function off(card, dir) {
+        card.style.transform = 'translate3d(' + dir * stage.offsetWidth * .95 + 'px, 8px, 0) rotate(' + dir * 12 + 'deg)';
+    }
+    // Throw the top card aside, then slide it in at the bottom of the stack.
+    function next(dir) {
+        if (busy) return;
+        var card = cards[order[0]];
+        if (still) { card.style.transform = ''; order.push(order.shift()); lay(); return; }
+        busy = true;
+        card.classList.add('is-out');
+        off(card, dir);
+        setTimeout(function () {
+            card.classList.remove('is-out');
+            order.push(order.shift()); lay();
+            card.style.transform = '';
+            setTimeout(function () { busy = false; }, 220);
+        }, 300);
+    }
+    // Pull the bottom card out and lay it on top.
+    function prev() {
+        if (busy) return;
+        var card = cards[order[order.length - 1]];
+        if (still) { order.unshift(order.pop()); lay(); return; }
+        busy = true;
+        off(card, -1);
+        setTimeout(function () {
+            order.unshift(order.pop()); lay();
+            card.style.transform = '';
+            setTimeout(function () { busy = false; }, 350);
+        }, 320);
+    }
+
+    stage.addEventListener('pointerdown', function (e) {
+        dragged = false;
+        var card = e.target.closest('.hp-card');
+        if (!stacked || busy || e.button || card !== cards[order[0]]) return;
+        start = { x: e.clientX, y: e.clientY, t: e.timeStamp, id: e.pointerId, card: card };
+    });
+    stage.addEventListener('pointermove', function (e) {
+        if (!start || e.pointerId !== start.id) return;
+        var dx = e.clientX - start.x, dy = e.clientY - start.y;
+        if (!dragged) {
+            if (Math.abs(dx) < 7 || Math.abs(dx) < Math.abs(dy)) return;
+            dragged = true;
+            stage.setPointerCapture(e.pointerId);
+            start.card.classList.add('is-drag');
+        }
+        start.card.style.transform = 'translate3d(' + dx + 'px,0,0) rotate(' + dx * .03 + 'deg)';
+    });
+    function release(e) {
+        if (!start || e.pointerId !== start.id) return;
+        var s = start, dx = e.clientX - s.x; start = null;
+        if (!dragged) return;
+        s.card.classList.remove('is-drag');
+        var quick = Math.abs(dx) > 25 && Math.abs(dx) / Math.max(1, e.timeStamp - s.t) > .4;
+        if (e.type === 'pointerup' && (Math.abs(dx) > 80 || quick)) next(dx < 0 ? -1 : 1);
+        else s.card.style.transform = '';
+    }
+    stage.addEventListener('pointerup', release);
+    stage.addEventListener('pointercancel', release);
+    // A swipe must not open the card's link.
+    stage.addEventListener('click', function (e) { if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; } }, true);
+    stage.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    deck.querySelectorAll('.hp-deck-step').forEach(function (b) {
+        b.addEventListener('click', function () { b.dataset.step === '1' ? next(-1) : prev(); });
+    });
+    small.addEventListener('change', setMode);
+    setMode();
+
+    // Desktop: the cards start as a stack and are dealt out into the row once.
+    if (!still && !stacked && 'IntersectionObserver' in window && stage.animate) {
+        var mid = stage.offsetWidth / 2;
+        var deal = cards.map(function (c, i) {
+            var x = mid - (c.offsetLeft - stage.offsetLeft + c.offsetWidth / 2);
+            c.style.zIndex = cards.length - i;
+            var a = c.animate([
+                { transform: 'translate(' + x + 'px, 0) rotate(' + (i - 1) * 4 + 'deg)' },
+                { transform: 'none' }
+            ], { duration: 800, delay: 120 + i * 70, easing: 'cubic-bezier(.22, .9, .3, 1)', fill: 'backwards' });
+            a.pause();
+            a.onfinish = function () { if (!stacked) c.style.zIndex = ''; };
+            return a;
+        });
+        var io = new IntersectionObserver(function (en) {
+            if (!en[0].isIntersecting) return;
+            io.disconnect();
+            deal.forEach(function (a) { a.play(); });
+        }, { threshold: .4 });
+        io.observe(stage);
+    }
+})();
+</script>
+<?php endif; ?>
 
 <!-- DISCOVER MORE -->
 <?php
@@ -279,86 +406,58 @@ function vvuSectionSubtitle($sections, $key, $default) {
 .hp-lead { margin: 20px 0 0; color: #4b5563; font-size: 19px; line-height: 1.65; font-weight: 400; }
 
 
-/* ── Discover More: white cards with the photo full-bleed on top, a bold
-   title and one small grey meta row (description left, "Explore" right) ── */
-.vvu-discover { background: linear-gradient(180deg, #ffffff 0%, #f5f7fb 55%, #ffffff 100%); }
-.vvu-discover-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 24px;
-}
+/* ── Discover More: wide gradient banners, two to a row. The photo sits on
+   the right behind a flowing curved edge; a picture with a see-through
+   background stands free instead. Colours: vvu_discover_style(). ── */
+.vvu-discover { background: #fff; }
+.vvu-discover-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; max-width: 1120px; margin: 0 auto; }
 .vvu-dcard {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    border-radius: 12px;
-    background: #fff;
-    text-decoration: none !important;
-    box-shadow: 0 6px 22px rgba(15, 23, 42, .09);
-    transform: translateY(28px);
-    opacity: 0;
-    transition: transform .55s cubic-bezier(.2,.7,.3,1),
-                opacity .55s ease,
-                box-shadow .35s ease;
-    will-change: transform, opacity;
+    position: relative; display: block; height: 168px; border-radius: 18px; isolation: isolate;
+    background: var(--c-grad); text-decoration: none !important;
+    box-shadow: 0 10px 20px -16px rgba(15, 23, 42, .4);
+    transform: translateY(30px); opacity: 0;
+    transition: transform .55s cubic-bezier(.2, .7, .3, 1), opacity .55s ease, box-shadow .35s ease;
 }
-/* Scroll reveal */
-.vvu-dcard.is-visible {
-    opacity: 1;
-    transform: translateY(0);
-    transition-delay: var(--d, 0ms);
-}
-.vvu-dcard-media {
-    position: relative;
-    overflow: hidden;
-    aspect-ratio: 16 / 10;
-    background: #e5e7eb;
-}
-.vvu-dcard-media img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform .8s cubic-bezier(.2,.7,.3,1);
-}
-.vvu-dcard-body {
-    display: flex; flex-direction: column; flex: 1 1 auto;
-    padding: 14px 16px 16px;
-}
-/* A div, not h3, so the site-wide heading font rule doesn't apply */
-.vvu-dcard-title {
-    color: #111827;
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 1.4;
-}
-.vvu-dcard-meta {
-    display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    margin-top: auto; padding-top: 10px;
-}
-.vvu-dcard-text { min-width: 0; color: #8a94a6; font-size: 12.5px; line-height: 1.4; }
-.vvu-dcard-more {
-    flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px;
-    color: #8a94a6; font-size: 12.5px; white-space: nowrap;
-    transition: color .3s ease;
-}
-.vvu-dcard-more .fa { color: inherit; font-size: 11px; transition: transform .3s ease; }
+.vvu-dcard.is-visible { opacity: 1; transform: none; transition-delay: var(--d, 0ms); }
+/* one faint ring */
+.vvu-dcard-deco { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; border-radius: inherit; color: #fff !important; }
+.vvu-dcard-edge, .vvu-dcard-photo { position: absolute; z-index: -1; top: 0; right: 0; bottom: 0; width: 44%; overflow: hidden; border-radius: 0 18px 18px 0; clip-path: polygon(15% 0, 100% 0, 100% 100%, 0 100%); }
+.vvu-dcard-edge { width: calc(44% + 4px); background: #fff; opacity: .35; }
+.vvu-dcard-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--px, 50%) var(--py, 50%); transform-origin: var(--px, 50%) var(--py, 50%); scale: var(--pz, 1); transition: scale .9s cubic-bezier(.2, .7, .3, 1); }
+/* cut-out: size and position come from the admin panel; it may rise a little
+   above the banner but never spills out of the sides */
+.vvu-dcard-cut { position: absolute; z-index: -1; inset: 0; clip-path: inset(-26px 0 0 0 round 0 0 18px 18px); }
+.vvu-dcard-cut img { position: absolute; right: 18px; bottom: 0; width: 42%; height: calc(100% + 22px); max-width: none; object-fit: contain; object-position: 50% 100%; transform-origin: 50% 100%; translate: var(--px, 0%) var(--py, 0%); scale: var(--pz, 1); transition: scale .5s ease; }
+.vvu-dcard-body { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; width: 56%; height: 100%; padding: 0 8px 0 28px; }
+.vvu-dcard-text { margin: 0 0 4px; font-size: 13px; font-weight: 400; line-height: 1.45; color: var(--c-title); opacity: .9; }
+.vvu-dcard-title { font-family: var(--vvu-title-font) !important; font-size: 21px; font-weight: 600; line-height: 1.2; color: var(--c-title); }
+.vvu-dcard-btn { margin-top: 14px; padding: 7px 21px; border-radius: 999px; background: var(--c-pill); color: var(--c-title); font-size: 12.5px; font-weight: 600; line-height: 1.4; transition: background .3s ease, color .3s ease; }
+.vvu-dcard-btn i { display: inline-block; margin-left: 6px; font-style: normal; color: inherit; transition: transform .3s ease; }
 
-/* Hover / focus */
-.vvu-dcard:hover,
-.vvu-dcard:focus-visible {
-    transform: translateY(-6px);
-    box-shadow: 0 18px 36px rgba(15, 23, 42, .16);
-    outline: none;
+.vvu-dcard:focus-visible { outline: 3px solid #f59e0b; outline-offset: 4px; }
+@media (hover: hover) {
+    .vvu-dcard:hover { transform: translateY(-2px); transition-delay: 0ms; box-shadow: 0 14px 24px -16px rgba(15, 23, 42, .45); }
+    .vvu-dcard:hover .vvu-dcard-photo img { scale: calc(var(--pz, 1) * 1.02); }
+    .vvu-dcard:hover .vvu-dcard-cut img { scale: calc(var(--pz, 1) * 1.02); }
+    .vvu-dcard:hover .vvu-dcard-btn { background: var(--c-dot); color: var(--c-arrow); }
+    .vvu-dcard:hover .vvu-dcard-btn i { transform: translateX(4px); }
 }
-.vvu-dcard:hover .vvu-dcard-media img,
-.vvu-dcard:focus-visible .vvu-dcard-media img { transform: scale(1.06); }
-.vvu-dcard:hover .vvu-dcard-title { color: #1e3a8a; }
-.vvu-dcard:hover .vvu-dcard-more { color: #b45309; }
-.vvu-dcard:hover .vvu-dcard-more .fa { transform: translateX(3px); }
-.vvu-dcard:focus-visible { box-shadow: 0 0 0 3px #fbbf24, 0 18px 36px rgba(15, 23, 42, .16); }
-
+@media (max-width: 1199px) {
+    .vvu-dcard { height: 154px; }
+    .vvu-dcard-body { padding-left: 22px; }
+    .vvu-dcard-title { font-size: 18px; }
+    .vvu-dcard-text { font-size: 12.5px; }
+    .vvu-dcard-btn { margin-top: 12px; padding: 6px 18px; font-size: 12px; }
+}
+@media (max-width: 860px) { .vvu-discover-grid { grid-template-columns: minmax(0, 520px); justify-content: center; gap: 18px; } }
+@media (max-width: 480px) {
+    .vvu-dcard { height: 138px; border-radius: 16px; }
+    .vvu-dcard-photo, .vvu-dcard-edge { border-radius: 0 16px 16px 0; }
+    .vvu-dcard-body { width: 56%; padding-left: 18px; }
+    .vvu-dcard-title { font-size: 16px; }
+    .vvu-dcard-text { font-size: 12px; line-height: 1.35; }
+    .vvu-dcard-btn { margin-top: 10px; padding: 6px 16px; font-size: 12px; }
+}
 /* ── VVU at a glance (stats): original centred layout with white stat
    cards, on the navy gradient ── */
 .vvu-stats-banner {
@@ -744,10 +843,8 @@ function vvuSectionSubtitle($sections, $key, $default) {
     .hp-prog--left, .hp-prog--right { grid-column: 1; grid-row: auto; }
 }
 @media (max-width: 1199px) {
-    .vvu-discover-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {
-    .vvu-discover-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 }
 @media (max-width: 768px) {
     .vvu-stats-grid { grid-template-columns: repeat(2, 1fr); }
@@ -763,10 +860,6 @@ function vvuSectionSubtitle($sections, $key, $default) {
     .hp-lead { font-size: 16px; }
 }
 @media (max-width: 480px) {
-    .vvu-discover-grid { gap: 14px; }
-    .vvu-dcard-body { padding: 10px 11px 12px; }
-    .vvu-dcard-title { font-size: 14px; }
-    .vvu-dcard-text { display: none; }
     .vvu-stats-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
     .vvu-study-btns { flex-direction: column; }
     .vvu-study-btn { text-align: center; }
@@ -893,11 +986,8 @@ function vvuSectionSubtitle($sections, $key, $default) {
     .hp-upd-panel:first-child { grid-row: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .vvu-dcard,
-    .vvu-dcard-media img,
-    .vvu-dcard-more { transition: none !important; }
     .vvu-dcard { opacity: 1; transform: none; }
-    .vvu-dcard:hover { transform: none; }
+    .vvu-dcard *, .vvu-dcard:hover { transition: none !important; transform: none !important; }
 }
 </style>
 
@@ -913,17 +1003,22 @@ function vvuSectionSubtitle($sections, $key, $default) {
                 // Editable in the admin panel (discover_card_descriptions.sql adds the
                 // column). Before that migration runs, fall back to the built-in line.
                 $d_text = array_key_exists('description', $card) ? trim(strip_tags((string) $card['description'])) : vvuDiscoverTagline($d_title);
+                $d_style = vvu_discover_style($card['style'] ?? null, $d_i - 1);
             ?>
-            <a class="vvu-dcard" href="<?php echo strip_tags($card['link_url']); ?>" style="--d:<?php echo ($d_i % 4) * 90 + intval(($d_i - 1) / 4) * 60; ?>ms">
-                <div class="vvu-dcard-media">
-                    <img src="<?php echo htmlspecialchars(vvu_img_src(strip_tags($card['image_url']), 1200)); ?>" alt="<?php echo htmlspecialchars($d_title, ENT_QUOTES); ?>" loading="lazy">
-                </div>
+            <a class="vvu-dcard" href="<?php echo htmlspecialchars(vvu_url(strip_tags($card['link_url']))); ?>" style="--c-grad:<?php echo $d_style['gradient']; ?>;--c-title:<?php echo $d_style['title']; ?>;--c-pill:<?php echo $d_style['pill']; ?>;--c-dot:<?php echo $d_style['dot']; ?>;--c-arrow:<?php echo $d_style['arrow']; ?>;--d:<?php echo (($d_i - 1) % 2) * 110; ?>ms">
+                <svg class="vvu-dcard-deco" viewBox="0 0 640 196" preserveAspectRatio="xMinYMid slice" aria-hidden="true" fill="none">
+                    <g stroke="currentColor" stroke-opacity=".06"><circle cx="<?php echo $d_i % 2 ? 300 : 250; ?>" cy="<?php echo $d_i % 2 ? 190 : 8; ?>" r="70" stroke-width="22"/></g>
+                </svg>
+                <?php $d_fit = vvu_discover_fit($card); if (!empty($card['is_cutout'])): ?>
+                <div class="vvu-dcard-cut"><img style="--pz:<?php echo $d_fit['zoom'] / 100; ?>;--px:<?php echo $d_fit['x']; ?>%;--py:<?php echo $d_fit['y']; ?>%" src="<?php echo htmlspecialchars(vvu_img_src(strip_tags($card['image_url']), $d_fit['zoom'] > 130 ? 1600 : 800)); ?>" alt="" loading="lazy"></div>
+                <?php else: ?>
+                <div class="vvu-dcard-edge"></div>
+                <div class="vvu-dcard-photo"><img style="--pz:<?php echo $d_fit['zoom'] / 100; ?>;--px:<?php echo 50 - $d_fit['x']; ?>%;--py:<?php echo 50 - $d_fit['y']; ?>%" src="<?php echo htmlspecialchars(vvu_img_src(strip_tags($card['image_url']), 1200)); ?>" alt="" loading="lazy"></div>
+                <?php endif; ?>
                 <div class="vvu-dcard-body">
+                    <?php if ($d_text !== ''): ?><p class="vvu-dcard-text"><?php echo htmlspecialchars($d_text); ?></p><?php endif; ?>
                     <div class="vvu-dcard-title" role="heading" aria-level="3"><?php echo htmlspecialchars($d_title); ?></div>
-                    <span class="vvu-dcard-meta">
-                        <span class="vvu-dcard-text"><?php echo htmlspecialchars($d_text); ?></span>
-                        <span class="vvu-dcard-more">Explore <i class="fa fa-long-arrow-right"></i></span>
-                    </span>
+                    <div class="vvu-dcard-btn">Explore <i aria-hidden="true">&rarr;</i></div>
                 </div>
             </a>
             <?php endforeach; ?>

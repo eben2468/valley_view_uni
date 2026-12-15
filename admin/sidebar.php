@@ -22,18 +22,18 @@ $vvuPending = vvu_research_pending_claims($pdo);
             </a>
 
             <nav class="sidebar-nav vx-nav">
-                <?php foreach (vvu_admin_nav_for($pdo) as $group => $items): ?>
+                <?php foreach (vvu_admin_nav_for($pdo) as $vx_group => $vx_items): ?>
                     <div class="vx-group">
-                        <p class="vx-group__label"><?php echo htmlspecialchars($group); ?></p>
+                        <p class="vx-group__label"><?php echo htmlspecialchars($vx_group); ?></p>
                         <ul>
-                            <?php foreach ($items as $item):
-                                $isActive = $vvuCurrent && $vvuCurrent['file'] === $item['file'];
-                                $badge = ($item['badge'] ?? '') === 'claims' ? $vvuPending : 0;
+                            <?php foreach ($vx_items as $vx_item):
+                                $isActive = $vvuCurrent && $vvuCurrent['file'] === $vx_item['file'];
+                                $badge = ($vx_item['badge'] ?? '') === 'claims' ? $vvuPending : 0;
                             ?>
                                 <li class="<?php echo $isActive ? 'active' : ''; ?>">
-                                    <a href="<?php echo htmlspecialchars($item['file']); ?>"<?php echo $isActive ? ' aria-current="page"' : ''; ?>>
-                                        <i class="fas <?php echo htmlspecialchars($item['icon']); ?>" aria-hidden="true"></i>
-                                        <span><?php echo htmlspecialchars($item['label']); ?></span>
+                                    <a href="<?php echo htmlspecialchars($vx_item['file']); ?>"<?php echo $isActive ? ' aria-current="page"' : ''; ?>>
+                                        <i class="fas <?php echo htmlspecialchars($vx_item['icon']); ?>" aria-hidden="true"></i>
+                                        <span><?php echo htmlspecialchars($vx_item['label']); ?></span>
                                         <?php if ($badge): ?>
                                             <em class="vx-count" title="Waiting for review"><?php echo (int) $badge; ?></em>
                                         <?php endif; ?>

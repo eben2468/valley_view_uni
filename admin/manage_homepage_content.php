@@ -7,6 +7,7 @@ require_once('../includes/video_helper.php');
 // header is included.
 require_once('../includes/upload_helper.php');
 require_once('../includes/image_helper.php');
+require_once('../includes/homepage_cards.php');
 
 // Make sure the slider timing table/column and the button placement columns
 // exist, then handle a save
@@ -118,6 +119,7 @@ include 'sidebar.php';
 $sliders = $pdo->query("SELECT * FROM homepage_sliders ORDER BY display_order ASC")->fetchAll();
 $sections = $pdo->query("SELECT * FROM homepage_sections ORDER BY section_key ASC")->fetchAll();
 $discover_cards = $pdo->query("SELECT * FROM homepage_discover_cards ORDER BY display_order ASC")->fetchAll();
+$deck_cards = vvu_deck_install($pdo) ? $pdo->query("SELECT * FROM homepage_deck_cards ORDER BY display_order, id")->fetchAll() : [];
 $programs = $pdo->query("SELECT * FROM homepage_programs ORDER BY display_order ASC")->fetchAll();
 $gallery = $pdo->query("SELECT * FROM homepage_gallery ORDER BY display_order ASC")->fetchAll();
 $news = $pdo->query("SELECT * FROM homepage_news ORDER BY display_order ASC")->fetchAll();
@@ -201,6 +203,9 @@ $stats = [
                             <div class="nav nav-tabs" id="contentTabs" role="tablist">
                                 <button class="nav-link active" id="sliders-tab" data-bs-toggle="tab" data-bs-target="#sliders" type="button">
                                     <i class="fas fa-images"></i> Hero Sliders
+                                </button>
+                                <button class="nav-link" id="cards-tab" data-bs-toggle="tab" data-bs-target="#cards" type="button">
+                                    <i class="fas fa-layer-group"></i> Banner Cards
                                 </button>
                                 <button class="nav-link" id="sections-tab" data-bs-toggle="tab" data-bs-target="#sections-content" type="button">
                                     <i class="fas fa-heading"></i> Section Titles
@@ -369,6 +374,65 @@ $stats = [
                                                     </td>
                                                     <td>
                                                         <a href="edit_slider.php?id=<?php echo $slider['id']; ?>" class="btn btn-sm btn-primary">
+                                                            <i class="fas fa-edit"></i> Edit
+                                                        </a>
+                                                    </td>
+                                                </tr>
+                                                <?php endforeach; ?>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <!-- BANNER CARDS TAB (the swipeable cards under the banner) -->
+                                <div class="tab-pane fade" id="cards" role="tabpanel">
+                                    <?php if (($_GET['deck'] ?? '') === 'saved'): ?><div class="alert alert-success py-2">Card saved. <a href="../" target="_blank" rel="noopener">View the homepage</a></div><?php endif; ?>
+                                    <?php if (($_GET['deck'] ?? '') === 'deleted'): ?><div class="alert alert-success py-2">Card deleted.</div><?php endif; ?>
+                                    <div class="d-flex justify-content-between align-items-center mb-3">
+                                        <div>
+                                            <h6 class="mb-1">Banner Cards</h6>
+                                            <p class="text-muted mb-0" style="font-size:13px;">The small cards just under the homepage banner. On phones they become a stack to swipe through.</p>
+                                        </div>
+                                        <a href="edit_banner_card.php" class="btn btn-sm btn-primary">
+                                            <i class="fas fa-plus"></i> Add New Card
+                                        </a>
+                                    </div>
+                                    <div class="table-responsive">
+                                        <table class="modern-table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Order</th>
+                                                    <th>Picture</th>
+                                                    <th>Card</th>
+                                                    <th>Button</th>
+                                                    <th>Colour</th>
+                                                    <th>Status</th>
+                                                    <th>Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <?php foreach ($deck_cards as $card): ?>
+                                                <tr>
+                                                    <td><?php echo (int) $card['display_order']; ?></td>
+                                                    <td><img src="<?php echo htmlspecialchars(vvu_admin_img_preview($card['image_url'])); ?>" alt="" style="width:76px;height:54px;object-fit:cover;object-position:50% 15%;border-radius:6px;background:#e2e8f0;"></td>
+                                                    <td>
+                                                        <strong><?php echo htmlspecialchars($card['title']); ?></strong>
+                                                    </td>
+                                                    <td>
+                                                        <?php echo htmlspecialchars($card['button_text']); ?><br>
+                                                        <small class="text-muted"><?php echo $card['link_url'] !== '' ? htmlspecialchars($card['link_url']) : 'Main Apply link'; ?></small>
+                                                    </td>
+                                                    <?php $deck_style = vvu_deck_style($card['style']); ?>
+                                                    <td><span style="display:inline-block;width:34px;height:20px;margin-right:8px;border-radius:5px;border:1px solid rgba(15,23,42,.15);vertical-align:middle;background:<?php echo $deck_style['background']; ?>"></span><?php echo htmlspecialchars($deck_style['label']); ?></td>
+                                                    <td>
+                                                        <?php if ($card['is_active']): ?>
+                                                            <span class="badge badge-success">Active</span>
+                                                        <?php else: ?>
+                                                            <span class="badge" style="background: #999;">Inactive</span>
+                                                        <?php endif; ?>
+                                                    </td>
+                                                    <td>
+                                                        <a href="edit_banner_card.php?id=<?php echo (int) $card['id']; ?>" class="btn btn-sm btn-primary">
                                                             <i class="fas fa-edit"></i> Edit
                                                         </a>
                                                     </td>

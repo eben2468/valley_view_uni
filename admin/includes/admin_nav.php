@@ -20,7 +20,7 @@ function vvu_admin_nav(): array
         ],
         'Website' => [
             ['file' => 'manage_homepage_content.php', 'label' => 'Homepage Content', 'icon' => 'fa-house',
-             'also' => ['manage_homepage.php', 'edit_slider.php', 'edit_discover.php', 'edit_stats_banner.php', 'edit_stats_item.php', 'edit_study_option.php']],
+             'also' => ['manage_homepage.php', 'edit_slider.php', 'edit_banner_card.php', 'edit_discover.php', 'edit_stats_banner.php', 'edit_stats_item.php', 'edit_study_option.php']],
             ['file' => 'manage_about_pages.php', 'label' => 'About Pages', 'icon' => 'fa-circle-info'],
             ['file' => 'manage_contact_page.php', 'label' => 'Contact Page', 'icon' => 'fa-address-book'],
             ['file' => 'manage_strategy_history.php', 'label' => 'Strategy & History', 'icon' => 'fa-clock-rotate-left'],

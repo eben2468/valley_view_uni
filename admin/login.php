@@ -44,7 +44,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <!-- ALL CSS FILES -->
     <link href="../Education-Website-and-AdminPanel/css/font-awesome.min.css" rel="stylesheet">
     <!-- MODERN LOGIN CSS -->
-    <link href="login-modern.css" rel="stylesheet" />
+    <link href="login-modern.css?v=1.1" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
@@ -86,6 +86,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                 <div class="input-field">
                                     <input type="password" name="password" id="password" placeholder=" " required autocomplete="current-password">
                                     <label for="password">Password</label>
+                                    <button type="button" class="pass-view" id="passView" aria-controls="password" aria-label="Show password">Show</button>
                                 </div>
                                 
                                 <div class="form-options">
@@ -114,6 +115,19 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <script src="../Education-Website-and-AdminPanel/js/bootstrap.min.js"></script>
     <script src="../Education-Website-and-AdminPanel/js/materialize.min.js"></script>
     <script src="../Education-Website-and-AdminPanel/js/custom.js"></script>
+    <script>
+    // Show / hide the password; it is always hidden again before the form is sent.
+    (function () {
+        var field = document.getElementById('password'), btn = document.getElementById('passView');
+        function set(show) {
+            field.type = show ? 'text' : 'password';
+            btn.textContent = show ? 'Hide' : 'Show';
+            btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+        }
+        btn.addEventListener('click', function () { set(field.type === 'password'); field.focus(); });
+        field.form.addEventListener('submit', function () { set(false); });
+    })();
+    </script>
 </body>
 
 </html>

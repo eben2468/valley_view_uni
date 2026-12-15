@@ -301,3 +301,13 @@ html {
         overflow: auto;
     }
 }
+/* Show / hide button inside the password field */
+.input-field #password { padding-right: 78px; }
+.input-field #password::-ms-reveal { display: none; }
+.pass-view {
+    position: absolute; top: 10px; right: 10px; height: 36px; padding: 0 12px;
+    border: 0; border-radius: 8px; background: transparent; color: var(--primary);
+    font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+}
+.pass-view:hover { background: rgba(26, 35, 126, .08); }
+.pass-view:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }

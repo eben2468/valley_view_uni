@@ -214,7 +214,7 @@
                     maxHeight: MAX_EDGE,
                     imageSmoothingEnabled: true,
                     imageSmoothingQuality: 'high',
-                    fillColor: file.type === 'image/png' ? 'transparent' : '#fff'
+                    fillColor: /^image\/(png|webp)$/.test(file.type) ? 'transparent' : '#fff'
                 });
                 if (!canvas) { finish(file); return; }
                 var type = file.type === 'image/png' ? 'image/png'

@@ -449,7 +449,7 @@ function ra_page_close()
     </main>
     <script src="assets/research-account.js?v=1.0" defer></script>
     <!-- Crop dialog for the profile photo (inputs marked data-crop) -->
-    <script src="../js/image-cropper.js?v=1.1" defer></script>
+    <script src="../js/image-cropper.js?v=1.2" defer></script>
     <?php
     include __DIR__ . '/../../includes/footer.php';
 }
