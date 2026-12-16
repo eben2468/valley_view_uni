@@ -2,6 +2,7 @@
 $page_title = "Strategic Plan - Valley View University";
 $active_page = "about";
 require_once 'includes/db_connect.php';
+require_once 'includes/strategic_plan_content.php';
 
 // Fetch data from database
 $hero = $pdo->query("SELECT * FROM strategic_plan_hero WHERE is_active=1 ORDER BY id DESC LIMIT 1")->fetch();
@@ -10,6 +11,9 @@ $pillars = $pdo->query("SELECT * FROM strategic_plan_pillars WHERE is_active=1 O
 $timeline = $pdo->query("SELECT * FROM strategic_plan_timeline WHERE is_active=1 ORDER BY display_order ASC")->fetchAll();
 $stats = $pdo->query("SELECT * FROM strategic_plan_stats WHERE is_active=1 ORDER BY display_order ASC")->fetchAll();
 $cta = $pdo->query("SELECT * FROM strategic_plan_cta WHERE is_active=1 ORDER BY id DESC LIMIT 1")->fetch();
+
+$items = vvu_strategic_items($pdo);
+$plan_pdf = trim(strip_tags($hero['download_pdf_url'] ?? ''));
 
 // Editable section headings, keyed by section
 $headings = [];
@@ -21,6 +25,18 @@ if (!function_exists('spHeading')) {
         return htmlspecialchars($headings[$key][$field] ?? $default, ENT_QUOTES, 'UTF-8');
     }
 }
+
+/** A section title in the page's own style, with its short text when there is one. */
+function spHead($headings, $key, $default)
+{
+    $sub = spHeading($headings, $key, 'subheading'); ?>
+            <div class="max-w-4xl mx-auto text-center sp-head">
+                <h2 class="text-4xl sm:text-5xl md:text-6xl font-black text-gray-900 dark:text-white mb-6"><?php echo spHeading($headings, $key, 'heading', $default); ?></h2>
+                <?php if ($sub !== ''): ?><p class="text-2xl text-gray-600 dark:text-gray-400 font-medium leading-relaxed"><?php echo $sub; ?></p><?php endif; ?>
+            </div>
+<?php
+}
+$sp_text = fn($v) => htmlspecialchars(strip_tags((string) $v), ENT_QUOTES, 'UTF-8');
 
 include 'includes/header.php';
 ?>
@@ -73,80 +89,104 @@ include 'includes/header.php';
         .sp-sticky { position: sticky; top: 110px; }
     }
 
-    .pillar-card {
-        transition: all 0.3s ease;
-    }
-    .pillar-card:hover {
-        transform: translateY(-10px);
-    }
+    /* Pillars: two per row */
+    .sp-pillars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto; }
+    .sp-by { margin-top: auto; padding-top: 14px; }
+    .sp-by p { margin: 0; padding-top: 12px; border-top: 1px solid #e8edf5; color: #1f2937; font-size: 14px; font-weight: 600; line-height: 1.55; }
+    .sp-by b { margin-right: 6px; color: #b45309; font-weight: 600; }
+    .dark .sp-by p { color: #e5e7eb; border-color: #374151; }
 
-    /* Strategic pillars: wide white cards with a curved colour panel on the
-       right, a white icon circle on the panel's edge and an accent line round
-       the top-left corner, all in navy (--pc). */
-    .sp-pillars {
-        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 20px; max-width: 1200px; margin: 0 auto;
-    }
-    .sp-pillar {
-        --pc: #1e3a8a; --pc-text: #1e3a8a;
-        position: relative; overflow: hidden; display: flex; align-items: center;
-        min-height: 240px; padding: 34px 190px 34px 38px; border-radius: 26px;
-        background: #fff; box-shadow: 0 18px 40px -26px rgba(15, 23, 42, .45);
-        transition: transform .35s ease, box-shadow .35s ease;
-    }
-    .sp-pillar:hover { transform: translateY(-5px); box-shadow: 0 28px 50px -26px rgba(15, 23, 42, .5); }
-    .dark .sp-pillar { background: #1f2937; }
-    /* Accent line round the top-left corner */
-    .sp-pillar::before {
-        content: ""; position: absolute; left: 0; top: 0; width: 42%; height: 58%;
-        border-top: 5px solid var(--pc); border-left: 5px solid var(--pc);
-        /* Only the top and left sides: a stray right/bottom border showed as
-           a grey line cutting across the text on phones */
-        border-right: 0 !important; border-bottom: 0 !important;
-        border-top-left-radius: 26px; pointer-events: none;
-    }
-    /* Curved colour panel */
-    .sp-pillar-side {
-        position: absolute; top: 0; right: 0; bottom: 0; width: 120px;
-        background: var(--pc); border-radius: 50% 0 0 50% / 62% 0 0 62%;
-    }
-    .sp-pillar-badge {
-        position: absolute; top: 50%; right: 72px; transform: translateY(-50%);
-        display: inline-flex; align-items: center; justify-content: center;
-        width: 92px; height: 92px; border-radius: 50%; background: #fff;
-        box-shadow: 0 10px 26px -10px rgba(15, 23, 42, .45);
-        transition: transform .35s ease;
-    }
-    .sp-pillar-badge .material-symbols-outlined {
-        font-size: 42px; color: var(--pc-text);
-        font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 48;
-    }
-    .sp-pillar:hover .sp-pillar-badge { transform: translateY(-50%) scale(1.06); }
-    .sp-pillar-body { position: relative; z-index: 1; }
-    .sp-pillar-title {
-        color: var(--pc-text); font-size: 19px; font-weight: 600; line-height: 1.3;
-        letter-spacing: .04em; text-transform: uppercase;
-    }
-    .sp-pillar-text { margin: 10px 0 0; color: #4b5563; font-size: 16px; line-height: 1.65; }
-    .dark .sp-pillar-text { color: #d1d5db; }
-    .sp-pillar-points { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 6px; }
-    .sp-pillar-points li { display: flex; align-items: center; gap: 8px; margin: 0; color: #1f2937; font-size: 14.5px; font-weight: 600; }
-    .sp-pillar-points .material-symbols-outlined { font-size: 18px; color: var(--pc); }
-    .dark .sp-pillar-points li { color: #e5e7eb; }
+    .sp-head { max-width: 860px; margin-bottom: 44px; }
+    .sp-head h2 { text-wrap: balance; }
+    .sp-head p { max-width: 640px; margin-left: auto; margin-right: auto; text-wrap: balance; }
+    .sp-in { max-width: 1200px; margin: 0 auto; }
+    .sp-grid { display: grid; gap: 20px; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); }
+    .sp-card { padding: 24px 26px; border: 1px solid #e3e9f3; border-radius: 16px; background: #fff; }
+    .sp-card-title { color: #1e3a8a; font-size: 17px; font-weight: 600; line-height: 1.35; }
+    .sp-card p { margin: 8px 0 0; color: #5b6475; font-size: 14.5px; font-weight: 400; line-height: 1.65; }
+    .dark .sp-card { background: #1f2937; border-color: #374151; }
+    .dark .sp-card-title { color: #bfdbfe; }
+    .dark .sp-card p { color: #cbd5e1; }
+
+    /* The goal: one navy panel */
+    .sp-goal { margin-bottom: 20px; padding: 36px 40px; border-radius: 20px; background: linear-gradient(120deg, #172554, #1e3a8a 60%, #2547a8); }
+    .sp-goal-title { color: #fbbf24; font-family: var(--vvu-title-font); font-size: 22px; font-weight: 600; line-height: 1.3; }
+    .sp-goal p { margin: 10px 0 0; max-width: 980px; color: #fff; font-size: 18px; font-weight: 400; line-height: 1.7; }
+
+    /* Heritage: the years on one line */
+    .sp-years-title { margin: 52px 0 24px; color: #1e3a8a; font-family: var(--vvu-title-font); font-size: 26px; font-weight: 600; line-height: 1.3; text-align: center; }
+    .sp-years { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
+    .sp-years li { position: relative; margin: 0; padding: 0 10px; text-align: center; list-style: none; }
+    .sp-years li::before { content: ""; position: absolute; left: 0; right: 0; top: 43px; height: 2px; background: #cbd8ee; }
+    .sp-years li:first-child::before { left: 50%; }
+    .sp-years li:last-child::before { right: 50%; }
+    .sp-year { color: #1e3a8a; font-size: 22px; font-weight: 600; line-height: 30px; }
+    .sp-years li i { position: relative; display: block; width: 14px; height: 14px; margin: 7px auto 14px; border-radius: 50%; background: #f59e0b; }
+    .sp-years p { margin: 0; color: #5b6475; font-size: 13.5px; font-weight: 400; line-height: 1.5; }
+    .dark .sp-year, .dark .sp-years-title { color: #bfdbfe; }
+    .dark .sp-years p { color: #cbd5e1; }
+
+    /* Phases: three steps that grow darker */
+    .sp-phase { padding: 30px 28px 32px; border-radius: 18px; background: #3559a8; }
+    .sp-phase:nth-child(2) { background: #24478f; }
+    .sp-phase:nth-child(3) { background: #172554; }
+    .sp-phase-when { color: #fcd34d; font-size: 14px; font-weight: 600; line-height: 1.4; }
+    .sp-phase-title { margin-top: 10px; color: #fff; font-family: var(--vvu-title-font); font-size: 22px; font-weight: 600; line-height: 1.3; }
+    .sp-phase p { margin: 12px 0 0; color: #e6edfb; font-size: 15px; font-weight: 400; line-height: 1.65; }
+
+    /* Performance commitments */
+    .sp-commit { margin-top: 20px; padding: 36px 40px 40px; border-radius: 20px; background: #eaf0fb; }
+    .sp-commit-title { margin-bottom: 26px; color: #1e3a8a; font-family: var(--vvu-title-font); font-size: 24px; font-weight: 600; line-height: 1.3; }
+    .sp-commit .sp-grid { gap: 28px 36px; }
+    .sp-commit-value { color: #1e3a8a; font-size: 28px; font-weight: 600; line-height: 1.2; }
+    .sp-commit p { margin: 6px 0 0; color: #475569; font-size: 14.5px; font-weight: 400; line-height: 1.6; }
+    .dark .sp-commit { background: #1f2937; }
+    .dark .sp-commit-title, .dark .sp-commit-value { color: #bfdbfe; }
+    .dark .sp-commit p { color: #cbd5e1; }
+
+    /* 2030 picture: plain two-column list */
+    .sp-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; }
+    .sp-list > div { padding: 18px 0; border-top: 1px solid #dbe3f0; }
+    .sp-list p { margin: 5px 0 0; color: #5b6475; font-size: 14.5px; font-weight: 400; line-height: 1.6; }
+    .dark .sp-list > div { border-color: #374151; }
+    .dark .sp-list p { color: #cbd5e1; }
+
+    /* The document */
+    .sp-doc { overflow: hidden; border: 1px solid #d6deeb; border-radius: 18px; background: #fff; }
+    .sp-doc-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 18px 24px; }
+    .sp-doc-name { color: #1e3a8a; font-size: 16px; font-weight: 600; line-height: 1.4; }
+    .sp-doc-name small { display: block; color: #64748b; font-size: 13px; font-weight: 400; }
+    .sp-doc-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .sp-doc-btn { display: inline-block; padding: 10px 20px; border: 1px solid #1e3a8a; border-radius: 10px; color: #1e3a8a; font-size: 14px; font-weight: 600; line-height: 1.4; }
+    .sp-doc-btn--full { background: #1e3a8a; color: #fff; }
+    .sp-doc-btn:hover { background: #172554; border-color: #172554; color: #fff; }
+    .sp-doc iframe { display: block; width: 100%; height: 820px; border: 0; border-top: 1px solid #d6deeb; background: #e2e8f0; }
 
     @media (max-width: 1023px) {
         .sp-pillars { grid-template-columns: 1fr; max-width: 720px; }
+        .sp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .sp-grid--phases { grid-template-columns: 1fr; }
+        /* the years run down the page */
+        .sp-years { display: block; max-width: 460px; margin: 0 auto; }
+        .sp-years li { display: grid; grid-template-columns: 62px 14px 1fr; gap: 16px; align-items: start; padding: 0 0 22px; text-align: left; }
+        .sp-years li i { margin: 8px 0 0; }
+        .sp-years li::before, .sp-years li:first-child::before { left: 84px; right: auto; top: 15px; width: 2px; height: 100%; }
+        .sp-years li:last-child::before { display: none; }
+        .sp-years p { padding-top: 5px; font-size: 14.5px; }
     }
-    @media (max-width: 560px) {
-        .sp-pillar { min-height: 0; padding: 26px 104px 26px 24px; border-radius: 22px; }
-        .sp-pillar::before { border-top-width: 4px; border-left-width: 4px; border-top-left-radius: 22px; }
-        .sp-pillar-side { width: 70px; }
-        .sp-pillar-badge { width: 64px; height: 64px; right: 38px; }
-        .sp-pillar-badge .material-symbols-outlined { font-size: 30px; }
-        .sp-pillar-title { font-size: 16px; }
-        .sp-pillar-text { font-size: 14.5px; }
+    @media (max-width: 640px) {
+        .sp-head { margin-bottom: 30px; }
+        .sp-grid, .sp-list { grid-template-columns: minmax(0, 1fr); }
+        .sp-grid { gap: 14px; }
+        .sp-goal, .sp-commit { padding: 26px 22px; }
+        .sp-goal p { font-size: 16px; }
+        .sp-commit .sp-grid { gap: 20px; }
+        .sp-list > div { padding: 14px 0; }
+        .sp-doc-actions, .sp-doc-btn { flex: 1; text-align: center; }
+        /* phones show a PDF badly inside a page: the buttons open it instead */
+        .sp-doc iframe { display: none; }
     }
-    /* Closing band (CTA + foundation figures): a more compact scale than
+    /* Closing band (CTA): a more compact scale than
        the shared vvu-modern.css defaults */
     .sp-cta { padding: 52px 0 46px; }
     .sp-cta .vm-cta-heading { font-size: clamp(22px, 2.6vw, 32px); }
@@ -156,14 +196,9 @@ include 'includes/header.php';
     .sp-cta .vm-btn { padding: 11px 22px; font-size: 14.5px; }
     .sp-cta .vm-btn .material-symbols-outlined { font-size: 19px; }
     .sp-cta .vm-kicker { font-size: 12px; margin-bottom: 10px; }
-    .sp-cta .vm-stats { max-width: 880px; gap: 10px 28px; }
-    .sp-cta .vm-stat { padding-top: 14px; }
-    .sp-cta .vm-stat-value { font-size: clamp(24px, 2.6vw, 34px); }
-    .sp-cta .vm-stat-label { font-size: 11.5px; letter-spacing: .14em; line-height: 1.5; }
     @media (max-width: 767px) {
         .sp-cta { padding: 40px 0 36px; }
         .sp-cta .vm-cta-lead { font-size: 15px; }
-        .sp-cta .vm-stat-label { font-size: 10.5px; letter-spacing: .06em; }
     }
 </style>
 
@@ -253,18 +288,44 @@ include 'includes/header.php';
     </section>
     <?php endif; ?>
 
-    <!-- Strategic Pillars Section -->
+    <!-- Our foundation: goal, identity and heritage -->
     <section class="py-24 bg-gray-50 dark:bg-gray-950">
         <div class="container">
-            <div class="max-w-4xl mx-auto text-center mb-20">
-                <h2 class="text-4xl sm:text-5xl md:text-6xl font-black text-gray-900 dark:text-white mb-6"><?php echo spHeading($headings, 'pillars', 'heading', 'Our Strategic Pillars'); ?></h2>
-                <div class="h-2 w-40 bg-yellow-500 mx-auto rounded-full mb-8"></div>
-                <p class="text-2xl text-gray-600 dark:text-gray-400 font-medium leading-relaxed"><?php echo spHeading($headings, 'pillars', 'subheading'); ?></p>
+            <?php if (!empty($items['foundation'])) { spHead($headings, 'foundation', 'Our Foundation'); } ?>
+            <div class="sp-in">
+                <?php if (!empty($headings['goal']['subheading'])): ?>
+                <div class="sp-goal">
+                    <div class="sp-goal-title" role="heading" aria-level="3"><?php echo spHeading($headings, 'goal', 'heading'); ?></div>
+                    <p><?php echo spHeading($headings, 'goal', 'subheading'); ?></p>
+                </div>
+                <?php endif; ?>
+                <?php if (!empty($items['foundation'])): ?>
+                <div class="sp-grid">
+                    <?php foreach ($items['foundation'] as $it): ?>
+                    <div class="sp-card">
+                        <div class="sp-card-title" role="heading" aria-level="3"><?php echo $sp_text($it['title']); ?></div>
+                        <p><?php echo $sp_text($it['body']); ?></p>
+                    </div>
+                    <?php endforeach; ?>
+                </div>
+                <?php endif; ?>
+                <?php if ($stats): ?>
+                <div class="sp-years-title" role="heading" aria-level="3"><?php echo spHeading($headings, 'stats', 'heading', 'Our Heritage'); ?></div>
+                <ol class="sp-years" style="--n: <?php echo count($stats); ?>">
+                    <?php foreach ($stats as $stat): ?>
+                    <li><div class="sp-year"><?php echo $sp_text($stat['stat_value']); ?></div><i aria-hidden="true"></i><p><?php echo $sp_text($stat['stat_label']); ?></p></li>
+                    <?php endforeach; ?>
+                </ol>
+                <?php endif; ?>
             </div>
+        </div>
+    </section>
 
-            <!-- Wide cards: copy on the left, a coloured curved panel on the
-                 right with the icon in a white circle on its edge, and an
-                 accent line round the top-left corner, all in navy. -->
+    <!-- Strategic Pillars Section -->
+    <section class="py-24 bg-white dark:bg-gray-900">
+        <div class="container">
+            <?php spHead($headings, 'pillars', 'Our Strategic Pillars'); ?>
+
             <div class="sp-pillars">
                 <?php foreach ($pillars as $pillar): ?>
                 <div class="vm-feat vm-feat--plain">
@@ -274,12 +335,8 @@ include 'includes/header.php';
                     </div>
                     <div class="vm-feat-title" role="heading" aria-level="3"><?php echo htmlspecialchars(strip_tags($pillar['title'])); ?></div>
                     <p class="vm-feat-text"><?php echo htmlspecialchars(strip_tags($pillar['description'])); ?></p>
-                    <?php if ($pillar['feature_1'] || $pillar['feature_2']): ?>
-                    <ul class="vm-feat-list">
-                        <?php foreach (['feature_1', 'feature_2'] as $f): if (empty($pillar[$f])) continue; ?>
-                        <li><span class="vm-feat-list-text"><?php echo htmlspecialchars(strip_tags($pillar[$f])); ?></span></li>
-                        <?php endforeach; ?>
-                    </ul>
+                    <?php $by = trim(strip_tags($pillar['feature_1'] . ' ' . $pillar['feature_2'])); if ($by !== ''): ?>
+                    <div class="sp-by"><p><b>By 2030</b> <?php echo htmlspecialchars($by); ?></p></div>
                     <?php endif; ?>
                 </div>
                 <?php endforeach; ?>
@@ -287,45 +344,102 @@ include 'includes/header.php';
         </div>
     </section>
 
-    <!-- Implementation Timeline Section -->
-    <section class="py-24 bg-white dark:bg-gray-900 overflow-hidden">
+    <!-- Phases -->
+    <section class="py-24 bg-gray-50 dark:bg-gray-950">
         <div class="container">
-            <div class="max-w-4xl mx-auto text-center mb-16">
-                <h2 class="text-4xl sm:text-5xl md:text-6xl font-black text-gray-900 dark:text-white mb-6"><?php echo spHeading($headings, 'timeline', 'heading', 'Implementation Timeline'); ?></h2>
-                <p class="text-2xl text-gray-600 dark:text-gray-400 font-medium leading-relaxed"><?php echo spHeading($headings, 'timeline', 'subheading'); ?></p>
-            </div>
-
-            <div class="relative max-w-5xl mx-auto">
-                <!-- Vertical Line -->
-                <div class="absolute left-1/2 top-0 bottom-0 w-1 bg-blue-100 dark:bg-gray-800 -translate-x-1/2 hidden md:block"></div>
-
-                <div class="space-y-16">
-                    <?php 
-                    $timeline_count = count($timeline);
-                    foreach ($timeline as $index => $phase): 
-                        $is_odd = ($index % 2 == 0);
-                        $align_class = $is_odd ? 'md:flex-row' : 'md:flex-row-reverse';
-                        $text_align = $is_odd ? 'md:text-right' : 'md:text-left';
-                        $border_class = $is_odd ? 'border-r-8' : 'border-l-8';
-                    ?>
-                    <div class="relative flex flex-col <?php echo $align_class; ?> items-center gap-8">
-                        <div class="md:w-1/2 <?php echo $text_align; ?>">
-                            <div class="p-8 glass rounded-3xl shadow-xl <?php echo $border_class; ?> border-<?php echo strip_tags($phase['border_color']); ?>">
-                                <span class="text-xl font-black text-<?php echo strip_tags($phase['border_color']); ?> uppercase tracking-widest"><?php echo strip_tags($phase['phase_badge']); ?></span>
-                                <h4 class="text-3xl font-black text-gray-900 dark:text-white mt-2 mb-4"><?php echo strip_tags($phase['phase_title']); ?></h4>
-                                <p class="text-xl text-gray-600 dark:text-gray-400 leading-relaxed"><?php echo strip_tags($phase['phase_description']); ?></p>
-                            </div>
-                        </div>
-                        <div class="absolute left-1/2 -translate-x-1/2 w-10 h-10 bg-<?php echo strip_tags($phase['dot_color']); ?> rounded-full border-4 border-white dark:border-gray-900 z-10 hidden md:block"></div>
-                        <div class="md:w-1/2"></div>
-                    </div>
-                    <?php endforeach; ?>
+            <?php spHead($headings, 'timeline', 'Implementation Timeline'); ?>
+            <div class="sp-in sp-grid sp-grid--phases">
+                <?php foreach ($timeline as $phase): ?>
+                <div class="sp-phase">
+                    <div class="sp-phase-when"><?php echo $sp_text($phase['phase_badge']); ?></div>
+                    <div class="sp-phase-title" role="heading" aria-level="3"><?php echo $sp_text($phase['phase_title']); ?></div>
+                    <p><?php echo $sp_text($phase['phase_description']); ?></p>
                 </div>
+                <?php endforeach; ?>
             </div>
         </div>
     </section>
 
-    <!-- Call to action, with the foundation figures underneath -->
+    <!-- Accountability and commitments -->
+    <?php if (!empty($items['accountability']) || !empty($items['commitments'])): ?>
+    <section class="py-24 bg-white dark:bg-gray-900">
+        <div class="container">
+            <?php spHead($headings, 'accountability', 'Implementation and Accountability'); ?>
+            <div class="sp-in">
+                <div class="sp-grid">
+                    <?php foreach ($items['accountability'] ?? [] as $it): ?>
+                    <div class="sp-card">
+                        <div class="sp-card-title" role="heading" aria-level="3"><?php echo $sp_text($it['title']); ?></div>
+                        <p><?php echo $sp_text($it['body']); ?></p>
+                    </div>
+                    <?php endforeach; ?>
+                </div>
+                <?php if (!empty($items['commitments'])): ?>
+                <div class="sp-commit">
+                    <div class="sp-commit-title" role="heading" aria-level="3"><?php echo spHeading($headings, 'commitments', 'heading', 'Selected Performance Commitments'); ?></div>
+                    <div class="sp-grid">
+                        <?php foreach ($items['commitments'] as $it): ?>
+                        <div><div class="sp-commit-value"><?php echo $sp_text($it['title']); ?></div><p><?php echo $sp_text($it['body']); ?></p></div>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+                <?php endif; ?>
+            </div>
+        </div>
+    </section>
+    <?php endif; ?>
+
+    <!-- The University in 2030 -->
+    <?php if (!empty($items['picture2030'])): ?>
+    <section class="py-24 bg-gray-50 dark:bg-gray-950">
+        <div class="container">
+            <?php spHead($headings, 'picture2030', 'Valley View University in 2030'); ?>
+            <div class="sp-in">
+                <div class="sp-list">
+                    <?php foreach ($items['picture2030'] as $it): ?>
+                    <div>
+                        <div class="sp-card-title" role="heading" aria-level="3"><?php echo $sp_text($it['title']); ?></div>
+                        <p><?php echo $sp_text($it['body']); ?></p>
+                    </div>
+                    <?php endforeach; ?>
+                </div>
+                <?php if (!empty($items['shared'])): ?>
+                <div class="sp-years-title" role="heading" aria-level="3"><?php echo spHeading($headings, 'shared', 'heading', 'A Shared Commitment'); ?></div>
+                <div class="sp-grid" style="--n: 4">
+                    <?php foreach ($items['shared'] as $it): ?>
+                    <div class="sp-card">
+                        <div class="sp-card-title" role="heading" aria-level="4"><?php echo $sp_text($it['title']); ?></div>
+                        <p><?php echo $sp_text($it['body']); ?></p>
+                    </div>
+                    <?php endforeach; ?>
+                </div>
+                <?php endif; ?>
+            </div>
+        </div>
+    </section>
+    <?php endif; ?>
+
+    <!-- The document itself -->
+    <?php if ($plan_pdf !== ''): $plan_href = htmlspecialchars($plan_pdf, ENT_QUOTES, 'UTF-8'); ?>
+    <section class="py-24 bg-white dark:bg-gray-900" id="document">
+        <div class="container">
+            <?php spHead($headings, 'document', 'Read the Full Document'); ?>
+            <div class="sp-in sp-doc">
+                <div class="sp-doc-bar">
+                    <div class="sp-doc-name">Valley View University Strategic Plan
+                        <?php if (is_file(__DIR__ . '/' . $plan_pdf)): ?><small>PDF, <?php echo max(1, round(filesize(__DIR__ . '/' . $plan_pdf) / 1048576)); ?> MB</small><?php endif; ?></div>
+                    <div class="sp-doc-actions">
+                        <a class="sp-doc-btn" href="<?php echo $plan_href; ?>" target="_blank" rel="noopener">Open</a>
+                        <a class="sp-doc-btn sp-doc-btn--full" href="<?php echo $plan_href; ?>" download>Download</a>
+                    </div>
+                </div>
+                <iframe src="<?php echo $plan_href; ?>#view=FitH" title="Valley View University Strategic Plan" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+    <?php endif; ?>
+
+    <!-- Call to action -->
     <section class="vm-cta sp-cta">
         <div class="container">
             <?php if ($cta): ?>
@@ -344,23 +458,6 @@ include 'includes/header.php';
                     <a href="<?php echo htmlspecialchars(strip_tags($cta['button_2_url'])); ?>" class="vm-cx-btn vm-cx-btn--ghost"><?php echo htmlspecialchars(strip_tags($cta['button_2_text'])); ?></a>
                     <?php endif; ?>
                 </div>
-            </div>
-            <?php endif; ?>
-
-            <?php if (!empty($stats)): ?>
-            <div class="vm-cta-head" style="margin-top: <?php echo $cta ? '52px' : '0'; ?>;">
-                <span class="vm-kicker"><?php echo spHeading($headings, 'stats', 'heading', 'Our Foundation'); ?></span>
-                <?php $stats_sub = spHeading($headings, 'stats', 'subheading'); if ($stats_sub !== ''): ?>
-                <p class="vm-cta-lead" style="margin-top: 0;"><?php echo $stats_sub; ?></p>
-                <?php endif; ?>
-            </div>
-            <div class="vm-stats" style="--vm-cols: <?php echo max(1, min(count($stats), 4)); ?>; margin-top: 20px;">
-                <?php foreach ($stats as $stat): ?>
-                <div class="vm-stat">
-                    <span class="vm-stat-value"><?php echo htmlspecialchars(strip_tags($stat['stat_value'])); ?></span>
-                    <span class="vm-stat-label"><?php echo htmlspecialchars(strip_tags($stat['stat_label'])); ?></span>
-                </div>
-                <?php endforeach; ?>
             </div>
             <?php endif; ?>
         </div>

@@ -2,6 +2,7 @@
 require_once('../includes/db_connect.php');
 require_once('../includes/upload_helper.php');
 require_once __DIR__ . '/../includes/admin_auth.php';
+require_once __DIR__ . '/../includes/strategic_plan_content.php';
 
 if (!isset($_SESSION['admin_id'])) {
     header("Location: login.php");
@@ -10,6 +11,7 @@ if (!isset($_SESSION['admin_id'])) {
 
 $success = '';
 $error = '';
+$has_plan_items = vvu_strategic_install($pdo);
 
 // Handle form submissions
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -75,6 +77,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $success = "Stat updated successfully!";
         }
         
+        elseif ($action === 'update_strategic_item') {
+            $stmt = $pdo->prepare("UPDATE strategic_plan_items SET title=?, body=?, display_order=?, is_active=? WHERE id=? AND section_key <> '_previous'");
+            $stmt->execute([trim($_POST['title']), trim($_POST['body'] ?? ''), (int) $_POST['display_order'], isset($_POST['is_active']) ? 1 : 0, (int) $_POST['id']]);
+            $success = "Strategic Plan item updated successfully!";
+        }
+
         elseif ($action === 'update_strategic_cta') {
             $stmt = $pdo->prepare("UPDATE strategic_plan_cta SET cta_title_1=?, cta_title_2=?, cta_description=?, button_1_text=?, button_1_url=?, button_2_text=?, button_2_url=?, is_active=? WHERE id=?");
             $stmt->execute([$_POST['cta_title_1'], $_POST['cta_title_2'], $_POST['cta_description'], $_POST['button_1_text'], $_POST['button_1_url'], $_POST['button_2_text'], $_POST['button_2_url'], $_POST['is_active'] ?? 1, $_POST['id']]);
@@ -215,6 +223,7 @@ $strategic_pillars = $pdo->query("SELECT * FROM strategic_plan_pillars ORDER BY 
 $strategic_headings = $pdo->query("SELECT * FROM strategic_plan_section_headings ORDER BY display_order ASC")->fetchAll();
 $strategic_timeline = $pdo->query("SELECT * FROM strategic_plan_timeline ORDER BY display_order ASC")->fetchAll();
 $strategic_stats = $pdo->query("SELECT * FROM strategic_plan_stats ORDER BY display_order ASC")->fetchAll();
+$strategic_items = $has_plan_items ? $pdo->query("SELECT section_key, i.* FROM strategic_plan_items i WHERE section_key <> '_previous' ORDER BY display_order, id")->fetchAll(PDO::FETCH_GROUP | PDO::FETCH_ASSOC) : [];
 $strategic_cta = $pdo->query("SELECT * FROM strategic_plan_cta ORDER BY id DESC LIMIT 1")->fetch();
 
 // Fetch all data for Policies
@@ -518,7 +527,7 @@ include 'sidebar.php';
 
 <!-- Section headings on the Strategic Plan page -->
 <h4 style="margin-top:35px;"><i class="fa fa-heading" style="margin-right: 10px;"></i>Strategic Plan Section Headings</h4>
-<p style="color:#64748b;margin-top:-6px;">The headings above the Pillars, Timeline and Milestones sections.</p>
+<p style="color:#64748b;margin-top:-6px;">The heading and short text above each section of the page. &ldquo;goal&rdquo; is the navy Our 2030 Goal panel.</p>
 <?php foreach ($strategic_headings as $sh): ?>
 <form method="POST" class="mb-4" style="border:1px solid #e2e8f0;border-radius:12px;padding:20px;">
 <input type="hidden" name="action" value="update_strategic_heading">
@@ -574,11 +583,11 @@ include 'sidebar.php';
 <textarea name="description" class="form-control" rows="3" required><?php echo htmlspecialchars($pillar['description']); ?></textarea>
 </div>
 <div class="col-md-6 mb-3">
-<label class="form-label">Feature 1</label>
+<label class="form-label">Result by 2030</label>
 <input type="text" name="feature_1" class="form-control" value="<?php echo htmlspecialchars($pillar['feature_1']); ?>">
 </div>
 <div class="col-md-6 mb-3">
-<label class="form-label">Feature 2</label>
+<label class="form-label">More about the result (optional)</label>
 <input type="text" name="feature_2" class="form-control" value="<?php echo htmlspecialchars($pillar['feature_2']); ?>">
 </div>
 <div class="col-md-4 mb-3">
@@ -659,7 +668,7 @@ include 'sidebar.php';
 
 <!-- Impact Stats -->
 <div class="inn-title" style="margin-top: 40px;">
-<h4><i class="fa fa-chart-bar" style="margin-right: 10px;"></i>Impact Statistics</h4>
+<h4><i class="fa fa-chart-bar" style="margin-right: 10px;"></i>Our Heritage (years)</h4>
 </div>
 <?php foreach ($strategic_stats as $stat): ?>
 <form method="POST" class="row" style="padding: 20px; border: 1px solid #ddd; margin-bottom: 15px; border-radius: 6px;">
@@ -688,6 +697,39 @@ include 'sidebar.php';
 </div>
 </form>
 <?php endforeach; ?>
+
+<!-- Other sections of the 2026-2030 plan -->
+<?php foreach (vvu_strategic_sections() as $sec_key => $sec_label): if (empty($strategic_items[$sec_key])) continue; ?>
+<div class="inn-title" style="margin-top: 40px;">
+<h4><i class="fa fa-list" style="margin-right: 10px;"></i><?php echo htmlspecialchars($sec_label); ?></h4>
+</div>
+<?php foreach ($strategic_items[$sec_key] as $it): ?>
+<form method="POST" class="row" style="padding: 20px; border: 1px solid #ddd; margin-bottom: 15px; border-radius: 6px;">
+<input type="hidden" name="action" value="update_strategic_item">
+<input type="hidden" name="id" value="<?php echo $it['id']; ?>">
+<div class="col-md-10 mb-3">
+<label class="form-label">Title</label>
+<input type="text" name="title" class="form-control" maxlength="255" value="<?php echo htmlspecialchars($it['title']); ?>" required>
+</div>
+<div class="col-md-2 mb-3">
+<label class="form-label">Order</label>
+<input type="number" name="display_order" class="form-control" value="<?php echo $it['display_order']; ?>">
+</div>
+<div class="col-md-12 mb-3">
+<label class="form-label">Text</label>
+<textarea name="body" class="form-control" rows="2"><?php echo htmlspecialchars($it['body'] ?? ''); ?></textarea>
+</div>
+<div class="col-md-12 mb-3">
+<div class="form-check">
+<input type="checkbox" name="is_active" value="1" class="form-check-input" id="plan_item_<?php echo $it['id']; ?>" <?php echo $it['is_active'] ? 'checked' : ''; ?>>
+<label class="form-check-label" for="plan_item_<?php echo $it['id']; ?>">Show on the page</label>
+</div>
+</div>
+<div class="col-md-12">
+<button type="submit" class="btn btn-primary btn-sm"><i class="fa fa-save" style="margin-right: 8px;"></i>Update</button>
+</div>
+</form>
+<?php endforeach; endforeach; ?>
 
 <!-- CTA Section -->
 <div class="inn-title" style="margin-top: 40px;">
