@@ -87,8 +87,9 @@ if ($vvuraPending = vvura_pending_count($pdo)) {
 /* Research Office accounts (includes/admin_roles.php) look after researchers and
    their data. How the portal looks and is structured (page text, sections, stat
    tiles, highlights, partners, faculties, research areas, colours and icons)
-   stays with administrators. Enforced again below for saves and deletes. */
-$vvurOfficeTabs = ['scholars', 'publications', 'import', 'quality', 'reviews', 'accounts'];
+   stays with administrators, and so do Data Quality & Sync and Researcher
+   Accounts. Enforced again below for saves and deletes. */
+$vvurOfficeTabs = ['scholars', 'publications', 'import', 'reviews'];
 $vvurOfficeOnly = vvu_admin_role($pdo) === 'research';
 if ($vvurOfficeOnly) {
     $tabs = array_intersect_key($tabs, array_flip($vvurOfficeTabs));
@@ -365,6 +366,15 @@ function vvur_field_value(array $field, $name, array $existing = [])
         default:
             return isset($_POST[$name]) ? trim((string) $_POST[$name]) : '';
     }
+}
+
+// Data Quality & Sync and Researcher Accounts are for administrators only:
+// turn the Research Office away from both the pages and their actions.
+if ($vvurOfficeOnly && (
+        in_array($_GET['tab'] ?? '', ['quality', 'accounts'], true)
+        || ($_SERVER['REQUEST_METHOD'] === 'POST' && preg_match('/^(q|acct)_/', (string) ($_POST['action'] ?? '')))
+    )) {
+    vvur_redirect('scholars', 'danger', 'Only a website administrator can do that.');
 }
 
 // Data quality, sync and review actions (q_*, rv_*) live in their own include.
