@@ -1,6 +1,9 @@
 <?php
 require_once('../includes/db_connect.php');
 require_once __DIR__ . '/../includes/admin_auth.php';
+require_once('../includes/upload_helper.php');
+require_once('../includes/image_helper.php');
+require_once('../includes/homepage_cards.php');
 
 if (!isset($_SESSION['admin_id'])) {
     header("Location: login.php");
@@ -9,6 +12,7 @@ if (!isset($_SESSION['admin_id'])) {
 
 $action = $_GET['action'] ?? 'edit';
 $id = $_GET['id'] ?? null;
+$has_picture = vvu_study_install($pdo);
 
 if (isset($_GET['delete'])) {
     try {
@@ -31,9 +35,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $btn2_text = $_POST['btn2_text'];
         $btn2_link = $_POST['btn2_link'];
         $btn2_style = $_POST['btn2_style'];
-        $accent_color = $_POST['accent_color'];
+        $accent_color = $_POST['accent_color'] ?? '#006B3F';
         $display_order = $_POST['display_order'];
         $is_active = isset($_POST['is_active']) ? 1 : 0;
+
+        // A pasted Google Photos link becomes its image URL; an upload still wins.
+        $image_url = vvu_resolve_image_link($_POST['image_url'] ?? '', $link_error);
+        $uploaded = handleAdminFileUpload($_FILES['image_file'] ?? null, 'homepage_cards');
+        if ($uploaded) {
+            if (!preg_match('/\.(jpe?g|png|gif|webp)$/i', $uploaded)) {
+                throw new Exception('Please choose a picture (JPG, PNG or WebP).');
+            }
+            $image_url = $uploaded;
+        } elseif (vvu_last_upload_error()) {
+            throw new Exception(vvu_take_upload_error() ?: vvu_last_upload_error());
+        } elseif ($image_url === null) {
+            throw new Exception('Image link: ' . $link_error);
+        }
         
         if ($action === 'add') {
             $sql = "INSERT INTO homepage_study_options 
@@ -48,6 +66,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt = $pdo->prepare($sql);
             $stmt->execute([$title, $description, $btn1_text, $btn1_link, $btn1_style, $btn2_text, $btn2_link, $btn2_style, $accent_color, $display_order, $is_active, $id]);
         }
+
+        if ($has_picture) {
+            $image_url = mb_substr((string) $image_url, 0, 500);
+            $is_cutout = vvu_deck_is_cutout($image_url) ? 1 : 0;
+            $fit = vvu_discover_fit(['is_cutout' => $is_cutout] + $_POST);
+            $pdo->prepare("UPDATE homepage_study_options SET image_url = ?, style = ?, is_cutout = ?, image_zoom = ?, image_x = ?, image_y = ? WHERE id = ?")
+                ->execute([$image_url, vvu_deck_posted_style(null), $is_cutout, $fit['zoom'], $fit['x'], $fit['y'], $action === 'add' ? $pdo->lastInsertId() : $id]);
+        }
         
         header("Location: manage_homepage_content.php?tab=study");
         exit();
@@ -61,6 +87,9 @@ if ($action === 'edit' && $id) {
     $stmt = $pdo->prepare("SELECT * FROM homepage_study_options WHERE id = ?");
     $stmt->execute([$id]);
     $option = $stmt->fetch();
+}
+if (isset($error) && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    $option = array_merge($option ?: [], $_POST, ['is_active' => isset($_POST['is_active']) ? 1 : 0]);
 }
 
 include 'header.php';
@@ -80,20 +109,15 @@ include 'sidebar.php';
                     <div class="dashboard-card">
                         <div class="card-body">
                             <?php if (isset($error)): ?>
-                                <div class="alert alert-danger"><?php echo $error; ?></div>
+                                <div class="alert alert-danger"><?php echo htmlspecialchars($error); ?></div>
                             <?php endif; ?>
                             
-                            <form method="POST">
+                            <form method="POST" enctype="multipart/form-data">
                                 <div class="row">
-                                    <div class="col-md-8 mb-3">
+                                    <div class="col-12 mb-3">
                                         <label class="form-label">Title *</label>
                                         <input type="text" name="title" class="form-control" 
                                                value="<?php echo htmlspecialchars($option['title'] ?? ''); ?>" required>
-                                    </div>
-                                    <div class="col-md-4 mb-3">
-                                        <label class="form-label">Accent Color</label>
-                                        <input type="color" name="accent_color" class="form-control form-control-color w-100" 
-                                               value="<?php echo htmlspecialchars($option['accent_color'] ?? '#006B3F'); ?>">
                                     </div>
                                 </div>
                                 
@@ -102,6 +126,34 @@ include 'sidebar.php';
                                     <textarea name="description" class="form-control" rows="4" required><?php echo htmlspecialchars($option['description'] ?? ''); ?></textarea>
                                 </div>
                                 
+                                <?php if ($has_picture): $item = $option; ?>
+                                <hr class="my-4">
+                                <h6>Picture</h6>
+                                <div class="mb-3">
+                                    <label class="form-label">Upload a picture</label>
+                                    <input type="file" name="image_file" class="form-control" accept="image/*" data-crop="1/1">
+                                    <small class="text-muted">A picture with the background removed (PNG or WebP) stands free on the card; choose &ldquo;Keep original&rdquo; for those. An ordinary photo gets a slanted edge.</small>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Or an image link (Google Photos link or image address)</label>
+                                    <input type="text" name="image_url" class="form-control" value="<?php echo htmlspecialchars($option['image_url'] ?? ''); ?>">
+                                    <small class="text-muted">Empty this box to show the card without a picture.</small>
+                                </div>
+                                <?php include __DIR__ . '/includes/picture_fit.php'; ?>
+                                <style>
+                                /* The preview in the shape of the Choose Your Path card */
+                                .cf-stage { padding-top: 32px; }
+                                .cf-card { max-width: 577px; height: 292px; border-radius: 22px; }
+                                .is-photo > .cf-clip { width: 40%; border-radius: 0 22px 22px 0; clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%); }
+                                .is-cut > .cf-clip { clip-path: inset(-30px 0 0 0 round 0 0 22px 22px); }
+                                .is-cut > .cf-clip img { right: 0; width: 44%; height: calc(100% + 26px); }
+                                .cf-words { flex-direction: column-reverse; width: 61%; padding-left: 34px; }
+                                .cf-words div { max-width: 306px; font-size: 14.5px; line-height: 1.6; }
+                                .cf-words .cf-title { max-width: none; margin: 0 0 12px; font-size: 24px; }
+                                </style>
+                                <?php $picker_value = $option['style'] ?? ''; $picker_auto = true; include __DIR__ . '/includes/card_colour_picker.php'; ?>
+                                <?php endif; ?>
+
                                 <hr class="my-4">
                                 <h6>Button 1 (Outline)</h6>
                                 <div class="row mb-3">

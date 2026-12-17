@@ -149,21 +149,61 @@ function vvu_discover_fit(array $card): array
     ];
 }
 
-/** Adds the colour, cut-out and picture size columns to the Discover More cards when missing. */
-function vvu_discover_install(PDO $pdo): bool
+/** Adds the colour, cut-out and picture size columns to a homepage card table when missing. */
+function vvu_card_columns(PDO $pdo, string $table, array $more = []): bool
 {
     try {
-        foreach (['style' => 'VARCHAR(20) DEFAULT NULL', 'is_cutout' => 'TINYINT(1) NOT NULL DEFAULT 0',
+        foreach ($more + ['style' => 'VARCHAR(20) DEFAULT NULL', 'is_cutout' => 'TINYINT(1) NOT NULL DEFAULT 0',
                   'image_zoom' => 'SMALLINT NOT NULL DEFAULT 100', 'image_x' => 'SMALLINT NOT NULL DEFAULT 0', 'image_y' => 'SMALLINT NOT NULL DEFAULT 0'] as $col => $type) {
-            if (!$pdo->query("SHOW COLUMNS FROM homepage_discover_cards LIKE '$col'")->fetch()) {
-                $pdo->exec("ALTER TABLE homepage_discover_cards ADD COLUMN $col $type");
+            if (!$pdo->query("SHOW COLUMNS FROM $table LIKE '$col'")->fetch()) {
+                $pdo->exec("ALTER TABLE $table ADD COLUMN $col $type");
             }
         }
         return true;
     } catch (PDOException $e) {
-        error_log('VVU: discover card colour: ' . $e->getMessage());
+        error_log("VVU: $table card columns: " . $e->getMessage());
         return false;
     }
+}
+
+function vvu_discover_install(PDO $pdo): bool
+{
+    return vvu_card_columns($pdo, 'homepage_discover_cards');
+}
+
+/** The picture a Choose Your Path card starts with, by its place in the row. */
+function vvu_study_picture_default(int $index): array
+{
+    $start = [
+        ['image_url' => 'images/deck/hall.webp', 'is_cutout' => 1, 'image_zoom' => 116, 'image_x' => 5],
+        ['image_url' => 'images/deck/student.webp', 'is_cutout' => 1, 'image_zoom' => 100, 'image_x' => 0],
+    ];
+    return $start[$index] ?? ['image_url' => '', 'is_cutout' => 0, 'image_zoom' => 100, 'image_x' => 0];
+}
+
+/** Adds the picture and colour columns to the Choose Your Path cards, once, with the starting pictures. */
+function vvu_study_install(PDO $pdo): bool
+{
+    try {
+        $first = !$pdo->query("SHOW COLUMNS FROM homepage_study_options LIKE 'image_url'")->fetch();
+    } catch (PDOException $e) {
+        return false;
+    }
+    // image_url goes last, so a half-finished run is picked up again next time.
+    if (!vvu_card_columns($pdo, 'homepage_study_options')) {
+        return false;
+    }
+    if ($first) {
+        if (!vvu_card_columns($pdo, 'homepage_study_options', ['image_url' => "VARCHAR(500) NOT NULL DEFAULT ''"])) {
+            return false;
+        }
+        $set = $pdo->prepare("UPDATE homepage_study_options SET image_url = ?, is_cutout = ?, image_zoom = ?, image_x = ? WHERE id = ?");
+        foreach ($pdo->query("SELECT id FROM homepage_study_options WHERE is_active = 1 ORDER BY display_order")->fetchAll(PDO::FETCH_COLUMN) as $i => $id) {
+            $pic = vvu_study_picture_default($i);
+            $set->execute([$pic['image_url'], $pic['is_cutout'], $pic['image_zoom'], $pic['image_x'], $id]);
+        }
+    }
+    return true;
 }
 
 /** The cards the section was launched with. */

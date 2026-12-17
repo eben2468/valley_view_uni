@@ -415,90 +415,47 @@ function vvuSectionSubtitle($sections, $key, $default) {
     line-height: 1;
 }
 
-/* ── Study options: a coloured back panel shows along the left and bottom
-   of a white card that sits over it, with its top-left corner cut on a
-   slant. ── */
-.vvu-study-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px;
-    max-width: 1200px;
-    margin: 0 auto;
+/* ── Study options: two large gradient cards, the same family as the banner
+   and Discover More cards. Words and two buttons on the left; on the right a
+   cut-out that rises a little above the card, or a photo with a slanted edge.
+   Colours: vvu_discover_style(). ── */
+.vvu-study-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 26px; max-width: 1180px; margin: 0 auto; }
+.vvu-study-card { position: relative; display: flex; align-items: center; min-height: 292px; border-radius: 22px; isolation: isolate; background: var(--c-grad); color: var(--c-title); box-shadow: 0 14px 26px -20px rgba(15, 23, 42, .5); }
+.vvu-study-ring { position: absolute; inset: 0; z-index: -2; overflow: hidden; border-radius: inherit; }
+.vvu-study-ring::before { content: ""; position: absolute; right: 2%; bottom: -70px; width: 290px; height: 290px; border-radius: 50%; background: #fff; opacity: .1; }
+.vvu-study-cut { position: absolute; z-index: -1; inset: 0; clip-path: inset(-30px 0 0 0 round 0 0 22px 22px); }
+.vvu-study-cut img { position: absolute; right: 0; bottom: 0; width: 44%; height: calc(100% + 26px); max-width: none; object-fit: contain; object-position: 50% 100%; transform-origin: 50% 100%; translate: var(--px, 0%) var(--py, 0%); scale: var(--pz, 1); }
+.vvu-study-edge, .vvu-study-photo { position: absolute; z-index: -1; top: 0; right: 0; bottom: 0; width: 40%; overflow: hidden; border-radius: 0 22px 22px 0; clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%); }
+.vvu-study-edge { width: calc(40% + 4px); background: #fff; opacity: .35; }
+.vvu-study-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--px, 50%) var(--py, 50%); transform-origin: var(--px, 50%) var(--py, 50%); scale: var(--pz, 1); }
+.vvu-study-body { width: 61%; padding: 32px 0 32px 34px; }
+.vvu-study-body.is-wide { width: 100%; padding-right: 34px; }
+.vvu-study-title { font-family: var(--vvu-title-font) !important; font-size: 24px; font-weight: 600; line-height: 1.18; color: var(--c-title); text-wrap: balance; }
+.vvu-study-desc { max-width: 306px; margin: 12px 0 22px; font-size: 14.5px; font-weight: 400; line-height: 1.6; color: var(--c-title); opacity: .92; }
+.is-wide .vvu-study-desc { max-width: none; }
+.vvu-study-btns { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.vvu-study-btn { padding: 9px 18px; border: 1.5px solid var(--c-dot); border-radius: 999px; font-size: 13px; font-weight: 600; line-height: 1.4; text-align: center; white-space: nowrap; text-decoration: none !important; transition: background .25s ease, color .25s ease; }
+.vvu-study-btn-filled, .vvu-study-btn-outline:hover { background: var(--c-dot); color: var(--c-arrow) !important; }
+.vvu-study-btn-outline { border-color: currentColor; color: var(--c-title) !important; }
+.vvu-study-btn-outline:hover { border-color: var(--c-dot); }
+.vvu-study-btn-filled:hover { background: #fff; border-color: #fff; color: #172554 !important; }
+.vvu-study-btn:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+@media (max-width: 1199px) {
+    .vvu-study-body { width: 60%; padding-left: 26px; }
+    .vvu-study-title { font-size: 22px; }
+    .vvu-study-desc { font-size: 13.5px; }
 }
-.vvu-study-card {
-    position: relative;
-    padding: 0 0 18px 44px;
-}
-.vvu-study-back {
-    position: absolute;
-    left: 0; right: 18px; top: 34px; bottom: 0;
-    border-radius: 24px;
-    background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 60%, #172554 100%);
-    box-shadow: 0 22px 40px -26px rgba(23, 37, 84, .7);
-}
-.vvu-study-card:nth-child(even) .vvu-study-back {
-    background: linear-gradient(135deg, #fcd34d 0%, #fbbf24 45%, #f59e0b 100%);
-    box-shadow: 0 22px 40px -26px rgba(180, 83, 9, .6);
-}
-/* drop-shadow (not box-shadow) so the shadow follows the slanted corner */
-.vvu-study-front {
-    position: relative; z-index: 2;
-    padding: 34px 40px 32px;
-    text-align: center;
-    background: #fff;
-    border-radius: 24px;
-    clip-path: polygon(64px 0, 100% 0, 100% 100%, 0 100%, 0 64px);
-}
-.vvu-study-card { filter: drop-shadow(0 18px 26px rgba(15, 23, 42, .14)); }
-
-.vvu-study-title {
-    margin: 0 0 16px;
-    color: #1e3a8a;
-    font-size: 1.9rem;
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
-    line-height: 1.2;
-}
-.vvu-study-desc {
-    font-size: 1.35rem;
-    color: #444;
-    line-height: 1.7;
-    margin: 0 0 24px;
-}
-.vvu-study-btns {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-    justify-content: center;
-}
-.vvu-study-btn {
-    padding: 12px 24px;
-    font-size: 1rem;
-    font-weight: 800;
-    letter-spacing: 0.03em;
-    text-decoration: none;
-    border-radius: 999px;
-    transition: all 0.3s;
-    display: inline-block;
-}
-.vvu-study-btn-outline {
-    background: transparent;
-    border: 2px solid #1e3a8a;
-    color: #1e3a8a;
-}
-.vvu-study-btn-outline:hover {
-    background: #1e3a8a;
-    color: #fff !important;
-}
-.vvu-study-btn-filled {
-    background: #1e3a8a;
-    color: #fff;
-    border: 2px solid #1e3a8a;
-}
-.vvu-study-btn-filled:hover {
-    opacity: 0.85;
-    transform: translateY(-2px);
-    color: #fff;
+@media (max-width: 991px) { .vvu-study-grid { grid-template-columns: minmax(0, 580px); justify-content: center; } }
+@media (max-width: 520px) {
+    .vvu-study-grid { gap: 38px; }
+    .vvu-study-card { min-height: 250px; border-radius: 18px; }
+    .vvu-study-cut { clip-path: inset(-30px 0 0 0 round 0 0 18px 18px); }
+    .vvu-study-photo, .vvu-study-edge { border-radius: 0 18px 18px 0; }
+    .vvu-study-body { width: 59%; padding: 24px 0 24px 20px; }
+    .vvu-study-title { font-size: 19px; }
+    .vvu-study-desc { margin: 8px 0 16px; font-size: 12.5px; line-height: 1.5; }
+    .vvu-study-btns { gap: 8px; }
+    .vvu-study-btn { padding: 7px 15px; font-size: 12px; }
 }
 
 /* ── Popular programs: compact split cards of one fixed size. The photo
@@ -737,7 +694,6 @@ function vvuSectionSubtitle($sections, $key, $default) {
 }
 @media (max-width: 768px) {
     .vvu-stats-grid { grid-template-columns: repeat(2, 1fr); }
-    .vvu-study-grid { grid-template-columns: 1fr; gap: 28px; }
 
     .vvu-stats-text { font-size: 1.05rem; padding: 0 15px; }
     .vvu-stat-value { font-size: 2rem; }
@@ -750,12 +706,6 @@ function vvuSectionSubtitle($sections, $key, $default) {
 }
 @media (max-width: 480px) {
     .vvu-stats-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
-    .vvu-study-btns { flex-direction: column; }
-    .vvu-study-btn { text-align: center; }
-    .vvu-study-card { padding-left: 28px; }
-    .vvu-study-front { padding: 28px 24px 24px; clip-path: polygon(44px 0, 100% 0, 100% 100%, 0 100%, 0 44px); }
-    .vvu-study-title { font-size: 1.5rem; }
-    .vvu-study-desc { font-size: 1.2rem; }
     .hp-prog { height: auto; min-height: 156px; }
     .hp-prog-media { flex: 0 0 116px; }
     .hp-prog-body { padding: 12px 12px 12px 13px; }
@@ -995,25 +945,31 @@ document.addEventListener('DOMContentLoaded', function() {
             <span class="hp-kicker">Study With Us</span>
             <div class="hp-heading" role="heading" aria-level="2">Choose Your Path</div>
         </div>
-        <!-- Each path: a coloured back panel with a white card laid over it
-             whose top-left corner is cut on a slant -->
         <div class="vvu-study-grid">
             <?php foreach ($study_options as $i => $opt):
                 // A mis-encoded em dash is stored as " ù " in some descriptions
                 $desc = str_replace(' ù ', ' — ', strip_tags($opt['description']));
+                $opt += vvu_study_picture_default($i);
+                $s_style = vvu_discover_style($opt['style'] ?? null, $i);
+                $s_fit = vvu_discover_fit($opt);
+                $s_cut = !empty($opt['is_cutout']);
+                $s_pic = trim(strip_tags((string) $opt['image_url']));
             ?>
-            <div class="vvu-study-card">
-                <span class="vvu-study-back" aria-hidden="true"></span>
-                <div class="vvu-study-front">
-                    <h3 class="vvu-study-title"><?php echo strip_tags($opt['title']); ?></h3>
+            <div class="vvu-study-card" style="--c-grad:<?php echo $s_style['gradient']; ?>;--c-title:<?php echo $s_style['title']; ?>;--c-dot:<?php echo $s_style['dot']; ?>;--c-arrow:<?php echo $s_style['arrow']; ?>">
+                <div class="vvu-study-ring" aria-hidden="true"></div>
+                <?php if ($s_pic !== '' && $s_cut): ?>
+                <div class="vvu-study-cut"><img style="--pz:<?php echo $s_fit['zoom'] / 100; ?>;--px:<?php echo $s_fit['x']; ?>%;--py:<?php echo $s_fit['y']; ?>%" src="<?php echo htmlspecialchars(vvu_img_src($s_pic, $s_fit['zoom'] > 130 ? 1600 : 800)); ?>" alt="" loading="lazy"></div>
+                <?php elseif ($s_pic !== ''): ?>
+                <div class="vvu-study-edge"></div>
+                <div class="vvu-study-photo"><img style="--pz:<?php echo $s_fit['zoom'] / 100; ?>;--px:<?php echo 50 - $s_fit['x']; ?>%;--py:<?php echo 50 - $s_fit['y']; ?>%" src="<?php echo htmlspecialchars(vvu_img_src($s_pic, 1200)); ?>" alt="" loading="lazy"></div>
+                <?php endif; ?>
+                <div class="vvu-study-body<?php echo $s_pic === '' ? ' is-wide' : ''; ?>">
+                    <div class="vvu-study-title" role="heading" aria-level="3"><?php echo htmlspecialchars(strip_tags($opt['title'])); ?></div>
                     <p class="vvu-study-desc"><?php echo htmlspecialchars($desc); ?></p>
                     <div class="vvu-study-btns">
-                        <?php if (!empty($opt['btn1_text'])): ?>
-                        <a href="<?php echo strip_tags($opt['btn1_link']); ?>" class="vvu-study-btn vvu-study-btn-outline"><?php echo htmlspecialchars(ucwords(strtolower(strip_tags($opt['btn1_text'])))); ?></a>
-                        <?php endif; ?>
-                        <?php if (!empty($opt['btn2_text'])): ?>
-                        <a href="<?php echo strip_tags($opt['btn2_link']); ?>" class="vvu-study-btn vvu-study-btn-filled"><?php echo htmlspecialchars(ucwords(strtolower(strip_tags($opt['btn2_text'])))); ?></a>
-                        <?php endif; ?>
+                        <?php foreach ([1 => 'outline', 2 => 'filled'] as $n => $look): if (empty($opt["btn{$n}_text"])) continue; ?>
+                        <a href="<?php echo htmlspecialchars(strip_tags((string) $opt["btn{$n}_link"])); ?>" class="vvu-study-btn vvu-study-btn-<?php echo ($opt["btn{$n}_style"] ?? $look) === 'filled' ? 'filled' : 'outline'; ?>"><?php echo htmlspecialchars(ucwords(strtolower(strip_tags($opt["btn{$n}_text"])))); ?></a>
+                        <?php endforeach; ?>
                     </div>
                 </div>
             </div>

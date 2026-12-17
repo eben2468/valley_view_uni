@@ -903,7 +903,7 @@ $stats = [
                                                 <tr>
                                                     <th>Order</th>
                                                     <th>Title</th>
-                                                    <th>Accent</th>
+                                                    <th>Colour</th>
                                                     <th>Buttons</th>
                                                     <th>Status</th>
                                                     <th>Actions</th>
@@ -915,8 +915,8 @@ $stats = [
                                                     <td><?php echo $option['display_order']; ?></td>
                                                     <td><strong><?php echo htmlspecialchars($option['title']); ?></strong></td>
                                                     <td>
-                                                        <span class="d-inline-block rounded-circle" style="width:15px; height:15px; background:<?php echo $option['accent_color']; ?>; border:1px solid #ccc;"></span>
-                                                        <small class="ms-1"><?php echo $option['accent_color']; ?></small>
+                                                        <?php $s_colour = vvu_discover_style($option['style'] ?? null, $study_n = isset($study_n) ? $study_n + 1 : 0); ?>
+                                                        <span class="d-inline-block rounded" style="width:54px; height:20px; background:<?php echo $s_colour['gradient']; ?>;"></span>
                                                     </td>
                                                     <td>
                                                         <div class="d-flex flex-column gap-1">
