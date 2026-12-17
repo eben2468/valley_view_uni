@@ -780,12 +780,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $gs = vvur_google_scholar_profile((string) ($_POST['gs_id'] ?? ''));
                         $result = ['ok' => $gs['ok'], 'error' => $gs['error'], 'items' => $gs['items']];
                         break;
+                    case 'platforms':
+                        @set_time_limit(150);
+                        $pfId = (int) ($_POST['attach_scholar'] ?? 0);
+                        $st = $pdo->prepare("SELECT full_name, orcid FROM research_scholars WHERE id = ?");
+                        $st->execute([$pfId]);
+                        $who = $st->fetch(PDO::FETCH_ASSOC) ?: ['full_name' => '', 'orcid' => ''];
+                        $pfName = trim((string) ($_POST['pf_name'] ?? '')) ?: $who['full_name'];
+                        $result = vvur_platform_search((string) ($_POST['pf_platform'] ?? 'all'),
+                            trim((string) ($_POST['pf_orcid'] ?? '')) ?: (string) $who['orcid'], $pfName);
+                        $result['items'] = array_slice($result['items'], 0, 250);
+                        foreach ($result['items'] as $i => $item) {
+                            $result['items'][$i]['_check'] = vvur_import_note($item, $pfName);
+                        }
+                        break;
+                    case 'file':
                     case 'researchgate':
-                        $rg = vvur_researchgate_profile((string) ($_POST['rg_url'] ?? ''));
-                        vvur_redirect('import', $rg['ok'] ? 'success' : 'warning',
-                            $rg['ok']
-                                ? 'ResearchGate profile read. Paste the URL onto the researcher\'s record to link it from their page.'
-                                : $rg['error']);
+                        @set_time_limit(120);
+                        $rgScholar = (int) ($_POST['attach_scholar'] ?? 0);
+                        $rgUrl = vvur_researchgate_url($_POST['rg_url'] ?? '');
+                        if ($rgScholar && $rgUrl !== '') {
+                            $pdo->prepare("UPDATE research_scholars SET researchgate_url = ? WHERE id = ?")->execute([$rgUrl, $rgScholar]);
+                        }
+                        $result = vvur_import_items(vvur_import_input());
+                        if ($result['ok']) {
+                            $result['items'] = vvur_crossref_complete($pdo, array_slice($result['items'], 0, 200), $result['titles_only']);
+                            if (!$result['items']) {
+                                $result['error'] = 'None of those titles were recognised. Check the spelling, or paste the whole ResearchGate page.';
+                            }
+                            foreach ($result['items'] as $i => $item) {
+                                $result['items'][$i]['_check'] = $rgScholar ? vvur_import_note($item, $scholarOptions[$rgScholar] ?? '') : (empty($item['_unsure']) ? '' : vvur_import_note($item, ''));
+                            }
+                        }
                         break;
                 }
 
@@ -810,7 +836,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 $new = count(array_filter($result['items'], static function ($i) { return empty($i['_duplicate_of']); }));
                 vvur_redirect('import', 'success',
-                    count($result['items']) . ' record(s) read — ' . $new . ' of them new. Review and confirm below.');
+                    count($result['items']) . ' record(s) read — ' . $new . ' of them new. Review and confirm below.'
+                    . (!empty($result['missed']) ? ' Did not answer this time: ' . implode(', ', $result['missed']) . '.' : ''));
                 break;
 
             /* ---------------------------------------------------------- */
@@ -1380,6 +1407,14 @@ function vvur_delete_link($type, $id, $what, $csrf)
                             </div>
                         </form>
 
+                        <?php if ($editId): ?>
+                            <div class="mt-3 pt-3 border-top">
+                                <a class="btn btn-outline-secondary" href="manage_research.php?tab=import&scholar=<?php echo (int) $editId; ?>">
+                                    <i class="fas fa-cloud-arrow-down me-1"></i> Import this researcher's publications
+                                </a>
+                            </div>
+                        <?php endif; ?>
+
                         <?php if ($editId && !empty($editRow['google_scholar_id'])): ?>
                             <form method="post" class="mt-3 pt-3 border-top">
                                 <?php echo vvu_csrf_field(); ?>
@@ -1725,7 +1760,7 @@ function vvur_delete_link($type, $id, $what, $csrf)
                         <table class="table table-sm table-hover align-middle mb-0">
                             <thead class="table-light sticky-top">
                                 <tr>
-                                    <th style="width:36px"><input class="form-check-input" type="checkbox" id="pickAll" checked></th>
+                                    <th style="width:36px"><input class="form-check-input" type="checkbox" id="pickAll" <?php echo array_filter(array_column($preview['items'], '_check')) ? '' : 'checked'; ?>></th>
                                     <th>Title</th>
                                     <th>Authors</th>
                                     <th>Venue</th>
@@ -1739,9 +1774,9 @@ function vvur_delete_link($type, $id, $what, $csrf)
                                     <tr class="<?php echo !empty($item['_duplicate_of']) ? 'table-warning' : ''; ?>">
                                         <td>
                                             <input class="form-check-input pick" type="checkbox" name="pick[]"
-                                                   value="<?php echo (int) $i; ?>" checked>
+                                                   value="<?php echo (int) $i; ?>" <?php echo empty($item['_check']) ? 'checked' : ''; ?>>
                                         </td>
-                                        <td style="max-width:380px"><?php echo h($item['title']); ?></td>
+                                        <td style="max-width:380px"><?php echo h($item['title']); ?><?php if (!empty($item['_from'])): ?><small class="d-block text-muted">Found in <?php echo h(implode(', ', $item['_from'])); ?></small><?php endif; ?></td>
                                         <td style="max-width:220px"><small class="text-muted"><?php echo h(mb_substr((string) $item['authors'], 0, 90)); ?></small></td>
                                         <td style="max-width:200px"><small class="text-muted"><?php echo h(mb_substr((string) $item['venue'], 0, 60)); ?></small></td>
                                         <td class="text-end"><?php echo $item['pub_year'] ? (int) $item['pub_year'] : '—'; ?></td>
@@ -1752,6 +1787,7 @@ function vvur_delete_link($type, $id, $what, $csrf)
                                             <?php else: ?>
                                                 <span class="badge bg-success-subtle text-success">New</span>
                                             <?php endif; ?>
+                                            <?php if (!empty($item['_check'])): ?><small class="d-block text-danger mt-1"><?php echo h($item['_check']); ?></small><?php endif; ?>
                                         </td>
                                     </tr>
                                 <?php endforeach; ?>
@@ -1771,7 +1807,11 @@ function vvur_delete_link($type, $id, $what, $csrf)
         <div class="alert alert-info">
             <h3 class="h6 fw-bold"><i class="fas fa-circle-info me-1"></i> Which source should I use?</h3>
             <p class="mb-2">
-                <strong>OpenAlex</strong> first — it is the one source that knows what
+                For <strong>one researcher</strong>, use the search below: it looks in all the open
+                platforms together.
+            </p>
+            <p class="mb-2">
+                For the <strong>whole University</strong>, use <strong>OpenAlex</strong> first — it is the one source that knows what
                 &ldquo;Valley View University&rdquo; <em>is</em>, so a single run returns the whole
                 institutional corpus with citation counts attached. This portal's catalogue was
                 built from it; re-running it refreshes citation counts and picks up new papers.
@@ -1782,14 +1822,43 @@ function vvur_delete_link($type, $id, $what, $csrf)
                 researcher's own record.
             </p>
             <p class="mb-0">
-                <strong>Google Scholar</strong> and <strong>ResearchGate</strong> block most servers,
-                so the direct fetch below is best-effort. When it fails, open the profile in your own
-                browser, use its <em>Export → BibTeX</em> (or CSV) button, and paste the file into the
-                BibTeX or CSV box — that always works, and it is what Google intends you to do.
+                <strong>Google Scholar</strong> blocks most servers, so the direct fetch below is
+                best-effort. When it fails, open the profile in your own browser, use its
+                <em>Export → BibTeX</em> (or CSV) button, and paste the file into the BibTeX or CSV box.
+                <strong>ResearchGate</strong> does not let websites read it, so copy the page in your own
+                browser and paste it into the ResearchGate box.
             </p>
         </div>
 
         <div class="row g-4">
+            <!-- All open platforms ------------------------------------------ -->
+            <div class="col-12" id="platforms">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white py-3">
+                        <h2 class="h6 mb-0 fw-bold"><i class="fas fa-magnifying-glass me-1 text-primary"></i> One researcher &mdash; search all platforms</h2>
+                        <small class="text-muted">OpenAlex, Crossref, ORCID, PubMed, Semantic Scholar, DataCite (Zenodo, Figshare) and arXiv</small>
+                    </div>
+                    <div class="card-body">
+                        <form method="post">
+                            <?php echo vvu_csrf_field(); ?>
+                            <input type="hidden" name="action" value="import_preview">
+                            <input type="hidden" name="source" value="platforms">
+                            <div class="row">
+                                <?php
+                                $pfScholar = (int) ($_GET['scholar'] ?? 0) ?: '';
+                                vvur_control('attach_scholar', ['label' => 'Researcher', 'type' => 'select', 'col' => 4, 'options_var' => 'scholarOptions', 'blank' => '— choose —', 'help' => 'Their saved name and ORCID iD are used.'], $pfScholar, ['scholarOptions' => $scholarOptions]);
+                                vvur_control('pf_platform', ['label' => 'Platform', 'type' => 'select', 'col' => 3, 'options' => ['all' => 'All platforms'] + vvur_platforms()], 'all');
+                                vvur_control('pf_orcid', ['label' => 'ORCID iD (optional)', 'type' => 'text', 'col' => 2], '');
+                                vvur_control('pf_name', ['label' => 'Name (optional)', 'type' => 'text', 'col' => 3, 'help' => 'Only if it is written differently on their papers.'], '');
+                                ?>
+                            </div>
+                            <button class="btn btn-primary" type="submit"><i class="fas fa-magnifying-glass me-1"></i> Search</button>
+                            <div class="form-text mt-2">This can take up to a minute. Nothing is added until you review the list.</div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
             <!-- OpenAlex ---------------------------------------------------- -->
             <div class="col-12">
                 <div class="card border-0 shadow-sm">
@@ -2031,27 +2100,92 @@ function vvur_delete_link($type, $id, $what, $csrf)
             </div>
 
             <!-- ResearchGate ------------------------------------------------ -->
-            <div class="col-lg-6">
+            <div class="col-lg-6" id="researchgate">
                 <div class="card border-0 shadow-sm h-100">
                     <div class="card-header bg-white py-3">
                         <h2 class="h6 mb-0 fw-bold"><i class="fab fa-researchgate me-1 text-info"></i> ResearchGate</h2>
-                        <small class="text-muted">Link the profile; publications come from the sources above</small>
+                        <small class="text-muted">Copy a researcher's page and paste it here</small>
                     </div>
                     <div class="card-body">
-                        <form method="post">
+                        <ol class="small ps-3 mb-3">
+                            <li>On ResearchGate, open the researcher's profile and click the <strong>Research</strong> tab.</li>
+                            <li>Scroll down until all the publications show.</li>
+                            <li>Press <strong>Ctrl + A</strong>, then <strong>Ctrl + C</strong>. Click the box below and press <strong>Ctrl + V</strong>.</li>
+                        </ol>
+                        <form method="post" enctype="multipart/form-data">
                             <?php echo vvu_csrf_field(); ?>
                             <input type="hidden" name="action" value="import_preview">
                             <input type="hidden" name="source" value="researchgate">
-                            <?php vvur_control('rg_url', ['label' => 'Profile URL', 'type' => 'text', 'col' => 12, 'help' => 'https://www.researchgate.net/profile/Name'], ''); ?>
-                            <button class="btn btn-info text-white" type="submit">
-                                <i class="fas fa-link me-1"></i> Check the profile
-                            </button>
-                            <div class="form-text mt-2">
-                                ResearchGate does not permit automated harvesting of its listings. Save the URL on
-                                the researcher's record so visitors can follow it, and import the publications
-                                themselves from Crossref, ORCID or a BibTeX export.
+                            <input type="hidden" name="page_html" value="">
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold" for="page_text">Paste the page</label>
+                                <textarea class="form-control" id="page_text" name="page_text" rows="5" data-page-paste></textarea>
+                                <div class="form-text">You can also type or paste titles, one on each line.</div>
+                                <div class="form-text text-success" data-page-note hidden></div>
                             </div>
+                            <div class="row">
+                                <div class="col-md-7 mb-3">
+                                    <label class="form-label fw-semibold" for="page_file">…or choose a file</label>
+                                    <input class="form-control" type="file" id="page_file" name="page_file" accept=".html,.htm,.mhtml,.ris,.bib,.txt">
+                                    <div class="form-text">The saved page, or a RIS / BibTeX citation download.</div>
+                                </div>
+                                <?php
+                                vvur_control('attach_scholar', ['label' => 'Credit to', 'type' => 'select', 'col' => 5, 'options_var' => 'scholarOptions', 'blank' => '— choose later —'], (int) ($_GET['scholar'] ?? 0) ?: '', ['scholarOptions' => $scholarOptions]);
+                                vvur_control('rg_url', ['label' => 'Profile address (optional)', 'type' => 'text', 'col' => 12, 'help' => 'Adds a ResearchGate link to the researcher chosen above.'], '');
+                                ?>
+                            </div>
+                            <button class="btn btn-primary" type="submit">
+                                <i class="fas fa-list-check me-1"></i> Read publications
+                            </button>
+                            <div class="form-text mt-2">This can take up to a minute. Nothing is added until you review the list.</div>
                         </form>
+                        <script src="../js/import-paste.js?v=1.0" defer></script>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Any other platform ------------------------------------------ -->
+            <div class="col-12" id="other-platforms">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-white py-3">
+                        <h2 class="h6 mb-0 fw-bold"><i class="fas fa-file-import me-1 text-primary"></i> Scopus, Web of Science, Academia.edu and others</h2>
+                        <small class="text-muted">Export a file there, or copy the page, and bring it here</small>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-4">
+                            <div class="col-lg-5">
+                                <ul class="small ps-3 mb-0">
+                                    <li><strong>Scopus:</strong> select the documents, then Export as CSV or RIS.</li>
+                                    <li><strong>Web of Science:</strong> Export as RIS or plain text.</li>
+                                    <li><strong>PubMed:</strong> Send to, then Citation manager.</li>
+                                    <li><strong>Mendeley, Zotero, EndNote:</strong> export as RIS or BibTeX.</li>
+                                    <li><strong>ScienceDirect, IEEE, SSRN, JSTOR, DBLP:</strong> use Cite or Export, then RIS or BibTeX.</li>
+                                    <li><strong>Academia.edu:</strong> open the profile, scroll to the end, press Ctrl + A, Ctrl + C, then paste it here.</li>
+                                    <li><strong>Anything else:</strong> paste the titles, one on each line.</li>
+                                </ul>
+                            </div>
+                            <div class="col-lg-7">
+                                <form method="post" enctype="multipart/form-data">
+                                    <?php echo vvu_csrf_field(); ?>
+                                    <input type="hidden" name="action" value="import_preview">
+                                    <input type="hidden" name="source" value="file">
+                                    <input type="hidden" name="page_html" value="">
+                                    <div class="row">
+                                        <div class="col-md-7 mb-3">
+                                            <label class="form-label fw-semibold" for="op_file">Choose the file</label>
+                                            <input class="form-control" type="file" id="op_file" name="page_file" accept=".ris,.bib,.csv,.nbib,.enw,.ciw,.txt,.html,.htm,.mhtml">
+                                        </div>
+                                        <?php vvur_control('attach_scholar', ['label' => 'Credit to', 'type' => 'select', 'col' => 5, 'options_var' => 'scholarOptions', 'blank' => '— choose later —'], $pfScholar, ['scholarOptions' => $scholarOptions]); ?>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label fw-semibold" for="op_text">…or paste here</label>
+                                        <textarea class="form-control" id="op_text" name="page_text" rows="4" data-page-paste></textarea>
+                                        <div class="form-text text-success" data-page-note hidden></div>
+                                    </div>
+                                    <button class="btn btn-primary" type="submit"><i class="fas fa-list-check me-1"></i> Read publications</button>
+                                </form>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>

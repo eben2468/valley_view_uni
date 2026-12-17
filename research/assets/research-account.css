@@ -206,6 +206,13 @@
 .ra-import-sources .ra-card { margin: 0; }
 .vvus .ra-h3 .fa-orcid { color: #a6ce39; }
 .vvus .ra-h3 .fa-google-scholar { color: #4285f4; }
+.vvus .ra-h3 .fa-researchgate { color: #00a894; }
+.ra-import-sources .ra-card--wide { grid-column: 1 / -1; }
+.ra-pf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 18px; }
+@media (max-width: 820px) { .ra-pf { grid-template-columns: minmax(0, 1fr); } }
+.vvus .ra-hint--ok { color: #047857; }
+.vvus .ra-hint[hidden] { display: none; }
+.vvus .ra-import small.ra-import__warn { color: #b45309; }
 .ra-howto { margin: 0 0 16px; padding-left: 20px; }
 .vvus .ra-howto li { font-size: 14px; line-height: 1.6; color: var(--ink-soft); margin-bottom: 4px; }
 .vvus .ra-howto a { color: var(--navy-soft); font-weight: 600; }

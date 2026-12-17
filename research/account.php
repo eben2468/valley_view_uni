@@ -6,7 +6,7 @@
  *   account.php?tab=profile        edit profile, photo and links
  *   account.php?tab=publications   my publications — remove what isn't mine
  *   account.php?tab=add            add a paper (DOI look-up or by hand)
- *   account.php?tab=import         import from ORCID or Google Scholar (BibTeX)
+ *   account.php?tab=import         import from other platforms, a file or a copied page
  *   account.php?tab=password       change password
  *
  * Only an account whose claim the Research Office approved gets past the
@@ -104,7 +104,7 @@ function ra_clean_pub(array $p)
         'keywords'       => mb_substr(trim(strip_tags((string) ($p['keywords'] ?? ''))), 0, 600),
         'citations'      => max(0, (int) ($p['citations'] ?? 0)),
         'is_open_access' => !empty($p['is_open_access']) ? 1 : 0,
-        'source'         => in_array($p['source'] ?? '', ['manual', 'crossref', 'orcid', 'bibtex', 'csv'], true) ? $p['source'] : 'manual',
+        'source'         => in_array($p['source'] ?? '', ['manual', 'crossref', 'orcid', 'bibtex', 'csv', 'researchgate', 'openalex'], true) ? $p['source'] : 'manual',
         'external_id'    => mb_substr(trim((string) ($p['external_id'] ?? '')), 0, 200),
     ];
 }
@@ -362,6 +362,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $parsed = vvur_parse_bibtex($text);
                 $items  = $parsed['items'] ?? [];
                 if (!$items) { throw new RuntimeException('No publications were found in that BibTeX. Export it again from Google Scholar and paste the whole text.'); }
+            } elseif ($source === 'platforms') {
+                @set_time_limit(150);
+                $read = vvur_platform_search((string) ($_POST['pf_platform'] ?? 'all'), (string) ($_POST['pf_orcid'] ?? ''), (string) ($_POST['pf_name'] ?? ''));
+                if (!$read['ok']) { throw new RuntimeException($read['error']); }
+                $items  = $read['items'];
+                $missed = $read['missed'];
+            } elseif ($source === 'researchgate' || $source === 'file') {
+                $raw = vvur_import_input();
+                if (trim($raw) === '') { throw new RuntimeException('Choose the file first, or paste the page in the box.'); }
+                @set_time_limit(120);
+                $read = vvur_import_items($raw);
+                if (!$read['ok']) { throw new RuntimeException($read['error']); }
+                $items = vvur_crossref_complete($pdo, array_slice($read['items'], 0, 200), $read['titles_only']);
+                if (!$items) { throw new RuntimeException('None of those titles were recognised. Check the spelling, or copy the whole page instead.'); }
             } else {
                 throw new RuntimeException('Choose where to import from.');
             }
@@ -376,9 +390,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $state = ra_is_mine($pdo, $dup, $sid) ? 'mine' : 'exists';
                 }
                 $c['_state'] = $state;
+                $c['_from']  = $it['_from'] ?? [];
+                $c['_check'] = in_array($source, ['platforms', 'file', 'researchgate'], true) && $state !== 'mine'
+                    ? vvur_import_note($it, $source === 'platforms' ? (string) $_POST['pf_name'] : $scholar['full_name'], true) : '';
                 $preview[] = $c;
             }
-            $_SESSION['ra_import'] = ['source' => $source, 'items' => $preview, 'at' => time()];
+            // Those already on the profile go last.
+            usort($preview, static function ($a, $b) { return ($a['_state'] === 'mine') <=> ($b['_state'] === 'mine'); });
+            $_SESSION['ra_import'] = ['source' => $source, 'items' => $preview, 'missed' => $missed ?? [], 'at' => time()];
             header('Location: account.php?tab=import&preview=1'); exit;
         }
 
@@ -395,8 +414,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             foreach ($picked as $i) {
                 if (!isset($bag['items'][$i]) || $bag['items'][$i]['_state'] === 'mine') { continue; }
                 $p = $bag['items'][$i];
-                unset($p['_state']);
-                if ($p['doi'] !== '' && $budget-- > 0) {
+                unset($p['_state'], $p['_check'], $p['_from']);
+                // The other sources were completed for the preview already.
+                if ($p['doi'] !== '' && in_array($bag['source'], ['orcid', 'bibtex', 'file'], true) && $budget-- > 0) {
                     $cr = vvur_crossref_search(['doi' => $p['doi']]);
                     if ($cr['ok'] && $cr['items']) {
                         $rich = ra_clean_pub($cr['items'][0]);
@@ -596,7 +616,7 @@ elseif ($tab === 'overview'):
                     <h3 class="ra-h3">Get all of your work counted</h3>
                     <ul class="ra-todo">
                         <li><i class="fa-solid fa-cloud-arrow-down" aria-hidden="true"></i>
-                            <span><a href="account.php?tab=import">Import from ORCID or Google Scholar</a> — brings in the papers the portal is missing.</span></li>
+                            <span><a href="account.php?tab=import">Import from other platforms</a> — brings in the papers the portal is missing.</span></li>
                         <li><i class="fa-solid fa-circle-plus" aria-hidden="true"></i>
                             <span><a href="account.php?tab=add">Add a publication</a> by DOI or by hand.</span></li>
                         <li><i class="fa-solid fa-user-slash" aria-hidden="true"></i>
@@ -783,7 +803,7 @@ elseif ($tab === 'publications'):
 
         <?php if (!$myPubs): ?>
             <div class="vvus-card ra-card"><div class="ra-card__body ra-empty">
-                No publications are linked to your profile yet. <a href="account.php?tab=import">Import them from ORCID or Google Scholar</a>, or <a href="account.php?tab=add">add one</a>.
+                No publications are linked to your profile yet. <a href="account.php?tab=import">Import them from other platforms</a>, or <a href="account.php?tab=add">add one</a>.
             </div></div>
         <?php else: ?>
             <?php $hasManual = array_key_exists('cites_manual', $myPubs[0]); ?>
@@ -969,18 +989,21 @@ elseif ($tab === 'import'):
                             <strong><?php echo $mine; ?></strong> already on your profile.
                             Tick the ones that are yours, then import.
                         </p>
+                        <?php if (!empty($bag['missed'])): ?><p class="ra-muted">Did not answer this time: <?php echo r_e(implode(', ', $bag['missed'])); ?>. You can search again later.</p><?php endif; ?>
                         <div class="ra-actions ra-actions--split">
-                            <label class="ra-check ra-check--inline"><input type="checkbox" data-checkall="pick[]" checked> <span>Select all</span></label>
+                            <label class="ra-check ra-check--inline"><input type="checkbox" data-checkall="pick[]" <?php echo array_filter(array_column($bag['items'], '_check')) ? '' : 'checked'; ?>> <span>Select all</span></label>
                             <button class="vvus-btn vvus-btn--gold" type="submit"><i class="fa-solid fa-file-import" aria-hidden="true"></i> Import selected</button>
                         </div>
                         <ul class="ra-importlist">
                             <?php foreach ($bag['items'] as $i => $it): ?>
                                 <li class="ra-import ra-import--<?php echo r_e($it['_state']); ?>">
                                     <label>
-                                        <input type="checkbox" name="pick[]" value="<?php echo (int) $i; ?>" <?php echo $it['_state'] === 'mine' ? 'disabled' : 'checked'; ?>>
+                                        <input type="checkbox" name="pick[]" value="<?php echo (int) $i; ?>" <?php echo $it['_state'] === 'mine' ? 'disabled' : (empty($it['_check']) ? 'checked' : ''); ?>>
                                         <span>
                                             <strong><?php echo r_e($it['title']); ?></strong>
                                             <small><?php echo r_e(implode(' · ', array_filter([$it['pub_year'], $it['venue'], $it['doi'] ? 'DOI ' . $it['doi'] : '']))); ?></small>
+                                            <?php if (!empty($it['_from'])): ?><small>Found in <?php echo r_e(implode(', ', $it['_from'])); ?></small><?php endif; ?>
+                                            <?php if (!empty($it['_check'])): ?><small class="ra-import__warn"><?php echo r_e($it['_check']); ?></small><?php endif; ?>
                                         </span>
                                     </label>
                                     <span class="ra-badge"><?php echo ['new' => 'New', 'exists' => 'In portal — will link', 'mine' => 'On your profile'][$it['_state']]; ?></span>
@@ -996,6 +1019,39 @@ elseif ($tab === 'import'):
             </form>
         <?php else: ?>
             <div class="ra-import-sources">
+                <div class="vvus-card ra-card ra-card--wide" id="platforms">
+                    <div class="ra-card__body">
+                        <h3 class="ra-h3">Search all platforms</h3>
+                        <p class="ra-muted">Looks for your papers in OpenAlex, Crossref, ORCID, PubMed, Semantic Scholar, DataCite (Zenodo, Figshare) and arXiv, and puts them in one list.</p>
+                        <form method="post" action="account.php?tab=import" class="ra-form">
+                            <?php echo vvu_csrf_field(); ?>
+                            <input type="hidden" name="action" value="import_fetch">
+                            <input type="hidden" name="source" value="platforms">
+                            <div class="ra-pf">
+                                <div class="vvus-field">
+                                    <label for="ra-pfname">Name on your papers</label>
+                                    <input id="ra-pfname" class="vvus-input browser-default" name="pf_name" value="<?php echo r_e(implode(' ', array_map('ucfirst', vvur_person_words($scholar['full_name'])))); ?>" required>
+                                </div>
+                                <div class="vvus-field">
+                                    <label for="ra-pforcid">ORCID iD</label>
+                                    <input id="ra-pforcid" class="vvus-input browser-default" name="pf_orcid" placeholder="0000-0002-1825-0097" value="<?php echo r_e($scholar['orcid'] ?? ''); ?>">
+                                </div>
+                                <div class="vvus-field">
+                                    <label for="ra-pf">Platform</label>
+                                    <select id="ra-pf" class="vvus-input browser-default" name="pf_platform">
+                                        <option value="all">All platforms</option>
+                                        <?php foreach (vvur_platforms() as $pfKey => $pfLabel): ?>
+                                            <option value="<?php echo r_e($pfKey); ?>"><?php echo r_e($pfLabel); ?></option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                </div>
+                            </div>
+                            <small class="ra-hint">With your ORCID iD the results are more accurate. Without it we can only search by name.</small>
+                            <div class="ra-actions"><button class="vvus-btn vvus-btn--gold" type="submit" data-busy="Searching… this can take a minute">Search</button></div>
+                        </form>
+                    </div>
+                </div>
+
                 <div class="vvus-card ra-card">
                     <div class="ra-card__body">
                         <h3 class="ra-h3"><i class="fa-brands fa-orcid" aria-hidden="true"></i> From ORCID</h3>
@@ -1034,6 +1090,68 @@ elseif ($tab === 'import'):
                                 <input id="ra-bibfile" type="file" name="bibfile" accept=".bib,.txt,text/plain" class="ra-file browser-default">
                             </div>
                             <div class="ra-actions"><button class="vvus-btn vvus-btn--gold" type="submit">Read publications</button></div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="vvus-card ra-card ra-card--wide" id="researchgate">
+                    <div class="ra-card__body">
+                        <h3 class="ra-h3"><i class="fa-brands fa-researchgate" aria-hidden="true"></i> From ResearchGate</h3>
+                        <ol class="ra-howto">
+                            <li>Open your <a href="<?php echo r_e(vvur_researchgate_url($scholar['researchgate_url'] ?? '') ?: 'https://www.researchgate.net/'); ?>" target="_blank" rel="noopener">ResearchGate profile</a> and click the <strong>Research</strong> tab.</li>
+                            <li>Scroll down until all your publications show.</li>
+                            <li>Press <strong>Ctrl + A</strong>, then <strong>Ctrl + C</strong>. Click the box below and press <strong>Ctrl + V</strong>.</li>
+                        </ol>
+                        <form method="post" action="account.php?tab=import" enctype="multipart/form-data" class="ra-form">
+                            <?php echo vvu_csrf_field(); ?>
+                            <input type="hidden" name="action" value="import_fetch">
+                            <input type="hidden" name="source" value="researchgate">
+                            <input type="hidden" name="page_html" value="">
+                            <div class="vvus-field">
+                                <label for="ra-rgtext">Paste the page</label>
+                                <textarea id="ra-rgtext" class="vvus-input ra-textarea browser-default" name="page_text" rows="5" data-page-paste></textarea>
+                                <small class="ra-hint">You can also type or paste your titles, one on each line.</small>
+                                <small class="ra-hint ra-hint--ok" data-page-note hidden></small>
+                            </div>
+                            <div class="vvus-field">
+                                <label for="ra-rgfile">…or choose a file</label>
+                                <input id="ra-rgfile" type="file" name="page_file" accept=".html,.htm,.mhtml,.ris,.bib,.txt" class="ra-file browser-default">
+                                <small class="ra-hint">The saved page, or a RIS / BibTeX citation download.</small>
+                            </div>
+                            <div class="ra-actions"><button class="vvus-btn vvus-btn--gold" type="submit" data-busy="Reading your publications…">Read publications</button></div>
+                            <small class="ra-hint">This can take up to a minute.</small>
+                        </form>
+                        <script src="../js/import-paste.js?v=1.0" defer></script>
+                    </div>
+                </div>
+
+                <div class="vvus-card ra-card ra-card--wide" id="other-platforms">
+                    <div class="ra-card__body">
+                        <h3 class="ra-h3">From Scopus, Web of Science, Academia.edu and others</h3>
+                        <ul class="ra-howto">
+                                    <li><strong>Scopus:</strong> select the documents, then Export as CSV or RIS.</li>
+                                    <li><strong>Web of Science:</strong> Export as RIS or plain text.</li>
+                                    <li><strong>PubMed:</strong> Send to, then Citation manager.</li>
+                                    <li><strong>Mendeley, Zotero, EndNote:</strong> export as RIS or BibTeX.</li>
+                                    <li><strong>ScienceDirect, IEEE, SSRN, JSTOR, DBLP:</strong> use Cite or Export, then RIS or BibTeX.</li>
+                                    <li><strong>Academia.edu:</strong> open the profile, scroll to the end, press Ctrl + A, Ctrl + C, then paste it here.</li>
+                                    <li><strong>Anything else:</strong> paste the titles, one on each line.</li>
+                        </ul>
+                        <form method="post" action="account.php?tab=import" enctype="multipart/form-data" class="ra-form">
+                            <?php echo vvu_csrf_field(); ?>
+                            <input type="hidden" name="action" value="import_fetch">
+                            <input type="hidden" name="source" value="file">
+                            <input type="hidden" name="page_html" value="">
+                            <div class="vvus-field">
+                                <label for="ra-opfile">Choose the file</label>
+                                <input id="ra-opfile" type="file" name="page_file" accept=".ris,.bib,.csv,.nbib,.enw,.ciw,.txt,.html,.htm,.mhtml" class="ra-file browser-default">
+                            </div>
+                            <div class="vvus-field">
+                                <label for="ra-optext">…or paste here</label>
+                                <textarea id="ra-optext" class="vvus-input ra-textarea browser-default" name="page_text" rows="4" data-page-paste></textarea>
+                                <small class="ra-hint ra-hint--ok" data-page-note hidden></small>
+                            </div>
+                            <div class="ra-actions"><button class="vvus-btn vvus-btn--gold" type="submit" data-busy="Reading your publications…">Read publications</button></div>
                         </form>
                     </div>
                 </div>
