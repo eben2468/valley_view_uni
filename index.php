@@ -420,42 +420,42 @@ function vvuSectionSubtitle($sections, $key, $default) {
    cut-out that rises a little above the card, or a photo with a slanted edge.
    Colours: vvu_discover_style(). ── */
 .vvu-study-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 26px; max-width: 1180px; margin: 0 auto; }
-.vvu-study-card { position: relative; display: flex; align-items: center; min-height: 292px; border-radius: 22px; isolation: isolate; background: var(--c-grad); color: var(--c-title); box-shadow: 0 14px 26px -20px rgba(15, 23, 42, .5); }
+.vvu-study-card { position: relative; display: flex; align-items: center; min-height: 248px; border-radius: 22px; isolation: isolate; background: var(--c-grad); color: var(--c-title); box-shadow: 0 14px 26px -20px rgba(15, 23, 42, .5); }
 .vvu-study-ring { position: absolute; inset: 0; z-index: -2; overflow: hidden; border-radius: inherit; }
 .vvu-study-ring::before { content: ""; position: absolute; right: 2%; bottom: -70px; width: 290px; height: 290px; border-radius: 50%; background: #fff; opacity: .1; }
-.vvu-study-cut { position: absolute; z-index: -1; inset: 0; clip-path: inset(-30px 0 0 0 round 0 0 22px 22px); }
+.vvu-study-cut { position: absolute; z-index: -1; inset: 0; clip-path: inset(-160px 0 0 0 round 0 0 22px 22px); }
 .vvu-study-cut img { position: absolute; right: 0; bottom: 0; width: 44%; height: calc(100% + 26px); max-width: none; object-fit: contain; object-position: 50% 100%; transform-origin: 50% 100%; translate: var(--px, 0%) var(--py, 0%); scale: var(--pz, 1); }
 .vvu-study-edge, .vvu-study-photo { position: absolute; z-index: -1; top: 0; right: 0; bottom: 0; width: 40%; overflow: hidden; border-radius: 0 22px 22px 0; clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%); }
 .vvu-study-edge { width: calc(40% + 4px); background: #fff; opacity: .35; }
 .vvu-study-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--px, 50%) var(--py, 50%); transform-origin: var(--px, 50%) var(--py, 50%); scale: var(--pz, 1); }
-.vvu-study-body { width: 61%; padding: 32px 0 32px 34px; }
+.vvu-study-body { width: var(--tw, 61%); padding: 24px 0 24px max(10px, calc(34px + var(--tx, 0) * 1px)); }
 .vvu-study-body.is-wide { width: 100%; padding-right: 34px; }
 .vvu-study-title { font-family: var(--vvu-title-font) !important; font-size: 24px; font-weight: 600; line-height: 1.18; color: var(--c-title); text-wrap: balance; }
-.vvu-study-desc { max-width: 306px; margin: 12px 0 22px; font-size: 14.5px; font-weight: 400; line-height: 1.6; color: var(--c-title); opacity: .92; }
+.vvu-study-desc { max-width: var(--td, 306px); margin: 10px 0 18px; font-size: 14.5px; font-weight: 400; line-height: 1.6; color: var(--c-title); opacity: .92; }
 .is-wide .vvu-study-desc { max-width: none; }
-.vvu-study-btns { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
-.vvu-study-btn { padding: 9px 18px; border: 1.5px solid var(--c-dot); border-radius: 999px; font-size: 13px; font-weight: 600; line-height: 1.4; text-align: center; white-space: nowrap; text-decoration: none !important; transition: background .25s ease, color .25s ease; }
+.vvu-study-btns { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; }
+.vvu-study-btn { padding: 8px 15px; border: 1.5px solid var(--c-dot); border-radius: 999px; font-size: 12.5px; font-weight: 600; line-height: 1.4; text-align: center; white-space: nowrap; text-decoration: none !important; transition: background .25s ease, color .25s ease; }
 .vvu-study-btn-filled, .vvu-study-btn-outline:hover { background: var(--c-dot); color: var(--c-arrow) !important; }
 .vvu-study-btn-outline { border-color: currentColor; color: var(--c-title) !important; }
 .vvu-study-btn-outline:hover { border-color: var(--c-dot); }
 .vvu-study-btn-filled:hover { background: #fff; border-color: #fff; color: #172554 !important; }
 .vvu-study-btn:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 @media (max-width: 1199px) {
-    .vvu-study-body { width: 60%; padding-left: 26px; }
+    .vvu-study-body { width: var(--tw, 60%); padding-left: max(10px, calc(26px + var(--tx, 0) * 1px)); }
     .vvu-study-title { font-size: 22px; }
     .vvu-study-desc { font-size: 13.5px; }
 }
 @media (max-width: 991px) { .vvu-study-grid { grid-template-columns: minmax(0, 580px); justify-content: center; } }
 @media (max-width: 520px) {
     .vvu-study-grid { gap: 38px; }
-    .vvu-study-card { min-height: 250px; border-radius: 18px; }
-    .vvu-study-cut { clip-path: inset(-30px 0 0 0 round 0 0 18px 18px); }
+    .vvu-study-card { min-height: 214px; border-radius: 18px; }
+    .vvu-study-cut { clip-path: inset(-160px 0 0 0 round 0 0 18px 18px); }
     .vvu-study-photo, .vvu-study-edge { border-radius: 0 18px 18px 0; }
-    .vvu-study-body { width: 59%; padding: 24px 0 24px 20px; }
+    .vvu-study-body { width: var(--tw, 59%); padding: 18px 0 18px max(8px, calc(20px + var(--tx, 0) * .6px)); }
     .vvu-study-title { font-size: 19px; }
-    .vvu-study-desc { margin: 8px 0 16px; font-size: 12.5px; line-height: 1.5; }
-    .vvu-study-btns { gap: 8px; }
-    .vvu-study-btn { padding: 7px 15px; font-size: 12px; }
+    .vvu-study-desc { margin: 6px 0 12px; font-size: 12.5px; line-height: 1.5; }
+    .vvu-study-btns { flex-direction: column; gap: 7px; }
+    .vvu-study-btn { padding: 6px 14px; font-size: 12px; }
 }
 
 /* ── Popular programs: compact split cards of one fixed size. The photo
@@ -954,6 +954,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 $s_fit = vvu_discover_fit($opt);
                 $s_cut = !empty($opt['is_cutout']);
                 $s_pic = trim(strip_tags((string) $opt['image_url']));
+                $s_text = vvu_study_text_fit($opt);
+                $s_tstyle = ($s_text['x'] ? '--tx:' . $s_text['x'] . ';' : '') . ($s_text['width'] !== 61 ? '--tw:' . $s_text['width'] . '%;--td:none;' : '');
             ?>
             <div class="vvu-study-card" style="--c-grad:<?php echo $s_style['gradient']; ?>;--c-title:<?php echo $s_style['title']; ?>;--c-dot:<?php echo $s_style['dot']; ?>;--c-arrow:<?php echo $s_style['arrow']; ?>">
                 <div class="vvu-study-ring" aria-hidden="true"></div>
@@ -963,7 +965,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 <div class="vvu-study-edge"></div>
                 <div class="vvu-study-photo"><img style="--pz:<?php echo $s_fit['zoom'] / 100; ?>;--px:<?php echo 50 - $s_fit['x']; ?>%;--py:<?php echo 50 - $s_fit['y']; ?>%" src="<?php echo htmlspecialchars(vvu_img_src($s_pic, 1200)); ?>" alt="" loading="lazy"></div>
                 <?php endif; ?>
-                <div class="vvu-study-body<?php echo $s_pic === '' ? ' is-wide' : ''; ?>">
+                <div class="vvu-study-body<?php echo $s_pic === '' ? ' is-wide' : ''; ?>"<?php echo $s_tstyle !== '' ? ' style="' . $s_tstyle . '"' : ''; ?>>
                     <div class="vvu-study-title" role="heading" aria-level="3"><?php echo htmlspecialchars(strip_tags($opt['title'])); ?></div>
                     <p class="vvu-study-desc"><?php echo htmlspecialchars($desc); ?></p>
                     <div class="vvu-study-btns">

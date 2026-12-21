@@ -16,6 +16,14 @@ $fit_rows = [
     'x'    => ['Left / right', $fit_cut ? -60 : -50, $fit_cut ? 60 : 50, 'Left', 'Right'],
     'y'    => ['Up / down', $fit_cut ? -60 : -50, $fit_cut ? 100 : 50, 'Up', 'Down'],
 ];
+// Choose Your Path cards also move their words and buttons (set $fit_text first).
+$fit_text = !empty($fit_text) ? vvu_study_text_fit($item ?? []) : null;
+$fit_btns = [];
+foreach ($fit_text ? [1 => 'outline', 2 => 'filled'] : [] as $n => $look) {
+    if (trim((string) ($item["btn{$n}_text"] ?? '')) !== '') {
+        $fit_btns[$n] = [($item["btn{$n}_style"] ?? $look) === 'filled', $item["btn{$n}_text"]];
+    }
+}
 ?>
 <style>
 .cf-box { margin-bottom: 1rem; padding: 18px; border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc; }
@@ -35,6 +43,11 @@ $fit_rows = [
 .cf-row label { margin: 0; font-weight: 600; }
 .cf-row small { color: #64748b; }
 .cf-row small:first-of-type, .cf-row output { text-align: right; }
+.cf-btns { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; margin-top: 14px; }
+.cf-btns b { padding: 6px 15px; border: 1.5px solid currentColor; border-radius: 999px; font: 600 12px/1.4 'Open Sans', sans-serif; white-space: nowrap; }
+.cf-btns b.is-filled { background: #fff; border-color: #fff; color: #172554; }
+.cf-btns b[hidden] { display: none; }
+.cf-sub { max-width: 549px; margin-top: 18px; padding-top: 12px; border-top: 1px solid #e2e8f0; font-weight: 600; font-size: 13px; }
 @media (max-width: 575px) { .cf-row { grid-template-columns: 96px 1fr 48px; } .cf-row small { display: none; } }
 </style>
 <div class="cf-box" id="cf-box" <?= $fit_src !== '' ? '' : 'hidden' ?>>
@@ -42,7 +55,7 @@ $fit_rows = [
     <small class="text-muted d-block">Drag the picture with your mouse, or use the sliders. This is how it looks on a computer.</small>
     <div class="cf-stage"><div class="cf-card <?= $fit_cut ? 'is-cut' : 'is-photo' ?>" id="cf-card" style="background:<?= $fit_colour['gradient'] ?>;color:<?= $fit_colour['title'] ?>">
         <div class="cf-clip" id="cf-clip"><img id="cf-img" src="<?= htmlspecialchars($fit_src) ?>" alt="" draggable="false"></div>
-        <div class="cf-words"><div><?= htmlspecialchars($item['description'] ?? '') ?></div><div class="cf-title"><?= htmlspecialchars($item['title'] ?? 'Title') ?></div></div>
+        <div class="cf-words" id="cf-words"><?php if ($fit_text): ?><div class="cf-btns"><?php foreach ([1, 2] as $n): ?><b data-btn="<?= $n ?>" class="<?= !empty($fit_btns[$n][0]) ? 'is-filled' : '' ?>" <?= isset($fit_btns[$n]) ? '' : 'hidden' ?>><?= htmlspecialchars(ucwords(strtolower(strip_tags($fit_btns[$n][1] ?? '')))) ?></b><?php endforeach; ?></div><?php endif; ?><div class="cf-desc"><?= htmlspecialchars($item['description'] ?? '') ?></div><div class="cf-title"><?= htmlspecialchars($item['title'] ?? 'Title') ?></div></div>
     </div></div>
     <?php foreach ($fit_rows as $key => [$label, $min, $max, $less, $more]): ?>
     <div class="cf-row">
@@ -52,6 +65,20 @@ $fit_rows = [
     </div>
     <?php endforeach; ?>
     <div class="small text-muted mt-2" id="cf-stuck" hidden></div>
+    <?php if ($fit_text): ?>
+    <div class="cf-sub">Words and buttons</div>
+    <div class="cf-row">
+        <label for="cf-tx">Left / right</label><small>Left</small>
+        <input type="range" class="form-range" id="cf-tx" name="text_x" min="-24" max="80" step="1" value="<?= $fit_text['x'] ?>">
+        <small>Right</small><output id="cf-tx-out"></output>
+    </div>
+    <div class="cf-row">
+        <label for="cf-tw">Width</label><small>Narrower</small>
+        <input type="range" class="form-range" id="cf-tw" name="text_width" min="40" max="95" step="1" value="<?= $fit_text['width'] ?>">
+        <small>Wider</small><output id="cf-tw-out"></output>
+    </div>
+    <small class="text-muted d-block mt-2">Move the words and buttons left, or make them narrower, when the picture is big.</small>
+    <?php endif; ?>
     <button type="button" class="btn btn-sm btn-secondary mt-3" id="cf-reset">Reset</button>
 </div>
 <script>
@@ -84,7 +111,17 @@ $fit_rows = [
         stuck.hidden = isCut() || !img.naturalWidth || !(noX || noY);
         stuck.textContent = 'To move this photo ' + (noX && noY ? 'in any direction' : noX ? 'left or right' : 'up or down') + ', make it a little bigger first.';
     }
-    function reset() { zoom.value = 100; x.value = 0; y.value = 0; show(); }
+    var tx = el('tx'), tw = el('tw'), words = el('words');
+    function showText() {
+        if (!tx) return;
+        words.style.paddingLeft = Math.max(10, 34 + +tx.value) + 'px';
+        words.style.width = tw.value + '%';
+        words.querySelector('.cf-desc').style.maxWidth = +tw.value === 61 ? '' : 'none';
+        el('tx-out').textContent = tx.value;
+        el('tw-out').textContent = tw.value + '%';
+    }
+    if (tx) { [tx, tw].forEach(function (r) { r.addEventListener('input', showText); }); showText(); }
+    function reset() { zoom.value = 100; x.value = 0; y.value = 0; if (tx) { tx.value = 0; tw.value = 61; showText(); } show(); }
     function kind(cut) {
         card.classList.toggle('is-cut', cut);
         card.classList.toggle('is-photo', !cut);
@@ -137,10 +174,11 @@ $fit_rows = [
     });
 
     // Follow the colour, title and description as they are edited.
-    var words = box.querySelectorAll('.cf-words div');
     document.addEventListener('input', function (e) {
-        if (e.target.name === 'title') words[1].textContent = e.target.value;
-        if (e.target.name === 'description') words[0].textContent = e.target.value;
+        if (e.target.name === 'title') box.querySelector('.cf-title').textContent = e.target.value;
+        if (e.target.name === 'description') box.querySelector('.cf-desc').textContent = e.target.value;
+        var b = /^btn([12])_text$/.exec(e.target.name), pill = b && box.querySelector('[data-btn="' + b[1] + '"]');
+        if (pill) { pill.textContent = e.target.value; pill.hidden = e.target.value.trim() === ''; }
         if (e.target.name !== 'style' && e.target.name !== 'custom_colour') return;
         setTimeout(function () {
             var on = document.querySelector('input[name="style"]:checked');

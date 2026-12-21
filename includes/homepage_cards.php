@@ -149,6 +149,18 @@ function vvu_discover_fit(array $card): array
     ];
 }
 
+/**
+ * Where the words and buttons of a Choose Your Path card sit: x moves them
+ * left (minus) or right in pixels, width is their share of the card (61 = usual).
+ */
+function vvu_study_text_fit(array $card): array
+{
+    return [
+        'x'     => max(-24, min(80, (int) ($card['text_x'] ?? 0))),
+        'width' => max(40, min(95, (int) ($card['text_width'] ?? 61) ?: 61)),
+    ];
+}
+
 /** Adds the colour, cut-out and picture size columns to a homepage card table when missing. */
 function vvu_card_columns(PDO $pdo, string $table, array $more = []): bool
 {
@@ -190,7 +202,7 @@ function vvu_study_install(PDO $pdo): bool
         return false;
     }
     // image_url goes last, so a half-finished run is picked up again next time.
-    if (!vvu_card_columns($pdo, 'homepage_study_options')) {
+    if (!vvu_card_columns($pdo, 'homepage_study_options', ['text_x' => 'SMALLINT NOT NULL DEFAULT 0', 'text_width' => 'SMALLINT NOT NULL DEFAULT 61'])) {
         return false;
     }
     if ($first) {

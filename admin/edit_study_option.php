@@ -71,8 +71,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $image_url = mb_substr((string) $image_url, 0, 500);
             $is_cutout = vvu_deck_is_cutout($image_url) ? 1 : 0;
             $fit = vvu_discover_fit(['is_cutout' => $is_cutout] + $_POST);
-            $pdo->prepare("UPDATE homepage_study_options SET image_url = ?, style = ?, is_cutout = ?, image_zoom = ?, image_x = ?, image_y = ? WHERE id = ?")
-                ->execute([$image_url, vvu_deck_posted_style(null), $is_cutout, $fit['zoom'], $fit['x'], $fit['y'], $action === 'add' ? $pdo->lastInsertId() : $id]);
+            $text = vvu_study_text_fit($_POST);
+            $pdo->prepare("UPDATE homepage_study_options SET image_url = ?, style = ?, is_cutout = ?, image_zoom = ?, image_x = ?, image_y = ?, text_x = ?, text_width = ? WHERE id = ?")
+                ->execute([$image_url, vvu_deck_posted_style(null), $is_cutout, $fit['zoom'], $fit['x'], $fit['y'], $text['x'], $text['width'], $action === 'add' ? $pdo->lastInsertId() : $id]);
         }
         
         header("Location: manage_homepage_content.php?tab=study");
@@ -139,13 +140,13 @@ include 'sidebar.php';
                                     <input type="text" name="image_url" class="form-control" value="<?php echo htmlspecialchars($option['image_url'] ?? ''); ?>">
                                     <small class="text-muted">Empty this box to show the card without a picture.</small>
                                 </div>
-                                <?php include __DIR__ . '/includes/picture_fit.php'; ?>
+                                <?php $fit_text = true; include __DIR__ . '/includes/picture_fit.php'; ?>
                                 <style>
                                 /* The preview in the shape of the Choose Your Path card */
                                 .cf-stage { padding-top: 32px; }
-                                .cf-card { max-width: 577px; height: 292px; border-radius: 22px; }
+                                .cf-card { max-width: 577px; height: 248px; border-radius: 22px; }
                                 .is-photo > .cf-clip { width: 40%; border-radius: 0 22px 22px 0; clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%); }
-                                .is-cut > .cf-clip { clip-path: inset(-30px 0 0 0 round 0 0 22px 22px); }
+                                .is-cut > .cf-clip { clip-path: inset(-160px 0 0 0 round 0 0 22px 22px); }
                                 .is-cut > .cf-clip img { right: 0; width: 44%; height: calc(100% + 26px); }
                                 .cf-words { flex-direction: column-reverse; width: 61%; padding-left: 34px; }
                                 .cf-words div { max-width: 306px; font-size: 14.5px; line-height: 1.6; }
