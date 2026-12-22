@@ -58,6 +58,10 @@ try {
 } catch (PDOException $ex) {
     $scholar = null;
 }
+// Switched off for this person in the admin (Staff & Faculty → edit → "Show research card").
+if (isset($profile['show_research']) && (int) $profile['show_research'] === 0) {
+    $scholar = null;
+}
 
 // The same person's other record (someone listed as both faculty and staff).
 $twins = [];

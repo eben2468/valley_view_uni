@@ -21,8 +21,17 @@ $item = [
     'faculty_group' => '', 'staff_category' => '', 'employment_status' => 'Full-time',
     'email' => '', 'phone' => '', 'office_location' => '', 'image_url' => '', 'bio' => '',
     'education' => '', 'research_interests' => '', 'publications' => '',
-    'sort_order' => 0, 'is_active' => 1, 'is_featured' => 0,
+    'sort_order' => 0, 'is_active' => 1, 'is_featured' => 0, 'show_research' => 1,
 ];
+
+/* Per-profile switch for the Research card on profile.php; added on first use. */
+try {
+    if (!$pdo->query("SHOW COLUMNS FROM directory LIKE 'show_research'")->fetch()) {
+        $pdo->exec("ALTER TABLE directory ADD COLUMN show_research TINYINT(1) NOT NULL DEFAULT 1 AFTER is_featured");
+    }
+} catch (PDOException $ex) {
+    error_log('VVU directory show_research column: ' . $ex->getMessage());
+}
 
 if ($id) {
     $stmt = $pdo->prepare("SELECT * FROM directory WHERE id = ?");
@@ -67,11 +76,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $sort_order  = (int) ($_POST['sort_order'] ?? 0);
     $is_active   = isset($_POST['is_active']) ? 1 : 0;
     $is_featured = isset($_POST['is_featured']) ? 1 : 0;
+    $show_research = isset($_POST['show_research']) ? 1 : 0;
 
     // Keep the form filled in if the save fails.
     $item = array_merge($item, $fields, [
         'type' => $type, 'staff_category' => (string) $staff_category,
         'sort_order' => $sort_order, 'is_active' => $is_active, 'is_featured' => $is_featured,
+        'show_research' => $show_research,
     ]);
 
     if ($fields['name'] === '') {
@@ -100,26 +111,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $pdo->prepare(
                         "UPDATE directory SET type=?, name=?, title=?, job_title=?, department=?, faculty_group=?,
                                 staff_category=?, employment_status=?, email=?, phone=?, office_location=?, image_url=?,
-                                bio=?, education=?, research_interests=?, publications=?, sort_order=?, is_active=?, is_featured=?
+                                bio=?, education=?, research_interests=?, publications=?, sort_order=?, is_active=?, is_featured=?, show_research=?
                          WHERE id=?"
                     )->execute([
                         $type, $fields['name'], $fields['title'], $fields['job_title'], $fields['department'],
                         $fields['faculty_group'], $staff_category, $fields['employment_status'], $fields['email'],
                         $fields['phone'], $fields['office_location'], $image_url, $fields['bio'], $fields['education'],
-                        $fields['research_interests'], $fields['publications'], $sort_order, $is_active, $is_featured, $id,
+                        $fields['research_interests'], $fields['publications'], $sort_order, $is_active, $is_featured, $show_research, $id,
                     ]);
                     $msg = 'updated';
                 } else {
                     $pdo->prepare(
                         "INSERT INTO directory (type, name, title, job_title, department, faculty_group, staff_category,
                                 employment_status, email, phone, office_location, image_url, bio, education,
-                                research_interests, publications, sort_order, is_active, is_featured)
-                         VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
+                                research_interests, publications, sort_order, is_active, is_featured, show_research)
+                         VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)"
                     )->execute([
                         $type, $fields['name'], $fields['title'], $fields['job_title'], $fields['department'],
                         $fields['faculty_group'], $staff_category, $fields['employment_status'], $fields['email'],
                         $fields['phone'], $fields['office_location'], $image_url, $fields['bio'], $fields['education'],
-                        $fields['research_interests'], $fields['publications'], $sort_order, $is_active, $is_featured,
+                        $fields['research_interests'], $fields['publications'], $sort_order, $is_active, $is_featured, $show_research,
                     ]);
                     $msg = 'created';
                 }
@@ -214,6 +225,11 @@ $e = static fn ($v) => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
                     <label style="display:flex;align-items:center;gap:10px;padding:12px;border-radius:12px;background:#f8fafc;cursor:pointer;margin-bottom:16px;">
                         <input type="checkbox" name="is_featured" value="1" <?php echo $item['is_featured'] ? 'checked' : ''; ?> style="width:18px;height:18px;accent-color:<?php echo $accent;?>;">
                         <span style="font-weight:700;color:#334155;font-size:.9rem;">Feature this profile</span>
+                    </label>
+
+                    <label style="display:flex;align-items:flex-start;gap:10px;padding:12px;border-radius:12px;background:#f8fafc;cursor:pointer;margin-bottom:16px;margin-top:-6px;">
+                        <input type="checkbox" name="show_research" value="1" <?php echo ($item['show_research'] ?? 1) ? 'checked' : ''; ?> style="width:18px;height:18px;margin-top:2px;accent-color:<?php echo $accent;?>;">
+                        <span style="font-weight:700;color:#334155;font-size:.9rem;">Show research card<small style="display:block;font-weight:500;color:#94a3b8;font-size:.78rem;margin-top:2px;">The Research Portal publications box and button on the profile page (only for people who are on the Research Portal).</small></span>
                     </label>
 
                     <label style="display:block;margin-bottom:8px;font-weight:700;color:#334155;font-size:.9rem;">Display order</label>
