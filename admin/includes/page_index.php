@@ -37,7 +37,7 @@ if (!function_exists('vvu_admin_page_index')) {
             ['file' => 'manage_program_categories.php',    'title' => 'Program Categories',          'icon' => 'fa-sitemap',          'keywords' => 'course grouping'],
             ['file' => 'manage_research.php',              'title' => 'Research Portal',             'icon' => 'fa-microscope',       'keywords' => 'vvu scholar publications citations researchers h-index google scholar orcid crossref'],
             ['file' => 'research_office.php',              'title' => 'Research Office',             'icon' => 'fa-id-badge',         'keywords' => 'claim your profile claims approve researchers accounts invite vvu scholar'],
-            ['file' => 'manage_directory.php',             'title' => 'Staff & Faculty',             'icon' => 'fa-users',            'keywords' => 'lecturers staff directory people'],
+            ['file' => 'manage_directory.php',             'title' => 'Staff & Faculty',             'icon' => 'fa-users',            'keywords' => 'lecturers staff directory people import profile form responses excel'],
             ['file' => 'manage_university_directory.php',  'title' => 'Univ. Directory hierarchy',   'icon' => 'fa-sitemap',          'keywords' => 'org chart structure'],
             ['file' => 'manage_news.php',                  'title' => 'News & Events',               'icon' => 'fa-newspaper',        'keywords' => 'articles announcements notices'],
             ['file' => 'manage_navigation.php',            'title' => 'Navigation Settings',         'icon' => 'fa-bars',             'keywords' => 'menu links header'],

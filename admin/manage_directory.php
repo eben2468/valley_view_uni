@@ -117,6 +117,7 @@ include 'sidebar.php';
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
                 <a href="manage_encyclopedia_content.php" style="padding:12px 22px;background:rgba(255,255,255,0.18);color:#fff;border-radius:12px;text-decoration:none;font-weight: 600;display:flex;align-items:center;gap:8px;"><i class="fas fa-heading"></i> Page Text</a>
+                <a href="import_directory_forms.php" style="padding:12px 22px;background:rgba(255,255,255,0.18);color:#fff;border-radius:12px;text-decoration:none;font-weight: 600;display:flex;align-items:center;gap:8px;"><i class="fas fa-file-import"></i> Import Form Responses</a>
                 <a href="edit_directory.php" style="padding:12px 25px;background:#fff;color:#1e293b;border-radius:12px;text-decoration:none;font-weight: 600;display:flex;align-items:center;gap:10px;"><i class="fas fa-plus"></i> Add New Profile</a>
             </div>
         </div>

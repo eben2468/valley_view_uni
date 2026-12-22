@@ -40,7 +40,7 @@ function vvu_admin_nav(): array
             ['file' => 'manage_research.php', 'label' => 'Research Portal', 'icon' => 'fa-microscope'],
         ],
         'People' => [
-            ['file' => 'manage_directory.php', 'label' => 'Staff & Faculty', 'icon' => 'fa-users', 'also' => ['edit_directory.php']],
+            ['file' => 'manage_directory.php', 'label' => 'Staff & Faculty', 'icon' => 'fa-users', 'also' => ['edit_directory.php', 'import_directory_forms.php']],
             ['file' => 'manage_university_directory.php', 'label' => 'Directory Hierarchy', 'icon' => 'fa-sitemap'],
             ['file' => 'manage_alumni_page.php', 'label' => 'Alumni Network', 'icon' => 'fa-people-group'],
         ],
