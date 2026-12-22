@@ -166,8 +166,122 @@ function vvu_form_target($link)
     .download-card [class*="from-"] .material-symbols-outlined {
         color: white !important;
     }
-    .df-step { flex: 0 0 auto; min-width: 40px; font-family: var(--vvu-title-font); font-size: 30px; font-weight: 600; line-height: 1.1; color: #1e3a8a; }
-    .dark .df-step { color: #bfdbfe; }
+    /* Download Forms: documents area and help section (hero and call-to-action untouched) */
+    .dfx-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 22px; margin-bottom: 40px; }
+    .dfx-wrap .dfx-h2 { margin: 0 0 8px; font-size: 40px !important; line-height: 1.15; color: #1e3a8a !important; }
+    .dfx-lead { margin: 0; font-size: 17px; line-height: 1.6; color: #64748b; }
+    .dfx-jump { display: flex; flex-wrap: wrap; gap: 8px; }
+    .dfx-jump a {
+        display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px;
+        background: #f3f6fc; border: 1px solid #e3e9f5; font-size: 13.5px; font-weight: 500; color: #1e3a8a !important;
+        text-decoration: none !important; transition: background .2s ease, border-color .2s ease;
+    }
+    .dfx-jump a:hover { background: #e8eefb; border-color: #c9d6f0; }
+    .dfx-jump b { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: #1e3a8a; font-size: 12px; font-weight: 600; color: #fff; }
+
+    .dfx-groups { display: grid; gap: 22px; }
+    .dfx-group {
+        --c: #1e3a8a; --c2: #3f6fd8; --soft: #eef2fa;
+        scroll-margin-top: 110px; padding: 30px; border-radius: 24px; background: #f7f9fd; border: 1px solid #edf1f8;
+    }
+    .dfx-group--purple   { --c: #4c2a8f; --c2: #b0479f; --soft: #f1ecfa; }
+    .dfx-group--teal     { --c: #0f6e6a; --c2: #1fae94; --soft: #e6f5f2; }
+    .dfx-group--gold     { --c: #a15c07; --c2: #e0a526; --soft: #fdf3e1; }
+    .dfx-group--burgundy { --c: #7a1a33; --c2: #d0514c; --soft: #fbeef0; }
+    .dfx-group-head { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
+    .dfx-group-mark { flex: none; width: 10px; height: 40px; border-radius: 999px; background: linear-gradient(180deg, var(--c2), var(--c)); }
+    .dfx-wrap .dfx-group-title { margin: 0; font-size: 24px !important; line-height: 1.2; color: #1e3a8a !important; }
+    .dfx-group-count { margin-top: 3px; font-size: 13.5px; color: var(--c) !important; }
+
+    .dfx-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .dfx-card {
+        position: relative; display: flex; flex-direction: column; overflow: hidden;
+        padding: 22px 22px 18px; border-radius: 18px; background: #fff; border: 1px solid #e8ecf4;
+        box-shadow: 0 14px 28px -26px rgba(15, 23, 42, .55);
+        transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    }
+    .dfx-card:hover { transform: translateY(-4px); border-color: #d6deee; box-shadow: 0 24px 40px -28px rgba(15, 23, 42, .6); }
+    .dfx-top { position: relative; z-index: 1; display: flex; gap: 16px; align-items: flex-start; }
+    .dfx-doc {
+        position: relative; flex: none; display: flex; align-items: flex-end; justify-content: center;
+        width: 50px; height: 62px; padding-bottom: 9px; border-radius: 8px 16px 8px 8px;
+        background: linear-gradient(160deg, var(--c2), var(--c));
+        box-shadow: 0 10px 18px -12px var(--c);
+        font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #fff !important;
+    }
+    .dfx-doc::before {
+        content: ""; position: absolute; top: 0; right: 0; width: 16px; height: 16px;
+        border-radius: 0 0 0 6px; background: rgba(255, 255, 255, .45);
+    }
+    .dfx-doc::after { content: ""; position: absolute; top: 20px; left: 11px; right: 11px; height: 14px; border-top: 2px solid rgba(255,255,255,.55); border-bottom: 2px solid rgba(255,255,255,.55); }
+    .dfx-title { margin: 2px 0 6px; font-size: 16px; font-weight: 600; line-height: 1.35; color: #1e293b; }
+    .dfx-text { margin: 0; font-size: 14px; line-height: 1.6; color: #64748b; }
+    .dfx-btn {
+        position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        margin-top: auto; padding: 10px 16px; border-radius: 12px;
+        background: var(--soft); font-size: 14px; font-weight: 600; color: var(--c) !important; text-decoration: none !important;
+        transition: background .25s ease, color .25s ease;
+    }
+    .dfx-card-body { flex: 1 1 auto; padding-bottom: 18px; }
+    a.dfx-btn:hover, .dfx-card:hover a.dfx-btn { background: var(--c); color: #fff !important; }
+    .dfx-btn em { font-style: normal; font-size: 16px; transition: transform .25s ease; }
+    a.dfx-btn:hover em { transform: translateY(2px); }
+    .dfx-btn--off { background: #f1f5f9; color: #94a3b8 !important; font-weight: 500; }
+
+    .dfx-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 30px; }
+    .dfx-stat { padding: 22px; border-radius: 18px; background: linear-gradient(120deg, #1e3a8a, #2f56b8); text-align: center; }
+    .dfx-stat-v { font-family: var(--vvu-title-font) !important; font-size: 32px; line-height: 1.1; color: #fff !important; }
+    .dfx-stat-l { margin-top: 6px; font-size: 13.5px; color: rgba(255, 255, 255, .8) !important; }
+
+    /* Need assistance */
+    .dfx-help { padding: 88px 0; background: #f6f8fc; }
+    .dfx-help-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; max-width: 1180px; margin: 0 auto; }
+    .dfx-help .dfx-h2 { margin: 0 0 10px; font-size: 40px !important; line-height: 1.15; color: #1e3a8a !important; }
+    .dfx-help .dfx-lead { margin-bottom: 26px; }
+    .dfx-steps { display: grid; gap: 14px; }
+    .dfx-step {
+        display: flex; gap: 18px; align-items: flex-start; padding: 18px 20px; border-radius: 16px;
+        background: #fff; border: 1px solid #e8ecf4; color: inherit; text-decoration: none !important;
+        transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+    }
+    a.dfx-step:hover, div.dfx-step:hover { border-color: #c9d3e6; box-shadow: 0 16px 30px -26px rgba(15, 23, 42, .6); transform: translateX(4px); }
+    .dfx-step-num {
+        flex: none; display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%;
+        background: #1e3a8a; font-family: var(--vvu-title-font) !important; font-size: 16px; color: #fbbf24 !important;
+    }
+    .dfx-help .dfx-step-title { margin: 2px 0 4px; font-size: 18px !important; line-height: 1.3; color: #1e3a8a !important; }
+    .dfx-step-text { margin: 0; font-size: 14.5px; line-height: 1.65; color: #5b6476; }
+    .dfx-step-go { display: inline-block; margin-top: 6px; font-size: 13.5px; font-weight: 600; color: #1e3a8a !important; }
+    .dfx-photo { position: relative; padding: 0 18px 18px 0; }
+    .dfx-photo::before { content: ""; position: absolute; top: 18px; left: 18px; right: 0; bottom: 0; border-radius: 26px; border: 1.5px solid #fbbf24; }
+    .dfx-photo img { position: relative; display: block; width: 100%; height: 440px; object-fit: cover; border-radius: 26px; box-shadow: 0 30px 50px -34px rgba(15, 23, 42, .7); }
+
+    .dark .dfx-group { background: #111827; border-color: #1f2937; }
+    .dark .dfx-card, .dark .dfx-step { background: #1f2937; border-color: #374151; }
+    .dark .dfx-title { color: #f1f5f9; }
+    .dark .dfx-text, .dark .dfx-step-text, .dark .dfx-lead { color: #cbd5e1; }
+    .dark .dfx-help { background: #0b1220; }
+
+    @media (max-width: 1023px) {
+        .dfx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .dfx-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .dfx-help-grid { grid-template-columns: 1fr; gap: 40px; }
+        .dfx-photo img { height: 360px; }
+    }
+    @media (max-width: 640px) {
+        .dfx-wrap .dfx-h2, .dfx-help .dfx-h2 { font-size: 28px !important; }
+        .dfx-lead { font-size: 15.5px; }
+        .dfx-group { padding: 20px 16px; border-radius: 20px; }
+        .dfx-jump { flex-wrap: nowrap; overflow-x: auto; width: 100%; padding-bottom: 4px; scrollbar-width: none; }
+        .dfx-jump a { flex: none; }
+        .dfx-wrap .dfx-group-title { font-size: 20px !important; }
+        .dfx-grid { grid-template-columns: 1fr; gap: 14px; }
+        .dfx-help { padding: 60px 0; }
+        .dfx-photo img { height: 260px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .dfx-card, .dfx-btn, .dfx-step { transition: none !important; }
+    }
 </style>
 <link rel="stylesheet" href="css/vvu-modern.css?v=2.7">
 
@@ -202,71 +316,79 @@ function vvu_form_target($link)
     </section>
 
     <!-- Main Content -->
+    <?php
+    $sections_list = [
+        'undergrad' => '',
+        'postgrad'  => 'purple',
+        'nursing'   => 'teal',
+        'french'    => 'gold',
+        'others'    => 'burgundy',
+    ];
+    $dfx_groups = [];
+    foreach ($sections_list as $key => $tone) {
+        if (!isset($sections[$key])) continue;
+        $dfx_groups[$key] = ['section' => $sections[$key], 'items' => $items[$key] ?? [], 'tone' => $tone];
+    }
+    ?>
     <section class="py-28 bg-white dark:bg-gray-800 relative z-20 -mt-20 mx-auto max-w-[1800px] rounded-[3rem] shadow-2xl overflow-hidden">
-        <div class="container px-8 md:px-16">
-            <!-- Header -->
-            <div class="mb-20">
-                <div class="flex flex-col lg:flex-row gap-10 items-start lg:items-center justify-between">
-                    <div class="flex items-center gap-8">
-                        <div>
-                            <h2 class="text-6xl md:text-7xl font-black text-gray-900 dark:text-white mb-4">Available Documents</h2>
-                            <p class="text-2xl md:text-3xl text-gray-500 dark:text-gray-400 font-medium">Browse and download official university forms</p>
-                        </div>
-                    </div>
+        <div class="container px-8 md:px-16 dfx-wrap">
+            <div class="dfx-head">
+                <div>
+                    <h2 class="dfx-h2">Available Documents</h2>
+                    <p class="dfx-lead">Browse and download official university forms</p>
                 </div>
+                <?php if (count($dfx_groups) > 1): ?>
+                <div class="dfx-jump" role="navigation" aria-label="Form categories">
+                    <?php foreach ($dfx_groups as $key => $g): ?>
+                    <a href="#forms-<?php echo $key; ?>"><?php echo strip_tags($g['section']['section_title']); ?> <b><?php echo count($g['items']); ?></b></a>
+                    <?php endforeach; ?>
+                </div>
+                <?php endif; ?>
             </div>
 
-            <!-- Categories Grid -->
-            <div class="space-y-24">
-                <?php
-                $sections_list = [
-                    'undergrad' => ['color' => 'blue', 'icon' => 'school'],
-                    'postgrad' => ['color' => 'purple', 'icon' => 'workspace_premium'],
-                    'nursing' => ['color' => 'green', 'icon' => 'medical_services'],
-                    'french' => ['color' => 'yellow', 'icon' => 'public'],
-                    'others' => ['color' => 'gray', 'icon' => 'folder_special']
-                ];
-
-                foreach ($sections_list as $key => $config): 
-                    if (!isset($sections[$key])) continue;
-                    $s = $sections[$key];
-                    $section_items = $items[$key] ?? [];
+            <div class="dfx-groups">
+                <?php foreach ($dfx_groups as $key => $g):
+                    $section_items = $g['items'];
+                    $n = count($section_items);
                 ?>
-                <div class="bg-gradient-to-br from-<?php echo $config['color']; ?>-50 to-white dark:from-<?php echo $config['color']; ?>-900/20 dark:to-gray-800 rounded-[2.5rem] p-12 md:p-16">
-                    <div class="flex items-center gap-8 mb-12">
+                <div class="dfx-group<?php echo $g['tone'] ? ' dfx-group--' . $g['tone'] : ''; ?>" id="forms-<?php echo $key; ?>">
+                    <div class="dfx-group-head">
+                        <div class="dfx-group-mark" aria-hidden="true"></div>
                         <div>
-                            <h3 class="text-4xl md:text-5xl font-black text-gray-900 dark:text-white"><?php echo strip_tags($s['section_title']); ?></h3>
-                            <p class="text-2xl text-<?php echo $config['color']; ?>-<?php echo $config['color'] == 'yellow' ? '600' : '600'; ?> dark:text-<?php echo $config['color']; ?>-400 font-medium mt-2"><?php echo count($section_items); ?> forms available</p>
+                            <h3 class="dfx-group-title"><?php echo strip_tags($g['section']['section_title']); ?></h3>
+                            <div class="dfx-group-count"><?php echo $n; ?> <?php echo $n === 1 ? 'form' : 'forms'; ?> available</div>
                         </div>
                     </div>
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                    <div class="dfx-grid">
                         <?php
                         foreach ($section_items as $item):
                             $target = vvu_form_target($item['item_link']);
                             // A file is saved, a link is followed. Only the
                             // first gets the download attribute; giving it to a
                             // page link would save the HTML instead of opening it.
-                            $is_file  = $target !== null && $target['kind'] === 'file';
-                            $is_away  = $target !== null && $target['kind'] === 'external';
-                            $btn_icon = $is_file ? 'download' : ($is_away ? 'open_in_new' : 'arrow_forward');
-                            $btn_text = $is_file ? 'Download Form' : 'Open Page';
+                            $is_file = $target !== null && $target['kind'] === 'file';
+                            $is_away = $target !== null && $target['kind'] === 'external';
                             // The badge defaults to the file type; a link is not a PDF.
                             $badge = $item['item_subtitle'] ?: ($is_file ? 'PDF' : 'Link');
                         ?>
-                        <div class="vm-feat vm-feat--plain">
-                            <div class="vm-feat-top"><span class="vm-feat-num" aria-hidden="true"></span><span class="vm-feat-tag" aria-hidden="true"><?php echo strip_tags($badge); ?></span></div>
-                            <div class="vm-feat-title" role="heading" aria-level="4"><?php echo strip_tags($item['item_title']); ?></div>
-                            <p class="vm-feat-text"><?php echo strip_tags($item['item_description']); ?></p>
-                            <div class="vm-feat-actions">
-                                <?php if ($target !== null): ?>
-                                <a href="<?php echo htmlspecialchars($target['href'], ENT_QUOTES); ?>"
-                                   <?php if ($is_file): ?>download="<?php echo htmlspecialchars(vvu_form_filename($item['item_title'], $target['href']), ENT_QUOTES); ?>"<?php endif; ?>
-                                   <?php if ($is_away): ?>target="_blank" rel="noopener noreferrer"<?php endif; ?>
-                                   class="vm-feat-action"><?php echo $is_file ? 'Download form <span aria-hidden="true">&darr;</span>' : 'Open page <span aria-hidden="true">&rarr;</span>'; ?></a>
-                                <?php else: ?>
-                                <span class="vm-feat-action vm-feat-action--off" title="This form has not been uploaded yet.">Coming soon</span>
-                                <?php endif; ?>
+                        <div class="dfx-card">
+                            <div class="dfx-card-body">
+                                <div class="dfx-top">
+                                    <div class="dfx-doc" aria-hidden="true"><?php echo htmlspecialchars(mb_substr(strip_tags($badge), 0, 5)); ?></div>
+                                    <div>
+                                        <h4 class="dfx-title"><?php echo strip_tags($item['item_title']); ?></h4>
+                                        <p class="dfx-text"><?php echo strip_tags($item['item_description']); ?></p>
+                                    </div>
+                                </div>
                             </div>
+                            <?php if ($target !== null): ?>
+                            <a href="<?php echo htmlspecialchars($target['href'], ENT_QUOTES); ?>"
+                               <?php if ($is_file): ?>download="<?php echo htmlspecialchars(vvu_form_filename($item['item_title'], $target['href']), ENT_QUOTES); ?>"<?php endif; ?>
+                               <?php if ($is_away): ?>target="_blank" rel="noopener noreferrer"<?php endif; ?>
+                               class="dfx-btn"><?php echo $is_file ? 'Download form <em aria-hidden="true">&darr;</em>' : 'Open page <em aria-hidden="true">&rarr;</em>'; ?></a>
+                            <?php else: ?>
+                            <div class="dfx-btn dfx-btn--off" title="This form has not been uploaded yet.">Coming soon</div>
+                            <?php endif; ?>
                         </div>
                         <?php endforeach; ?>
                     </div>
@@ -274,14 +396,12 @@ function vvu_form_target($link)
                 <?php endforeach; ?>
             </div>
 
-            <!-- Stats Section -->
             <?php if (!empty($stats)): ?>
-            <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div class="dfx-stats">
                 <?php foreach ($stats as $stat): ?>
-                <div class="vm-card vm-stat-card">
-                    <div class="vm-stat-value"><?php echo strip_tags($stat['stat_value']); ?><?php echo strip_tags($stat['stat_suffix']); ?></div>
-                    <div class="vm-stat-rule" aria-hidden="true"></div>
-                    <div class="vm-stat-label"><?php echo strip_tags($stat['stat_label']); ?></div>
+                <div class="dfx-stat">
+                    <div class="dfx-stat-v"><?php echo strip_tags($stat['stat_value']); ?><?php echo strip_tags($stat['stat_suffix']); ?></div>
+                    <div class="dfx-stat-l"><?php echo strip_tags($stat['stat_label']); ?></div>
                 </div>
                 <?php endforeach; ?>
             </div>
@@ -291,39 +411,34 @@ function vvu_form_target($link)
 
     <!-- How to Apply Section -->
     <?php if (isset($sections['help'])): ?>
-    <section class="section-spacing bg-gray-50 dark:bg-gray-950">
-        <div class="container mx-auto max-w-[1600px] px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
-                <div class="animate-fadeInUp">
-                    <h2 class="text-6xl md:text-7xl lg:text-8xl font-black text-gray-900 dark:text-white mb-10 leading-tight">
-                        <?php echo $sections['help']['section_title']; ?>
-                    </h2>
-                    <p class="text-2xl md:text-3xl text-gray-600 dark:text-gray-400 font-medium leading-relaxed mb-14">
-                        <?php echo strip_tags($sections['help']['section_subtitle']); ?>
-                    </p>
-                    <div class="space-y-10">
-                        <?php if (isset($items['help'])): ?>
-                        <?php foreach ($items['help'] as $index => $item): ?>
-                        <div class="flex items-start gap-8">
-                            <span class="df-step" aria-hidden="true"><?php echo str_pad($index + 1, 2, "0", STR_PAD_LEFT); ?></span>
+    <section class="dfx-help">
+        <div class="container">
+            <div class="dfx-help-grid">
+                <div>
+                    <h2 class="dfx-h2"><?php echo strip_tags($sections['help']['section_title']); ?></h2>
+                    <?php if (!empty($sections['help']['section_subtitle'])): ?>
+                    <p class="dfx-lead"><?php echo strip_tags($sections['help']['section_subtitle']); ?></p>
+                    <?php endif; ?>
+                    <div class="dfx-steps">
+                        <?php foreach ($items['help'] ?? [] as $index => $item):
+                            $help_text = trim(strip_tags((string) $item['item_description']));
+                            if (strcasecmp($help_text, 'none') === 0) $help_text = '';
+                            $help_link = vvu_form_target($item['item_link'] ?? '');
+                            $help_tag = $help_link ? 'a' : 'div';
+                        ?>
+                        <<?php echo $help_tag; ?> class="dfx-step"<?php if ($help_link): ?> href="<?php echo htmlspecialchars($help_link['href'], ENT_QUOTES); ?>"<?php if ($help_link['kind'] === 'external'): ?> target="_blank" rel="noopener noreferrer"<?php endif; ?><?php endif; ?>>
+                            <div class="dfx-step-num" aria-hidden="true"><?php echo str_pad($index + 1, 2, "0", STR_PAD_LEFT); ?></div>
                             <div>
-                                <h4 class="text-3xl font-black text-gray-900 dark:text-white mb-3"><?php echo strip_tags($item['item_title']); ?></h4>
-                                <p class="text-2xl text-gray-600 dark:text-gray-400 font-medium leading-relaxed"><?php echo strip_tags($item['item_description']); ?></p>
+                                <h3 class="dfx-step-title"><?php echo strip_tags($item['item_title']); ?></h3>
+                                <?php if ($help_text !== ''): ?><p class="dfx-step-text"><?php echo $help_text; ?></p><?php endif; ?>
+                                <?php if ($help_link): ?><div class="dfx-step-go">Open &rarr;</div><?php endif; ?>
                             </div>
-                        </div>
+                        </<?php echo $help_tag; ?>>
                         <?php endforeach; ?>
-                        <?php endif; ?>
                     </div>
                 </div>
-                <div class="relative">
-                    <div class="absolute -inset-4 bg-gradient-to-r from-blue-600 to-yellow-400 rounded-[3rem] blur-2xl opacity-20"></div>
-                    <img src="<?php echo strip_tags($sections['help']['section_image'] ?? 'Education-Website-and-AdminPanel/images/h-adm.jpg'); ?>" alt="Application Support" class="relative rounded-[3rem] shadow-2xl w-full h-[500px] object-cover">
-                    <div class="absolute -bottom-10 -right-10 glass p-10 rounded-[2.5rem] shadow-2xl max-w-xs animate-float">
-                        <div class="flex items-center gap-4 mb-4">
-                            <span class="text-2xl font-black text-gray-900 dark:text-white">Live Support</span>
-                        </div>
-                        <p class="text-lg font-bold text-gray-600 dark:text-gray-400">Our advisors are available 24/7 to assist you.</p>
-                    </div>
+                <div class="dfx-photo">
+                    <img src="<?php echo strip_tags($sections['help']['section_image'] ?? 'Education-Website-and-AdminPanel/images/h-adm.jpg'); ?>" alt="Application support at Valley View University">
                 </div>
             </div>
         </div>
