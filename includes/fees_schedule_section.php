@@ -80,9 +80,9 @@ $fs_faculties = array_keys($fs_faculties);
     .fs-momo-code { padding: 6px 14px; border-radius: 8px; background: #1e3a8a; color: #fff; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 17px; font-weight: 700; letter-spacing: .04em; }
     .fs-momo-item { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; }
     .fs-momo-for { color: #6b7280; font-size: 11.5px; font-weight: 600; }
-$1 flex-basis: 100%; text-align: center; color: #5b6475; font-size: 13.5px; }
+    .fs-momo-bar-txt { flex-basis: 100%; text-align: center; color: #5b6475; font-size: 13.5px; }
     .dark .fs-momo-bar { background: #1f2937; border-color: #374151; }
-$1 margin: 22px auto 0; max-width: 820px; padding: 14px 18px; border-left: 3px solid #f59e0b; background: #fff; border-radius: 8px; color: #374151; font-size: 14.5px; line-height: 1.6; text-align: left; }
+    .fs-callout { margin: 22px auto 0; max-width: 820px; padding: 14px 18px; border: 1px solid #eef1f6; background: #fff; border-radius: 8px; color: #374151; font-size: 14.5px; line-height: 1.6; text-align: left; }
 
     /* Policy + other charges */
     .fs-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }

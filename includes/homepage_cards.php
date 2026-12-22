@@ -183,6 +183,21 @@ function vvu_discover_install(PDO $pdo): bool
     return vvu_card_columns($pdo, 'homepage_discover_cards');
 }
 
+/**
+ * Colour of a faculty/school on the Academic Programs page, shared by its
+ * category card, its heading and all its programme cards. $style is the saved
+ * colour (a colour name or #hex); without one the faculties take turns through
+ * a fixed set. 'accent' is the colour used for words on white.
+ */
+function vvu_program_tone($style, int $index): array
+{
+    $turns = ['teal', 'purple', 'burgundy', 'ocean', 'green', 'indigo', 'navy'];
+    $style = trim((string) $style);
+    $tone  = vvu_discover_style($style !== '' ? $style : $turns[$index % count($turns)], 0);
+    $tone['accent'] = $tone['title'] === '#ffffff' ? $tone['main'] : '#172554';
+    return $tone;
+}
+
 /** The picture a Choose Your Path card starts with, by its place in the row. */
 function vvu_study_picture_default(int $index): array
 {

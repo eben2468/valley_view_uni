@@ -126,17 +126,16 @@ $hero_image = $page_data['hero_image'] ?? 'images/new_to_vvu_hero_bg.png';
                         <p class="text-3xl text-gray-600 dark:text-gray-400 font-medium leading-relaxed"><?php echo strip_tags($section['section_subtitle']); ?></p>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
-                        <?php foreach ($section_items as $item): ?>
-                        <div class="info-card relative group">
-                            <div class="relative h-full glass p-10 rounded-3xl shadow-xl border-t-8 border-<?php echo str_replace('bg-', '', $item['item_color'] ?: 'blue-600'); ?> flex flex-col bg-gradient-to-br from-<?php echo str_replace('-600', '', $item['item_color'] ?: 'blue'); ?>-50 to-white dark:from-<?php echo str_replace('-600', '', $item['item_color'] ?: 'blue'); ?>-900/20 dark:to-gray-900">
-                                <span class="vm-idx" aria-hidden="true"><span class="vm-idx-num"></span><span class="vm-idx-lbl">Highlight</span></span>
-                                <h3 class="text-4xl font-black text-gray-900 dark:text-white mb-6"><?php echo strip_tags($item['item_title']); ?></h3>
-                                <div class="text-2xl text-gray-700 dark:text-gray-300 mb-8 flex-grow leading-relaxed">
-                                    <?php echo $item['item_description']; ?>
-                                </div>
+                    <div class="gx-grid gx-grid--3">
+                        <?php foreach ($section_items as $gx_i => $item): ?>
+                        <article class="gx-card">
+                            <div class="gx-head">
+                                <span class="gx-num" aria-hidden="true"><?php echo str_pad((string) ($gx_i + 1), 2, '0', STR_PAD_LEFT); ?></span>
+                                <div class="gx-title" role="heading" aria-level="3"><?php echo strip_tags($item['item_title']); ?></div>
                             </div>
-                        </div>
+                            <div class="gx-body"><?php echo $item['item_description']; ?></div>
+                            <div class="gx-foot"></div>
+                        </article>
                         <?php endforeach; ?>
                     </div>
                 </div>

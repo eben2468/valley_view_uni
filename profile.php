@@ -20,596 +20,463 @@ if (!$profile) {
 $page_title = $profile['name'] . " - Valley View University";
 include 'includes/header.php';
 
-// Determine accent color based on type
-$accentColor = $profile['type'] === 'faculty' ? '#006400' : '#002147';
-$accentColorLight = $profile['type'] === 'faculty' ? 'rgba(0, 100, 0, 0.1)' : 'rgba(0, 33, 71, 0.1)';
+require_once __DIR__ . '/includes/directory_helper.php';
+
+// Fill empty details from the leadership pages and the Research Portal.
+$profile = vvu_dir_enrich($profile, $pdo);
+
+$e        = fn($v) => htmlspecialchars(strip_tags((string) $v), ENT_QUOTES, 'UTF-8');
+$rich     = fn($v, $extra = '') => strip_tags((string) $v, '<p><br><strong><b><em><i><u><ul><ol><li><a>' . $extra);
+$isFaculty = $profile['type'] === 'faculty';
+$listPage  = $isFaculty ? 'faculty_encyclopedia.php' : 'staff_encyclopedia.php';
+$listName  = $isFaculty ? 'Faculty Encyclopedia' : 'Staff Encyclopedia';
+$name      = strip_tags((string) $profile['name']);
+$jobTitle  = strip_tags((string) $profile['job_title']);
+$photo     = vvu_dir_image($profile['image_url'] ?? '');
+$role      = vvu_dir_primary_role($jobTitle);
+$lead      = vvu_dir_leadership($jobTitle);
+[$rankLabel] = vvu_dir_rank($jobTitle, $isFaculty ? 'faculty' : 'staff');
+$unit      = trim(strip_tags((string) ($profile['faculty_group'] ?? '')));
+$dept      = trim(strip_tags((string) $profile['department']));
+$email     = trim(strip_tags((string) $profile['email']));
+$phone     = trim(strip_tags((string) $profile['phone']));
+$office    = trim(strip_tags((string) $profile['office_location']));
+$status    = trim(strip_tags((string) ($profile['employment_status'] ?: 'Full-time')));
+$bio       = trim(strip_tags((string) $profile['bio'])) !== '' ? $profile['bio'] : '';
+
+// The same person on the Research Portal: only an exact, unique name match.
+$scholar = null;
+try {
+    $plain = trim(preg_replace('/^((prof|dr|rev|mr|mrs|ms|pastor)\.?\s+)+/i', '', $name));
+    $st = $pdo->prepare("SELECT s.slug, (SELECT COUNT(*) FROM research_publication_authors a JOIN research_publications p ON p.id = a.publication_id AND p.is_active = 1 WHERE a.scholar_id = s.id) AS pubs
+                         FROM research_scholars s WHERE s.is_active = 1 AND LOWER(TRIM(s.full_name)) = LOWER(?) LIMIT 2");
+    $st->execute([$plain]);
+    $found = $st->fetchAll(PDO::FETCH_ASSOC);
+    if (count($found) === 1) {
+        $scholar = $found[0];
+    }
+} catch (PDOException $ex) {
+    $scholar = null;
+}
+
+// The same person's other record (someone listed as both faculty and staff).
+$twins = [];
+try {
+    [$myKey] = vvu_dir_name_keys($name);
+    $words = preg_split('/\s+/', $myKey);
+    $st = $pdo->prepare("SELECT id, type, name, job_title FROM directory WHERE id <> ? AND type <> ? AND name LIKE ? AND (is_active = 1 OR is_active IS NULL)");
+    $st->execute([$profile['id'], $profile['type'], '%' . end($words) . '%']);
+    foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $t) {
+        if ($myKey !== '' && vvu_dir_name_keys((string) $t['name'])[0] === $myKey) {
+            $twins[] = $t;
+        }
+    }
+} catch (PDOException $ex) {
+    $twins = [];
+}
+
+// Colleagues: same department, otherwise the same faculty or category.
+$colleagues = [];
+try {
+    $field = $dept !== '' ? 'department' : ($unit !== '' ? 'faculty_group' : '');
+    if ($field !== '') {
+        $st = $pdo->prepare("SELECT id, name, job_title, image_url FROM directory
+                             WHERE $field = ? AND id <> ? AND (is_active = 1 OR is_active IS NULL)
+                             ORDER BY sort_order ASC, name ASC LIMIT 6");
+        $st->execute([$field === 'department' ? $profile['department'] : $profile['faculty_group'], $profile['id']]);
+        $colleagues = $st->fetchAll(PDO::FETCH_ASSOC);
+    }
+} catch (PDOException $ex) {
+    $colleagues = [];
+}
+
+$sections = array_filter([
+    'Education'          => trim(strip_tags((string) $profile['education'])) !== '' ? $rich($profile['education']) : '',
+    'Research Interests' => trim(strip_tags((string) $profile['research_interests'])) !== '' ? $rich($profile['research_interests']) : '',
+    'Key Publications'   => trim(strip_tags((string) $profile['publications'])) !== '' ? $rich($profile['publications']) : '',
+]);
 ?>
 
 <style>
-    :root {
-        --accent-color: <?php echo $accentColor; ?>;
-        --accent-light: <?php echo $accentColorLight; ?>;
-        --vvu-wine: #800000;
+    /* Profile page: a navy banner with the photo and name, then the story on
+       white cards with contact details beside it. Sizes in px (the theme sets
+       html to 10px). */
+    .pf {
+        --pf-navy: #172554;
+        --pf-blue: #1e3a8a;
+        --pf-gold: #fbbf24;
+        --pf-ink: #0f172a;
+        --pf-text: #475569;
+        --pf-muted: #64748b;
+        --pf-line: #e5e9f2;
+        background: #f6f7fb;
+        padding-bottom: 72px;
+        font-family: 'Open Sans', system-ui, sans-serif;
     }
+    .pf-wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
 
-    .profile-page {
-        min-height: 100vh;
-        background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
-    }
-
-    /* Hero Section */
-    .profile-hero {
-        background: linear-gradient(135deg, var(--accent-color) 0%, #1e293b 100%);
-        padding: 80px 0 120px;
+    /* Banner */
+    .pf-hero {
         position: relative;
         overflow: hidden;
+        isolation: isolate;
+        padding: 30px 0 180px;
+        background: linear-gradient(110deg, #0f1b46 0%, #14235a 30%, #2c4fb0 100%);
+        color: #fff;
     }
-
-    .profile-hero::before {
-        content: '';
+    .pf-hero::before, .pf-hero::after {
+        content: "";
         position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        z-index: -1;
+        border-radius: 50%;
+        border: 1.5px solid #fff;
+        opacity: .09;
     }
+    .pf-hero::before { width: 620px; height: 620px; right: -180px; top: -260px; }
+    .pf-hero::after  { width: 380px; height: 380px; right: -60px; top: -140px; }
+    .pf-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; }
+    .pf-crumbs a, .pf-crumbs b { color: rgba(255, 255, 255, .72) !important; font-weight: 400; text-decoration: none; }
+    .pf-crumbs a:hover { color: #fff !important; }
+    .pf-crumbs i { font-style: normal; color: rgba(255, 255, 255, .4); }
+    .pf-crumbs b { color: #fff !important; font-weight: 500; }
 
-    .hero-nav-row {
+    /* The card that overlaps the banner */
+    .pf-head {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        gap: 36px;
+        align-items: end;
+        margin-top: -92px;
+        padding: 0 36px 32px;
+        border-radius: 26px;
+        background: #fff;
+        box-shadow: 0 30px 60px -40px rgba(15, 23, 42, .45);
+    }
+    .pf-photo {
+        position: relative;
+        width: 220px;
+        aspect-ratio: 4 / 5;
+        margin-top: -54px;
+        border-radius: 22px;
+        overflow: hidden;
+        border: 6px solid #fff;
+        background: linear-gradient(140deg, #14235a, #3f6fd8);
+        box-shadow: 0 24px 40px -24px rgba(15, 23, 42, .6);
+    }
+    .pf-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+    .pf-mono {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        font-family: var(--vvu-title-font);
+        font-size: 64px;
+        font-weight: 500;
+        letter-spacing: .04em;
+        color: #fff;
+    }
+    .pf-mono::before, .pf-mono::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        border: 1.5px solid #fff;
+        opacity: .14;
+    }
+    .pf-mono::before { width: 220px; height: 220px; right: -90px; bottom: -90px; }
+    .pf-mono::after  { width: 130px; height: 130px; right: -40px; bottom: -40px; }
+
+    .pf-id { padding-top: 30px; min-width: 0; }
+    .pf-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pf-tag {
+        display: inline-block;
+        padding: 5px 13px;
+        border-radius: 999px;
+        background: #eef2fa;
+        font-size: 12px;
+        font-weight: 500;
+        line-height: 1.4;
+        color: var(--pf-blue);
+    }
+    .pf-tag--gold { background: #fff4d6; color: #8a5a00; }
+    .pf-scope .pf-name {
+        margin: 0;
+        font-family: var(--vvu-title-font) !important;
+        font-size: clamp(28px, 3.4vw, 40px);
+        font-weight: 500 !important;
+        line-height: 1.15;
+        color: var(--pf-navy);
+        text-transform: none;
+    }
+    .pf-role { margin: 10px 0 0; font-size: 16px; font-weight: 500; color: #b45309; }
+    .pf-where { margin: 6px 0 0; font-size: 14.5px; font-weight: 400; color: var(--pf-muted); }
+    .pf-also { display: inline-block; margin: 12px 0 0; padding: 7px 14px; border-radius: 12px; background: #fff7e6; font-size: 13.5px; font-weight: 500; color: #8a5a00; }
+    .pf-also a { margin-left: 4px; color: var(--pf-blue) !important; font-weight: 600; text-decoration: none; }
+    .pf-also a:hover { text-decoration: underline; }
+    .pf-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .pf-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 20px;
+        border-radius: 999px;
+        border: 1.5px solid var(--pf-navy);
+        font-size: 13.5px;
+        font-weight: 500;
+        line-height: 1.3;
+        color: var(--pf-navy) !important;
+        text-decoration: none !important;
+        transition: background .25s ease, color .25s ease, border-color .25s ease;
+    }
+    .pf-btn:hover { background: var(--pf-navy); color: #fff !important; }
+    .pf-btn--solid { background: var(--pf-navy); color: #fff !important; }
+    .pf-btn--solid:hover { background: var(--pf-blue); border-color: var(--pf-blue); }
+    .pf-btn--gold { background: var(--pf-gold); border-color: var(--pf-gold); color: var(--pf-navy) !important; }
+    .pf-btn--gold:hover { background: #f59e0b; border-color: #f59e0b; color: var(--pf-navy) !important; }
+
+    /* Body */
+    .pf-body { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 26px; margin-top: 28px; align-items: start; }
+    .pf-card {
+        padding: 30px 32px;
+        border-radius: 22px;
+        background: #fff;
+        border: 1px solid var(--pf-line);
+        box-shadow: 0 14px 30px -28px rgba(15, 23, 42, .45);
+    }
+    .pf-card + .pf-card { margin-top: 20px; }
+    .pf-scope .pf-h {
         display: flex;
         align-items: center;
-        justify-content: flex-start;
-        gap: 20px;
-        flex-wrap: wrap;
+        gap: 14px;
+        margin: 0 0 16px;
+        font-family: var(--vvu-title-font) !important;
+        font-size: 21px;
+        font-weight: 500 !important;
+        line-height: 1.2;
+        color: var(--pf-navy);
     }
+    .pf-h::after { content: ""; flex: 1; height: 1px; background: var(--pf-line); }
+    .pf-text { font-size: 15px; font-weight: 400; line-height: 1.8; color: var(--pf-text); }
+    .pf-text p { margin: 0 0 14px; }
+    .pf-text p:last-child { margin-bottom: 0; }
+    .pf-text ul, .pf-text ol { margin: 0 0 14px; padding-left: 20px; }
+    .pf-text ul li { list-style: disc; margin-bottom: 6px; }
+    .pf-text ol li { list-style: decimal; margin-bottom: 6px; }
+    .pf-text strong, .pf-text b { font-weight: 600; color: var(--pf-ink); }
+    .pf-text a { color: var(--pf-blue); text-decoration: underline; }
+    .pf-quiet { font-size: 15px; line-height: 1.75; color: var(--pf-muted); }
+    .pf-quiet a { color: var(--pf-blue); font-weight: 500; }
 
-    .breadcrumb-modern {
-        background: rgba(255, 255, 255, 0.1);
-        backdrop-filter: blur(10px);
-        border-radius: 50px;
-        padding: 12px 24px;
-        display: inline-flex;
-        gap: 8px;
-        align-items: center;
-    }
+    /* Side: details and contact */
+    .pf-side { position: sticky; top: 110px; }
+    .pf-facts { margin: 0; }
+    .pf-facts div { padding: 13px 0; border-bottom: 1px solid #eef1f6; }
+    .pf-facts div:first-child { padding-top: 0; }
+    .pf-facts div:last-child { border-bottom: 0; padding-bottom: 0; }
+    .pf-facts dt { margin-bottom: 3px; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #b45309; }
+    .pf-facts dd { margin: 0; font-size: 14.5px; font-weight: 400; line-height: 1.5; color: var(--pf-ink); word-break: break-word; }
+    .pf-facts dd a { color: var(--pf-blue); text-decoration: none; }
+    .pf-facts dd a:hover { text-decoration: underline; }
+    .pf-live { display: inline-flex; align-items: center; gap: 8px; }
+    .pf-live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #16a34a; box-shadow: 0 0 0 4px rgba(22, 163, 74, .14); }
 
-    .breadcrumb-modern a {
-        color: rgba(255, 255, 255, 0.8);
-        text-decoration: none;
-        font-size: 14px;
-        font-weight: 500;
-        transition: color 0.2s;
-    }
-
-    .breadcrumb-modern a:hover {
-        color: white;
-    }
-
-    .breadcrumb-modern .separator {
-        color: rgba(255, 255, 255, 0.4);
-        font-size: 12px;
-    }
-
-    .breadcrumb-modern .current {
-        color: white;
-        font-weight: 600;
-        font-size: 14px;
-    }
-
-    /* Profile Card */
-    .profile-main-card {
-        background: white;
-        border-radius: 24px;
-        box-shadow: 0 25px 80px rgba(0, 0, 0, 0.08);
-        margin-top: -80px;
+    /* Research portal tile */
+    .pf-research {
         position: relative;
-        z-index: 10;
         overflow: hidden;
+        isolation: isolate;
+        border: 0;
+        background: linear-gradient(110deg, #07504e 0%, #07504e 25%, #1fae94 100%);
+        color: #fff;
     }
+    .pf-research::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        right: -60px;
+        top: -60px;
+        width: 170px;
+        height: 170px;
+        border-radius: 50%;
+        border: 1.5px solid #fff;
+        opacity: .16;
+    }
+    .pf-research .pf-h { color: #fff; }
+    .pf-research .pf-h::after { background: rgba(255, 255, 255, .22); }
+    .pf-research-num { font-family: var(--vvu-title-font); font-size: 38px; font-weight: 500; line-height: 1; }
+    .pf-research-txt { margin: 6px 0 18px; font-size: 13.5px; color: rgba(255, 255, 255, .88); }
+    .pf-research .pf-btn { border-color: #fff; background: #fff; color: #07504e !important; }
+    .pf-research .pf-btn:hover { background: var(--pf-gold); border-color: var(--pf-gold); color: var(--pf-navy) !important; }
 
-    .profile-left {
-        background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
-        padding: 40px;
-        border-right: 1px solid #e2e8f0;
+    /* Colleagues */
+    .pf-more { margin-top: 46px; }
+    .pf-scope .pf-more-h {
+        margin: 0 0 18px;
+        font-family: var(--vvu-title-font) !important;
+        font-size: 24px;
+        font-weight: 500 !important;
+        color: var(--pf-navy);
     }
+    .pf-peers { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; }
+    .pf-peer {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        padding: 20px 14px 18px;
+        border-radius: 18px;
+        background: #fff;
+        border: 1px solid var(--pf-line);
+        text-align: center;
+        text-decoration: none !important;
+        transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .pf-peer:hover { transform: translateY(-4px); box-shadow: 0 20px 34px -26px rgba(15, 23, 42, .55); }
+    .pf-peer-pic {
+        position: relative;
+        width: 76px;
+        height: 76px;
+        margin-bottom: 10px;
+        border-radius: 50%;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(140deg, #14235a, #3f6fd8);
+        font-family: var(--vvu-title-font);
+        font-size: 24px;
+        font-weight: 500;
+        color: #fff;
+    }
+    .pf-peer-pic img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+    .pf-peer-name { font-size: 14px; font-weight: 600; line-height: 1.3; color: var(--pf-ink); }
+    .pf-peer-role { font-size: 12px; font-weight: 400; line-height: 1.35; color: var(--pf-muted); }
 
     @media (max-width: 991px) {
-        .profile-left {
-            border-right: none;
-            border-bottom: 1px solid #e2e8f0;
-        }
+        .pf-body { grid-template-columns: 1fr; }
+        .pf-side { position: static; }
     }
-
-    .profile-image-wrapper {
-        position: relative;
-        margin-bottom: 24px;
-    }
-
-    .profile-image {
-        width: 100%;
-        aspect-ratio: 1/1;
-        object-fit: cover;
-        border-radius: 20px;
-        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
-    }
-
-    .type-badge {
-        position: absolute;
-        bottom: 12px;
-        left: 50%;
-        transform: translateX(-50%);
-        background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.85) 100%);
-        color: var(--accent-color);
-        padding: 6px 16px;
-        border-radius: 30px;
-        font-size: 10px;
-        font-weight: 800;
-        text-transform: uppercase;
-        letter-spacing: 1.5px;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-        backdrop-filter: blur(10px);
-        border: 1px solid rgba(255, 255, 255, 0.5);
-    }
-
-    /* Contact Info */
-    .contact-section {
-        margin-top: 30px;
-    }
-
-    .contact-card {
-        background: white;
-        border: 1px solid #e2e8f0;
-        border-radius: 16px;
-        padding: 20px;
-        margin-bottom: 16px;
-        transition: all 0.3s ease;
-    }
-
-    .contact-card:hover {
-        border-color: var(--accent-color);
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
-        transform: translateY(-2px);
-    }
-
-    .contact-card-icon {
-        width: 48px;
-        height: 48px;
-        background: var(--accent-light);
-        border-radius: 12px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: var(--accent-color);
-        font-size: 22px;
-        flex-shrink: 0;
-    }
-
-    .contact-card-label {
-        font-size: 11px;
-        text-transform: uppercase;
-        font-weight: 700;
-        color: #94a3b8;
-        letter-spacing: 0.5px;
-        margin-bottom: 4px;
-    }
-
-    .contact-card-value {
-        font-size: 15px;
-        font-weight: 600;
-        color: #1e293b;
-        word-break: break-word;
-    }
-
-    .contact-card-value a {
-        color: var(--accent-color);
-        text-decoration: none;
-    }
-
-    .contact-card-value a:hover {
-        text-decoration: underline;
-    }
-
-    /* Profile Right Content */
-    .profile-right {
-        padding: 40px;
-    }
-
     @media (max-width: 767px) {
-        .profile-right {
-            padding: 24px;
-        }
-        .profile-left {
-            padding: 24px;
-        }
+        .pf-hero { padding: 22px 0 190px; }
+        .pf-head { grid-template-columns: 1fr; gap: 0; justify-items: center; padding: 0 22px 26px; text-align: center; }
+        .pf-photo { width: 180px; margin-top: -70px; }
+        .pf-mono { font-size: 52px; }
+        .pf-id { padding-top: 20px; }
+        .pf-tags, .pf-actions { justify-content: center; }
+        .pf-card { padding: 24px 22px; }
+        .pf-peers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     }
-
-    .job-title-badge {
-        display: inline-block;
-        background: var(--accent-light);
-        color: var(--accent-color);
-        padding: 8px 18px;
-        border-radius: 50px;
-        font-size: 13px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        margin-bottom: 16px;
-    }
-
-    .profile-name {
-        font-size: clamp(28px, 5vw, 42px);
-        font-weight: 900;
-        color: #0f172a;
-        margin-bottom: 8px;
-        line-height: 1.2;
-    }
-
-    .profile-department {
-        font-size: clamp(16px, 3vw, 20px);
-        color: #64748b;
-        font-weight: 500;
-        margin-bottom: 32px;
-    }
-
-    /* Content Sections */
-    .content-section {
-        margin-bottom: 40px;
-    }
-
-    .section-header {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        margin-bottom: 20px;
-    }
-
-    .section-icon {
-        width: 40px;
-        height: 40px;
-        background: var(--accent-light);
-        border-radius: 10px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: var(--accent-color);
-        font-size: 20px;
-    }
-
-    .section-title {
-        font-size: 20px;
-        font-weight: 800;
-        color: #1e293b;
-        margin: 0;
-    }
-
-    .section-content {
-        font-size: 16px;
-        line-height: 1.8;
-        color: #475569;
-    }
-
-    /* Education List */
-    .education-list {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-    }
-
-    .education-item {
-        display: flex;
-        gap: 16px;
-        padding: 16px 0;
-        border-bottom: 1px solid #f1f5f9;
-    }
-
-    .education-item:last-child {
-        border-bottom: none;
-    }
-
-    .education-icon {
-        width: 44px;
-        height: 44px;
-        background: linear-gradient(135deg, var(--accent-color), #334155);
-        border-radius: 12px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: white;
-        font-size: 20px;
-        flex-shrink: 0;
-    }
-
-    .education-text {
-        font-size: 15px;
-        color: #334155;
-        font-weight: 500;
-        line-height: 1.6;
-    }
-
-    /* Tags for Research Interests */
-    .interest-tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-    }
-
-    .interest-tag {
-        background: #f1f5f9;
-        color: #475569;
-        padding: 10px 18px;
-        border-radius: 50px;
-        font-size: 14px;
-        font-weight: 600;
-        transition: all 0.2s ease;
-    }
-
-    .interest-tag:hover {
-        background: var(--accent-light);
-        color: var(--accent-color);
-    }
-
-    /* Publications */
-    .publication-item {
-        background: #f8fafc;
-        border-left: 4px solid var(--accent-color);
-        padding: 20px;
-        border-radius: 0 12px 12px 0;
-        margin-bottom: 16px;
-    }
-
-    .publication-item p {
-        margin: 0;
-        font-size: 15px;
-        color: #475569;
-        line-height: 1.7;
-    }
-
-    /* Status Badge */
-    .status-section {
-        margin-top: 24px;
-        padding-top: 24px;
-        border-top: 1px solid #e2e8f0;
-    }
-
-    .status-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        background: #dcfce7;
-        color: #166534;
-        padding: 10px 18px;
-        border-radius: 50px;
-        font-size: 13px;
-        font-weight: 700;
-    }
-
-    .status-badge .dot {
-        width: 8px;
-        height: 8px;
-        background: #22c55e;
-        border-radius: 50%;
-        animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0.5; }
-    }
-
-    /* Back Button */
-    .back-button {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        background: rgba(255, 255, 255, 0.15);
-        color: white;
-        padding: 12px 24px;
-        border-radius: 50px;
-        font-size: 14px;
-        font-weight: 600;
-        text-decoration: none;
-        transition: all 0.3s ease;
-        backdrop-filter: blur(10px);
-    }
-
-    .back-button:hover {
-        background: rgba(255, 255, 255, 0.25);
-        color: white;
-        text-decoration: none;
-        transform: translateX(-5px);
-    }
-
-    /* Animation */
-    .animate-fadeIn {
-        animation: fadeIn 0.6s ease-out forwards;
-    }
-
-    @keyframes fadeIn {
-        from {
-            opacity: 0;
-            transform: translateY(20px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
+    @media (prefers-reduced-motion: reduce) {
+        .pf-btn, .pf-peer { transition: none !important; }
+        .pf-peer:hover { transform: none; }
     }
 </style>
 
-<main class="profile-page">
-    <!-- Hero Section -->
-    <section class="profile-hero">
-        <div class="container">
-            <div class="hero-nav-row">
-                <a href="<?php echo $profile['type'] == 'faculty' ? 'faculty_encyclopedia.php' : 'staff_encyclopedia.php'; ?>" class="back-button">
-                    <span class="material-symbols-outlined">arrow_back</span>
-                    Back to <?php echo $profile['type'] == 'faculty' ? 'Faculty' : 'Staff'; ?> Directory
+<main class="pf pf-scope">
+    <section class="pf-hero">
+        <div class="pf-wrap">
+            <div class="pf-crumbs" role="navigation" aria-label="Breadcrumb">
+                <a href="index.php">Home</a><i>/</i>
+                <a href="<?php echo $listPage; ?>"><?php echo $listName; ?></a><i>/</i>
+                <b><?php echo $e($name); ?></b>
+            </div>
+        </div>
+    </section>
+
+    <div class="pf-wrap">
+        <header class="pf-head">
+            <div class="pf-photo">
+                <?php if ($photo !== ''): ?>
+                <img src="<?php echo $e($photo); ?>" alt="<?php echo $e($name); ?>">
+                <?php else: ?>
+                <div class="pf-mono" aria-hidden="true"><?php echo $e(vvu_dir_initials($name)); ?></div>
+                <?php endif; ?>
+            </div>
+            <div class="pf-id">
+                <div class="pf-tags">
+                    <em class="pf-tag" style="font-style:normal"><?php echo $isFaculty ? 'Faculty' : 'Staff'; ?> &middot; <?php echo $e($rankLabel); ?></em>
+                    <?php if ($lead !== '' && $lead !== $role): ?>
+                    <em class="pf-tag pf-tag--gold" style="font-style:normal"><?php echo $e($lead); ?></em>
+                    <?php endif; ?>
+                </div>
+                <h1 class="pf-name"><?php echo $e($name); ?></h1>
+                <?php if ($role !== ''): ?><p class="pf-role"><?php echo $e($role); ?></p><?php endif; ?>
+                <?php foreach ($twins as $t): ?>
+                <p class="pf-also">Also <?php echo $e(vvu_dir_primary_role((string) $t['job_title']) ?: ($t['type'] === 'faculty' ? 'a faculty member' : 'a member of staff')); ?> &middot; <a href="profile.php?id=<?php echo (int) $t['id']; ?>">See <?php echo $t['type'] === 'faculty' ? 'faculty' : 'staff'; ?> profile &rarr;</a></p>
+                <?php endforeach; ?>
+                <?php if ($dept !== '' || $unit !== ''): ?>
+                <p class="pf-where"><?php echo $e(implode(' · ', array_unique(array_filter([$dept, $unit])))); ?></p>
+                <?php endif; ?>
+                <div class="pf-actions">
+                    <?php if ($email !== ''): ?><a class="pf-btn pf-btn--solid" href="mailto:<?php echo $e($email); ?>">Send an email</a><?php endif; ?>
+                    <?php if ($phone !== ''): ?><a class="pf-btn" href="tel:<?php echo $e(preg_replace('/[^0-9+]/', '', $phone)); ?>">Call</a><?php endif; ?>
+                    <?php if ($scholar): ?><a class="pf-btn pf-btn--gold" href="research/scholar.php?p=<?php echo rawurlencode($scholar['slug']); ?>">Research profile</a><?php endif; ?>
+                    <a class="pf-btn" href="<?php echo $listPage; ?>">Back to the <?php echo $isFaculty ? 'faculty' : 'staff'; ?> list</a>
+                </div>
+            </div>
+        </header>
+
+        <div class="pf-body">
+            <div>
+                <section class="pf-card">
+                    <h2 class="pf-h">About</h2>
+                    <?php if ($bio !== ''): ?>
+                    <div class="pf-text"><?php echo $rich($bio, '<blockquote>'); ?></div>
+                    <?php else: ?>
+                    <p class="pf-quiet"><?php echo $e($name); ?> is <?php echo $role !== '' ? 'a ' . $e($role) : 'a member of staff'; ?><?php echo $dept !== '' ? ' in ' . $e($dept) : ''; ?><?php echo $unit !== '' && $unit !== $dept ? ', ' . $e($unit) : ''; ?> at Valley View University. A full biography will appear here soon.</p>
+                    <?php endif; ?>
+                </section>
+
+                <?php foreach ($sections as $title => $html): ?>
+                <section class="pf-card">
+                    <h2 class="pf-h"><?php echo $title; ?></h2>
+                    <div class="pf-text"><?php echo $html; ?></div>
+                </section>
+                <?php endforeach; ?>
+            </div>
+
+            <aside class="pf-side">
+                <section class="pf-card">
+                    <h2 class="pf-h">Details</h2>
+                    <dl class="pf-facts">
+                        <?php if ($jobTitle !== ''): ?><div><dt>Position</dt><dd><?php echo $e($jobTitle); ?></dd></div><?php endif; ?>
+                        <?php if ($dept !== ''): ?><div><dt>Department</dt><dd><?php echo $e($dept); ?></dd></div><?php endif; ?>
+                        <?php if ($unit !== '' && $unit !== $dept): ?><div><dt><?php echo $isFaculty ? 'Faculty / School' : 'Unit'; ?></dt><dd><?php echo $e($unit); ?></dd></div><?php endif; ?>
+                        <?php if ($email !== ''): ?><div><dt>Email</dt><dd><a href="mailto:<?php echo $e($email); ?>"><?php echo $e($email); ?></a></dd></div><?php endif; ?>
+                        <?php if ($phone !== ''): ?><div><dt>Phone</dt><dd><a href="tel:<?php echo $e(preg_replace('/[^0-9+]/', '', $phone)); ?>"><?php echo $e($phone); ?></a></dd></div><?php endif; ?>
+                        <?php if ($office !== ''): ?><div><dt>Office</dt><dd><?php echo $e($office); ?></dd></div><?php endif; ?>
+                        <div><dt>Status</dt><dd><em class="pf-live" style="font-style:normal"><?php echo $e($status); ?></em></dd></div>
+                    </dl>
+                </section>
+
+                <?php if ($scholar): ?>
+                <section class="pf-card pf-research">
+                    <h2 class="pf-h">Research</h2>
+                    <div class="pf-research-num"><?php echo (int) $scholar['pubs']; ?></div>
+                    <p class="pf-research-txt"><?php echo (int) $scholar['pubs'] === 1 ? 'publication' : 'publications'; ?> on the VVU Research Portal</p>
+                    <a class="pf-btn" href="research/scholar.php?p=<?php echo rawurlencode($scholar['slug']); ?>">View research profile &rarr;</a>
+                </section>
+                <?php endif; ?>
+            </aside>
+        </div>
+
+        <?php if ($colleagues): ?>
+        <section class="pf-more">
+            <h2 class="pf-more-h">Also in <?php echo $e($dept !== '' ? $dept : $unit); ?></h2>
+            <div class="pf-peers">
+                <?php foreach ($colleagues as $c): $c = vvu_dir_enrich($c, $pdo); $cPhoto = vvu_dir_image($c['image_url'] ?? ''); ?>
+                <a class="pf-peer" href="profile.php?id=<?php echo (int) $c['id']; ?>">
+                    <div class="pf-peer-pic">
+                        <?php if ($cPhoto !== ''): ?><img src="<?php echo $e($cPhoto); ?>" alt="" loading="lazy"><?php else: echo $e(vvu_dir_initials((string) $c['name'])); endif; ?>
+                    </div>
+                    <div class="pf-peer-name"><?php echo $e($c['name']); ?></div>
+                    <div class="pf-peer-role"><?php echo $e(vvu_dir_primary_role((string) $c['job_title'])); ?></div>
                 </a>
-
-                <div class="breadcrumb-modern">
-                    <a href="index.php">Home</a>
-                    <span class="separator">›</span>
-                    <a href="<?php echo $profile['type'] == 'faculty' ? 'faculty_encyclopedia.php' : 'staff_encyclopedia.php'; ?>">
-                        <?php echo $profile['type'] == 'faculty' ? 'Faculty' : 'Staff'; ?> Encyclopedia
-                    </a>
-                    <span class="separator">›</span>
-                    <span class="current"><?php echo strip_tags($profile['name']); ?></span>
-                </div>
+                <?php endforeach; ?>
             </div>
-        </div>
-    </section>
-
-    <!-- Main Profile Card -->
-    <section class="container pb-5">
-        <div class="profile-main-card animate-fadeIn">
-            <div class="row g-0">
-                <!-- Left Sidebar -->
-                <div class="col-lg-4">
-                    <div class="profile-left">
-                        <div class="profile-image-wrapper">
-                            <img src="<?php echo strip_tags($profile['image_url'] ?: 'images/default-profile.png'); ?>" 
-                                 alt="<?php echo strip_tags($profile['name']); ?>" 
-                                 class="profile-image">
-                            <span class="type-badge">
-                                <?php echo $profile['type'] == 'faculty' ? 'Faculty Member' : 'Staff Member'; ?>
-                            </span>
-                        </div>
-
-                        <!-- Contact Information -->
-                        <div class="contact-section">
-                            <?php if ($profile['email']): ?>
-                            <div class="contact-card d-flex gap-3 align-items-center">
-                                <div class="contact-card-icon">
-                                    <span class="material-symbols-outlined">mail</span>
-                                </div>
-                                <div>
-                                    <div class="contact-card-label">Email Address</div>
-                                    <div class="contact-card-value">
-                                        <a href="mailto:<?php echo strip_tags($profile['email']); ?>">
-                                            <?php echo strip_tags($profile['email']); ?>
-                                        </a>
-                                    </div>
-                                </div>
-                            </div>
-                            <?php endif; ?>
-
-                            <?php if ($profile['phone']): ?>
-                            <div class="contact-card d-flex gap-3 align-items-center">
-                                <div class="contact-card-icon">
-                                    <span class="material-symbols-outlined">call</span>
-                                </div>
-                                <div>
-                                    <div class="contact-card-label">Phone Number</div>
-                                    <div class="contact-card-value">
-                                        <?php echo strip_tags($profile['phone']); ?>
-                                    </div>
-                                </div>
-                            </div>
-                            <?php endif; ?>
-
-                            <?php if ($profile['office_location']): ?>
-                            <div class="contact-card d-flex gap-3 align-items-center">
-                                <div class="contact-card-icon">
-                                    <span class="material-symbols-outlined">location_on</span>
-                                </div>
-                                <div>
-                                    <div class="contact-card-label">Office Location</div>
-                                    <div class="contact-card-value">
-                                        <?php echo strip_tags($profile['office_location']); ?>
-                                    </div>
-                                </div>
-                            </div>
-                            <?php endif; ?>
-
-                            <!-- Employment Status -->
-                            <div class="status-section">
-                                <div class="contact-card-label mb-2">Employment Status</div>
-                                <div class="status-badge">
-                                    <span class="dot"></span>
-                                    <?php echo strip_tags($profile['employment_status'] ?: 'Full-time'); ?>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Content -->
-                <div class="col-lg-8">
-                    <div class="profile-right">
-                        <!-- Header -->
-                        <?php if ($profile['job_title']): ?>
-                        <span class="job-title-badge"><?php echo strip_tags($profile['job_title']); ?></span>
-                        <?php endif; ?>
-
-                        <h1 class="profile-name"><?php echo strip_tags($profile['name']); ?></h1>
-                        <p class="profile-department"><?php echo strip_tags($profile['department']); ?></p>
-
-                        <!-- Biography -->
-                        <div class="content-section">
-                            <div class="section-header">
-                                <div class="section-icon">
-                                    <span class="material-symbols-outlined">person</span>
-                                </div>
-                                <h3 class="section-title">Biography</h3>
-                            </div>
-                            <div class="section-content">
-                                <?php 
-                                $bio_content = $profile['bio'] ?: 'No biography available for this profile.';
-                                // Allow safe HTML tags from CKEditor
-                                echo strip_tags($bio_content, '<p><br><strong><b><em><i><u><ul><ol><li><a><blockquote><h1><h2><h3><h4><h5><h6>'); 
-                                ?>
-                            </div>
-                        </div>
-
-                        <!-- Education -->
-                        <?php if ($profile['education']): ?>
-                        <div class="content-section">
-                            <div class="section-header">
-                                <div class="section-icon">
-                                    <span class="material-symbols-outlined">school</span>
-                                </div>
-                                <h3 class="section-title">Education</h3>
-                            </div>
-                            <div class="section-content">
-                                <?php echo strip_tags($profile['education'], '<p><br><strong><b><em><i><u><ul><ol><li><a>'); ?>
-                            </div>
-                        </div>
-                        <?php endif; ?>
-
-                        <!-- Research Interests -->
-                        <?php if ($profile['research_interests']): ?>
-                        <div class="content-section">
-                            <div class="section-header">
-                                <div class="section-icon">
-                                    <span class="material-symbols-outlined">science</span>
-                                </div>
-                                <h3 class="section-title">Research Interests</h3>
-                            </div>
-                            <div class="section-content">
-                                <?php echo strip_tags($profile['research_interests'], '<p><br><strong><b><em><i><u><ul><ol><li><a>'); ?>
-                            </div>
-                        </div>
-                        <?php endif; ?>
-
-                        <!-- Publications -->
-                        <?php if ($profile['publications']): ?>
-                        <div class="content-section">
-                            <div class="section-header">
-                                <div class="section-icon">
-                                    <span class="material-symbols-outlined">article</span>
-                                </div>
-                                <h3 class="section-title">Key Publications</h3>
-                            </div>
-                            <div class="section-content">
-                                <?php echo strip_tags($profile['publications'], '<p><br><strong><b><em><i><u><ul><ol><li><a>'); ?>
-                            </div>
-                        </div>
-                        <?php endif; ?>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+        </section>
+        <?php endif; ?>
+    </div>
 </main>
 
 <?php include 'includes/footer.php'; ?>

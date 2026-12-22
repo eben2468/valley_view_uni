@@ -140,6 +140,121 @@ if (!function_exists('vvu_dir_image')) {
     }
 }
 
+if (!function_exists('vvu_dir_name_keys')) {
+    /**
+     * Two keys for matching one person across tables: every name word without
+     * titles ("Pr. Prof. Daniel Ganu, PhD" -> "daniel ganu"), and first + last
+     * word only ("Samuel K. Amankwah" and "Samuel Kwame Amankwah" agree).
+     */
+    function vvu_dir_name_keys(string $name): array
+    {
+        $n = mb_strtolower(strip_tags($name));
+        $n = preg_replace('/,.*$/', '', $n);
+        $n = preg_replace('/[^a-z\s\-]/u', ' ', $n);
+        $skip = ['pr', 'ps', 'prof', 'professor', 'dr', 'rev', 'mr', 'mrs', 'ms', 'miss', 'pastor', 'elder', 'eld',
+                 'ing', 'eng', 'hon', 'phd', 'mba', 'msc', 'sir', 'madam', 'ag', 'acting'];
+        $w = array_values(array_filter(preg_split('/\s+/', $n), fn($x) => strlen($x) > 1 && !in_array($x, $skip, true)));
+        return [implode(' ', $w), $w ? $w[0] . ' ' . end($w) : ''];
+    }
+}
+
+if (!function_exists('vvu_dir_extras')) {
+    /**
+     * Details the site already holds about a person elsewhere: the leadership
+     * profiles on the Administration pages (photo, biography) and the Research
+     * Portal (photo, biography, email, phone, research interests). Read once
+     * per page. Lists of past office holders are left out, so a former leader
+     * is never mixed up with a current member of staff of the same name.
+     */
+    function vvu_dir_extras(PDO $pdo): array
+    {
+        static $cache = null;
+        if ($cache !== null) {
+            return $cache;
+        }
+        $cache = ['full' => [], 'short' => [], 'research' => []];
+        $fix = fn($t) => preg_replace('/(\w)\?(s|t|ll|re|ve|d)\b/u', '$1’$2', (string) $t);
+        try {
+            $rows = $pdo->query("SELECT f.content_id, f.field_key, f.field_value
+                FROM administration_content_fields f
+                JOIN administration_content c ON c.id = f.content_id AND c.is_active = 1
+                WHERE f.content_id IN (SELECT content_id FROM administration_content_fields WHERE field_key = 'name')")->fetchAll(PDO::FETCH_ASSOC);
+            $recs = [];
+            foreach ($rows as $r) {
+                $recs[$r['content_id']][$r['field_key']] = (string) $r['field_value'];
+            }
+            foreach ($recs as $r) {
+                if (isset($r['tenure']) || trim(strip_tags($r['name'] ?? '')) === '') {
+                    continue;   // a list of past office holders
+                }
+                $paras = [];
+                for ($i = 1; $i <= 9; $i++) {
+                    $p = trim($r["bio_paragraph_$i"] ?? '');
+                    if (strip_tags($p) !== '') {
+                        $paras[] = stripos($p, '<p') === 0 ? $p : '<p>' . htmlspecialchars(strip_tags($p), ENT_QUOTES, 'UTF-8') . '</p>';
+                    }
+                }
+                $data = array_filter([
+                    'image_url'          => trim($r['profile_image'] ?? $r['photo'] ?? $r['image'] ?? ''),
+                    'bio'                => $fix(implode("\n", $paras)),
+                    'education'          => $fix(trim($r['academic_credentials'] ?? '')),
+                    'research_interests' => $fix(trim($r['research_interests'] ?? '')),
+                ], fn($v) => trim(strip_tags($v)) !== '' || preg_match('/\.(jpe?g|png|webp|gif)$/i', $v));
+                if (!$data) {
+                    continue;
+                }
+                [$full, $short] = vvu_dir_name_keys($r['name']);
+                $cache['full'][$full] = ($cache['full'][$full] ?? []) + $data;
+                $cache['short'][$short][] = $data;
+            }
+        } catch (PDOException $e) {
+            // The Administration pages are optional.
+        }
+        try {
+            foreach ($pdo->query("SELECT full_name, photo, bio, email, phone, interests FROM research_scholars WHERE is_active = 1")->fetchAll(PDO::FETCH_ASSOC) as $r) {
+                [$full] = vvu_dir_name_keys($r['full_name']);
+                $data = array_filter([
+                    'image_url'          => trim((string) $r['photo']),
+                    'bio'                => trim((string) $r['bio']),
+                    'email'              => trim((string) $r['email']),
+                    'phone'              => trim((string) $r['phone']),
+                    'research_interests' => trim((string) $r['interests']),
+                ], fn($v) => $v !== '');
+                // Two researchers with one name: use neither.
+                $cache['research'][$full] = isset($cache['research'][$full]) ? [] : $data;
+            }
+        } catch (PDOException $e) {
+            // The Research Portal is optional.
+        }
+        return $cache;
+    }
+}
+
+if (!function_exists('vvu_dir_enrich')) {
+    /**
+     * Fills a directory person's empty photo, biography, email, phone,
+     * education and research interests from vvu_dir_extras(). Whatever was
+     * typed in the staff record itself always wins.
+     */
+    function vvu_dir_enrich(array $person, ?PDO $pdo = null): array
+    {
+        $pdo = $pdo ?: ($GLOBALS['pdo'] ?? null);
+        if (!$pdo instanceof PDO) {
+            return $person;
+        }
+        $x = vvu_dir_extras($pdo);
+        [$full, $short] = vvu_dir_name_keys((string) ($person['name'] ?? ''));
+        $leader = $x['full'][$full] ?? (count($x['short'][$short] ?? []) === 1 ? $x['short'][$short][0] : []);
+        foreach ([$leader, $x['research'][$full] ?? []] as $source) {
+            foreach ($source as $key => $value) {
+                if (trim(strip_tags((string) ($person[$key] ?? ''))) === '') {
+                    $person[$key] = $value;
+                }
+            }
+        }
+        return $person;
+    }
+}
 if (!function_exists('vvu_dir_card')) {
     /**
      * Renders one directory card.
@@ -149,6 +264,7 @@ if (!function_exists('vvu_dir_card')) {
      */
     function vvu_dir_card(array $person, string $type = 'faculty'): void
     {
+        $person     = vvu_dir_enrich($person);
         $name       = (string) ($person['name'] ?? '');
         $jobTitle   = (string) ($person['job_title'] ?? '');
         $department = (string) ($person['department'] ?? '');
@@ -596,6 +712,103 @@ if (!function_exists('vvu_dir_styles')) {
         @media (prefers-reduced-motion: reduce) {
             .dir-card, .dir-card__media img, .dir-card__monogram, .dir-btn, .dir-tab { transition: none !important; }
             .dir-card:hover { transform: none; }
+        }
+
+        /* ------------------------------------------------------------ */
+        /*  Lighter look: no icons, the site's body font, lighter and    */
+        /*  smaller words, names in the heading font.                    */
+        /* ------------------------------------------------------------ */
+        .dir-scope, .dir-scope input, .dir-scope select, .dir-scope button { font-family: 'Open Sans', system-ui, sans-serif; }
+        .dir-scope .material-symbols-outlined { display: none !important; }
+        .dir-backtotop .material-symbols-outlined { display: inline-block !important; font-size: 20px; }
+
+        .dir-panel { padding: 14px; border-radius: 18px; box-shadow: 0 16px 36px -28px rgba(15, 23, 42, .4); }
+        .dir-scope .dir-field input.dir-field__control,
+        .dir-scope .dir-field select.dir-field__control { height: 46px; padding-left: 16px; font-size: 13.5px; font-weight: 400; border-radius: 12px; }
+        .dir-scope .dir-field .dir-field__control::placeholder { font-weight: 400; }
+        .dir-btn { height: 46px; padding: 0 26px; border-radius: 12px; font-size: 13.5px; font-weight: 500; }
+        .dir-count { font-size: 13px; font-weight: 400; }
+        .dir-count b { font-weight: 600; }
+        .dir-panel__label { font-weight: 500; }
+
+        .dir-stats { gap: 14px; }
+        .dir-stat {
+            position: relative; overflow: hidden; isolation: isolate;
+            display: block; padding: 18px 20px;
+            border-radius: 16px;
+            background: linear-gradient(160deg, #ffffff 0%, #f5f7fc 100%);
+            box-shadow: 0 10px 22px -20px rgba(15, 23, 42, .5);
+        }
+        .dir-stat::after {
+            content: ""; position: absolute; z-index: -1; right: -38px; bottom: -48px;
+            width: 120px; height: 120px; border-radius: 50%;
+            border: 1.5px solid var(--accent); opacity: .12;
+        }
+        .dir-stat__icon { display: none; }
+        .dir-stat__num {
+            font-family: var(--vvu-title-font) !important;
+            font-size: 28px; font-weight: 500; line-height: 1; color: var(--accent);
+        }
+        .dir-stat__label { margin-top: 8px; font-size: 12.5px; font-weight: 400; }
+
+        .dir-tab { padding: 8px 15px; font-size: 13px; font-weight: 500; gap: 7px; }
+        .dir-tab__n { font-weight: 500; }
+
+        .dir-section__bar { display: none; }
+        .dir-scope .dir-section__title { font-size: clamp(19px, 2vw, 24px); font-weight: 500 !important; }
+        .dir-section__meta { font-size: 13px; font-weight: 400; }
+        .dir-scope .dir-subhead { font-weight: 600 !important; font-size: 11.5px; }
+
+        .dir-card { border-radius: 18px; box-shadow: 0 10px 22px -22px rgba(15, 23, 42, .55); }
+        .dir-card__monogram { font-family: var(--vvu-title-font); font-size: 34px; font-weight: 500; }
+        .dir-rank { font-size: 9.5px; font-weight: 600; padding: 4px 9px; border-radius: 999px; box-shadow: none; }
+        .dir-card__ribbon { font-size: 10px; font-weight: 600; }
+        .dir-card__body { padding: 14px 14px 16px; gap: 4px; }
+        .dir-scope .dir-card__name { font-size: 14px; font-weight: 600 !important; }
+        .dir-card__role { font-size: 12px; font-weight: 500; }
+        .dir-card__dept { font-size: 11.5px; font-weight: 400; }
+        .dir-card__cta {
+            align-self: center; margin-top: auto; padding: 6px 14px; margin-top: 10px;
+            border: 1px solid var(--line); border-radius: 999px;
+            font-size: 11.5px; font-weight: 500;
+            transition: color .2s ease, border-color .2s ease, background .2s ease;
+        }
+        .dir-card:hover .dir-card__cta { color: #fff; background: var(--accent); border-color: var(--accent); }
+        .dir-empty__icon { display: none; }
+        .dir-empty h3 { font-size: 20px; font-weight: 600; }
+
+        /* Number boxes as colourful tiles, the same blends as the homepage
+           and programme cards: navy, teal, purple, burgundy. */
+        .dir-stat {
+            --st-bg: linear-gradient(100deg, #14235a 0%, #14235a 22%, #3f6fd8 92%);
+            min-height: 112px; padding: 20px 22px;
+            border: 0; border-radius: 18px;
+            background: var(--st-bg);
+            box-shadow: 0 16px 28px -20px rgba(15, 23, 42, .7);
+            transition: transform .3s ease, box-shadow .3s ease;
+        }
+        .dir-stat:nth-child(4n+2) { --st-bg: linear-gradient(100deg, #07504e 0%, #07504e 22%, #1fae94 92%); }
+        .dir-stat:nth-child(4n+3) { --st-bg: linear-gradient(100deg, #3b1c7d 0%, #3b1c7d 22%, #b0479f 92%); }
+        .dir-stat:nth-child(4n+4) { --st-bg: linear-gradient(100deg, #5c0f2a 0%, #5c0f2a 22%, #d0514c 92%); }
+        .dir-stat:hover { transform: translateY(-3px); box-shadow: 0 22px 34px -22px rgba(15, 23, 42, .75); }
+        .dir-stat::before, .dir-stat::after {
+            content: ""; position: absolute; z-index: -1; border-radius: 50%;
+            border: 1.5px solid #fff; opacity: .16; transition: transform .5s ease;
+        }
+        .dir-stat::before { top: -66px; right: -66px; width: 170px; height: 170px; bottom: auto; }
+        .dir-stat::after  { top: -32px; right: -32px; width: 104px; height: 104px; bottom: auto; }
+        .dir-stat:hover::before, .dir-stat:hover::after { transform: scale(1.12); }
+        .dir-stat__num { font-size: 34px; color: #fff !important; }
+        .dir-stat__label { margin-top: 10px; font-size: 13px; color: rgba(255, 255, 255, .88) !important; }
+        @media (prefers-reduced-motion: reduce) {
+            .dir-stat, .dir-stat::before, .dir-stat::after { transition: none !important; }
+            .dir-stat:hover { transform: none; }
+        }
+
+        @media (max-width: 640px) {
+            .dir-stat { min-height: 96px; padding: 16px; }
+            .dir-stat__num { font-size: 27px; }
+            .dir-stat__label { font-size: 11.5px; }
         }
         </style>
         <?php

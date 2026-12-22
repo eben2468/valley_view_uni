@@ -2,6 +2,17 @@
 include 'header.php';
 include 'sidebar.php';
 require_once('../includes/db_connect.php');
+require_once('../includes/homepage_cards.php');
+
+// Each faculty/school has one colour for its card, heading and programme cards.
+try {
+    if (!$pdo->query("SHOW COLUMNS FROM program_categories LIKE 'style'")->fetch()) {
+        $pdo->exec("ALTER TABLE program_categories ADD COLUMN style VARCHAR(20) DEFAULT NULL");
+    }
+    $has_style = true;
+} catch (PDOException $e) {
+    $has_style = false;
+}
 
 $message = '';
 
@@ -17,18 +28,25 @@ if (isset($_GET['delete_id'])) {
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $name = $_POST['name'];
     $icon = $_POST['icon'];
-    $color_1 = $_POST['color_1'];
-    $color_2 = $_POST['color_2'];
+    $color_1 = $_POST['color_1'] ?? '#3b82f6';
+    $color_2 = $_POST['color_2'] ?? '#2563eb';
+    $style = vvu_deck_posted_style('');
     $display_order = (int)$_POST['display_order'];
     $id = $_POST['id'] ?? null;
 
     if ($id) {
-        $stmt = $pdo->prepare("UPDATE program_categories SET name = ?, icon = ?, color_1 = ?, color_2 = ?, display_order = ? WHERE id = ?");
-        $stmt->execute([$name, $icon, $color_1, $color_2, $display_order, $id]);
+        $stmt = $pdo->prepare("UPDATE program_categories SET name = ?, icon = ?, display_order = ? WHERE id = ?");
+        $stmt->execute([$name, $icon, $display_order, $id]);
+        if ($has_style) {
+            $pdo->prepare("UPDATE program_categories SET style = ? WHERE id = ?")->execute([$style === '' ? null : $style, $id]);
+        }
         $message = '<div class="alert alert-success">Category updated successfully!</div>';
     } else {
         $stmt = $pdo->prepare("INSERT INTO program_categories (name, icon, color_1, color_2, display_order) VALUES (?, ?, ?, ?, ?)");
         $stmt->execute([$name, $icon, $color_1, $color_2, $display_order]);
+        if ($has_style) {
+            $pdo->prepare("UPDATE program_categories SET style = ? WHERE id = ?")->execute([$style === '' ? null : $style, $pdo->lastInsertId()]);
+        }
         $message = '<div class="alert alert-success">Category added successfully!</div>';
     }
 }
@@ -60,7 +78,7 @@ if (isset($_GET['edit_id'])) {
 
     <div class="row g-4">
         <!-- Category Form -->
-        <div class="col-lg-4">
+        <div class="col-lg-5">
             <div class="dashboard-card">
                 <div class="card-header">
                     <h5 class="mb-0"><?php echo $edit_cat ? 'Edit' : 'Add New'; ?> Category</h5>
@@ -85,17 +103,10 @@ if (isset($_GET['edit_id'])) {
                             <small class="text-muted">Use <a href="https://fonts.google.com/icons" target="_blank">Google Material Icons</a></small>
                         </div>
                         
-                        <div class="row">
-                            <div class="col-6 mb-3">
-                                <label class="form-label">Color 1 (Start)</label>
-                                <input type="color" name="color_1" class="form-control form-control-color w-100" value="<?php echo htmlspecialchars($edit_cat['color_1'] ?? '#3b82f6'); ?>">
-                            </div>
-                            <div class="col-6 mb-3">
-                                <label class="form-label">Color 2 (End)</label>
-                                <input type="color" name="color_2" class="form-control form-control-color w-100" value="<?php echo htmlspecialchars($edit_cat['color_2'] ?? '#2563eb'); ?>">
-                            </div>
-                        </div>
-                        
+                        <?php if ($has_style): ?>
+                        <?php $picker_value = $edit_cat['style'] ?? ''; $picker_auto = true; include __DIR__ . '/includes/card_colour_picker.php'; ?>
+                        <small class="text-muted d-block mb-3">Used on the Academic Programs page for this faculty's card, its heading and all its programme cards. &ldquo;Automatic&rdquo; gives each faculty a different colour by itself.</small>
+                        <?php endif; ?>
                         <div class="mb-4">
                             <label class="form-label">Display Order</label>
                             <input type="number" name="display_order" class="form-control" value="<?php echo $edit_cat['display_order'] ?? 0; ?>">
@@ -115,7 +126,7 @@ if (isset($_GET['edit_id'])) {
         </div>
 
         <!-- Category List -->
-        <div class="col-lg-8">
+        <div class="col-lg-7">
             <div class="dashboard-card">
                 <div class="card-header">
                     <h5 class="mb-0">Existing Categories</h5>
@@ -126,19 +137,19 @@ if (isset($_GET['edit_id'])) {
                             <thead>
                                 <tr>
                                     <th>Order</th>
-                                    <th>Icon</th>
+                                    <th>Colour</th>
                                     <th>Name</th>
                                     <th>Programs</th>
                                     <th>Actions</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <?php foreach ($categories as $cat): ?>
+                                <?php foreach ($categories as $cat_i => $cat): $cat_tone = vvu_program_tone($cat['style'] ?? '', $cat_i); ?>
                                 <tr>
                                     <td><?php echo $cat['display_order']; ?></td>
                                     <td>
-                                        <div class="cat-preview" style="background: linear-gradient(135deg, <?php echo $cat['color_1']; ?>, <?php echo $cat['color_2']; ?>);">
-                                            <span class="material-symbols-outlined text-white" style="font-size: 20px;"><?php echo $cat['icon']; ?></span>
+                                        <div class="cat-preview" style="background: <?php echo $cat_tone['gradient']; ?>; color: <?php echo $cat_tone['title']; ?>;">
+                                            <span class="material-symbols-outlined" style="font-size: 20px;"><?php echo $cat['icon']; ?></span>
                                         </div>
                                     </td>
                                     <td>

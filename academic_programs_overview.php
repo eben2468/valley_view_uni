@@ -76,6 +76,15 @@ $category_colors = [];
 foreach ($db_categories as $cat) {
     $category_colors[$cat['name']] = [$cat['color_1'], $cat['color_2']];
 }
+
+// One colour per faculty/school (set in Admin → Program Categories), used by its
+// category card, its heading and every programme card under it.
+require_once __DIR__ . '/includes/homepage_cards.php';
+$category_tones = [];
+foreach ($db_categories as $i => $cat) {
+    $category_tones[$cat['name']] = vvu_program_tone($cat['style'] ?? '', $i);
+}
+$tone_vars = fn(array $t) => '--p-bg:' . $t['gradient'] . ';--p-ink:' . $t['title'] . ';--p-pill:' . $t['pill'] . ';--p-accent:' . $t['accent'] . ';--p-dot:' . $t['dot'] . ';--p-arrow:' . $t['arrow'];
 ?>
 
 
@@ -187,91 +196,106 @@ foreach ($db_categories as $cat) {
     }
     
     /* ========================================
-       CATEGORY CARDS (simple: name + big count)
+       CATEGORY CARDS: colourful gradient tiles,
+       each school in its own colour, a large faint
+       number and an Explore pill.
        ======================================== */
     .cat-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        gap: 16px;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 18px;
     }
     .category-card {
+        position: relative;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        min-height: 150px;
-        padding: 22px 22px 18px;
-        border-radius: 16px;
-        background: #fff;
-        border: 1px solid #e5e9f2;
+        min-height: 200px;
+        padding: 22px 22px 20px;
+        border-radius: 20px;
+        overflow: hidden;
+        isolation: isolate;
+        background: var(--p-bg);
+        color: var(--p-ink);
         cursor: pointer;
-        transition: transform .3s ease, box-shadow .3s ease, background .3s ease, border-color .3s ease;
+        box-shadow: 0 14px 28px -20px rgba(15, 23, 42, .7);
+        transition: transform .3s ease, box-shadow .3s ease;
     }
-    .category-card:hover {
-        transform: translateY(-3px);
-        border-color: #d6def0;
-        box-shadow: 0 12px 28px rgba(23, 37, 84, 0.08);
+    /* two soft rings in the corner */
+    .category-card::before,
+    .category-card::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        border-radius: 50%;
+        border: 1.5px solid currentColor;
+        opacity: .16;
+        pointer-events: none;
+        transition: transform .5s ease;
     }
-    .category-card:focus-visible { outline: 2px solid #fbbf24; outline-offset: 3px; }
+    .category-card::before { top: -70px; right: -70px; width: 190px; height: 190px; }
+    .category-card::after  { top: -34px; right: -34px; width: 118px; height: 118px; }
+    .category-card:hover { transform: translateY(-4px); box-shadow: 0 22px 36px -22px rgba(15, 23, 42, .75); }
+    .category-card:hover::before, .category-card:hover::after { transform: scale(1.12); }
+    .category-card:focus-visible { outline: 3px solid #fbbf24; outline-offset: 3px; }
 
     .cat-name {
-        font-family: 'Open Sans', sans-serif !important;
-        font-size: 15.5px;
-        font-weight: 600;
-        line-height: 1.4;
-        min-height: 2.8em;
-        color: #172554;
+        position: relative;
+        max-width: 85%;
         margin: 0;
-    }
-    .cat-foot {
-        display: flex;
-        align-items: flex-end;
-        justify-content: space-between;
-        margin-top: 18px;
-        padding-top: 14px;
-        border-top: 1px solid #eef1f6;
-    }
-    .cat-num {
         font-family: var(--vvu-title-font) !important;
-        font-weight: 500;
-        font-size: 34px;
-        line-height: 1;
-        color: #b45309 !important;
-    }
-    .cat-num-label {
-        display: block;
-        margin-top: 6px;
-        font-size: 11px;
-        font-weight: 600;
-        letter-spacing: .14em;
-        text-transform: uppercase;
-        color: #94a3b8 !important;
-    }
-    .cat-go {
         font-size: 18px;
+        font-weight: 600;
+        line-height: 1.25;
+        color: var(--p-ink) !important;
+        text-wrap: balance;
+    }
+    /* the count, large and faint behind the words */
+    .cat-big {
+        position: absolute;
+        z-index: -1;
+        right: 14px;
+        bottom: -14px;
+        font-family: var(--vvu-title-font) !important;
+        font-size: 96px;
+        font-weight: 600;
         line-height: 1;
-        color: #cbd5e1 !important;
-        transition: color .3s ease, transform .3s ease;
+        color: var(--p-ink) !important;
+        opacity: .13;
+        pointer-events: none;
     }
-    .category-card:hover .cat-go { color: #1e3a8a !important; transform: translateX(4px); }
-
-    /* selected card */
-    .category-card.active {
-        background: #172554;
-        border-color: #172554;
-        box-shadow: 0 14px 30px rgba(23, 37, 84, 0.22);
+    .cat-foot { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-top: 22px; }
+    .cat-count { font-size: 13px; font-weight: 500; color: var(--p-ink) !important; opacity: .88; }
+    .cat-count b { font-weight: 600; color: var(--p-ink) !important; }
+    .cat-go {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 14px;
+        border-radius: 999px;
+        background: var(--p-pill);
+        font-size: 12.5px;
+        font-weight: 600;
+        line-height: 1.3;
+        color: var(--p-ink) !important;
+        transition: background .3s ease, color .3s ease;
     }
-    .category-card.active .cat-name { color: #fff; }
-    .category-card.active .cat-foot { border-top-color: rgba(255, 255, 255, 0.12); }
-    .category-card.active .cat-num { color: #fbbf24 !important; }
-    .category-card.active .cat-num-label { color: rgba(255, 255, 255, 0.6) !important; }
-    .category-card.active .cat-go { color: #fbbf24 !important; }
+    .cat-go i { font-style: normal; transition: transform .3s ease; }
+    .category-card:hover .cat-go i { transform: translateX(3px); }
 
-    .dark .category-card:not(.active) { background: #1f2937; border-color: #374151; }
-    .dark .category-card:not(.active) .cat-name { color: #f1f5f9; }
-    .dark .category-card:not(.active) .cat-foot { border-top-color: #374151; }
+    /* the selected card: gold ring and a gold pill */
+    .category-card.active { outline: 3px solid #fbbf24; outline-offset: 3px; }
+    .category-card.active .cat-go { background: #fbbf24; color: #172554 !important; }
 
+    @media (max-width: 575px) {
+        .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+        .category-card { min-height: 168px; padding: 16px 14px 14px; border-radius: 16px; }
+        .cat-name { max-width: none; font-size: 15px; }
+        .cat-big { font-size: 72px; right: 8px; }
+        .cat-go { padding: 6px 11px; font-size: 11.5px; }
+    }
     @media (prefers-reduced-motion: reduce) {
-        .category-card, .cat-go { transition: none !important; }
+        .category-card, .category-card::before, .category-card::after, .cat-go, .cat-go i { transition: none !important; }
         .category-card:hover { transform: none; }
     }
     
@@ -287,8 +311,7 @@ foreach ($db_categories as $cat) {
         gap: 1.25rem;
         padding-bottom: 1.25rem;
         margin-bottom: 2.5rem;
-        border-bottom: 3px solid;
-        border-image: linear-gradient(90deg, var(--cat-color-1), var(--cat-color-2)) 1;
+        border-bottom: 1px solid #e5e9f2;
     }
     .unit-name {
         font-size: clamp(1.75rem, 3vw, 2.5rem);
@@ -306,8 +329,8 @@ foreach ($db_categories as $cat) {
         font-size: 0.95rem;
         font-weight: 800;
         white-space: nowrap;
-        color: #fff;
-        background: linear-gradient(135deg, var(--cat-color-1), var(--cat-color-2));
+        color: var(--p-ink);
+        background: var(--p-bg);
     }
     .department-block + .department-block {
         margin-top: 3rem;
@@ -327,8 +350,8 @@ foreach ($db_categories as $cat) {
         justify-content: center;
         border-radius: 0.9rem;
         font-size: 1.5rem;
-        color: #fff;
-        background: linear-gradient(135deg, var(--cat-color-1), var(--cat-color-2));
+        color: var(--p-ink);
+        background: var(--p-bg);
     }
     .department-name {
         font-size: clamp(1.15rem, 2vw, 1.5rem);
@@ -358,11 +381,88 @@ foreach ($db_categories as $cat) {
     }
 
     /* ========================================
-       PROGRAM CARDS
+       PROGRAM CARDS: a coloured top in the faculty's
+       colour with the level and title, then the
+       description, details and link on white.
        ======================================== */
-    /* ========================================
-       PROGRAM CARDS (PREMIUM REDESIGN)
-       ======================================== */
+    .pcx {
+        position: relative;
+        overflow: hidden;
+        border-radius: 18px;
+        background: #fff;
+        border: 1px solid #e8ecf4;
+        box-shadow: 0 12px 26px -22px rgba(15, 23, 42, .55);
+        transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .pcx:hover { transform: translateY(-4px); box-shadow: 0 24px 40px -26px rgba(15, 23, 42, .6); }
+    .pcx-head {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        min-height: 128px;
+        padding: 18px 20px 20px;
+        background: var(--p-bg);
+        color: var(--p-ink);
+    }
+    .pcx-head::before, .pcx-head::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        border-radius: 50%;
+        border: 1.5px solid currentColor;
+        opacity: .16;
+        transition: transform .5s ease;
+    }
+    .pcx-head::before { top: -64px; right: -64px; width: 170px; height: 170px; }
+    .pcx-head::after  { top: -30px; right: -30px; width: 102px; height: 102px; }
+    .pcx:hover .pcx-head::before, .pcx:hover .pcx-head::after { transform: scale(1.12); }
+    .pcx-tag {
+        display: inline-block;
+        margin-bottom: 12px;
+        padding: 4px 11px;
+        border-radius: 999px;
+        background: var(--p-pill);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: .04em;
+        color: var(--p-ink) !important;
+    }
+    .pcx-title {
+        font-size: 16.5px;
+        font-weight: 600;
+        line-height: 1.35;
+        color: var(--p-ink) !important;
+    }
+    .pcx-body { flex: 1 1 auto; padding: 16px 20px 4px; }
+    .pcx-desc { margin: 0 0 14px; font-size: 14px; line-height: 1.6; color: #5b6475; }
+    .pcx-meta { display: grid; gap: 6px; margin: 0; padding-top: 12px; border-top: 1px solid #eef1f6; }
+    .pcx-meta > div { display: flex; align-items: baseline; gap: 10px; }
+    .pcx-meta dt { flex: 0 0 64px; font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--p-accent); }
+    .pcx-meta dd { margin: 0; font-size: 13.5px; color: #374151; }
+    .pcx-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin: 14px 20px 18px;
+        padding: 10px 16px;
+        border-radius: 999px;
+        border: 1.5px solid var(--p-accent);
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--p-accent) !important;
+        text-decoration: none !important;
+        transition: background .3s ease, color .3s ease;
+    }
+    .pcx-link span { transition: transform .3s ease; }
+    .pcx-link:hover { background: var(--p-accent); color: #fff !important; }
+    .pcx:hover .pcx-link span { transform: translateX(4px); }
+    .dark .pcx { background: #1f2937; border-color: #374151; }
+    .dark .pcx-desc, .dark .pcx-meta dd { color: #cbd5e1; }
+    .dark .pcx-meta { border-top-color: #374151; }
+    @media (prefers-reduced-motion: reduce) {
+        .pcx, .pcx-head::before, .pcx-head::after, .pcx-link, .pcx-link span { transition: none !important; }
+        .pcx:hover { transform: none; }
+    }
     
     /* ========================================
        SECTION HEADERS
@@ -540,27 +640,23 @@ foreach ($db_categories as $cat) {
             </div>
             
             <div id="categoryGrid" class="cat-grid">
-                <!-- All Categories Card -->
-                <div class="category-card active" data-category="" role="button" tabindex="0" aria-pressed="true">
-                    <div class="cat-name" role="heading" aria-level="3">All Programs</div>
+                <?php
+                // Each card in its own colour, the same blends as the homepage cards.
+                require_once __DIR__ . '/includes/homepage_cards.php';
+                $cat_tiles = array_merge(
+                    [['name' => 'All Programs', 'value' => '', 'count' => count($db_programs)]],
+                    array_map(fn($c) => ['name' => strip_tags($c['name']), 'value' => strip_tags($c['name']), 'count' => (int) $c['program_count']], $db_categories)
+                );
+                foreach ($cat_tiles as $i => $tile):
+                    $tone = $i === 0 ? vvu_program_tone('navy', 0) : ($category_tones[$tile['value']] ?? vvu_program_tone('', $i - 1));
+                    $first = $i === 0;
+                ?>
+                <div class="category-card<?php echo $first ? ' active' : ''; ?>" style="<?php echo $tone_vars($tone); ?>" data-category="<?php echo htmlspecialchars($tile['value']); ?>" role="button" tabindex="0" aria-pressed="<?php echo $first ? 'true' : 'false'; ?>">
+                    <div class="cat-name" role="heading" aria-level="3"><?php echo htmlspecialchars($tile['name']); ?></div>
+                    <span class="cat-big" aria-hidden="true"><?php echo $tile['count']; ?></span>
                     <div class="cat-foot">
-                        <div>
-                            <span class="cat-num"><?php echo count($db_programs); ?></span>
-                            <span class="cat-num-label">Programs</span>
-                        </div>
-                        <span class="cat-go" aria-hidden="true">&rarr;</span>
-                    </div>
-                </div>
-
-                <?php foreach ($db_categories as $cat): ?>
-                <div class="category-card" data-category="<?php echo htmlspecialchars(strip_tags($cat['name'])); ?>" role="button" tabindex="0" aria-pressed="false">
-                    <div class="cat-name" role="heading" aria-level="3"><?php echo htmlspecialchars(strip_tags($cat['name'])); ?></div>
-                    <div class="cat-foot">
-                        <div>
-                            <span class="cat-num"><?php echo (int) $cat['program_count']; ?></span>
-                            <span class="cat-num-label">Programs</span>
-                        </div>
-                        <span class="cat-go" aria-hidden="true">&rarr;</span>
+                        <span class="cat-count"><b><?php echo $tile['count']; ?></b> <?php echo $tile['count'] === 1 ? 'programme' : 'programmes'; ?></span>
+                        <span class="cat-go">Explore <i aria-hidden="true">&rarr;</i></span>
                     </div>
                 </div>
                 <?php endforeach; ?>
@@ -605,7 +701,7 @@ foreach ($db_categories as $cat) {
                     }
                 ?>
                 <section class="unit-block" data-category="<?php echo strip_tags($unit_name); ?>"
-                         style="--cat-color-1: <?php echo $unit_data['color_1']; ?>; --cat-color-2: <?php echo $unit_data['color_2']; ?>;">
+                         style="<?php echo $tone_vars($category_tones[$unit_name] ?? vvu_program_tone('', 0)); ?>">
                     <div class="unit-header">
                         <h3 class="unit-name"><?php echo strip_tags($unit_name); ?></h3>
                         <span class="unit-count"><?php echo $unit_total; ?> Programs</span>
@@ -623,20 +719,23 @@ foreach ($db_categories as $cat) {
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
                             <?php foreach ($dept_data['programs'] as $program): ?>
-                            <div class="program-card vm-prog flex flex-col h-full"
+                            <?php $pt = $category_tones[$program['category_name']] ?? vvu_program_tone('', 0); ?>
+                            <div class="program-card pcx flex flex-col h-full"
                                  data-title="<?php echo strtolower(strip_tags($program['title'])); ?>"
                                  data-category="<?php echo strip_tags($program['category_name']); ?>"
-                                 style="--cat-color-1: <?php echo $program['color_1']; ?>; --cat-color-2: <?php echo $program['color_2']; ?>;">
-                                <div class="pc-body">
-                                    <div class="pc-top" aria-hidden="true"><span class="pc-num"></span><span class="pc-tag"><?php echo strip_tags($program["level"] ?: "Programme"); ?></span></div>
-                                    <div class="pc-title" role="heading" aria-level="3"><?php echo strip_tags($program['title']); ?></div>
-                                    <p class="pc-desc line-clamp-3"><?php echo strip_tags($program['description']); ?></p>
-                                    <dl class="pc-meta">
+                                 style="<?php echo $tone_vars($pt); ?>">
+                                <div class="pcx-head">
+                                    <span class="pcx-tag"><?php echo strip_tags($program["level"] ?: "Programme"); ?></span>
+                                    <div class="pcx-title" role="heading" aria-level="3"><?php echo strip_tags($program['title']); ?></div>
+                                </div>
+                                <div class="pcx-body">
+                                    <p class="pcx-desc line-clamp-3"><?php echo strip_tags($program['description']); ?></p>
+                                    <dl class="pcx-meta">
                                         <div><dt>Duration</dt><dd><?php echo strip_tags($program['duration']); ?></dd></div>
                                         <div><dt>Campus</dt><dd><?php echo strip_tags(explode(',', $program['campus'])[0]); ?></dd></div>
                                     </dl>
                                 </div>
-                                <a href="course_details.php?id=<?php echo $program['id']; ?>" class="pc-link">Explore program <span aria-hidden="true">&rarr;</span></a>
+                                <a href="course_details.php?id=<?php echo $program['id']; ?>" class="pcx-link">Explore programme <span aria-hidden="true">&rarr;</span></a>
                             </div>
                             <?php endforeach; ?>
                         </div>
