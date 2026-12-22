@@ -1038,6 +1038,297 @@ foreach ([
 @media (prefers-reduced-motion: reduce) {
     .athe-scope * { transition: none !important; animation: none !important; }
 }
+
+/* ==========================================================================
+   ATHE page body, redesigned (hero and closing call to action keep their
+   own styles above). Prefix ax-. University blue, gold, and a few tones.
+   ========================================================================== */
+.ax-band { padding: 88px 0; background: #fff; }
+.ax-band--soft { background: #f6f8fc; }
+.ax-shell { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+.ax-head { max-width: 760px; margin-bottom: 40px; }
+.ax-head--center { margin-left: auto; margin-right: auto; text-align: center; }
+.athe-scope .ax-h2 { margin: 0 0 12px; font-size: 40px !important; line-height: 1.15; color: #1e3a8a !important; text-wrap: balance; }
+.ax-lede { margin: 0 0 12px; font-size: 16.5px; line-height: 1.75; color: #5b6476; }
+.ax-lede:last-child { margin-bottom: 0; }
+.ax-lede--strong { font-size: 17px; font-weight: 600; color: #1e3a8a; }
+
+/* tones */
+.ax-tone, .ax-t-blue { --g1: #1e3a8a; --g2: #3f6fd8; --ink: #1e3a8a; --soft: #eef2fa; }
+.ax-t-teal     { --g1: #07504e; --g2: #1fae94; --ink: #0f6e6a; --soft: #e6f5f2; }
+.ax-t-purple   { --g1: #3b1c7d; --g2: #b0479f; --ink: #4c2a8f; --soft: #f1ecfa; }
+.ax-t-burgundy { --g1: #5c0f2a; --g2: #d0514c; --ink: #7a1a33; --soft: #fbeef0; }
+.ax-t-gold     { --g1: #8a4b06; --g2: #e0a526; --ink: #8a4b06; --soft: #fdf3e1; }
+
+/* buttons */
+.ax-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.ax-btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px;
+    font-size: 14.5px; font-weight: 600; line-height: 1.2; text-decoration: none !important;
+    transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.ax-btn:hover { transform: translateY(-2px); }
+.ax-btn--blue  { background: #1e3a8a; color: #fff !important; box-shadow: 0 12px 22px -14px rgba(30, 58, 138, .9); }
+.ax-btn--blue:hover { background: #1b3480; }
+.ax-btn--gold  { background: #fbbf24; color: #1e293b !important; box-shadow: 0 12px 22px -14px rgba(161, 98, 7, .9); }
+.ax-btn--gold:hover { background: #f5b20c; }
+.ax-btn--line  { background: #fff; border: 1px solid #d6deee; color: #1e3a8a !important; }
+.ax-btn--line:hover { border-color: #1e3a8a; }
+.ax-btn--white { background: #fff; color: #1e3a8a !important; }
+.ax-btn--glass { background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .35); color: #fff !important; }
+.ax-btn--glass:hover { background: rgba(255, 255, 255, .24); }
+.ax-btn small { font-size: 12.5px; font-weight: 500; opacity: .75; }
+
+/* rings used on coloured panels */
+.ax-rings { position: relative; isolation: isolate; overflow: hidden; }
+.ax-rings::before, .ax-rings::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; border: 1.5px solid #fff; opacity: .14; pointer-events: none; }
+.ax-rings::before { top: -110px; right: -110px; width: 300px; height: 300px; }
+.ax-rings::after  { top: -50px; right: -50px; width: 180px; height: 180px; }
+
+/* jump bar */
+.ax-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 48px; }
+.ax-jump a {
+    padding: 8px 16px; border-radius: 999px; background: #f3f6fc; border: 1px solid #e3e9f5;
+    font-size: 13.5px; font-weight: 500; color: #1e3a8a !important; text-decoration: none !important;
+    transition: background .2s ease, border-color .2s ease;
+}
+.ax-jump a:hover { background: #e8eefb; border-color: #c9d6f0; }
+
+/* overview */
+.ax-intro { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 48px; align-items: center; }
+.ax-intro .ax-head { margin-bottom: 0; }
+.ax-quote {
+    padding: 40px 36px; border-radius: 26px; color: #fff;
+    background: linear-gradient(135deg, #1e3a8a 0%, #2f56b8 100%);
+    box-shadow: 0 30px 50px -34px rgba(30, 58, 138, .9);
+}
+.ax-quote-mark { display: block; height: 46px; font-family: var(--vvu-title-font) !important; font-size: 80px; line-height: 1; color: #fbbf24 !important; }
+.ax-quote-title { margin: 0 0 8px; font-family: var(--vvu-title-font) !important; font-size: 28px; line-height: 1.2; color: #fff !important; }
+.ax-quote-sub { margin: 0; font-size: 16px; color: rgba(255, 255, 255, .82) !important; }
+
+/* horizontal timeline */
+.ax-line { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: 18px; }
+.ax-line > li { position: relative; text-align: center; }
+.ax-line > li::after {
+    content: ""; position: absolute; top: 28px; left: calc(50% + 38px); width: calc(100% - 76px + 18px);
+    border-top: 2px dashed #c3cfe6;
+}
+.ax-line > li:last-child::after { display: none; }
+.ax-dot {
+    position: relative; z-index: 1; display: flex; align-items: center; justify-content: center;
+    width: 56px; height: 56px; margin: 0 auto 16px; border-radius: 50%;
+    background: #1e3a8a; box-shadow: 0 0 0 6px var(--ax-bg, #fff), 0 0 0 7px #c7d4ee;
+    font-family: var(--vvu-title-font) !important; font-size: 19px; color: #fbbf24 !important;
+}
+.ax-band--soft { --ax-bg: #f6f8fc; }
+.ax-line > li:last-child .ax-dot { background: #fbbf24; color: #1e3a8a !important; box-shadow: 0 0 0 6px var(--ax-bg, #fff), 0 0 0 7px #f3d98a; }
+.ax-line-label { display: block; font-size: 15.5px; font-weight: 600; line-height: 1.35; color: #1e293b; }
+.ax-line-sub { display: block; margin-top: 4px; font-size: 13.5px; line-height: 1.5; color: #64748b; }
+
+/* vertical timeline */
+.ax-vline { list-style: none; margin: 0; padding: 0; }
+.ax-vline > li { position: relative; display: flex; align-items: center; gap: 14px; padding-bottom: 14px; }
+.ax-vline > li:last-child { padding-bottom: 0; }
+.ax-vline > li::after { content: ""; position: absolute; top: 40px; bottom: 0; left: 19px; border-left: 2px dashed #c3cfe6; }
+.ax-vline > li:last-child::after { display: none; }
+.ax-vdot {
+    flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%;
+    background: var(--soft, #eef2fa); font-family: var(--vvu-title-font) !important; font-size: 15px; color: var(--ink, #1e3a8a) !important;
+}
+.ax-vline > li:last-child .ax-vdot { background: linear-gradient(135deg, var(--g1, #1e3a8a), var(--g2, #3f6fd8)); color: #fff !important; }
+.ax-vlabel { font-size: 15px; font-weight: 600; color: #1e293b; }
+
+/* programme cards */
+.ax-progs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.ax-prog {
+    display: flex; flex-direction: column; padding: 34px; border-radius: 26px; color: #fff;
+    background: linear-gradient(135deg, var(--g1) 0%, var(--g2) 100%);
+    box-shadow: 0 30px 50px -36px rgba(15, 23, 42, .9); transition: transform .3s ease;
+}
+.ax-prog:hover { transform: translateY(-4px); }
+.ax-prog-num { font-family: var(--vvu-title-font) !important; font-size: 52px; line-height: 1; color: #fff !important; opacity: .35; }
+.ax-prog-level {
+    align-self: flex-start; margin: 18px 0 10px; padding: 5px 12px; border-radius: 999px;
+    background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .3);
+    font-size: 12.5px; font-weight: 600; color: #fff !important;
+}
+.athe-scope .ax-prog-title { margin: 0 0 12px; font-size: 28px !important; line-height: 1.2; color: #fff !important; }
+.ax-prog-text { margin: 0; font-size: 15.5px; line-height: 1.7; color: rgba(255, 255, 255, .86) !important; }
+.ax-prog .ax-btns { margin-top: auto; padding-top: 24px; }
+.ax-prog-time { display: inline-flex; align-items: center; padding: 12px 4px; font-size: 14px; color: rgba(255, 255, 255, .85) !important; }
+
+/* reason cards */
+.ax-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.ax-cards--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.ax-card {
+    padding: 26px; border-radius: 20px; background: #fff; border: 1px solid #e8ecf4;
+    box-shadow: 0 14px 28px -26px rgba(15, 23, 42, .55); transition: transform .3s ease, box-shadow .3s ease;
+}
+.ax-card:hover { transform: translateY(-4px); box-shadow: 0 24px 40px -28px rgba(15, 23, 42, .6); }
+.ax-cards > .ax-card:nth-child(5n+1) { --g1: #1e3a8a; --g2: #3f6fd8; }
+.ax-cards > .ax-card:nth-child(5n+2) { --g1: #07504e; --g2: #1fae94; }
+.ax-cards > .ax-card:nth-child(5n+3) { --g1: #3b1c7d; --g2: #b0479f; }
+.ax-cards > .ax-card:nth-child(5n+4) { --g1: #5c0f2a; --g2: #d0514c; }
+.ax-cards > .ax-card:nth-child(5n+5) { --g1: #8a4b06; --g2: #e0a526; }
+.ax-num {
+    display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
+    font-family: var(--vvu-title-font) !important; font-size: 34px; font-weight: 500; line-height: 1; color: var(--g1, #1e3a8a) !important;
+}
+.ax-num::after { content: ""; width: 38px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--g1, #1e3a8a), var(--g2, #3f6fd8)); opacity: .7; transition: width .3s ease; }
+.ax-card:hover .ax-num::after { width: 58px; }
+.athe-scope .ax-card-title { margin: 0 0 8px; font-size: 19px !important; line-height: 1.3; color: #1e3a8a !important; }
+.ax-card-text { margin: 0; font-size: 14.5px; line-height: 1.7; color: #5b6476; }
+.ax-card--row { display: flex; gap: 16px; padding: 20px 22px; }
+.ax-card--row .ax-num { flex: none; margin: 0; width: 42px; height: 42px; font-size: 15px; }
+
+/* eligibility */
+.ax-elig { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 40px; align-items: center; padding: 48px; border-radius: 30px; background: linear-gradient(135deg, #1e3a8a 0%, #2f56b8 100%); }
+.athe-scope .ax-elig .ax-h2 { color: #fff !important; }
+.ax-elig .ax-lede { color: rgba(255, 255, 255, .85); }
+.ax-elig-note { margin: 18px 0 0; font-size: 14px; line-height: 1.7; color: rgba(255, 255, 255, .72) !important; }
+.ax-reqs { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.ax-req { display: flex; gap: 16px; align-items: flex-start; padding: 18px 20px; border-radius: 18px; background: #fff; box-shadow: 0 18px 30px -24px rgba(8, 20, 60, .8); }
+.ax-req-n { flex: none; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: #fdf3e1; font-family: var(--vvu-title-font) !important; font-size: 14px; color: #8a4b06 !important; }
+.ax-req-t { display: block; font-size: 15.5px; font-weight: 600; color: #1e293b; }
+.ax-req-d { display: block; margin-top: 3px; font-size: 14px; line-height: 1.55; color: #64748b; }
+
+/* programme detail */
+.ax-detail-top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 40px; align-items: start; margin-bottom: 28px; }
+.ax-detail-top .ax-head { margin-bottom: 0; }
+.ax-detail-tag { display: inline-block; margin-bottom: 14px; padding: 6px 14px; border-radius: 999px; background: var(--soft); font-size: 13px; font-weight: 600; color: var(--ink) !important; }
+.athe-scope .ax-detail-top .ax-h2 { color: var(--ink) !important; }
+.ax-panel { padding: 28px; border-radius: 22px; background: #fff; border: 1px solid #e8ecf4; box-shadow: 0 14px 28px -26px rgba(15, 23, 42, .55); }
+.athe-scope .ax-panel-title { margin: 0 0 6px; font-size: 20px !important; line-height: 1.25; color: #1e3a8a !important; }
+.ax-panel-sub { margin: 0 0 18px; font-size: 14.5px; line-height: 1.6; color: #64748b; }
+.ax-detail-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 24px; align-items: start; margin-bottom: 24px; }
+.ax-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ax-chip { display: inline-block; padding: 8px 14px; border-radius: 999px; background: var(--soft, #eef2fa); font-size: 14px; font-weight: 500; color: var(--ink, #1e3a8a) !important; }
+.ax-degrees { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.ax-degrees li {
+    display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px;
+    background: #f8fafd; border: 1px solid #edf1f8; font-size: 14.5px; font-weight: 500; color: #1e293b;
+}
+.ax-degrees li::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg, var(--g1), var(--g2)); }
+.ax-banner {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px;
+    margin-top: 24px; padding: 34px 38px; border-radius: 26px; color: #fff;
+    background: linear-gradient(120deg, var(--g1) 0%, var(--g2) 100%);
+}
+.ax-banner-title { display: block; font-family: var(--vvu-title-font) !important; font-size: 26px; line-height: 1.2; color: #fff !important; }
+.ax-banner-sub { display: block; margin-top: 6px; font-size: 15.5px; color: rgba(255, 255, 255, .85) !important; }
+.ax-banner .ax-btns { margin-top: 0; }
+
+/* how it works */
+.ax-how .ax-line-label { font-family: var(--vvu-title-font) !important; font-size: 18px; font-weight: 500; color: #1e3a8a; }
+.ax-now {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 44px; padding: 26px 30px;
+    border-radius: 22px; background: #fff; border: 1px solid #f3e3bd;
+}
+.ax-now-text { flex: 1 1 280px; }
+.athe-scope .ax-now .ax-panel-title { color: #8a4b06 !important; }
+.ax-now .ax-panel-sub { margin: 0; }
+.ax-now .ax-chips { flex: 2 1 420px; }
+
+/* progression */
+.ax-prog-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 34px; }
+.ax-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 40px; }
+.ax-ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.ax-ticks li { display: flex; align-items: center; gap: 12px; font-size: 15px; color: #334155; }
+.ax-ticks li::before {
+    content: ""; flex: none; width: 20px; height: 20px; border-radius: 50%;
+    background: #e6f5f2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%230f6e6a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;
+}
+
+/* faq */
+.ax-faq-wrap { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 48px; align-items: start; }
+.ax-faq-side { position: sticky; top: 110px; }
+.ax-faq-side .ax-head { margin-bottom: 22px; }
+.ax-faq { display: grid; gap: 10px; }
+.ax-faq details { border-radius: 16px; background: #fff; border: 1px solid #e8ecf4; transition: border-color .2s ease, box-shadow .2s ease; }
+.ax-faq details[open] { border-color: #c9d6f0; box-shadow: 0 18px 30px -26px rgba(15, 23, 42, .6); }
+.ax-faq summary {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px;
+    cursor: pointer; list-style: none; font-size: 15.5px; font-weight: 600; color: #1e293b;
+}
+.ax-faq summary::-webkit-details-marker { display: none; }
+.ax-faq summary::after {
+    content: "+"; flex: none; display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%;
+    background: #eef2fa; font-size: 20px; font-weight: 400; line-height: 1; color: #1e3a8a; transition: transform .25s ease, background .25s ease;
+}
+.ax-faq details[open] summary::after { transform: rotate(45deg); background: #1e3a8a; color: #fff; }
+.ax-faq-a { margin: 0; padding: 0 22px 20px; font-size: 15px; line-height: 1.75; color: #5b6476; }
+
+/* apply */
+.ax-apply { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 40px; align-items: start; }
+.ax-steps { list-style: none; margin: 0; padding: 0; }
+.ax-steps > li { position: relative; display: flex; gap: 18px; padding-bottom: 26px; }
+.ax-steps > li:last-child { padding-bottom: 0; }
+.ax-steps > li::after { content: ""; position: absolute; top: 50px; bottom: 6px; left: 23px; border-left: 2px dashed #c3cfe6; }
+.ax-steps > li:last-child::after { display: none; }
+.ax-steps .ax-dot { flex: none; width: 48px; height: 48px; margin: 0; font-size: 16px; box-shadow: 0 0 0 6px #fff, 0 0 0 7px #c7d4ee; }
+.athe-scope .ax-step-title { margin: 10px 0 4px; font-size: 19px !important; line-height: 1.3; color: #1e3a8a !important; }
+.ax-step-text { margin: 0; font-size: 15px; line-height: 1.7; color: #5b6476; }
+.ax-contact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ax-contact > * {
+    display: block; padding: 16px 18px; border-radius: 16px; background: #f6f8fc; border: 1px solid #edf1f8;
+    text-decoration: none !important; transition: border-color .2s ease, background .2s ease;
+}
+.ax-contact > a:hover { border-color: #c9d6f0; background: #eef2fa; }
+.ax-contact-l { display: block; font-size: 12.5px; color: #64748b !important; }
+.ax-contact-v { display: block; margin-top: 3px; font-size: 15.5px; font-weight: 600; color: #1e3a8a !important; }
+.ax-flyer { margin: 0; overflow: hidden; border-radius: 24px; background: #fff; border: 1px solid #e8ecf4; box-shadow: 0 30px 50px -36px rgba(15, 23, 42, .7); }
+.ax-flyer img { display: block; width: 100%; height: auto; }
+.ax-flyer figcaption { padding: 22px; }
+.ax-flyer .ax-btns { margin-top: 0; }
+.ax-flyer .ax-btn { flex: 1 1 100%; justify-content: center; }
+.ax-flyer p { margin: 14px 0 0; font-size: 13.5px; line-height: 1.6; color: #64748b; }
+
+/* dark mode */
+.dark .ax-band { background: #111827; }
+.dark .ax-band--soft { background: #0b1220; --ax-bg: #0b1220; }
+.dark .ax-card, .dark .ax-panel, .dark .ax-faq details, .dark .ax-now, .dark .ax-flyer { background: #1f2937; border-color: #374151; }
+.dark .athe-scope .ax-h2, .dark .athe-scope .ax-card-title, .dark .athe-scope .ax-panel-title, .dark .athe-scope .ax-step-title { color: #e2e8f0 !important; }
+.dark .ax-lede, .dark .ax-card-text, .dark .ax-step-text, .dark .ax-faq-a, .dark .ax-panel-sub { color: #cbd5e1; }
+.dark .ax-line-label, .dark .ax-vlabel, .dark .ax-faq summary, .dark .ax-degrees li { color: #f1f5f9; }
+.dark .ax-degrees li, .dark .ax-contact > * { background: #111827; border-color: #374151; }
+
+/* responsive */
+@media (max-width: 1023px) {
+    .ax-intro, .ax-detail-top, .ax-detail-grid, .ax-faq-wrap, .ax-apply, .ax-elig { grid-template-columns: 1fr; }
+    .ax-faq-side { position: static; }
+    .ax-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ax-degrees { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ax-line { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 30px; }
+    .ax-line > li::after { display: none; }
+}
+@media (max-width: 767px) {
+    .ax-band { padding: 60px 0; }
+    .athe-scope .ax-h2 { font-size: 28px !important; }
+    .ax-lede { font-size: 15.5px; }
+    .ax-head { margin-bottom: 28px; }
+    .ax-jump { flex-wrap: nowrap; overflow-x: auto; margin-bottom: 32px; padding-bottom: 4px; scrollbar-width: none; }
+    .ax-jump a { flex: none; }
+    .ax-quote { padding: 28px 24px; }
+    .ax-quote-title { font-size: 22px; }
+    .ax-progs, .ax-cards, .ax-cards--2, .ax-two, .ax-degrees, .ax-contact { grid-template-columns: 1fr; }
+    .ax-prog { padding: 26px 22px; }
+    .athe-scope .ax-prog-title { font-size: 23px !important; }
+    .ax-elig { padding: 28px 20px; border-radius: 24px; }
+    .ax-panel { padding: 22px 18px; }
+    .ax-banner { padding: 26px 22px; }
+    .ax-banner-title { font-size: 21px; }
+    .ax-line { grid-template-columns: 1fr; row-gap: 0; }
+    .ax-line > li { display: flex; align-items: flex-start; gap: 16px; text-align: left; padding-bottom: 18px; }
+    .ax-line > li::after { display: block; top: 50px; left: 23px; width: 0; height: calc(100% - 50px); border-top: 0; border-left: 2px dashed #c3cfe6; }
+    .ax-line > li:last-child::after { display: none; }
+    .ax-line .ax-dot { flex: none; width: 46px; height: 46px; margin: 0; font-size: 16px; }
+    .ax-line-label { padding-top: 12px; }
+    .ax-now { padding: 22px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ax-btn, .ax-prog, .ax-card, .ax-faq summary::after { transition: none !important; }
+    .ax-btn:hover, .ax-prog:hover, .ax-card:hover { transform: none; }
+}
 </style>
 
 <main class="flex-grow bg-gray-50 dark:bg-gray-900">
@@ -1108,72 +1399,67 @@ foreach ([
 
     <div class="athe-scope">
 
+        <?php
+        // Colour for each programme: the pathway card, its detail section and
+        // its banner all share it.
+        $ax_tone = ['idt' => 'ax-t-blue', 'business' => 'ax-t-teal'];
+        $ax_pathway_tones = array_values($ax_tone);
+        $ax_n = fn($i) => str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT);
+        ?>
+
         <!-- ================= OVERVIEW ================= -->
         <?php if ($intro = $sec('intro')): ?>
-        <section class="athe-band" id="overview">
-            <div class="athe-shell">
+        <section class="ax-band" id="overview">
+            <div class="ax-shell">
                 <?php if (count($jump) > 1): ?>
-                <nav class="athe-jump" aria-label="Sections on this page">
+                <div class="ax-jump" role="navigation" aria-label="Sections on this page">
                     <?php foreach ($jump as $j): ?>
-                    <a href="#<?php echo $e($j['id']); ?>">
-                        <span class="material-symbols-outlined" aria-hidden="true"><?php echo $e($j['icon']); ?></span>
-                        <?php echo $e($j['label']); ?>
-                    </a>
+                    <a href="#<?php echo $e($j['id']); ?>"><?php echo $e($j['label']); ?></a>
                     <?php endforeach; ?>
-                </nav>
+                </div>
                 <?php endif; ?>
 
-                <div class="athe-head" style="<?php echo $accent('amber-500'); ?>">
-                    <?php if (!empty($intro['section_subtitle'])): ?>
-                    <span class="athe-eyebrow">
-                        <span class="material-symbols-outlined" aria-hidden="true">trending_up</span>
-                        <?php echo $e($intro['section_subtitle']); ?>
-                    </span>
-                    <?php endif; ?>
-                    <h2><?php echo $e($intro['section_title']); ?></h2>
-                    <?php if ($body = $rich($intro['section_description'])): ?>
-                    <p class="athe-lede"><?php echo $body; ?></p>
-                    <?php endif; ?>
-                </div>
-
-                <?php if ($quote = $first('intro')): ?>
-                <div class="athe-quote">
-                    <span class="material-symbols-outlined" aria-hidden="true"><?php echo $e($quote['item_icon'] ?: 'alt_route'); ?></span>
-                    <div>
-                        <strong><?php echo $e($quote['item_title']); ?></strong>
-                        <?php if (!empty($quote['item_subtitle'])): ?>
-                        <span><?php echo $e($quote['item_subtitle']); ?></span>
+                <div class="ax-intro">
+                    <div class="ax-head">
+                        <h2 class="ax-h2"><?php echo $e($intro['section_title']); ?></h2>
+                        <?php if ($body = $rich($intro['section_description'])): ?>
+                        <p class="ax-lede"><?php echo $body; ?></p>
                         <?php endif; ?>
                     </div>
+                    <?php if ($quote = $first('intro')): ?>
+                    <div class="ax-quote ax-rings">
+                        <b class="ax-quote-mark" aria-hidden="true">&ldquo;</b>
+                        <p class="ax-quote-title"><?php echo $e($quote['item_title']); ?></p>
+                        <?php if (!empty($quote['item_subtitle'])): ?>
+                        <p class="ax-quote-sub"><?php echo $e($quote['item_subtitle']); ?></p>
+                        <?php endif; ?>
+                    </div>
+                    <?php endif; ?>
                 </div>
-                <?php endif; ?>
             </div>
         </section>
         <?php endif; ?>
 
         <!-- ================= THE JOURNEY ================= -->
         <?php if (($journey = $sec('journey')) && $list('journey')): ?>
-        <section class="athe-band athe-band-alt">
-            <div class="athe-shell">
-                <div class="athe-head is-centred" style="<?php echo $accent('blue-600'); ?>">
-                    <span class="athe-eyebrow">
-                        <span class="material-symbols-outlined" aria-hidden="true">timeline</span>
-                        The pathway
-                    </span>
-                    <h2><?php echo $e($journey['section_title']); ?></h2>
+        <section class="ax-band ax-band--soft">
+            <div class="ax-shell">
+                <div class="ax-head ax-head--center">
+                    <h2 class="ax-h2"><?php echo $e($journey['section_title']); ?></h2>
                     <?php if (!empty($journey['section_subtitle'])): ?>
-                    <p class="athe-lede"><?php echo $e($journey['section_subtitle']); ?></p>
+                    <p class="ax-lede"><?php echo $e($journey['section_subtitle']); ?></p>
                     <?php endif; ?>
                 </div>
-
-                <ol class="athe-flow">
-                    <?php foreach ($list('journey') as $step): ?>
-                    <li class="athe-flow-node" style="<?php echo $accent($step['item_color']); ?>">
-                        <span class="athe-flow-dot"><span class="athe-flow-n" aria-hidden="true"></span></span>
-                        <span class="athe-flow-label"><?php echo $e($step['item_title']); ?></span>
-                        <?php if (!empty($step['item_subtitle'])): ?>
-                        <span class="athe-flow-sub"><?php echo $e($step['item_subtitle']); ?></span>
-                        <?php endif; ?>
+                <ol class="ax-line" style="--n:<?php echo count($list('journey')); ?>">
+                    <?php foreach ($list('journey') as $i => $step): ?>
+                    <li>
+                        <div class="ax-dot" aria-hidden="true"><?php echo $ax_n($i); ?></div>
+                        <div>
+                            <b class="ax-line-label"><?php echo $e($step['item_title']); ?></b>
+                            <?php if (!empty($step['item_subtitle'])): ?>
+                            <em class="ax-line-sub" style="font-style:normal"><?php echo $e($step['item_subtitle']); ?></em>
+                            <?php endif; ?>
+                        </div>
                     </li>
                     <?php endforeach; ?>
                 </ol>
@@ -1183,44 +1469,30 @@ foreach ([
 
         <!-- ================= CHOOSE YOUR PATHWAY ================= -->
         <?php if (($pathways = $sec('pathways')) && $list('pathways')): ?>
-        <section class="athe-band" id="pathways">
-            <div class="athe-shell">
-                <div class="athe-head is-centred" style="<?php echo $accent('blue-600'); ?>">
-                    <span class="athe-eyebrow">
-                        <span class="material-symbols-outlined" aria-hidden="true">school</span>
-                        Programmes
-                    </span>
-                    <h2><?php echo $e($pathways['section_title']); ?></h2>
+        <section class="ax-band" id="pathways">
+            <div class="ax-shell">
+                <div class="ax-head ax-head--center">
+                    <h2 class="ax-h2"><?php echo $e($pathways['section_title']); ?></h2>
                     <?php if (!empty($pathways['section_subtitle'])): ?>
-                    <p class="athe-lede"><?php echo $e($pathways['section_subtitle']); ?></p>
+                    <p class="ax-lede"><?php echo $e($pathways['section_subtitle']); ?></p>
                     <?php endif; ?>
                 </div>
-
-                <div class="athe-grid cols-2">
-                    <?php foreach ($list('pathways') as $prog): ?>
-                    <article class="athe-prog" style="<?php echo $accent($prog['item_color']); ?>">
-                        <div class="athe-prog-top">
-                            <span class="athe-idx" aria-hidden="true"><span class="athe-idx-num"></span><span class="athe-idx-lbl">Pathway</span></span>
-                            <h3><?php echo $e($prog['item_title']); ?></h3>
-                            <?php if (!empty($prog['item_subtitle'])): ?>
-                            <span class="athe-prog-level"><?php echo $e($prog['item_subtitle']); ?></span>
+                <div class="ax-progs">
+                    <?php foreach ($list('pathways') as $i => $prog): ?>
+                    <article class="ax-prog ax-rings <?php echo $ax_pathway_tones[$i % count($ax_pathway_tones)]; ?>">
+                        <div class="ax-prog-num" aria-hidden="true"><?php echo $ax_n($i); ?></div>
+                        <?php if (!empty($prog['item_subtitle'])): ?>
+                        <div class="ax-prog-level"><?php echo $e($prog['item_subtitle']); ?></div>
+                        <?php endif; ?>
+                        <h3 class="ax-prog-title"><?php echo $e($prog['item_title']); ?></h3>
+                        <p class="ax-prog-text"><?php echo $rich($prog['item_description']); ?></p>
+                        <div class="ax-btns">
+                            <?php if (!empty($prog['item_link'])): ?>
+                            <a class="ax-btn ax-btn--white" href="<?php echo $e($href($prog['item_link'])); ?>">Explore programme &rarr;</a>
                             <?php endif; ?>
-                        </div>
-                        <div class="athe-prog-body">
-                            <p><?php echo $rich($prog['item_description']); ?></p>
-                            <div class="athe-prog-foot">
-                                <?php if (!empty($prog['item_link'])): ?>
-                                <a class="athe-btn athe-btn-primary" href="<?php echo $e($href($prog['item_link'])); ?>">
-                                    <span class="material-symbols-outlined">arrow_forward</span>
-                                    Explore programme
-                                </a>
-                                <?php endif; ?>
-                                <?php if (!empty($prog['item_stat_value'])): ?>
-                                <span class="athe-chip">
-                                    <?php echo $e($prog['item_stat_value']); ?>
-                                </span>
-                                <?php endif; ?>
-                            </div>
+                            <?php if (!empty($prog['item_stat_value'])): ?>
+                            <div class="ax-prog-time"><?php echo $e($prog['item_stat_value']); ?></div>
+                            <?php endif; ?>
                         </div>
                     </article>
                     <?php endforeach; ?>
@@ -1231,25 +1503,20 @@ foreach ([
 
         <!-- ================= WHY ATHE @ VVU ================= -->
         <?php if (($why = $sec('why')) && $list('why')): ?>
-        <section class="athe-band athe-band-alt" id="why">
-            <div class="athe-shell">
-                <div class="athe-head" style="<?php echo $accent('amber-500'); ?>">
-                    <span class="athe-eyebrow">
-                        <span class="material-symbols-outlined" aria-hidden="true">star</span>
-                        Why ATHE
-                    </span>
-                    <h2><?php echo $e($why['section_title']); ?></h2>
+        <section class="ax-band ax-band--soft" id="why">
+            <div class="ax-shell">
+                <div class="ax-head ax-head--center">
+                    <h2 class="ax-h2"><?php echo $e($why['section_title']); ?></h2>
                     <?php if (!empty($why['section_subtitle'])): ?>
-                    <p class="athe-lede"><?php echo $e($why['section_subtitle']); ?></p>
+                    <p class="ax-lede"><?php echo $e($why['section_subtitle']); ?></p>
                     <?php endif; ?>
                 </div>
-
-                <div class="athe-grid cols-3">
-                    <?php foreach ($list('why') as $card): ?>
-                    <article class="athe-card" style="<?php echo $accent($card['item_color']); ?>">
-                        <span class="athe-idx" aria-hidden="true"><span class="athe-idx-num"></span><span class="athe-idx-lbl">Reason</span></span>
-                        <h3><?php echo $e($card['item_title']); ?></h3>
-                        <p><?php echo $rich($card['item_description']); ?></p>
+                <div class="ax-cards">
+                    <?php foreach ($list('why') as $i => $card): ?>
+                    <article class="ax-card">
+                        <div class="ax-num" aria-hidden="true"><?php echo $ax_n($i); ?></div>
+                        <h3 class="ax-card-title"><?php echo $e($card['item_title']); ?></h3>
+                        <p class="ax-card-text"><?php echo $rich($card['item_description']); ?></p>
                     </article>
                     <?php endforeach; ?>
                 </div>
@@ -1259,56 +1526,36 @@ foreach ([
 
         <!-- ================= ELIGIBILITY ================= -->
         <?php if ($elig = $sec('eligibility')): ?>
-        <section class="athe-band" id="eligibility">
-            <div class="athe-shell">
-                <div class="athe-detail-head">
-                    <div class="athe-head" style="<?php echo $accent('green-600'); ?>margin-bottom:0;">
-                        <span class="athe-eyebrow">
-                            <span class="material-symbols-outlined" aria-hidden="true">checklist</span>
-                            Entry requirements
-                        </span>
-                        <h2><?php echo $e($elig['section_title']); ?></h2>
+        <section class="ax-band" id="eligibility">
+            <div class="ax-shell">
+                <div class="ax-elig ax-rings">
+                    <div>
+                        <h2 class="ax-h2"><?php echo $e($elig['section_title']); ?></h2>
                         <?php if (!empty($elig['section_subtitle'])): ?>
-                        <!-- The question ends the left column so that the list
-                             of requirements — its answer — is the very next
-                             thing read, on a phone as well as on a desktop. -->
-                        <p class="athe-lede"><?php echo $e($elig['section_subtitle']); ?></p>
+                        <p class="ax-lede"><?php echo $e($elig['section_subtitle']); ?></p>
                         <?php endif; ?>
+                        <?php if ($note = $rich($elig['section_description'])): ?>
+                        <p class="ax-elig-note"><?php echo $note; ?></p>
+                        <?php endif; ?>
+                        <div class="ax-btns">
+                            <a class="ax-btn ax-btn--gold" href="<?php echo $e($whatsapp); ?>" target="_blank" rel="noopener">Check my eligibility on WhatsApp</a>
+                        </div>
                     </div>
-
                     <?php if ($list('eligibility')): ?>
-                    <div class="athe-panel" style="<?php echo $accent('green-600'); ?>">
-                        <ul class="athe-bullets">
-                            <?php foreach ($list('eligibility') as $req): ?>
-                            <li style="<?php echo $accent($req['item_color']); ?>">
-                                <span class="athe-dash" aria-hidden="true"></span>
-                                <span>
-                                    <strong><?php echo $e($req['item_title']); ?></strong>
-                                    <?php if (!empty($req['item_description'])): ?>
-                                    <br><span style="font-weight:400;color:var(--athe-ink-muted);font-size:14px;"><?php echo $e($req['item_description']); ?></span>
-                                    <?php endif; ?>
-                                </span>
-                            </li>
-                            <?php endforeach; ?>
-                        </ul>
-                    </div>
+                    <ul class="ax-reqs">
+                        <?php foreach ($list('eligibility') as $i => $req): ?>
+                        <li class="ax-req">
+                            <div class="ax-req-n" aria-hidden="true"><?php echo $i + 1; ?></div>
+                            <div>
+                                <b class="ax-req-t"><?php echo $e($req['item_title']); ?></b>
+                                <?php if (!empty($req['item_description'])): ?>
+                                <em class="ax-req-d" style="font-style:normal"><?php echo $e($req['item_description']); ?></em>
+                                <?php endif; ?>
+                            </div>
+                        </li>
+                        <?php endforeach; ?>
+                    </ul>
                     <?php endif; ?>
-                </div>
-
-                <!-- The submission note and the call to action come after the
-                     requirements, so nothing separates the question from its
-                     answer. -->
-                <div style="<?php echo $accent('green-600'); ?>">
-                    <?php if ($note = $rich($elig['section_description'])): ?>
-                    <p class="athe-note" style="max-width:760px;margin-top:clamp(20px,2.6vw,30px);"><?php echo $note; ?></p>
-                    <?php endif; ?>
-
-                    <div class="athe-prog-foot" style="justify-content:flex-start;">
-                        <a class="athe-btn athe-btn-wa" href="<?php echo $e($whatsapp); ?>" target="_blank" rel="noopener">
-                            <span class="material-symbols-outlined">chat</span>
-                            Check my eligibility
-                        </a>
-                    </div>
                 </div>
             </div>
         </section>
@@ -1317,8 +1564,8 @@ foreach ([
         <!-- ================= PROGRAMME DETAIL BLOCKS ================= -->
         <?php
         $detail_blocks = [
-            ['key' => 'idt',      'anchor' => 'idt',      'alt' => true,  'accent' => 'blue-600',  'eyebrow' => 'ATHE Level 3'],
-            ['key' => 'business', 'anchor' => 'business', 'alt' => false, 'accent' => 'amber-500', 'eyebrow' => 'ATHE Level 3'],
+            ['key' => 'idt',      'anchor' => 'idt',      'alt' => true],
+            ['key' => 'business', 'anchor' => 'business', 'alt' => false],
         ];
         foreach ($detail_blocks as $block):
             $detail = $sec($block['key']);
@@ -1328,33 +1575,28 @@ foreach ([
             $reasons  = $sec($block['key'] . '_why') ?: $sec($block['key'] . '_build');
             $reason_key = $sec($block['key'] . '_why') ? $block['key'] . '_why' : $block['key'] . '_build';
             $tagline  = $first($block['key']);
+            $routes   = $sec($block['key'] . '_progression');
         ?>
-        <section class="athe-band<?php echo $block['alt'] ? ' athe-band-alt' : ''; ?>" id="<?php echo $e($block['anchor']); ?>">
-            <div class="athe-shell" style="<?php echo $accent($block['accent']); ?>">
-
-                <div class="athe-detail-head">
-                    <div class="athe-head" style="margin-bottom:0;">
-                        <span class="athe-eyebrow">
-                            <span class="material-symbols-outlined" aria-hidden="true">workspace_premium</span>
-                            <?php echo $e($block['eyebrow']); ?>
-                        </span>
-                        <h2><?php echo $e($detail['section_title']); ?></h2>
+        <section class="ax-band<?php echo $block['alt'] ? ' ax-band--soft' : ''; ?> <?php echo $ax_tone[$block['key']]; ?>" id="<?php echo $e($block['anchor']); ?>">
+            <div class="ax-shell">
+                <div class="ax-detail-top">
+                    <div class="ax-head">
                         <?php if (!empty($detail['section_subtitle'])): ?>
-                        <p class="athe-lede" style="font-weight:600;color:var(--acc);"><?php echo $e($detail['section_subtitle']); ?></p>
+                        <div class="ax-detail-tag"><?php echo $e($detail['section_subtitle']); ?></div>
                         <?php endif; ?>
+                        <h2 class="ax-h2"><?php echo $e($detail['section_title']); ?></h2>
                         <?php if ($body = $rich($detail['section_description'])): ?>
-                        <p class="athe-lede"><?php echo $body; ?></p>
+                        <p class="ax-lede"><?php echo $body; ?></p>
                         <?php endif; ?>
                     </div>
-
                     <?php if ($journeyS && $list($block['key'] . '_journey')): ?>
-                    <div class="athe-panel">
-                        <p class="athe-panel-title"><?php echo $e($journeyS['section_title']); ?></p>
-                        <ol class="athe-flow is-stacked" style="gap:22px;">
-                            <?php foreach ($list($block['key'] . '_journey') as $step): ?>
-                            <li class="athe-flow-node" style="<?php echo $accent($step['item_color']); ?>padding:14px;">
-                                <span class="athe-flow-dot" style="width:38px;height:38px;margin-bottom:8px;"><span class="athe-flow-n" aria-hidden="true"></span></span>
-                                <span class="athe-flow-label" style="font-size:14px;"><?php echo $e($step['item_title']); ?></span>
+                    <div class="ax-panel">
+                        <h3 class="ax-panel-title" style="margin-bottom:18px"><?php echo $e($journeyS['section_title']); ?></h3>
+                        <ol class="ax-vline">
+                            <?php foreach ($list($block['key'] . '_journey') as $i => $step): ?>
+                            <li>
+                                <div class="ax-vdot" aria-hidden="true"><?php echo $i + 1; ?></div>
+                                <div class="ax-vlabel"><?php echo $e($step['item_title']); ?></div>
                             </li>
                             <?php endforeach; ?>
                         </ol>
@@ -1362,34 +1604,30 @@ foreach ([
                     <?php endif; ?>
                 </div>
 
-                <div class="athe-detail-grid">
+                <div class="ax-detail-grid">
                     <?php if ($audience && $list($block['key'] . '_audience')): ?>
-                    <div class="athe-panel">
-                        <p class="athe-panel-title"><?php echo $e($audience['section_title']); ?></p>
+                    <div class="ax-panel">
+                        <h3 class="ax-panel-title"><?php echo $e($audience['section_title']); ?></h3>
                         <?php if (!empty($audience['section_subtitle'])): ?>
-                        <p class="athe-lede" style="margin:0 0 16px;font-size:15px;"><?php echo $e($audience['section_subtitle']); ?></p>
+                        <p class="ax-panel-sub"><?php echo $e($audience['section_subtitle']); ?></p>
                         <?php endif; ?>
-                        <ul class="athe-bullets">
+                        <div class="ax-chips">
                             <?php foreach ($list($block['key'] . '_audience') as $bullet): ?>
-                            <li>
-                                <span class="athe-dash" aria-hidden="true"></span>
-                                <span><?php echo $e($bullet['item_title']); ?></span>
-                            </li>
+                            <div class="ax-chip"><?php echo $e($bullet['item_title']); ?></div>
                             <?php endforeach; ?>
-                        </ul>
+                        </div>
                     </div>
                     <?php endif; ?>
 
                     <?php if ($reasons && $list($reason_key)): ?>
                     <div>
-                        <p class="athe-panel-title"><?php echo $e($reasons['section_title']); ?></p>
-                        <div class="athe-grid">
-                            <?php foreach ($list($reason_key) as $card): ?>
-                            <article class="athe-card" style="<?php echo $accent($card['item_color']); ?>padding:18px 20px;">
-                                <span class="athe-idx" aria-hidden="true"><span class="athe-idx-num"></span><span class="athe-idx-lbl">Reason</span></span>
-                                <h3><?php echo $e($card['item_title']); ?>
-                                </h3>
-                                <p><?php echo $rich($card['item_description']); ?></p>
+                        <h3 class="ax-panel-title" style="margin-bottom:14px"><?php echo $e($reasons['section_title']); ?></h3>
+                        <div class="ax-cards ax-cards--2">
+                            <?php foreach ($list($reason_key) as $i => $card): ?>
+                            <article class="ax-card">
+                                <div class="ax-num" aria-hidden="true"><?php echo $ax_n($i); ?></div>
+                                <h4 class="ax-card-title" style="font-size:18px !important"><?php echo $e($card['item_title']); ?></h4>
+                                <p class="ax-card-text"><?php echo $rich($card['item_description']); ?></p>
                             </article>
                             <?php endforeach; ?>
                         </div>
@@ -1397,50 +1635,35 @@ foreach ([
                     <?php endif; ?>
                 </div>
 
-                <?php
-                // The degrees this diploma can lead on to. This is the question
-                // every applicant asks next, so it sits with the programme
-                // rather than in the general progression section further down.
-                $routes = $sec($block['key'] . '_progression');
-                if ($routes && $list($block['key'] . '_progression')):
-                ?>
-                <div class="athe-panel athe-routes" id="<?php echo $e($block['anchor']); ?>-routes">
-                    <p class="athe-panel-title"><?php echo $e($routes['section_title']); ?></p>
+                <?php if ($routes && $list($block['key'] . '_progression')): ?>
+                <div class="ax-panel" id="<?php echo $e($block['anchor']); ?>-routes">
+                    <h3 class="ax-panel-title"><?php echo $e($routes['section_title']); ?></h3>
                     <?php if (!empty($routes['section_subtitle'])): ?>
-                    <p class="athe-lede" style="margin:0 0 18px;font-size:15px;"><?php echo $e($routes['section_subtitle']); ?></p>
+                    <p class="ax-panel-sub"><?php echo $e($routes['section_subtitle']); ?></p>
                     <?php endif; ?>
-                    <ul class="athe-route-list">
+                    <ul class="ax-degrees">
                         <?php foreach ($list($block['key'] . '_progression') as $route): ?>
-                        <li style="<?php echo $accent($route['item_color']); ?>">
-                                <span class="athe-dash" aria-hidden="true"></span>
-                            <span><?php echo $e($route['item_title']); ?></span>
-                        </li>
+                        <li><?php echo $e($route['item_title']); ?></li>
                         <?php endforeach; ?>
                     </ul>
                 </div>
                 <?php endif; ?>
 
-                <?php if ($tagline): ?>
-                <div class="athe-quote">
-                    <span class="material-symbols-outlined" aria-hidden="true"><?php echo $e($tagline['item_icon'] ?: 'rocket_launch'); ?></span>
-                    <div style="flex:1;">
-                        <strong><?php echo $e($tagline['item_title']); ?></strong>
+                <div class="ax-banner ax-rings">
+                    <div>
+                        <?php if ($tagline): ?>
+                        <b class="ax-banner-title"><?php echo $e($tagline['item_title']); ?></b>
                         <?php if (!empty($tagline['item_description'])): ?>
-                        <span><?php echo $e($tagline['item_description']); ?></span>
+                        <em class="ax-banner-sub" style="font-style:normal"><?php echo $e($tagline['item_description']); ?></em>
+                        <?php endif; ?>
+                        <?php else: ?>
+                        <b class="ax-banner-title"><?php echo $e($detail['section_title']); ?></b>
                         <?php endif; ?>
                     </div>
-                </div>
-                <?php endif; ?>
-
-                <div class="athe-prog-foot" style="justify-content:flex-start;">
-                    <a class="athe-btn athe-btn-gold" href="<?php echo $e($form_href); ?>" <?php echo $form_attrs; ?>>
-                        <span class="material-symbols-outlined"><?php echo $e($form_icon); ?></span>
-                        <?php echo $form_ready ? 'Apply for ' . $e($detail['section_title']) : $e($form_label); ?>
-                    </a>
-                    <a class="athe-btn athe-btn-ghost" href="<?php echo $e($whatsapp); ?>" target="_blank" rel="noopener">
-                        <span class="material-symbols-outlined">support_agent</span>
-                        Chat with an adviser
-                    </a>
+                    <div class="ax-btns">
+                        <a class="ax-btn ax-btn--gold" href="<?php echo $e($form_href); ?>" <?php echo $form_attrs; ?>><?php echo $form_ready ? 'Apply for ' . $e($detail['section_title']) : $e($form_label); ?></a>
+                        <a class="ax-btn ax-btn--glass" href="<?php echo $e($whatsapp); ?>" target="_blank" rel="noopener">Chat with an adviser</a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1448,45 +1671,43 @@ foreach ([
 
         <!-- ================= HOW ATHE WORKS ================= -->
         <?php if ($how = $sec('how_it_works')): ?>
-        <section class="athe-band athe-band-alt" id="how-it-works">
-            <div class="athe-shell">
-                <div class="athe-head" style="<?php echo $accent('indigo-600'); ?>">
-                    <span class="athe-eyebrow">
-                        <span class="material-symbols-outlined" aria-hidden="true">timeline</span>
-                        The process
-                    </span>
-                    <h2><?php echo $e($how['section_title']); ?></h2>
+        <section class="ax-band ax-band--soft" id="how-it-works">
+            <div class="ax-shell">
+                <div class="ax-head ax-head--center">
+                    <h2 class="ax-h2"><?php echo $e($how['section_title']); ?></h2>
                     <?php if (!empty($how['section_subtitle'])): ?>
-                    <p class="athe-lede" style="font-weight:600;"><?php echo $e($how['section_subtitle']); ?></p>
+                    <p class="ax-lede ax-lede--strong"><?php echo $e($how['section_subtitle']); ?></p>
                     <?php endif; ?>
                     <?php if ($body = $rich($how['section_description'])): ?>
-                    <p class="athe-lede"><?php echo $body; ?></p>
+                    <p class="ax-lede"><?php echo $body; ?></p>
                     <?php endif; ?>
                 </div>
 
-                <ol class="athe-steps">
+                <?php if ($list('how_it_works')): ?>
+                <ol class="ax-line ax-how" style="--n:<?php echo count($list('how_it_works')); ?>">
                     <?php foreach ($list('how_it_works') as $i => $step): ?>
-                    <li class="athe-step" style="<?php echo $accent($step['item_color']); ?>">
-                        <span class="athe-step-num"><?php echo $e($step['item_stat_value'] ?: str_pad($i + 1, 2, '0', STR_PAD_LEFT)); ?></span>
+                    <li>
+                        <div class="ax-dot" aria-hidden="true"><?php echo $e($step['item_stat_value'] ?: $ax_n($i)); ?></div>
                         <div>
-                            <h3><?php echo $e($step['item_title']); ?></h3>
-                            <p><?php echo $rich($step['item_description']); ?></p>
+                            <b class="ax-line-label"><?php echo $e($step['item_title']); ?></b>
+                            <em class="ax-line-sub" style="font-style:normal"><?php echo strip_tags($rich($step['item_description']), '<a><strong><b><em><br>'); ?></em>
                         </div>
                     </li>
                     <?php endforeach; ?>
                 </ol>
+                <?php endif; ?>
 
                 <?php if (($why_now = $sec('why_now')) && $list('why_now')): ?>
-                <div class="athe-panel" style="margin-top:clamp(26px,3.4vw,40px);<?php echo $accent('amber-500'); ?>">
-                    <p class="athe-panel-title"><?php echo $e($why_now['section_title']); ?></p>
-                    <?php if (!empty($why_now['section_subtitle'])): ?>
-                    <p class="athe-lede" style="margin:0 0 18px;font-size:15px;"><?php echo $e($why_now['section_subtitle']); ?></p>
-                    <?php endif; ?>
-                    <div class="athe-chips">
+                <div class="ax-now ax-t-gold">
+                    <div class="ax-now-text">
+                        <h3 class="ax-panel-title"><?php echo $e($why_now['section_title']); ?></h3>
+                        <?php if (!empty($why_now['section_subtitle'])): ?>
+                        <p class="ax-panel-sub"><?php echo $e($why_now['section_subtitle']); ?></p>
+                        <?php endif; ?>
+                    </div>
+                    <div class="ax-chips">
                         <?php foreach ($list('why_now') as $chip): ?>
-                        <span class="athe-chip" style="<?php echo $accent($chip['item_color']); ?>">
-                            <?php echo $e($chip['item_title']); ?>
-                        </span>
+                        <div class="ax-chip"><?php echo $e($chip['item_title']); ?></div>
                         <?php endforeach; ?>
                     </div>
                 </div>
@@ -1497,28 +1718,24 @@ foreach ([
 
         <!-- ================= PROGRESSION ================= -->
         <?php if ($prog_sec = $sec('progression')): ?>
-        <section class="athe-band" id="progression">
-            <div class="athe-shell">
-                <div class="athe-head" style="<?php echo $accent('teal-600'); ?>">
-                    <span class="athe-eyebrow">
-                        <span class="material-symbols-outlined" aria-hidden="true">alt_route</span>
-                        Progression
-                    </span>
-                    <h2><?php echo $e($prog_sec['section_title']); ?></h2>
+        <section class="ax-band" id="progression">
+            <div class="ax-shell">
+                <div class="ax-head ax-head--center">
+                    <h2 class="ax-h2"><?php echo $e($prog_sec['section_title']); ?></h2>
                     <?php if (!empty($prog_sec['section_subtitle'])): ?>
-                    <p class="athe-lede" style="font-weight:600;"><?php echo $e($prog_sec['section_subtitle']); ?></p>
+                    <p class="ax-lede ax-lede--strong"><?php echo $e($prog_sec['section_subtitle']); ?></p>
                     <?php endif; ?>
                     <?php if ($body = $rich($prog_sec['section_description'])): ?>
-                    <p class="athe-lede"><?php echo $body; ?></p>
+                    <p class="ax-lede"><?php echo $body; ?></p>
                     <?php endif; ?>
                 </div>
 
                 <?php if ($list('progression')): ?>
-                <ol class="athe-flow">
-                    <?php foreach ($list('progression') as $step): ?>
-                    <li class="athe-flow-node" style="<?php echo $accent($step['item_color']); ?>">
-                        <span class="athe-flow-dot"><span class="athe-flow-n" aria-hidden="true"></span></span>
-                        <span class="athe-flow-label"><?php echo $e($step['item_title']); ?></span>
+                <ol class="ax-line" style="--n:<?php echo count($list('progression')); ?>">
+                    <?php foreach ($list('progression') as $i => $step): ?>
+                    <li>
+                        <div class="ax-dot" aria-hidden="true"><?php echo $ax_n($i); ?></div>
+                        <div><b class="ax-line-label"><?php echo $e($step['item_title']); ?></b></div>
                     </li>
                     <?php endforeach; ?>
                 </ol>
@@ -1535,28 +1752,25 @@ foreach ([
                 }
                 ?>
                 <?php if ($route_links): ?>
-                <div class="athe-prog-foot" style="margin-top:clamp(22px,3vw,34px);">
+                <div class="ax-prog-links">
                     <?php foreach ($route_links as $rl): ?>
-                    <a class="athe-btn athe-btn-ghost" href="#<?php echo $e($rl['anchor']); ?>">
-                        <span class="material-symbols-outlined">school</span>
-                        Degrees after <?php echo $e($rl['label']); ?>
-                    </a>
+                    <a class="ax-btn ax-btn--line" href="#<?php echo $e($rl['anchor']); ?>">Degrees after <?php echo $e($rl['label']); ?> &rarr;</a>
                     <?php endforeach; ?>
                 </div>
                 <?php endif; ?>
 
-                <div class="athe-detail-grid" style="margin-top:clamp(26px,3.4vw,42px);">
+                <div class="ax-two">
                     <?php if (($backwards = $sec('progression_backwards')) && $list('progression_backwards')): ?>
-                    <div class="athe-panel" style="<?php echo $accent('indigo-600'); ?>">
-                        <p class="athe-panel-title"><?php echo $e($backwards['section_title']); ?></p>
+                    <div class="ax-panel">
+                        <h3 class="ax-panel-title"><?php echo $e($backwards['section_title']); ?></h3>
                         <?php if (!empty($backwards['section_subtitle'])): ?>
-                        <p class="athe-lede" style="margin:0 0 18px;font-size:15px;"><?php echo $e($backwards['section_subtitle']); ?></p>
+                        <p class="ax-panel-sub"><?php echo $e($backwards['section_subtitle']); ?></p>
                         <?php endif; ?>
-                        <ol class="athe-flow is-stacked" style="gap:22px;">
-                            <?php foreach ($list('progression_backwards') as $step): ?>
-                            <li class="athe-flow-node" style="<?php echo $accent($step['item_color']); ?>padding:14px;">
-                                <span class="athe-flow-dot" style="width:38px;height:38px;margin-bottom:8px;"><span class="athe-flow-n" aria-hidden="true"></span></span>
-                                <span class="athe-flow-label" style="font-size:14px;"><?php echo $e($step['item_title']); ?></span>
+                        <ol class="ax-vline">
+                            <?php foreach ($list('progression_backwards') as $i => $step): ?>
+                            <li>
+                                <div class="ax-vdot" aria-hidden="true"><?php echo $i + 1; ?></div>
+                                <div class="ax-vlabel"><?php echo $e($step['item_title']); ?></div>
                             </li>
                             <?php endforeach; ?>
                         </ol>
@@ -1564,24 +1778,18 @@ foreach ([
                     <?php endif; ?>
 
                     <?php if (($help = $sec('progression_help')) && $list('progression_help')): ?>
-                    <div class="athe-panel" style="<?php echo $accent('teal-600'); ?>">
-                        <p class="athe-panel-title"><?php echo $e($help['section_title']); ?></p>
+                    <div class="ax-panel">
+                        <h3 class="ax-panel-title"><?php echo $e($help['section_title']); ?></h3>
                         <?php if (!empty($help['section_subtitle'])): ?>
-                        <p class="athe-lede" style="margin:0 0 18px;font-size:15px;"><?php echo $e($help['section_subtitle']); ?></p>
+                        <p class="ax-panel-sub"><?php echo $e($help['section_subtitle']); ?></p>
                         <?php endif; ?>
-                        <ul class="athe-bullets">
+                        <ul class="ax-ticks">
                             <?php foreach ($list('progression_help') as $bullet): ?>
-                            <li>
-                                <span class="athe-dash" aria-hidden="true"></span>
-                                <span><?php echo $e($bullet['item_title']); ?></span>
-                            </li>
+                            <li><?php echo $e($bullet['item_title']); ?></li>
                             <?php endforeach; ?>
                         </ul>
-                        <div class="athe-prog-foot">
-                            <a class="athe-btn athe-btn-primary" href="<?php echo $e($whatsapp); ?>" target="_blank" rel="noopener">
-                                <span class="material-symbols-outlined">support_agent</span>
-                                Talk to an adviser
-                            </a>
+                        <div class="ax-btns">
+                            <a class="ax-btn ax-btn--blue" href="<?php echo $e($whatsapp); ?>" target="_blank" rel="noopener">Talk to an adviser &rarr;</a>
                         </div>
                     </div>
                     <?php endif; ?>
@@ -1592,29 +1800,26 @@ foreach ([
 
         <!-- ================= FAQ ================= -->
         <?php if (($faq = $sec('faqs')) && $list('faqs')): ?>
-        <section class="athe-band athe-band-alt" id="faqs">
-            <div class="athe-shell">
-                <div class="athe-head" style="<?php echo $accent('blue-600'); ?>">
-                    <span class="athe-eyebrow">
-                        <span class="material-symbols-outlined" aria-hidden="true">quiz</span>
-                        Questions
-                    </span>
-                    <h2><?php echo $e($faq['section_title']); ?></h2>
-                    <?php if (!empty($faq['section_subtitle'])): ?>
-                    <p class="athe-lede"><?php echo $e($faq['section_subtitle']); ?></p>
-                    <?php endif; ?>
-                </div>
-
-                <div class="athe-faq">
-                    <?php foreach ($list('faqs') as $index => $qa): ?>
-                    <details class="athe-faq-item" style="<?php echo $accent($qa['item_color']); ?>" <?php echo $index === 0 ? 'open' : ''; ?>>
-                        <summary>
-                            <span><?php echo $e($qa['item_title']); ?></span>
-                            <span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
-                        </summary>
-                        <p class="athe-faq-answer"><?php echo $rich($qa['item_description']); ?></p>
-                    </details>
-                    <?php endforeach; ?>
+        <section class="ax-band ax-band--soft" id="faqs">
+            <div class="ax-shell">
+                <div class="ax-faq-wrap">
+                    <div class="ax-faq-side">
+                        <div class="ax-head">
+                            <h2 class="ax-h2"><?php echo $e($faq['section_title']); ?></h2>
+                            <?php if (!empty($faq['section_subtitle'])): ?>
+                            <p class="ax-lede"><?php echo $e($faq['section_subtitle']); ?></p>
+                            <?php endif; ?>
+                        </div>
+                        <a class="ax-btn ax-btn--blue" href="<?php echo $e($whatsapp); ?>" target="_blank" rel="noopener">Ask us on WhatsApp &rarr;</a>
+                    </div>
+                    <div class="ax-faq">
+                        <?php foreach ($list('faqs') as $index => $qa): ?>
+                        <details <?php echo $index === 0 ? 'open' : ''; ?>>
+                            <summary><?php echo $e($qa['item_title']); ?></summary>
+                            <p class="ax-faq-a"><?php echo $rich($qa['item_description']); ?></p>
+                        </details>
+                        <?php endforeach; ?>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1622,56 +1827,49 @@ foreach ([
 
         <!-- ================= APPLY ================= -->
         <?php if ($apply = $sec('apply')): ?>
-        <section class="athe-band" id="apply">
-            <div class="athe-shell">
-                <div class="athe-head" style="<?php echo $accent('amber-500'); ?>">
-                    <span class="athe-eyebrow">
-                        <span class="material-symbols-outlined" aria-hidden="true">send</span>
-                        How to apply
-                    </span>
-                    <h2><?php echo $e($apply['section_title']); ?></h2>
+        <section class="ax-band" id="apply">
+            <div class="ax-shell">
+                <div class="ax-head">
+                    <h2 class="ax-h2"><?php echo $e($apply['section_title']); ?></h2>
                     <?php if (!empty($apply['section_subtitle'])): ?>
-                    <p class="athe-lede" style="font-weight:600;"><?php echo $e($apply['section_subtitle']); ?></p>
+                    <p class="ax-lede ax-lede--strong"><?php echo $e($apply['section_subtitle']); ?></p>
                     <?php endif; ?>
                     <?php if ($body = $rich($apply['section_description'])): ?>
-                    <p class="athe-lede"><?php echo $body; ?></p>
+                    <p class="ax-lede"><?php echo $body; ?></p>
                     <?php endif; ?>
                 </div>
 
-                <div class="athe-apply-grid">
+                <div class="ax-apply">
                     <div>
-                        <ol class="athe-steps">
+                        <?php if ($list('apply')): ?>
+                        <ol class="ax-steps">
                             <?php foreach ($list('apply') as $i => $step): ?>
-                            <li class="athe-step" style="<?php echo $accent($step['item_color']); ?>">
-                                <span class="athe-step-num"><?php echo $e($step['item_stat_value'] ?: str_pad($i + 1, 2, '0', STR_PAD_LEFT)); ?></span>
+                            <li>
+                                <div class="ax-dot" aria-hidden="true"><?php echo $e($step['item_stat_value'] ?: $ax_n($i)); ?></div>
                                 <div>
-                                    <h3><?php echo $e($step['item_title']); ?></h3>
-                                    <p><?php echo $rich($step['item_description']); ?></p>
+                                    <h3 class="ax-step-title"><?php echo $e($step['item_title']); ?></h3>
+                                    <p class="ax-step-text"><?php echo $rich($step['item_description']); ?></p>
                                 </div>
                             </li>
                             <?php endforeach; ?>
                         </ol>
+                        <?php endif; ?>
 
-                        <?php if ($contact = $sec('contact')): ?>
-                        <div style="margin-top:clamp(26px,3.4vw,40px);">
-                            <p class="athe-panel-title" style="<?php echo $accent('green-600'); ?>"><?php echo $e($contact['section_title']); ?></p>
-                            <div class="athe-contact">
+                        <?php if (($contact = $sec('contact')) && $list('contact')): ?>
+                        <div class="ax-panel" style="margin-top:34px">
+                            <h3 class="ax-panel-title" style="margin-bottom:16px"><?php echo $e($contact['section_title']); ?></h3>
+                            <div class="ax-contact">
                                 <?php foreach ($list('contact') as $tile): ?>
                                 <?php $link = trim((string)$tile['item_link']); ?>
                                 <?php if ($link !== ''): ?>
-                                <a href="<?php echo $e($href($link)); ?>" style="<?php echo $accent($tile['item_color']); ?>"
-                                   <?php echo preg_match('#^https?://#i', $link) ? 'target="_blank" rel="noopener"' : ''; ?>>
-                                    <span>
-                                        <span class="athe-contact-label"><?php echo $e($tile['item_title']); ?></span>
-                                        <span class="athe-contact-value"><?php echo $e($tile['item_description']); ?></span>
-                                    </span>
+                                <a href="<?php echo $e($href($link)); ?>" <?php echo preg_match('#^https?://#i', $link) ? 'target="_blank" rel="noopener"' : ''; ?>>
+                                    <em class="ax-contact-l" style="font-style:normal"><?php echo $e($tile['item_title']); ?></em>
+                                    <b class="ax-contact-v"><?php echo $e($tile['item_description']); ?></b>
                                 </a>
                                 <?php else: ?>
-                                <div style="<?php echo $accent($tile['item_color']); ?>">
-                                    <span>
-                                        <span class="athe-contact-label"><?php echo $e($tile['item_title']); ?></span>
-                                        <span class="athe-contact-value"><?php echo $e($tile['item_description']); ?></span>
-                                    </span>
+                                <div>
+                                    <em class="ax-contact-l" style="font-style:normal"><?php echo $e($tile['item_title']); ?></em>
+                                    <b class="ax-contact-v"><?php echo $e($tile['item_description']); ?></b>
                                 </div>
                                 <?php endif; ?>
                                 <?php endforeach; ?>
@@ -1682,19 +1880,13 @@ foreach ([
 
                     <div>
                         <?php if (!empty($apply['section_image'])): ?>
-                        <figure class="athe-flyer" style="<?php echo $accent('blue-600'); ?>margin:0;">
-                            <img src="<?php echo $e($href($apply['section_image'])); ?>"
-                                 alt="ATHE @ Valley View University programme flyer" loading="lazy">
-                            <figcaption class="athe-flyer-foot">
-                                <a class="athe-btn athe-btn-gold" href="<?php echo $e($form_href); ?>"
-                                   <?php echo $form_attrs; ?>>
-                                    <span class="material-symbols-outlined"><?php echo $e($form_icon); ?></span>
-                                    <?php echo $e($form_label); ?><?php if ($form_size): ?> <span style="font-weight:600;opacity:.75;">(PDF, <?php echo $e($form_size); ?>)</span><?php endif; ?>
-                                </a>
-                                <a class="athe-btn athe-btn-wa" href="<?php echo $e($whatsapp); ?>" target="_blank" rel="noopener">
-                                    <span class="material-symbols-outlined">chat</span>
-                                    <?php echo $e($page_data['cta_button_text_2'] ?? 'Chat on WhatsApp'); ?>
-                                </a>
+                        <figure class="ax-flyer">
+                            <img src="<?php echo $e($href($apply['section_image'])); ?>" alt="ATHE @ Valley View University programme flyer" loading="lazy">
+                            <figcaption>
+                                <div class="ax-btns">
+                                    <a class="ax-btn ax-btn--gold" href="<?php echo $e($form_href); ?>" <?php echo $form_attrs; ?>><?php echo $e($form_label); ?><?php if ($form_size): ?> <small>(PDF, <?php echo $e($form_size); ?>)</small><?php endif; ?></a>
+                                    <a class="ax-btn ax-btn--blue" href="<?php echo $e($whatsapp); ?>" target="_blank" rel="noopener"><?php echo $e($page_data['cta_button_text_2'] ?? 'Chat on WhatsApp'); ?></a>
+                                </div>
                                 <p>Scan the QR code on the flyer, or download the form here, complete it and submit it at the Main Campus or by email.</p>
                             </figcaption>
                         </figure>
