@@ -112,14 +112,9 @@ include 'includes/header.php';
         <div class="container">
             <div class="max-w-5xl mx-auto">
                 <div class="text-center mb-20">
-                    <div class="inline-flex items-center gap-4 px-6 py-2.5 mb-8 rounded-2xl bg-gradient-to-r from-blue-700 to-blue-500 shadow-xl text-white mx-auto">
-                        <span class="material-symbols-outlined text-2xl text-white">auto_stories</span>
-                        <span class="text-base font-black uppercase tracking-[0.2em] text-white"><?php echo strip_tags($intro['badge'] ?? 'Our Publications'); ?></span>
-                    </div>
                     <h2 class="text-5xl sm:text-6xl md:text-7xl font-black text-gray-900 dark:text-white mb-10">
                         <?php echo strip_tags($intro['title_part1'] ?? 'Journal of'); ?> <?php echo strip_tags($intro['title_part2'] ?? 'Multidisciplinary Studies'); ?>
                     </h2>
-                    <div class="h-3 w-56 bg-blue-600 mx-auto rounded-full mb-10"></div>
                     <p class="text-2xl md:text-3xl text-gray-600 dark:text-gray-400 font-medium leading-relaxed">
                         <?php echo nl2br(strip_tags($intro['description'] ?? '')); ?>
                     </p>
@@ -178,7 +173,6 @@ include 'includes/header.php';
 
                     <!-- Download Info -->
                     <div class="text-center lg:text-left">
-                        <span class="inline-block px-6 py-2 bg-yellow-400 text-blue-900 text-lg font-bold rounded-full mb-8">Featured Publication</span>
                         <h2 class="text-5xl sm:text-6xl lg:text-7xl font-black text-white mb-8 leading-tight">
                             Download Our Latest Journal
                         </h2>

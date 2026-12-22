@@ -864,6 +864,175 @@ $related = array_values(array_filter($related, fn($r) => is_file(__DIR__ . '/' .
     .acc-num--row { flex: 0 0 auto; min-width: 36px; margin: 0; font-size: 24px; padding-top: 2px; }
     .acc-card:hover .acc-num, .acc-amenity:hover .acc-num { color: #b45309; }
     .dark .acc-num { color: #bfdbfe; }
+
+    /* ==========================================================================
+       Accommodation body (acx-). Hero and call to action keep their styles.
+       ========================================================================== */
+    .acx-band { padding: 88px 0; background: #fff; }
+    .acx-band--soft { background: #f6f8fc; }
+    .acx-shell { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+    .acx-head { max-width: 680px; }
+    .acx-head--center { margin: 0 auto 40px; text-align: center; }
+    .acx-h2 { margin: 0 0 12px !important; font-size: 40px !important; line-height: 1.15 !important; color: #1e3a8a !important; }
+    .acx-lede { margin: 0; font-size: 16.5px; line-height: 1.75; color: #5b6476; }
+
+    .acx-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+    .acx-btn {
+        display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px;
+        font-size: 14.5px; font-weight: 600; text-decoration: none !important;
+        transition: transform .2s ease, background .2s ease, border-color .2s ease;
+    }
+    .acx-btn:hover { transform: translateY(-2px); }
+    .acx-btn--blue { background: #1e3a8a; color: #fff !important; box-shadow: 0 12px 22px -14px rgba(30, 58, 138, .9); }
+    .acx-btn--line { background: #fff; border: 1px solid #d6deee; color: #1e3a8a !important; }
+    .acx-btn--line:hover { border-color: #1e3a8a; }
+
+    /* intro */
+    .acx-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 60px; align-items: center; }
+    .acx-stats {
+        display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 30px; overflow: hidden;
+        border-radius: 18px; background: linear-gradient(120deg, #1e3a8a, #2f56b8);
+        box-shadow: 0 22px 40px -30px rgba(30, 58, 138, .9);
+    }
+    .acx-stat { padding: 18px 10px; text-align: center; }
+    .acx-stat + .acx-stat { border-left: 1px solid rgba(255, 255, 255, .14); }
+    .acx-stat b { display: block; font-family: var(--vvu-title-font) !important; font-size: 28px; font-weight: 500; line-height: 1.1; color: #fff; }
+    .acx-stat em { display: block; margin-top: 4px; font-style: normal; font-size: 12.5px; line-height: 1.3; color: rgba(255, 255, 255, .78); }
+
+    .acx-collage { position: relative; }
+    .acx-collage.has-two { padding: 0 0 70px 0; }
+    .acx-photo { margin: 0; overflow: hidden; border-radius: 24px; box-shadow: 0 30px 50px -34px rgba(15, 23, 42, .7); }
+    .acx-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .acx-photo--main { height: 400px; }
+    .acx-collage.has-two .acx-photo--main { width: 86%; margin-left: auto; }
+    .acx-photo--small {
+        position: absolute; left: 0; bottom: 0; width: 48%; height: 210px;
+        border: 6px solid #fff; border-radius: 22px;
+    }
+
+    /* halls */
+    .acx-head-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 22px; margin-bottom: 34px; }
+    .acx-filter { display: flex; flex-wrap: wrap; gap: 6px; padding: 5px; border-radius: 999px; background: #fff; border: 1px solid #e3e9f5; }
+    .acx-filter button {
+        display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 0; border-radius: 999px;
+        background: transparent; font-size: 14px; font-weight: 600; color: #1e3a8a; cursor: pointer;
+        transition: background .2s ease, color .2s ease;
+    }
+    .acx-filter button b { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: #eef2fb; font-size: 12px; font-weight: 600; color: #1e3a8a; }
+    .acx-filter button:hover { background: #f3f6fc; }
+    .acx-filter button.is-on { background: #1e3a8a; color: #fff; }
+    .acx-filter button.is-on b { background: rgba(255, 255, 255, .2); color: #fff; }
+
+    .acx-halls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    .acx-hall {
+        position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end;
+        min-height: 400px; border-radius: 26px; background: #1e3a8a;
+        box-shadow: 0 30px 50px -36px rgba(15, 23, 42, .8);
+    }
+    .acx-hall[hidden] { display: none; }
+    .acx-hall img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.16, .84, .44, 1); }
+    .acx-hall::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10, 22, 60, 0) 35%, rgba(10, 22, 60, .55) 62%, rgba(10, 22, 60, .92) 100%); }
+    .acx-hall:hover img { transform: scale(1.05); }
+    .acx-hall-tag {
+        position: absolute; top: 18px; left: 18px; padding: 7px 14px; border-radius: 999px;
+        background: rgba(255, 255, 255, .92); font-size: 12.5px; font-weight: 600; color: #7a1a33;
+    }
+    .acx-hall-tag.is-male { color: #1e3a8a; }
+    .acx-hall-body { padding: 26px 28px 26px; }
+    .acx-hall-title { margin: 0 0 6px !important; font-size: 26px !important; line-height: 1.2 !important; color: #fff !important; }
+    .acx-hall-text { margin: 0 0 14px; font-size: 15px; line-height: 1.6; color: rgba(255, 255, 255, .85) !important; }
+    .acx-hall-place { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: rgba(255, 255, 255, .78); }
+    .acx-hall-place::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #f0b429; }
+
+    /* essentials */
+    .acx-essentials { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .acx-ess { padding: 28px; border-radius: 20px; background: #fff; border: 1px solid #e8ecf4; box-shadow: 0 14px 28px -26px rgba(15, 23, 42, .55); }
+    .acx-ess-num { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; font-family: var(--vvu-title-font) !important; font-size: 30px; line-height: 1; color: #1e3a8a; }
+    .acx-ess-num::after { content: ""; width: 36px; height: 2px; border-radius: 2px; background: #f0b429; }
+    .acx-ess-title { margin: 0 0 8px !important; font-size: 20px !important; color: #1e3a8a !important; }
+    .acx-ess-text { margin: 0; font-size: 15px; line-height: 1.75; color: #5b6476; }
+
+    /* amenities */
+    .acx-amen {
+        position: relative; isolation: isolate; overflow: hidden;
+        display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 48px; align-items: center;
+        padding: 52px; border-radius: 30px; background: linear-gradient(135deg, #1e3a8a 0%, #2f56b8 100%);
+    }
+    .acx-amen::before, .acx-amen::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; border: 1.5px solid #f0b429; opacity: .16; }
+    .acx-amen::before { left: -120px; bottom: -140px; width: 320px; height: 320px; }
+    .acx-amen::after  { left: -60px; bottom: -80px; width: 200px; height: 200px; }
+    .acx-amen .acx-h2 { color: #fff !important; }
+    .acx-amen .acx-lede { color: rgba(255, 255, 255, .82); }
+    .acx-amen-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .acx-amen-item {
+        display: flex; gap: 16px; align-items: flex-start; padding: 20px; border-radius: 18px;
+        background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .16);
+        transition: background .25s ease, transform .25s ease;
+    }
+    .acx-amen-item:hover { background: rgba(255, 255, 255, .16); transform: translateY(-3px); }
+    .acx-amen-num { flex: none; font-family: var(--vvu-title-font) !important; font-size: 24px; line-height: 1.1; color: #f0b429; }
+    .acx-amen-title { margin: 0 0 4px !important; font-size: 17px !important; line-height: 1.3 !important; color: #fff !important; }
+    .acx-amen-text { margin: 0; font-size: 14px; line-height: 1.6; color: rgba(255, 255, 255, .78) !important; }
+
+    /* off campus */
+    .acx-off { max-width: 820px; margin: 0 auto; padding: 36px 40px; border-radius: 24px; background: #fff; border: 1px solid #e8ecf4; text-align: center; }
+
+    /* related */
+    .acx-related { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .acx-tile {
+        --t: linear-gradient(135deg, #1e3a8a 0%, #3f6fd8 100%);
+        position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column;
+        min-height: 190px; padding: 24px; border-radius: 22px; background: var(--t);
+        text-decoration: none !important; box-shadow: 0 18px 30px -26px rgba(15, 23, 42, .8);
+        transition: transform .3s ease;
+    }
+    .acx-tile:nth-child(4n+2) { --t: linear-gradient(135deg, #07504e 0%, #1fae94 100%); }
+    .acx-tile:nth-child(4n+3) { --t: linear-gradient(135deg, #3b1c7d 0%, #b0479f 100%); }
+    .acx-tile:nth-child(4n+4) { --t: linear-gradient(135deg, #5c0f2a 0%, #d0514c 100%); }
+    .acx-tile::before, .acx-tile::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; border: 1.5px solid #fff; opacity: .16; transition: transform .5s ease; }
+    .acx-tile::before { top: -60px; right: -60px; width: 170px; height: 170px; }
+    .acx-tile::after  { top: -28px; right: -28px; width: 100px; height: 100px; }
+    .acx-tile:hover { transform: translateY(-5px); }
+    .acx-tile:hover::before, .acx-tile:hover::after { transform: scale(1.12); }
+    .acx-tile-title { margin: 0 0 6px !important; font-size: 20px !important; line-height: 1.25 !important; color: #fff !important; }
+    .acx-tile-text { margin: 0 0 16px; font-size: 14px; line-height: 1.6; color: rgba(255, 255, 255, .82) !important; }
+    .acx-tile-go {
+        align-self: flex-start; margin-top: auto; padding: 6px 14px; border-radius: 999px;
+        background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .28);
+        font-size: 13px; font-weight: 600; color: #fff;
+    }
+
+    .dark .acx-band { background: #111827; }
+    .dark .acx-band--soft { background: #0b1220; }
+    .dark .acx-h2 { color: #e2e8f0 !important; }
+    .dark .acx-lede, .dark .acx-ess-text { color: #cbd5e1; }
+    .dark .acx-ess, .dark .acx-off, .dark .acx-filter { background: #1f2937; border-color: #374151; }
+
+    @media (max-width: 1023px) {
+        .acx-intro, .acx-amen { grid-template-columns: 1fr; gap: 36px; }
+        .acx-related { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 767px) {
+        .acx-band { padding: 60px 0; }
+        .acx-h2 { font-size: 28px !important; }
+        .acx-lede { font-size: 15.5px; }
+        .acx-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .acx-stat:nth-child(3) { border-left: 0; }
+        .acx-stat:nth-child(n+3) { border-top: 1px solid rgba(255, 255, 255, .14); }
+        .acx-photo--main { height: 280px; }
+        .acx-collage.has-two { padding-bottom: 50px; }
+        .acx-photo--small { height: 150px; }
+        .acx-halls, .acx-essentials, .acx-amen-list, .acx-related { grid-template-columns: 1fr; }
+        .acx-hall { min-height: 320px; border-radius: 22px; }
+        .acx-hall-title { font-size: 22px !important; }
+        .acx-amen { padding: 30px 20px; border-radius: 24px; }
+        .acx-off { padding: 26px 20px; }
+        .acx-filter { width: 100%; justify-content: space-between; }
+        .acx-filter button { flex: 1 1 auto; justify-content: center; padding: 9px 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .acx-btn, .acx-hall img, .acx-amen-item, .acx-tile, .acx-tile::before, .acx-tile::after { transition: none !important; }
+    }
 </style>
 
 <main class="acc">
@@ -895,205 +1064,197 @@ $related = array_values(array_filter($related, fn($r) => is_file(__DIR__ . '/' .
         </div>
     </section>
 
-    <!-- ============================= AT A GLANCE ============================= -->
-    <div class="acc-stats">
-        <div class="acc-shell">
-            <div class="acc-stats__grid">
-                <?php foreach ($stats as $s): ?>
-                    <div class="acc-stat">
-                        <b><?php echo htmlspecialchars((string) $s['value']); ?></b>
-                        <span class="lbl"><?php echo htmlspecialchars($s['label']); ?></span>
-                    </div>
-                <?php endforeach; ?>
-            </div>
-        </div>
-    </div>
+    <?php
+    // Two photos for the intro collage: the intro image (or first hall), then
+    // a different hall so the pair never repeats.
+    $acx_imgs = [];
+    if (!empty($content['intro_image'])) $acx_imgs[] = $content['intro_image'];
+    foreach ($halls as $h) {
+        if (!empty($h['image']) && !in_array($h['image'], $acx_imgs, true)) $acx_imgs[] = $h['image'];
+        if (count($acx_imgs) >= 2) break;
+    }
+    $acx_has_both = $halls_male && $halls_female;
+    $acx_n = fn($i) => str_pad((string) ($i + 1), 2, '0', STR_PAD_LEFT);
+    ?>
 
     <!-- =============================== INTRO =============================== -->
-    <section class="acc-section">
-        <div class="acc-shell">
-            <div class="acc-intro">
-                <div class="acc-intro__body">
-                    <span class="acc-eyebrow">
-                        <span class="material-symbols-outlined">home_work</span> Residential Services
-                    </span>
-                    <h2 class="acc-h2"><?php echo htmlspecialchars(strip_tags($content['intro_heading'])); ?></h2>
-                    <p><?php echo nl2br(htmlspecialchars(strip_tags($content['intro_text']))); ?></p>
-                    <div class="acc-hero__cta">
-                        <a class="acc-btn acc-btn--outline" href="#essentials">
-                            <span class="material-symbols-outlined">info</span> Housing Essentials
-                        </a>
+    <section class="acx-band">
+        <div class="acx-shell acx-intro">
+            <div class="acx-intro-text">
+                <h2 class="acx-h2"><?php echo htmlspecialchars(strip_tags($content['intro_heading'])); ?></h2>
+                <p class="acx-lede"><?php echo nl2br(htmlspecialchars(strip_tags($content['intro_text']))); ?></p>
+                <div class="acx-stats">
+                    <?php foreach ($stats as $s): ?>
+                    <div class="acx-stat">
+                        <b><?php echo htmlspecialchars((string) $s['value']); ?></b>
+                        <em><?php echo htmlspecialchars($s['label']); ?></em>
                     </div>
+                    <?php endforeach; ?>
                 </div>
-                <?php
-                // Fall back to the first hall photo so the panel is never empty.
-                $intro_img = !empty($content['intro_image'])
-                    ? $content['intro_image']
-                    : ($halls[0]['image'] ?? '');
-                ?>
-                <?php if ($intro_img): ?>
-                    <figure class="acc-intro__figure">
-                        <img src="<?php echo htmlspecialchars(vvu_thumb(strip_tags($intro_img), 900, 700)); ?>"
-                             alt="Campus housing at Valley View University" loading="lazy" decoding="async">
-                    </figure>
+                <div class="acx-btns">
+                    <?php if ($halls): ?><a class="acx-btn acx-btn--blue" href="#halls">See the halls &darr;</a><?php endif; ?>
+                    <?php if ($essentials): ?><a class="acx-btn acx-btn--line" href="#essentials">Housing essentials</a><?php endif; ?>
+                </div>
+            </div>
+            <?php if ($acx_imgs): ?>
+            <div class="acx-collage<?php echo count($acx_imgs) > 1 ? ' has-two' : ''; ?>">
+                <figure class="acx-photo acx-photo--main">
+                    <img src="<?php echo htmlspecialchars(vvu_thumb(strip_tags($acx_imgs[0]), 900, 700)); ?>" alt="Campus housing at Valley View University" loading="lazy" decoding="async">
+                </figure>
+                <?php if (count($acx_imgs) > 1): ?>
+                <figure class="acx-photo acx-photo--small">
+                    <img src="<?php echo htmlspecialchars(vvu_thumb(strip_tags($acx_imgs[1]), 600, 460)); ?>" alt="" loading="lazy" decoding="async">
+                </figure>
                 <?php endif; ?>
             </div>
+            <?php endif; ?>
         </div>
     </section>
 
     <!-- =============================== HALLS =============================== -->
-    <section class="acc-section acc-section--tint" id="halls">
-        <div class="acc-shell">
-            <div class="acc-center">
-                <span class="acc-eyebrow">
-                    <span class="material-symbols-outlined">apartment</span> Residence Halls
-                </span>
-                <h2 class="acc-h2">Where You&rsquo;ll Live</h2>
-                <span class="acc-rule"><i></i></span>
-                <p class="acc-lede">Separate halls of residence for men and women, each supervised by
-                    resident staff and within walking distance of lecture halls, the library and the cafeteria.</p>
+    <?php if ($halls): ?>
+    <section class="acx-band acx-band--soft" id="halls">
+        <div class="acx-shell">
+            <div class="acx-head-row">
+                <div class="acx-head">
+                    <h2 class="acx-h2">Where You&rsquo;ll Live</h2>
+                    <p class="acx-lede">Separate halls of residence for men and women, each supervised by
+                        resident staff and within walking distance of lecture halls, the library and the cafeteria.</p>
+                </div>
+                <?php if ($acx_has_both): ?>
+                <div class="acx-filter" role="group" aria-label="Show halls">
+                    <button type="button" class="is-on" data-acx-filter="all" aria-pressed="true">All halls <b><?php echo count($halls); ?></b></button>
+                    <button type="button" data-acx-filter="female" aria-pressed="false">Women&rsquo;s <b><?php echo count($halls_female); ?></b></button>
+                    <button type="button" data-acx-filter="male" aria-pressed="false">Men&rsquo;s <b><?php echo count($halls_male); ?></b></button>
+                </div>
+                <?php endif; ?>
             </div>
 
-            <?php
-            $groups = [
-                ['label' => "Women's Halls", 'icon' => 'woman', 'items' => $halls_female],
-                ['label' => "Men's Halls",   'icon' => 'man',   'items' => $halls_male],
-            ];
-            foreach ($groups as $group):
-                if (!$group['items']) continue;
-            ?>
-                <div class="acc-group">
-                    <div class="acc-group__head">
-                        <h3><?php echo htmlspecialchars($group['label']); ?></h3>
-                        <span class="line"></span>
-                        <span class="count"><?php echo count($group['items']); ?>
-                            <?php echo count($group['items']) === 1 ? 'Hall' : 'Halls'; ?></span>
+            <div class="acx-halls">
+                <?php foreach (array_merge($halls_female, $halls_male) as $hall):
+                    $is_male = $hall['type'] === 'male';
+                ?>
+                <article class="acx-hall" data-acx-type="<?php echo $is_male ? 'male' : 'female'; ?>">
+                    <?php if (!empty($hall['image'])): ?>
+                    <img src="<?php echo htmlspecialchars(vvu_thumb(strip_tags($hall['image']), 900, 640)); ?>"
+                         alt="<?php echo htmlspecialchars(strip_tags($hall['title'])); ?>" loading="lazy" decoding="async">
+                    <?php endif; ?>
+                    <div class="acx-hall-tag<?php echo $is_male ? ' is-male' : ''; ?>"><?php echo $is_male ? 'Men&rsquo;s residence' : 'Women&rsquo;s residence'; ?></div>
+                    <div class="acx-hall-body">
+                        <h3 class="acx-hall-title"><?php echo htmlspecialchars(strip_tags($hall['title'])); ?></h3>
+                        <?php if (!empty($hall['description'])): ?>
+                        <p class="acx-hall-text"><?php echo htmlspecialchars(strip_tags($hall['description'])); ?></p>
+                        <?php endif; ?>
+                        <div class="acx-hall-place">Main Campus, Oyibi</div>
                     </div>
-                    <div class="acc-halls">
-                        <?php foreach ($group['items'] as $hall): ?>
-                            <article class="acc-hall">
-                                <div class="acc-hall__media">
-                                    <?php if (!empty($hall['image'])): ?>
-                                        <img src="<?php echo htmlspecialchars(vvu_thumb(strip_tags($hall['image']), 640, 480)); ?>"
-                                             alt="<?php echo htmlspecialchars(strip_tags($hall['title'])); ?>"
-                                             loading="lazy" decoding="async">
-                                    <?php endif; ?>
-                                    <span class="acc-tag">
-                                        <?php echo htmlspecialchars($group['label'] === "Men's Halls" ? "Men's Residence" : "Women's Residence"); ?>
-                                    </span>
-                                </div>
-                                <div class="acc-hall__body">
-                                    <h4><?php echo htmlspecialchars(strip_tags($hall['title'])); ?></h4>
-                                    <?php if (!empty($hall['description'])): ?>
-                                        <p><?php echo htmlspecialchars(strip_tags($hall['description'])); ?></p>
-                                    <?php endif; ?>
-                                    <div class="acc-hall__foot">
-                                        Main Campus, Oyibi
-                                    </div>
-                                </div>
-                            </article>
-                        <?php endforeach; ?>
-                    </div>
-                </div>
-            <?php endforeach; ?>
+                </article>
+                <?php endforeach; ?>
+            </div>
         </div>
     </section>
+    <?php endif; ?>
 
     <!-- ============================ ESSENTIALS ============================ -->
     <?php if ($essentials): ?>
-        <section class="acc-section" id="essentials">
-            <div class="acc-shell">
-                <div class="acc-center">
-                    <span class="acc-eyebrow">
-                        <span class="material-symbols-outlined">checklist</span> Housing Essentials
-                    </span>
-                    <h2 class="acc-h2">What You Need to Know</h2>
-                    <span class="acc-rule"><i></i></span>
-                    <p class="acc-lede">Room options, hall facilities, how to secure a place and the standards
-                        every resident agrees to.</p>
-                </div>
-
-                <div class="acc-essentials">
-                    <?php foreach ($essentials as $item): ?>
-                        <div class="acc-card">
-                            <span class="acc-num" aria-hidden="true"></span>
-                            <small><?php echo htmlspecialchars($item['eyebrow']); ?></small>
-                            <h3><?php echo htmlspecialchars($item['title']); ?></h3>
-                            <p><?php echo nl2br(htmlspecialchars(strip_tags($item['text']))); ?></p>
-                        </div>
-                    <?php endforeach; ?>
-                </div>
+    <section class="acx-band" id="essentials">
+        <div class="acx-shell">
+            <div class="acx-head acx-head--center">
+                <h2 class="acx-h2">What You Need to Know</h2>
+                <p class="acx-lede">Room options, hall facilities, how to secure a place and the standards
+                    every resident agrees to.</p>
             </div>
-        </section>
+            <div class="acx-essentials">
+                <?php foreach ($essentials as $i => $item): ?>
+                <div class="acx-ess">
+                    <div class="acx-ess-num" aria-hidden="true"><?php echo $acx_n($i); ?></div>
+                    <h3 class="acx-ess-title"><?php echo htmlspecialchars($item['title']); ?></h3>
+                    <p class="acx-ess-text"><?php echo nl2br(htmlspecialchars(strip_tags($item['text']))); ?></p>
+                </div>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    </section>
     <?php endif; ?>
 
     <!-- ============================= AMENITIES ============================= -->
     <?php if ($features): ?>
-        <section class="acc-section acc-section--tint">
-            <div class="acc-shell">
-                <div class="acc-center">
-                    <span class="acc-eyebrow">
-                        <span class="material-symbols-outlined">star</span> Amenities
-                    </span>
-                    <h2 class="acc-h2">Facilities &amp; Amenities</h2>
-                    <span class="acc-rule"><i></i></span>
-                    <p class="acc-lede">Everything you need for a comfortable, secure and study-friendly
-                        stay on campus.</p>
+    <section class="acx-band">
+        <div class="acx-shell">
+            <div class="acx-amen">
+                <div class="acx-amen-head">
+                    <h2 class="acx-h2">Facilities &amp; Amenities</h2>
+                    <p class="acx-lede">Everything you need for a comfortable, secure and study-friendly stay on campus.</p>
                 </div>
-
-                <div class="acc-amenities">
-                    <?php foreach ($features as $feature): ?>
-                        <div class="acc-amenity">
-                            <span class="acc-num acc-num--row" aria-hidden="true"></span>
-                            <div>
-                                <h3><?php echo htmlspecialchars(strip_tags($feature['title'])); ?></h3>
-                                <?php if (!empty($feature['description'])): ?>
-                                    <p><?php echo htmlspecialchars(strip_tags($feature['description'])); ?></p>
-                                <?php endif; ?>
-                            </div>
+                <div class="acx-amen-list">
+                    <?php foreach ($features as $i => $feature): ?>
+                    <div class="acx-amen-item">
+                        <div class="acx-amen-num" aria-hidden="true"><?php echo $acx_n($i); ?></div>
+                        <div>
+                            <h3 class="acx-amen-title"><?php echo htmlspecialchars(strip_tags($feature['title'])); ?></h3>
+                            <?php if (!empty($feature['description'])): ?>
+                            <p class="acx-amen-text"><?php echo htmlspecialchars(strip_tags($feature['description'])); ?></p>
+                            <?php endif; ?>
                         </div>
+                    </div>
                     <?php endforeach; ?>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
     <?php endif; ?>
 
     <!-- ============================ OFF CAMPUS ============================ -->
     <?php if (!empty($content['off_campus_text'])): ?>
-        <section class="acc-section">
-            <div class="acc-shell">
-                <div class="acc-offcampus">
-                    <div>
-                        <h3><?php echo htmlspecialchars(strip_tags($content['off_campus_heading'])); ?></h3>
-                        <p><?php echo nl2br(htmlspecialchars(strip_tags($content['off_campus_text']))); ?></p>
-                    </div>
-                </div>
+    <section class="acx-band acx-band--soft">
+        <div class="acx-shell">
+            <div class="acx-off">
+                <h2 class="acx-h2"><?php echo htmlspecialchars(strip_tags($content['off_campus_heading'])); ?></h2>
+                <p class="acx-lede"><?php echo nl2br(htmlspecialchars(strip_tags($content['off_campus_text']))); ?></p>
             </div>
-        </section>
+        </div>
+    </section>
     <?php endif; ?>
 
     <!-- ============================== RELATED ============================== -->
     <?php if ($related): ?>
-        <section class="acc-section acc-section--tint">
-            <div class="acc-shell">
-                <div class="acc-center">
-                    <span class="acc-eyebrow">
-                        <span class="material-symbols-outlined">explore</span> Explore Further
-                    </span>
-                    <h2 class="acc-h2">Life Around Your Hall</h2>
-                    <span class="acc-rule"><i></i></span>
-                </div>
-                <div class="acc-related">
-                    <?php foreach ($related as $r): ?>
-                        <a href="<?php echo htmlspecialchars($r['href']); ?>">
-                            <strong><?php echo htmlspecialchars($r['title']); ?>
-                                <span class="material-symbols-outlined">arrow_forward</span></strong>
-                            <span class="txt"><?php echo htmlspecialchars($r['text']); ?></span>
-                        </a>
-                    <?php endforeach; ?>
-                </div>
+    <section class="acx-band acx-band--soft">
+        <div class="acx-shell">
+            <div class="acx-head acx-head--center">
+                <h2 class="acx-h2">Life Around Your Hall</h2>
             </div>
-        </section>
+            <div class="acx-related">
+                <?php foreach ($related as $r): ?>
+                <a class="acx-tile" href="<?php echo htmlspecialchars($r['href']); ?>">
+                    <h3 class="acx-tile-title"><?php echo htmlspecialchars($r['title']); ?></h3>
+                    <p class="acx-tile-text"><?php echo htmlspecialchars($r['text']); ?></p>
+                    <div class="acx-tile-go">Open &rarr;</div>
+                </a>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    </section>
+    <?php endif; ?>
+
+    <?php if ($acx_has_both): ?>
+    <script>
+    (function () {
+        var btns = document.querySelectorAll('[data-acx-filter]');
+        var cards = document.querySelectorAll('.acx-hall');
+        btns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var want = btn.getAttribute('data-acx-filter');
+                btns.forEach(function (b) {
+                    var on = b === btn;
+                    b.classList.toggle('is-on', on);
+                    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+                });
+                cards.forEach(function (card) {
+                    card.hidden = want !== 'all' && card.getAttribute('data-acx-type') !== want;
+                });
+            });
+        });
+    })();
+    </script>
     <?php endif; ?>
 
     <!-- ================================ CTA ================================ -->

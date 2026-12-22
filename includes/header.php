@@ -246,7 +246,7 @@ if (!function_exists('vvu_split_sections')) {
     <!-- HERO SLIDER BUTTONS (placement + styling, see includes/slider_buttons.php) -->
     <link href="<?php echo $vvu_root; ?>css/slider-buttons.css?v=1.2" rel="stylesheet" />
     <!-- MASTHEAD & NAVIGATION (loads last so it wins over the legacy theme) -->
-    <link href="<?php echo $vvu_root; ?>css/vvu-header.css?v=1.4" rel="stylesheet" />
+    <link href="<?php echo $vvu_root; ?>css/vvu-header.css?v=2.0" rel="stylesheet" />
     <!-- BRAND COLOURS for icon tiles, badges, chips and buttons (see file header) -->
     <link href="<?php echo $vvu_root; ?>css/vvu-brand-icons.css?v=1.1" rel="stylesheet" />
     <script src="<?php echo $vvu_root; ?>js/vvu-header.js" defer></script>
@@ -342,68 +342,71 @@ if (!function_exists('vvu_split_sections')) {
 
                                 <?php if ($has_mega): ?>
                                     <?php
-                                    // Original four-column dropdown: featured image, blurb,
-                                    // then two columns of link groups.
-                                    $cols = [1 => [], 2 => [], 3 => [], 4 => []];
+                                    // Mega panel: a feature card (picture, title, short text,
+                                    // button) beside the link groups. Groups keep the column
+                                    // the admin placed them in.
+                                    $mx_feature = null;
+                                    $mx_blurb   = null;
+                                    $mx_cols    = [];
                                     foreach ($item['sections'] as $section) {
-                                        $pos = (int) $section['column_position'];
-                                        if (isset($cols[$pos])) {
-                                            $cols[$pos][] = $section;
+                                        $type = $section['section_type'] ?? '';
+                                        if ($type === 'featured' && !$mx_feature && !empty($section['featured_image'])) {
+                                            $mx_feature = $section;
+                                        } elseif ($type === 'description' && !$mx_blurb) {
+                                            $mx_blurb = $section;
+                                        } elseif ($type === 'links' && !empty($section['links'])) {
+                                            $mx_cols[(int) $section['column_position']][] = $section;
                                         }
                                     }
+                                    ksort($mx_cols);
+                                    $mx_title = trim((string) ($mx_feature['featured_text'] ?? '')) ?: $item['title'];
+                                    $mx_text  = trim((string) ($mx_blurb['description_text'] ?? ''));
+                                    $mx_btn   = trim((string) ($mx_blurb['button_link'] ?? ''));
+                                    $mx_btn_t = trim((string) ($mx_blurb['button_text'] ?? '')) ?: 'Learn More';
+                                    $mx_flink = trim((string) ($mx_feature['featured_link'] ?? ''));
+                                    $mx_group = 0;
                                     ?>
                                     <div class="mm-pos">
-                                        <div class="<?php echo vvu_e($item['megamenu_type'] ?? 'about-mm'); ?> m-menu">
-                                            <div class="m-menu-inn">
+                                        <div class="vmx" role="group" aria-label="<?php echo vvu_e($item['title']); ?> menu">
+                                            <?php if ($mx_feature || $mx_text !== '' || $mx_btn !== ''): ?>
+                                            <div class="vmx-side">
+                                                <?php if ($mx_feature): ?>
+                                                    <?php if ($mx_flink !== ''): ?>
+                                                    <a class="vmx-pic" href="<?php echo vvu_e(vvu_url($mx_flink)); ?>" tabindex="-1" aria-hidden="true">
+                                                    <?php else: ?>
+                                                    <div class="vmx-pic">
+                                                    <?php endif; ?>
+                                                        <?php // Originals run 2-16 MB; the card is ~270x170. ?>
+                                                        <img src="<?php echo vvu_e(vvu_url(vvu_thumb($mx_feature['featured_image'], 560, 360))); ?>"
+                                                            alt="" loading="lazy" decoding="async">
+                                                    <?php echo $mx_flink !== '' ? '</a>' : '</div>'; ?>
+                                                <?php endif; ?>
+                                                <div class="vmx-side-title"><?php echo vvu_e($mx_title); ?></div>
+                                                <?php if ($mx_text !== ''): ?>
+                                                <p class="vmx-side-text"><?php echo vvu_e($mx_text); ?></p>
+                                                <?php endif; ?>
+                                                <?php if ($mx_btn !== ''): ?>
+                                                <a class="vmx-side-btn" href="<?php echo vvu_e(vvu_url($mx_btn)); ?>"><?php echo vvu_e($mx_btn_t); ?> <i aria-hidden="true">&rsaquo;</i></a>
+                                                <?php elseif ($mx_flink !== ''): ?>
+                                                <a class="vmx-side-btn" href="<?php echo vvu_e(vvu_url($mx_flink)); ?>">Explore <i aria-hidden="true">&rsaquo;</i></a>
+                                                <?php endif; ?>
+                                            </div>
+                                            <?php endif; ?>
 
-                                                <div class="mm1-com mm1-s1">
-                                                    <?php foreach ($cols[1] as $sec): ?>
-                                                        <?php if (!empty($sec['featured_image'])): ?>
-                                                            <div class="ed-course-in">
-                                                                <a class="course-overlay menu-about"
-                                                                    href="<?php echo vvu_e(vvu_url($sec['featured_link'] ?? '#')); ?>">
-                                                                    <?php // Originals run 2-16 MB; the card is ~250x160. ?>
-                                                                    <img src="<?php echo vvu_e(vvu_url(vvu_thumb($sec['featured_image'], 520, 340))); ?>"
-                                                                        alt="" loading="lazy" decoding="async">
-                                                                    <span><?php echo vvu_e($sec['featured_text'] ?? ''); ?></span>
-                                                                </a>
-                                                            </div>
-                                                        <?php endif; ?>
-                                                    <?php endforeach; ?>
+                                            <?php $mx_n = 0; foreach ($mx_cols as $cs) { $mx_n += count($cs); } ?>
+                                            <div class="vmx-main" style="--vmx-cols:<?php echo max(1, min(4, $mx_n)); ?>">
+                                                <?php foreach ($mx_cols as $col_sections): ?>
+                                                <?php foreach ($col_sections as $sec): $mx_group++; ?>
+                                                <div class="vmx-group" style="--vmx-i:<?php echo $mx_group; ?>">
+                                                    <div class="vmx-group-title" role="heading" aria-level="3"><em class="vmx-mark" aria-hidden="true"></em><?php echo vvu_e($sec['section_title'] ?: $item['title']); ?></div>
+                                                    <ul class="vmx-links">
+                                                        <?php foreach (($sec['links'] ?? []) as $link): ?>
+                                                        <li><a class="vmx-link" href="<?php echo vvu_e(vvu_url($link['url'])); ?>"><b><?php echo vvu_e($link['title']); ?></b><i aria-hidden="true">&rarr;</i></a></li>
+                                                        <?php endforeach; ?>
+                                                    </ul>
                                                 </div>
-
-                                                <div class="mm1-com mm1-s2">
-                                                    <?php foreach ($cols[2] as $sec): ?>
-                                                        <p><?php echo vvu_e($sec['description_text'] ?? ''); ?></p>
-                                                        <?php if (!empty($sec['button_link'])): ?>
-                                                            <a href="<?php echo vvu_e(vvu_url($sec['button_link'])); ?>" class="mm-r-m-btn">
-                                                                <?php echo vvu_e($sec['button_text'] ?: 'Learn More'); ?>
-                                                            </a>
-                                                        <?php endif; ?>
-                                                    <?php endforeach; ?>
-                                                </div>
-
-                                                <div class="mm1-com mm1-s3">
-                                                    <?php foreach ($cols[3] as $sec): ?>
-                                                        <h4><?php echo vvu_e($sec['section_title'] ?? ''); ?></h4>
-                                                        <ul>
-                                                            <?php foreach (($sec['links'] ?? []) as $link): ?>
-                                                                <li><a href="<?php echo vvu_e(vvu_url($link['url'])); ?>"><?php echo vvu_e($link['title']); ?></a></li>
-                                                            <?php endforeach; ?>
-                                                        </ul>
-                                                    <?php endforeach; ?>
-                                                </div>
-
-                                                <div class="mm1-com mm1-s4">
-                                                    <?php foreach ($cols[4] as $sec): ?>
-                                                        <h4><?php echo vvu_e($sec['section_title'] ?? ''); ?></h4>
-                                                        <ul>
-                                                            <?php foreach (($sec['links'] ?? []) as $link): ?>
-                                                                <li><a href="<?php echo vvu_e(vvu_url($link['url'])); ?>"><?php echo vvu_e($link['title']); ?></a></li>
-                                                            <?php endforeach; ?>
-                                                        </ul>
-                                                    <?php endforeach; ?>
-                                                </div>
+                                                <?php endforeach; ?>
+                                                <?php endforeach; ?>
                                             </div>
                                         </div>
                                     </div>
@@ -528,24 +531,38 @@ if (!function_exists('vvu_split_sections')) {
                             <div class="vvu-acc__panel" id="vvu-acc-<?php echo (int) $index; ?>">
                                 <div>
                                     <div class="vvu-acc__panel-inner">
+                                        <?php
+                                        $acc_feat  = $parts['feature'];
+                                        $acc_text  = trim((string) ($parts['blurb']['description_text'] ?? ''));
+                                        $acc_btn   = trim((string) ($parts['blurb']['button_link'] ?? ''));
+                                        $acc_btn_t = trim((string) ($parts['blurb']['button_text'] ?? '')) ?: 'Learn more';
+                                        ?>
+                                        <?php if ($acc_feat || $acc_text !== '' || $acc_btn !== ''): ?>
+                                            <div class="vvu-acc__card">
+                                                <?php if ($acc_feat): ?>
+                                                    <div class="vvu-acc__pic">
+                                                        <img src="<?php echo vvu_e(vvu_url(vvu_thumb($acc_feat['featured_image'], 560, 300))); ?>" alt="" loading="lazy" decoding="async">
+                                                    </div>
+                                                <?php endif; ?>
+                                                <?php if ($acc_text !== ''): ?>
+                                                    <p class="vvu-acc__text"><?php echo vvu_e($acc_text); ?></p>
+                                                <?php endif; ?>
+                                                <?php if ($acc_btn !== ''): ?>
+                                                    <a class="vvu-acc__btn" href="<?php echo vvu_e(vvu_url($acc_btn)); ?>"><?php echo vvu_e($acc_btn_t); ?> <i aria-hidden="true">&rsaquo;</i></a>
+                                                <?php endif; ?>
+                                            </div>
+                                        <?php endif; ?>
+
                                         <?php foreach ($parts['groups'] as $group): ?>
                                             <div class="vvu-acc__group">
                                                 <?php if (!empty($group['section_title'])): ?>
-                                                    <h4><?php echo vvu_e($group['section_title']); ?></h4>
+                                                    <h4><em class="vvu-acc__mark" aria-hidden="true"></em><?php echo vvu_e($group['section_title']); ?></h4>
                                                 <?php endif; ?>
                                                 <?php foreach ($group['links'] as $link): ?>
-                                                    <a href="<?php echo vvu_e(vvu_url($link['url'])); ?>"><?php echo vvu_e($link['title']); ?></a>
+                                                    <a href="<?php echo vvu_e(vvu_url($link['url'])); ?>"><b><?php echo vvu_e($link['title']); ?></b><i aria-hidden="true">&rarr;</i></a>
                                                 <?php endforeach; ?>
                                             </div>
                                         <?php endforeach; ?>
-
-                                        <?php if (!empty($parts['blurb']['button_link'])): ?>
-                                            <div class="vvu-acc__group">
-                                                <a href="<?php echo vvu_e(vvu_url($parts['blurb']['button_link'])); ?>">
-                                                    <?php echo vvu_e($parts['blurb']['button_text'] ?: 'Learn more'); ?>
-                                                </a>
-                                            </div>
-                                        <?php endif; ?>
                                     </div>
                                 </div>
                             </div>

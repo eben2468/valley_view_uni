@@ -785,6 +785,265 @@
 }
 
 /* --------------------------------------------------------------------------
+   7b. MEGA PANEL (.vmx) — a light feature card, then one column per group
+
+   Replaces the old floated four-column dropdown. Only `.mm-pos` (the
+   positioned wrapper the script opens and closes) is shared with the old
+   styles; everything inside uses its own `vmx-` classes, so the legacy
+   `.m-menu` / `.mm1-com` rules in custom-fixes.css no longer apply.
+   -------------------------------------------------------------------------- */
+.vvu-header .mm-pos {
+    /* The 10px gap under the menu word belongs to the wrapper, so the pointer
+       stays "inside" the item while it travels down into the panel. */
+    padding-top: 10px;
+    transform: translateY(10px);
+    transition: opacity .26s var(--vvu-ease-out), transform .36s var(--vvu-ease-out), visibility .26s;
+}
+
+.vvu-nav__item--mega:hover>.mm-pos,
+.vvu-nav__item--mega.is-open>.mm-pos {
+    transform: translateY(0);
+}
+
+.vvu-header .vmx {
+    display: flex;
+    align-items: flex-start;
+    gap: 26px;
+    width: min(1120px, calc(100vw - 48px));
+    max-height: var(--vvu-mega-max, calc(100vh - 200px));
+    padding: 18px 26px 18px 18px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+    background: #fff;
+    border: 1px solid #e6eaf2;
+    border-radius: 18px;
+    box-shadow: 0 30px 60px -28px rgba(0, 21, 46, .38), 0 8px 20px -14px rgba(0, 21, 46, .18);
+    text-align: left;
+    font-family: 'Open Sans', system-ui, sans-serif;
+}
+
+/* Feature card */
+.vvu-header .vmx-side {
+    position: sticky;
+    top: 0;
+    flex: 0 0 250px;
+    display: flex;
+    flex-direction: column;
+    padding: 12px 12px 18px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #eef2fb 0%, #f5f7fd 100%);
+    border: 1px solid #e3e9f6;
+}
+
+.vvu-header .vmx-pic {
+    display: block;
+    height: 138px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #1e3a8a;
+}
+
+.vvu-header .vmx-pic img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .8s var(--vvu-ease-out);
+}
+
+.vvu-header .vmx-side:hover .vmx-pic img { transform: scale(1.04); }
+
+.vvu-header .vmx-side-title {
+    margin: 0 6px 6px;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: #0f1b45;
+}
+
+.vvu-header .vmx-side-text {
+    margin: 0 6px 14px !important;
+    font-size: 13px !important;
+    font-weight: 400 !important;
+    line-height: 1.6 !important;
+    color: #475569 !important;
+}
+
+.vvu-header .vmx-side-btn {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 6px;
+    padding: 0;
+    font-size: 13.5px !important;
+    font-weight: 600;
+    color: #1e3a8a !important;
+    text-decoration: none !important;
+}
+
+.vvu-header .vmx-side-btn i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 1.5px solid currentColor;
+    font-style: normal;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+    padding-bottom: 2px;
+    transition: transform .22s var(--vvu-ease), background .22s var(--vvu-ease), color .22s var(--vvu-ease);
+}
+
+.vvu-header .vmx-side-btn:hover i,
+.vvu-header .vmx-side-btn:focus-visible i { transform: translateX(3px); background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
+
+/* One column per link group */
+.vvu-header .vmx-main {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(var(--vmx-cols, 3), minmax(0, 1fr));
+    gap: 22px 26px;
+    padding-top: 6px;
+}
+
+.vvu-header .vmx-group { min-width: 0; }
+
+.vvu-header .vmx-group-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 12px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #0f172a;
+}
+
+.vvu-header .vmx-mark {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    background: linear-gradient(135deg, #1e3a8a, #3f6fd8);
+    box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .35);
+}
+
+.vvu-header .vmx-group:nth-child(4n+2) .vmx-mark { background: linear-gradient(135deg, #3b1c7d, #8b5cf6); }
+.vvu-header .vmx-group:nth-child(4n+3) .vmx-mark { background: linear-gradient(135deg, #07504e, #1fae94); }
+.vvu-header .vmx-group:nth-child(4n+4) .vmx-mark { background: linear-gradient(135deg, #a15c07, #f0b429); }
+
+.vvu-header .vmx-links,
+.vvu-header .vmx-links li {
+    display: block;
+    float: none;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: none;
+    border: 0;
+}
+
+.vvu-header .vmx-links li { border-top: 1px solid #edf0f5; }
+.vvu-header .vmx-links li:last-child { border-bottom: 1px solid #edf0f5; }
+
+.vvu-header .vmx-links li::before,
+.vvu-header .vmx-links li::after { display: none !important; content: none !important; }
+
+.vvu-header .vmx-link {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 2px !important;
+    font-size: 13.5px !important;
+    line-height: 1.4 !important;
+    color: #1e3a8a !important;
+    text-decoration: none !important;
+}
+
+.vvu-header .vmx-link b {
+    font-weight: 600;
+    font-size: 13.5px;
+    color: inherit;
+    transition: transform .25s var(--vvu-ease-out);
+}
+
+.vvu-header .vmx-link i {
+    flex: none;
+    font-style: normal;
+    font-size: 13px;
+    color: #1e3a8a;
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity .2s var(--vvu-ease), transform .25s var(--vvu-ease-out);
+}
+
+.vvu-header .vmx-link:hover,
+.vvu-header .vmx-link:focus-visible { color: #0f1b45 !important; }
+
+.vvu-header .vmx-link:hover b,
+.vvu-header .vmx-link:focus-visible b { transform: translateX(3px); }
+
+.vvu-header .vmx-link:hover i,
+.vvu-header .vmx-link:focus-visible i { opacity: 1; transform: translateX(0); }
+
+.vvu-header .vmx-link:focus-visible { outline: 2px solid #f0b429; outline-offset: 2px; border-radius: 4px; }
+
+/* Columns settle in one after another as the panel opens */
+.vvu-header .vmx-group,
+.vvu-header .vmx-side {
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity .3s var(--vvu-ease-out), transform .4s var(--vvu-ease-out);
+}
+
+.vvu-nav__item--mega:hover>.mm-pos .vmx-group,
+.vvu-nav__item--mega.is-open>.mm-pos .vmx-group,
+.vvu-nav__item--mega:hover>.mm-pos .vmx-side,
+.vvu-nav__item--mega.is-open>.mm-pos .vmx-side {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.vvu-nav__item--mega:hover>.mm-pos .vmx-group,
+.vvu-nav__item--mega.is-open>.mm-pos .vmx-group {
+    transition-delay: calc(40ms + var(--vmx-i, 1) * 40ms);
+}
+
+/* Narrower desktops */
+@media (max-width: 1180px) {
+    .vvu-header .vmx { gap: 20px; padding: 16px 20px 16px 16px; }
+    .vvu-header .vmx-side { flex-basis: 210px; }
+    .vvu-header .vmx-pic { height: 112px; }
+    .vvu-header .vmx-main { gap: 18px 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vvu-header .mm-pos,
+    .vvu-header .vmx-group,
+    .vvu-header .vmx-side,
+    .vvu-header .vmx-pic img,
+    .vvu-header .vmx-link b,
+    .vvu-header .vmx-link i,
+    .vvu-header .vmx-side-btn i {
+        transition: none !important;
+        transform: none !important;
+    }
+    .vvu-header .vmx-group,
+    .vvu-header .vmx-side { opacity: 1; }
+}
+
+/* --------------------------------------------------------------------------
    8. SEARCH OVERLAY
    -------------------------------------------------------------------------- */
 .vvu-search {
@@ -1650,4 +1909,232 @@ html.vvu-locked body {
     body {
         padding-top: 0 !important;
     }
+}
+
+/* --------------------------------------------------------------------------
+   12. MENU BAR AND PHONE MENU — matched to the mega panel
+
+   Desktop: university blue words, a soft blue pill behind the word you point
+   at or open, and a short gold line under the page you are on.
+   Phone: the accordion picks up the panel's look — a picture card, groups
+   headed by a small coloured square, blue links on thin dividers.
+   -------------------------------------------------------------------------- */
+.vvu-header .vvu-nav__link {
+    isolation: isolate;
+    color: #0f1b45;
+}
+
+.vvu-header .vvu-nav__link::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 3px;
+    right: 3px;
+    top: 50%;
+    height: 34px;
+    margin-top: -17px;
+    border-radius: 999px;
+    background: #eef2fb;
+    opacity: 0;
+    transform: scale(.9);
+    transition: opacity .22s var(--vvu-ease), transform .3s var(--vvu-ease-out);
+}
+
+.vvu-header .vvu-nav__item:hover>.vvu-nav__link,
+.vvu-header .vvu-nav__item.is-open>.vvu-nav__link,
+.vvu-header .vvu-nav__link:focus-visible,
+.vvu-header .vvu-nav__link.is-active {
+    color: #1e3a8a;
+}
+
+.vvu-header .vvu-nav__item:hover>.vvu-nav__link::before,
+.vvu-header .vvu-nav__item.is-open>.vvu-nav__link::before,
+.vvu-header .vvu-nav__link:focus-visible::before {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* No underline. The current page wears an outlined pill instead, which
+   fills in like the others when you point at it. */
+.vvu-header .vvu-nav__link::after {
+    display: none !important;
+}
+
+.vvu-header .vvu-nav__link.is-active::before {
+    opacity: 1;
+    transform: scale(1);
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px #c3d0ec;
+}
+
+.vvu-header .vvu-nav__item:hover>.vvu-nav__link.is-active::before,
+.vvu-header .vvu-nav__item.is-open>.vvu-nav__link.is-active::before {
+    background: #eef2fb;
+    box-shadow: inset 0 0 0 1.5px #c3d0ec;
+}
+
+.vvu-header .vvu-nav__link .vvu-caret {
+    opacity: .6;
+}
+
+.vvu-header .vvu-nav__item:hover>.vvu-nav__link .vvu-caret,
+.vvu-header .vvu-nav__item.is-open>.vvu-nav__link .vvu-caret {
+    opacity: 1;
+}
+
+/* Phone menu */
+.vvu-drawer .vvu-acc__row>a,
+.vvu-drawer .vvu-acc__row>button {
+    font-size: 14px;
+    font-weight: 600;
+    color: #0f1b45;
+}
+
+.vvu-drawer .vvu-acc__row>a:hover,
+.vvu-drawer .vvu-acc__row>button:hover,
+.vvu-drawer .vvu-acc>li.is-open>.vvu-acc__row>button {
+    color: #1e3a8a;
+    background: #eef2fb;
+}
+
+.vvu-drawer .vvu-acc>li.is-open>.vvu-acc__row i { color: #1e3a8a; }
+
+.vvu-drawer .vvu-acc__panel { background: #fff; }
+
+.vvu-drawer .vvu-acc__panel-inner { padding: 14px 18px 22px; }
+
+.vvu-drawer .vvu-acc__card {
+    margin-bottom: 20px;
+    padding: 10px 10px 14px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #eef2fb 0%, #f5f7fd 100%);
+    border: 1px solid #e3e9f6;
+}
+
+.vvu-drawer .vvu-acc__pic {
+    height: 130px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #1e3a8a;
+}
+
+.vvu-drawer .vvu-acc__pic img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.vvu-drawer .vvu-acc__text {
+    margin: 0 4px 10px !important;
+    font-size: 13.5px !important;
+    line-height: 1.6 !important;
+    color: #475569 !important;
+}
+
+.vvu-drawer .vvu-acc__text:last-child { margin-bottom: 0 !important; }
+
+.vvu-drawer .vvu-acc__btn {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 8px;
+    margin: 0 4px;
+    padding: 0 !important;
+    border: 0 !important;
+    font-size: 13.5px !important;
+    font-weight: 600;
+    color: #1e3a8a !important;
+}
+
+.vvu-drawer .vvu-acc__btn i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    padding-bottom: 2px;
+    border-radius: 50%;
+    border: 1.5px solid currentColor;
+    font-style: normal;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.vvu-drawer .vvu-acc__group+.vvu-acc__group { margin-top: 20px; }
+
+.vvu-drawer .vvu-acc__group h4 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 8px;
+    font-family: 'Open Sans', system-ui, sans-serif !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0;
+    text-transform: none;
+    color: #0f172a !important;
+}
+
+.vvu-drawer .vvu-acc__mark {
+    flex: none;
+    width: 13px;
+    height: 13px;
+    border-radius: 4px;
+    background: linear-gradient(135deg, #1e3a8a, #3f6fd8);
+    box-shadow: inset 0 0 0 3px rgba(255, 255, 255, .35);
+}
+
+.vvu-drawer .vvu-acc__group:nth-of-type(4n+2) .vvu-acc__mark { background: linear-gradient(135deg, #3b1c7d, #8b5cf6); }
+.vvu-drawer .vvu-acc__group:nth-of-type(4n+3) .vvu-acc__mark { background: linear-gradient(135deg, #07504e, #1fae94); }
+.vvu-drawer .vvu-acc__group:nth-of-type(4n+4) .vvu-acc__mark { background: linear-gradient(135deg, #a15c07, #f0b429); }
+
+/* With a picture card first, the groups start one place later. */
+.vvu-drawer .vvu-acc__card ~ .vvu-acc__group:nth-of-type(4n+2) .vvu-acc__mark { background: linear-gradient(135deg, #1e3a8a, #3f6fd8); }
+.vvu-drawer .vvu-acc__card ~ .vvu-acc__group:nth-of-type(4n+3) .vvu-acc__mark { background: linear-gradient(135deg, #3b1c7d, #8b5cf6); }
+.vvu-drawer .vvu-acc__card ~ .vvu-acc__group:nth-of-type(4n+4) .vvu-acc__mark { background: linear-gradient(135deg, #07504e, #1fae94); }
+.vvu-drawer .vvu-acc__card ~ .vvu-acc__group:nth-of-type(4n+5) .vvu-acc__mark { background: linear-gradient(135deg, #a15c07, #f0b429); }
+
+.vvu-drawer .vvu-acc__group a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 2px;
+    border-left: 0;
+    border-top: 1px solid #edf0f5;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: #1e3a8a;
+}
+
+.vvu-drawer .vvu-acc__group a:last-child { border-bottom: 1px solid #edf0f5; }
+
+.vvu-drawer .vvu-acc__group a b {
+    font-weight: 500;
+    color: inherit;
+    transition: transform .25s var(--vvu-ease-out);
+}
+
+.vvu-drawer .vvu-acc__group a i {
+    flex: none;
+    font-style: normal;
+    font-size: 13px;
+    opacity: .35;
+    transition: opacity .2s var(--vvu-ease), transform .25s var(--vvu-ease-out);
+}
+
+.vvu-drawer .vvu-acc__group a:hover {
+    padding-left: 2px;
+    color: #0f1b45;
+}
+
+.vvu-drawer .vvu-acc__group a:hover b { transform: translateX(3px); }
+.vvu-drawer .vvu-acc__group a:hover i { opacity: 1; transform: translateX(2px); }
+
+@media (prefers-reduced-motion: reduce) {
+    .vvu-header .vvu-nav__link::before,
+    .vvu-drawer .vvu-acc__group a b,
+    .vvu-drawer .vvu-acc__group a i { transition: none !important; }
 }
